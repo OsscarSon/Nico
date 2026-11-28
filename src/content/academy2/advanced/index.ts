@@ -5,7 +5,7 @@ import { labs } from "../../../grading/academy2/advanced/labs";
 import { maths } from "./mathematics";
 import { statistics } from "./statistics";
 import { statisticsExtras } from "./statisticsExtras";
-import { advancedProgram } from "./programs";
+import { advancedTopicProgram } from "./programs";
 import { sources } from "./sources";
 
 import { infrastructure } from "./infrastructure";
@@ -156,7 +156,7 @@ export function findP4Lesson(id: string) {
       ],
     },
   ];
-  const programming = advancedProgram(spec.lab);
+  const programming = advancedTopicProgram(id, spec.lab);
   const lesson: TopicLesson = {
     id,
     blocks,

@@ -1,7 +1,7 @@
 import { usePreferences } from "../../../preferences/store";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "../../../app/router";
-import { advancedProgram } from "../../../content/academy2/advanced/programs";
+import { advancedTopicProgram } from "../../../content/academy2/advanced/programs";
 import {
   evaluate,
   recordAnswer,
@@ -79,7 +79,7 @@ export default function AdvancedTopic({ id }: { id: string }) {
     position = seq.indexOf(id);
   const record = data.records[id],
     deps = dependenciesOf(id);
-  const program = advancedProgram(item.spec.lab, seed)?.question;
+  const program = advancedTopicProgram(id, item.spec.lab, seed)?.question;
   const training = microTrainingLinks[id];
   const reasoning = reasoningQuestions(id, reasoningSeed);
   function recordQuestion(question: Question, response: Response) {

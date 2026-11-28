@@ -1,6 +1,7 @@
 import type { Question } from "../teaching/schema";
 import { additionalPrograms } from "../applied/programs";
 import { qaPrograms } from "./qaPrograms";
+import { academicPrograms } from "./academicPrograms";
 
 type Case = { args: number[][]; expected: number };
 export type ProgramSpec = {
@@ -21,6 +22,7 @@ const entry = (args: number[][], expected: number): Case => ({
 export const advancedPrograms: Record<string, ProgramSpec> = {
   ...additionalPrograms,
   ...qaPrograms,
+  ...academicPrograms,
   "study-log": {
     name: "valid_duration",
     parameters: "minutes",
@@ -297,4 +299,8 @@ export function advancedProgram(id: string, n = 0) {
     pair: [spec.name, spec.scratch + suffix, spec.library + suffix] as const,
     question,
   };
+}
+
+export function advancedTopicProgram(topic: string, lab: string, seed = 0) {
+  return advancedProgram(Object.hasOwn(academicPrograms, topic) ? topic : lab, seed);
 }
