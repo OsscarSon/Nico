@@ -37,7 +37,7 @@ export const a05: Lesson = lessonSchema.parse({
         "**取指（Fetch）**：按 PC 指的格子，把指令拿出来放进 IR，然后 PC 加 1，指向下一条。",
         "**译码（Decode）**：看懂 IR 里的指令是什么意思，要用到哪一格。",
         "**执行（Execute）**：真的去做：读数据、做加法、写回内存，或者停下来。",
-        "做完一条，回到取指，周而复始。这就是 CPU 全部的工作方式。",
+        "在这台简化 CPU 里，做完一条又回到取指。真实 CPU 可能交叠处理多条指令，跳转也可能改写 PC。",
       ],
     },
     {
@@ -132,6 +132,8 @@ export const a05: Lesson = lessonSchema.parse({
       next: "a06-memory",
     },
   ],
-  sources: [],
+  sources: [
+    { title: "MIT OCW · Computation Structures · Instruction Set Architecture", url: "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/" },
+  ],
   quality: { state: "draft" },
 });

@@ -149,6 +149,52 @@ export function verificationCases(
         });
       return [{ args: [data, [rank]], expected: order[rank]! }];
     }
+    case "online": {
+      const requests = data.map((x) => Math.abs(x) % 5);
+      const capacity = a % 4;
+      let states = new Map([[0, 0]]);
+      for (const page of requests) {
+        const next = new Map<number, number>();
+        const record = (state: number, cost: number) =>
+          next.set(state, Math.min(cost, next.get(state) ?? Infinity));
+        const bit = 1 << page;
+        for (const [resident, misses] of states) {
+          if (resident & bit) record(resident, misses);
+          else if (!capacity) record(0, misses + 1);
+          else {
+            const pages = [0, 1, 2, 3, 4].filter((i) => resident & (1 << i));
+            if (pages.length < capacity) record(resident | bit, misses + 1);
+            else
+              for (const old of pages)
+                record((resident ^ (1 << old)) | bit, misses + 1);
+          }
+        }
+        states = next;
+      }
+      return [{ args: [requests, [capacity]], expected: Math.min(...states.values()) }];
+    }
+    case "fpt": {
+      const edges = Array.from({ length: 6 }, (_, i) =>
+        Array.from({ length: 6 - i - 1 }, (_, j) => [i, i + j + 1]),
+      ).flat().filter(() => integer(3) === 0);
+      const budget = a % 4;
+      const vertices = [0, 1, 2, 3, 4, 5];
+      const choices = Array.from({ length: 64 }, (_, mask) =>
+        new Set(vertices.filter((v) => mask & (1 << v))),
+      );
+      const possible = choices.some(
+        (chosen) => chosen.size <= budget && edges.every(([u, v]) => chosen.has(u!) || chosen.has(v!)),
+      );
+      return [{ args: [edges.flat(), [budget]], expected: Number(possible) }];
+    }
+    case "random": {
+      const expected = [0, 0];
+      for (let n = 2; n <= size; n++) {
+        const subproblemTotal = expected.reduce((sum, x) => sum + x, 0);
+        expected.push(n - 1 + (2 * subproblemTotal) / n);
+      }
+      return [{ args: [[size]], expected: expected[size]! }];
+    }
     case "dfa": {
       const bits = data.map((x) => (x < 0 ? 0 : 1));
       return [

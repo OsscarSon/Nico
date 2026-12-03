@@ -172,4 +172,11 @@ export const extraAnswers: Record<string, string | boolean | string[]> = {
   "prediction-vs-mean": true,
   "regression-residual": "1,-1",
   "rank-sum": "4",
+  "audit-bayes-repeat": ["3/16", "6/16", "1/2"],
+  "audit-bisection-bound": ["2", "9/4", "1/8"],
+  "audit-power-integral": ["2", "3/2"],
+  "audit-singular-hessian": ["4", "0", "-1/16"],
+  "audit-unequal-bernoulli": ["1/3", "1/2", "1/6"],
+  "audit-ci-duality": ["1", "20.04", "2"],
+  "audit-permutation-cutoff": ["1", "4", "2/3"],
 };

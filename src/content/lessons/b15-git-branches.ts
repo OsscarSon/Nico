@@ -23,8 +23,8 @@ export const b15: Lesson = lessonSchema.parse({
       type: "explain",
       title: "分支：一条独立的历史",
       body: [
-        "默认的分支叫 **main**。`git branch feature` 在现在这个位置新建一条叫 feature 的分支；`git switch feature` 切换过去。切换后，你做的提交只记在 feature 上，main 原封不动。",
-        "切回 `git switch main`，工作区里的文件会变回 main 的样子：feature 上新建的文件会「消失」，因为它们只属于那条分支。切回去又会出现。",
+        "这份教学仓库的起始分支叫 **main**，其他仓库的分支名可由配置或项目决定。`git branch feature` 在现在这个位置新建一条叫 feature 的分支；`git switch feature` 切换过去。切换后，你做的提交只记在 feature 上，main 原封不动。",
+        "工作区干净时，切回 `git switch main` 会按 main 的提交更新工作区：feature 上新建的文件会「消失」，因为它们只属于那条分支。切回去又会出现。",
         "`git switch -c feature` 等于「新建并切换」，一步完成。",
       ],
       callout: "切换分支之前，先把当前的修改提交（或者 add 后提交）。有还没提交的修改时，这个模拟会拒绝切换，免得弄丢它们。",
@@ -34,7 +34,7 @@ export const b15: Lesson = lessonSchema.parse({
       title: "合并：把成果带回来",
       body: [
         "`git merge feature` 要在 **main** 上敲：意思是「把 feature 的成果并进我现在所在的分支」。",
-        "如果 main 在你开分支之后没有新提交，Git 只需把 main 的指针往前挪，叫 **Fast-forward**。如果两边都有新提交，Git 会自动把两边的改动合在一起，生成一个有两个「父亲」的**合并提交**。",
+        "如果 main 在你开分支之后没有新提交，Git 只需把 main 的指针往前挪，叫 **Fast-forward**。如果两边都有新提交，默认的两分支合并尝试整合两边的改动。若无需解决冲突，通常创建带两个父提交的**合并提交**。",
         "如果两边改了**同一个文件的同一处**，Git 不知道听谁的，这叫**冲突**，需要你手动选。这个模拟不处理冲突，真实使用时遇到再学。",
       ],
     },

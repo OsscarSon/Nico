@@ -9,6 +9,7 @@ const make = (
   example: string,
   cases: AlgorithmProgramming["cases"],
   hint: string,
+  tolerance?: number,
 ): AlgorithmProgramming => ({
   title,
   prompt,
@@ -17,8 +18,106 @@ const make = (
   example,
   cases,
   hint,
+  tolerance,
 });
 export const additionalPrograms: Record<string, AlgorithmProgramming> = {
+  online: make(
+    "离线最少缺页",
+    "输入请求页序列和容量列表 capacity，初始为空。使用最远未来规则求最少缺页数。容量为 0 时每次都缺页。请求长度最多 15，作为小规模独立核验。",
+    "requests, capacity",
+    `    k=capacity[0]
+    if k==0: return len(requests)
+    resident=set()
+    misses=0
+    for i,page in enumerate(requests):
+        if page in resident: continue
+        misses+=1
+        if len(resident)==k:
+            def next_use(p):
+                for j in range(i+1,len(requests)):
+                    if requests[j]==p: return j
+                return len(requests)
+            resident.remove(max(resident,key=next_use))
+        resident.add(page)
+    return misses`,
+    `from functools import cache
+def solve(requests,capacity):
+    k=capacity[0]
+    if k==0: return len(requests)
+    @cache
+    def optimal(i,resident):
+        if i==len(requests): return 0
+        page=requests[i]
+        if page in resident: return optimal(i+1,resident)
+        if len(resident)<k: return 1+optimal(i+1,resident|{page})
+        return 1+min(optimal(i+1,resident-{old}|{page}) for old in resident)
+    return optimal(0,frozenset())`,
+    "[1,2,3,1,2,3], [2]",
+    [
+      [[[1,2,3,1,2,3],[2]],4],
+      [[[1,1,2],[0]],3],
+      [[[],[3]],0],
+      [[[5,1,5,2,5,1,2],[2]],4],
+    ],
+    "未来不再出现的页面可以视为在无穷远处才使用。独立核验可枚举每个缺页时的所有淘汰选项。",
+  ),
+  fpt: make(
+    "固定预算的顶点覆盖",
+    "edges 按 [u₁,v₁,u₂,v₂,…] 给出小型无向简单图，budget[0] 为非负整数。若可以用至多该数目的顶点覆盖每条边，返回 1，否则 0。",
+    "edges, budget",
+    `    initial=list(zip(edges[::2],edges[1::2]))
+    def covered(remaining,k):
+        if not remaining: return True
+        if not k: return False
+        u,v=remaining[0]
+        for pick in (u,v):
+            other=[e for e in remaining if pick not in e]
+            if covered(other,k-1): return True
+        return False
+    return int(covered(initial,budget[0]))`,
+    `from itertools import combinations
+def solve(edges,budget):
+    pairs=list(zip(edges[::2],edges[1::2]))
+    vertices=sorted(set(edges))
+    for choice in combinations(vertices,min(budget[0],len(vertices))):
+        chosen=set(choice)
+        if all(a in chosen or b in chosen for a,b in pairs): return 1
+    return 0`,
+    "[1,2,2,3,3,4], [1]",
+    [
+      [[[1,2,2,3,3,4],[1]],0],
+      [[[1,2,2,3,3,4],[2]],1],
+      [[[],[0]],1],
+      [[[0,1,2,3,4,5],[2]],0],
+    ],
+    "对一条尚未覆盖的边，任何可行解至少选择它的一端。找不到边时，零剩余预算也可以接受。",
+  ),
+  random: make(
+    "随机快排的期望键比较数",
+    "data=[n] 表示 n 个互异键。每个子问题均匀选枢轴，统计同一对键是否直接比较。返回全部直接键对比较次数的期望。不要统计实现中的额外条件判断。",
+    "data",
+    `    n=data[0]
+    total=0.0
+    for i in range(n):
+        for j in range(i+1,n):
+            total+=2/(j-i+1)
+    return total`,
+    `from fractions import Fraction
+def solve(data):
+    n=data[0]
+    harmonic=sum(Fraction(1,k) for k in range(1,n+1))
+    return float(2*(n+1)*harmonic-4*n)`,
+    "[4]",
+    [
+      [[[0]],0],
+      [[[1]],0],
+      [[[3]],8/3],
+      [[[4]],29/6],
+      [[[5]],37/5],
+    ],
+    "二键是否相比较取决于中间区间里首先成为枢轴的元素。最后用期望的线性性相加。",
+    1e-9,
+  ),
   avl: make(
     "AVL 插入的根键",
     "插入互异键并做 AVL 再平衡，返回根键；空表返回 0。使用左右子树高度决定旋转。",

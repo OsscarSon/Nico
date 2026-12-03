@@ -41,7 +41,7 @@ export const a09: Lesson = lessonSchema.parse({
       title: "常用的四层模型",
       body: [
         "**应用层**：决定说什么。浏览器和网站交换的 HTTP、查名字用的 DNS，都在这一层。",
-        "**传输层**：决定交给对方的哪个程序，以及要不要保证送到。TCP 保证送到，UDP 不保证。用**端口号**区分程序。",
+        "**传输层**：用端口帮助接收方把数据交给正确的应用。一条正常工作的 TCP 连接提供可靠、有序的字节流。无法恢复的连接故障仍可中断传输。UDP 保留数据报边界，本身不重传与排序。",
         "**网络层**：决定送到哪台设备、往哪个方向走。用 **IP 地址**。",
         "**链路层**：决定在一段具体的线路上怎么传，比如以太网、Wi-Fi。",
       ],
@@ -52,7 +52,7 @@ export const a09: Lesson = lessonSchema.parse({
       type: "explain",
       title: "封装：一层包一层",
       body: [
-        "数据从上往下走时，每一层都会在前面加一小段自己的说明，叫**头（header）**。就像把信装进信封，再把信封装进另一个信封，每个信封上写着这一层需要的信息。",
+        "在这个数据传递例子里，协议将上层数据和自己的控制信息一起包装，例如在前面添加**头（header）**。以太网帧还可在末尾携带校验字段。就像把信装进信封，再把信封装进另一个信封，每个信封上写着这一层需要的信息。",
         "到了对方那里，再从下往上，每一层拆掉自己的那个头，最后把原来的内容交给应用。这个过程叫**封装**和**拆封**。",
       ],
       callout:
@@ -139,6 +139,8 @@ export const a09: Lesson = lessonSchema.parse({
       next: "a10-ip-subnet",
     },
   ],
-  sources: [],
+  sources: [
+    { title: "RFC 1122 §1.1.3 · Internet Protocol Suite", url: "https://www.rfc-editor.org/rfc/rfc1122#section-1.1.3" },
+  ],
   quality: { state: "draft" },
 });

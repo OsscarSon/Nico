@@ -385,6 +385,36 @@ export const intermediateData = {
     {
       formula: "N_{\\mathrm{inner}}=\\sum_k n_L(k)n_R(k)",
       reference: "https://sqlite.org/lang_select.html",
+      extra: [{
+        type: "example",
+        kind: "math",
+        level: "correction",
+        title: "在 ON 过滤与在 WHERE 过滤的结果",
+        given: "订单表有 A、B、C。支付表有 A 的成功与失败各一条、B 的失败一条、C 没有记录。查询要给每个订单展示成功支付。",
+        goal: "评估把支付状态限制放在 ON 和放在 WHERE 的区别。",
+        method: "先列匹配对，再按 LEFT JOIN 给未匹配订单补一行右侧 NULL，最后执行 WHERE 谓词。",
+        steps: [
+          { title: "放在 ON", body: "A 的成功记录留下。B 的失败记录不满足连接条件，B 与 C 都各得到一行右侧 NULL。" },
+          { title: "放在 WHERE", body: "先按订单号连接，A 得两行、B 得一行、C 补一行。再过滤状态为成功，B 的失败为假，C 的 NULL 比较为 UNKNOWN，两行都被去掉。" },
+          { title: "检查计数", body: "ON 查询中 COUNT(*)=3，COUNT(p.payment_id)=1，分别计订单结果行与匹配支付行。" },
+        ],
+        answer: "ON 版本保留 A、B、C，WHERE 版本只保留 A。",
+        check: "在 WHERE 加 OR p.payment_id IS NULL 也不完全等价。B 已匹配失败记录，连接阶段不会为 B 再补 NULL。",
+        reveal: true,
+      }],
+      questions: [{
+        id: "audit-join-filter-placement",
+        type: "steps",
+        level: "transfer",
+        prompt: "左表有订单 1、2、3，右表依次有 (1,成功)、(1,成功)、(2,失败)。支付记录都有非空 ID。比较成功条件放在 ON 或 WHERE 的结果。",
+        hint: "先做连接，再看有没有右侧补出 NULL。",
+        explanation: "保留所有订单时，把右表成功条件放到 ON。两个成功记录仍是两行，不会自动去重。",
+        fields: [
+          { label: "ON 版本输出行数", answer: 4, tolerance: 0, hint: "两条成功匹配，加订单 2 和 3 的补空行。" },
+          { label: "ON 版本 COUNT(支付 ID)", answer: 2, tolerance: 0, hint: "COUNT(列) 排除 NULL。" },
+          { label: "WHERE 版本输出行数", answer: 2, tolerance: 0, hint: "过滤后只保留订单 1 的两次成功。" },
+        ],
+      }],
     },
   ),
   "k-2ba5eb019fed": d(
@@ -463,11 +493,11 @@ export const intermediateData = {
     "Normalization and functional dependencies",
     "normalize",
     "客户地址写在每条订单里，更换地址要更新很多行。可以通过函数依赖拆解冗余。",
-    "函数依赖 X→Y 意味相同 X 导致相同 Y。1NF 通常要求字段原子化，2NF 去掉候选键部分依赖，3NF 的形式条件为每个非平凡 X→A 中 X 为超键或 A 为主属性。",
+    "函数依赖 X→Y 要求相同 X 的元组具有相同 Y。1NF 通常要求字段原子化。2NF 排除非主属性依赖任意候选键的真子集。3NF 要求每个非平凡依赖 X→A 中，X 为超键或 A 属于某个候选键。",
     "找候选键和业务依赖。用无损连接分解审查冗余，检查必要依赖能否在各表约束中保存。",
     "拆出两个表不自动无损。基数错误可能丢记录或合成不存在的组合。分析表反规范化须说明刷新与一致性代价。",
     [
-      "OrderLine(order_id,item_id,customer_id,customer_name)。每单归一个客户。",
+      "OrderLine(order_id,item_id,customer_id,customer_name)。每单归一个客户，同种商品在同一订单只出现一行。",
       "识别两条函数依赖并拆表。",
       [
         "订单行键为 (order_id,item_id)，order_id→customer_id。",
@@ -495,7 +525,7 @@ export const intermediateData = {
     "Database indexes and query plans",
     "index",
     "加了索引后小查询快了，批量写入变慢。索引代价跑到了哪里？",
-    "索引从键定位行，可提高选择性筛选成本。B-tree 维护排序，范围相邻；复合索引通常能利用最左前缀。",
+    "索引从键定位行。在匹配记录较少时，合适的索引可降低查找成本。B-tree 维护排序。复合索引通常能用最左前缀定位一个连续键范围。",
     "用 EXPLAIN QUERY PLAN 比较 SCAN 与 SEARCH。看返回比例、列顺序与覆盖性。计时区分建索引与多次查询。",
     "索引存储和每次写入要维护。表很小、条件匹配绝大多数记录时，优化器可能选择全扫描。",
     [
@@ -503,7 +533,7 @@ export const intermediateData = {
       "判断按 species 和仅按 petal_length 查询的差别。",
       [
         "先用 species 定位树区间，再选长度范围。",
-        "只按长度不能通常沿同一连续前缀定位，计划可能扫描。",
+        "只按长度查询时，匹配记录散在各个 species 的连续段。计划可能扫描，某些引擎也可分别查多个首列值再合并。",
       ],
       "更合理的索引取决于查询组合。",
       "实际用 SQLite EXPLAIN 对照，不仅按理论猜速度。",

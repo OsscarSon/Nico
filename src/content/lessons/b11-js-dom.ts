@@ -23,7 +23,7 @@ export const b11: Lesson = lessonSchema.parse({
       type: "explain",
       title: "同样的事，另一种写法",
       body: [
-        "变量：Python 直接写 `price = 12`，JavaScript 用 `const price = 12;`（以后不再改）或 `let count = 3;`（以后会改）。语句末尾习惯加分号。",
+        "变量：Python 直接写 `price = 12`，JavaScript 用 `const price = 12;`（这个名字不能重新赋值，但它指向的对象仍可能改变）或 `let count = 3;`（以后会改）。语句末尾习惯加分号。",
         "代码块用花括号 `{ }`，不靠缩进（但仍然要缩进，方便人读）。条件要放在括号里：`if (score >= 60) { … }`。函数：`function greet(name) { return \"你好，\" + name; }`。",
         "循环：`for (let i = 1; i <= 3; i++) { … }`，括号里依次是「起点；继续的条件；每轮之后做什么」。显示内容用 `console.log(…)`，对应 Python 的 print。判断相等推荐用三个等号 `===`。",
       ],
@@ -86,7 +86,7 @@ for (let i = 1; i <= 3; i++) {
       title: "DOM：用代码改页面",
       body: [
         "浏览器把 HTML 页面变成一棵可以用代码操作的「树」，叫 **DOM**。`document.querySelector(\"#title\")` 用 CSS 选择器（和上一课一样）找到第一个匹配的元素；`#title` 选 id 是 title 的元素，`.tip` 选类是 tip 的元素。",
-        "找到元素后，给它的 `textContent` 赋值就能改文字：`title.textContent = \"新标题\";`。要添加新元素：`document.createElement(\"li\")` 创建，设置文字，再 `list.appendChild(li)` 放进去。",
+        "若没有匹配元素，querySelector 返回 null。找到元素后，给它的 `textContent` 赋值就能改文字：`title.textContent = \"新标题\";`。要添加新元素：`document.createElement(\"li\")` 创建，设置文字，再 `list.appendChild(li)` 放进去。",
         "找不到元素时，`querySelector` 返回 `null`，接着对它取属性会报 TypeError。遇到这个错，先检查选择器有没有写对。",
       ],
     },
