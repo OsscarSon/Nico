@@ -1,4 +1,4 @@
-import type { TeachingBlock, TopicLesson } from "../teaching/schema";
+import type { Question, TeachingBlock, TopicLesson } from "../teaching/schema";
 import { exercise, type Exercise, type LegacyTopicLesson } from "../p1/types";
 import { dataTopic } from "./registry";
 import { codeLesson } from "./python";
@@ -32,6 +32,7 @@ export type Material = {
   legacy?: string;
   recipe?: string;
   extra?: TeachingBlock[];
+  questions?: Question[];
 };
 export function material(
   english: string,
@@ -44,7 +45,7 @@ export function material(
   exercises: Material["exercises"],
   extras: Pick<
     Material,
-    "formula" | "reference" | "legacy" | "recipe" | "extra"
+    "formula" | "reference" | "legacy" | "recipe" | "extra" | "questions"
   > = {},
 ): Material {
   const [given, aim, steps, answer, check] = context;
@@ -166,9 +167,12 @@ export function teach(id: string, m: Material) {
   const lesson: TopicLesson = {
     id,
     blocks,
-    questions: [programming, extension].flatMap((example) =>
-      example ? [example.question] : [],
-    ),
+    questions: [
+      ...(m.questions ?? []),
+      ...[programming, extension].flatMap((example) =>
+        example ? [example.question] : [],
+      ),
+    ],
   };
   return { ...topic, material: m, base, lesson, programming, extension };
 }

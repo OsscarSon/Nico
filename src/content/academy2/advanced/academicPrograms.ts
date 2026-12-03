@@ -2,6 +2,66 @@ import { program } from "../applied/programs";
 import type { ProgramSpec } from "./programs";
 
 export const academicPrograms: Record<string, ProgramSpec> = {
+  "k-4c987da02542": program(
+    "expected_reconstruction",
+    "controls",
+    "在 z∼N(μ,σ²)、单位方差的线性高斯解码器中心为 wz+b 时，controls=[μ,σ,w,b,x]，σ>0。返回对 z 求期望后的重构负对数似然，忽略常数 log(2π)/2。",
+    "先分开均值偏差和方差。即使 x 正好等于预测均值，潜在方差也可能让期望误差大于零。",
+    [
+      "mean, sd, weight, bias, observed = controls",
+      "error_mean = weight*mean+bias-observed",
+      "error_variance = (weight*sd)**2",
+      "return (error_mean**2+error_variance)/2",
+    ],
+    [
+      "from statistics import mean as average",
+      "mu, sd, w, b, x = controls",
+      "# Two equal-weight points match the Gaussian first and second moments.",
+      "return average((w*z+b-x)**2/2 for z in (mu-sd, mu+sd))",
+    ],
+    [
+      [[[1, 2, 0.8, 0, 1]], 1.3],
+      [[[0, 2, 1, 0, 0]], 2],
+      [[[3, 4, 0, 1, 2]], 0.5],
+      [[[1, 1, -2, 1, -1]], 2],
+    ],
+    (n) => [[[n, 1, 2, -n, 1]], ((n - 1) ** 2 + 4) / 2],
+  ),
+  "k-4b6444ddfd1d": program(
+    "verify_stack",
+    "ops",
+    "ops 用 0 表示 push、1 表示取两个值再推回一个的二元指令。初始空栈。合法程序最后应恰有一个值。返回最大栈深；遇下溢、未知指令或结束值数不为一时返回 −1。",
+    "逐步维护栈深。每条二元指令执行前都检查两个操作数存在，仅检查终点不够。",
+    [
+      "depth = peak = 0",
+      "for op in ops:",
+      "    if op == 0:",
+      "        depth += 1",
+      "        peak = max(peak, depth)",
+      "    elif op == 1 and depth >= 2:",
+      "        depth -= 1",
+      "    else:",
+      "        return -1",
+      "return peak if depth == 1 else -1",
+    ],
+    [
+      "from itertools import accumulate",
+      "if not ops or set(ops) - {0,1}:",
+      "    return -1",
+      "depths = list(accumulate(1-2*op for op in ops))",
+      "return max(depths) if min(depths) >= 1 and depths[-1] == 1 else -1",
+    ],
+    [
+      [[[0, 0, 0, 1, 1]], 3],
+      [[[0, 1, 0]], -1],
+      [[[0, 0]], -1],
+      [[[0, 2]], -1],
+    ],
+    (seed) => {
+      const depth = (seed % 4) + 1;
+      return [[Array<number>(depth).fill(0).concat(Array<number>(depth - 1).fill(1))], depth];
+    },
+  ),
   "k-26792901cd39": program(
     "pivot_det",
     "matrix",

@@ -183,15 +183,22 @@ export function windows(events: Event[], width: number, lateness: number) {
 
 export function errorBudget(total: number, succeeded: number, target: number) {
   if (
+    !Number.isSafeInteger(total) ||
+    !Number.isSafeInteger(succeeded) ||
     total <= 0 ||
     succeeded < 0 ||
     succeeded > total ||
-    target <= 0 ||
-    target > 1
+    !(target > 0 && target <= 1)
   )
     throw Error("检查预算输入。");
-  const failed = total - succeeded,
-    budget = Math.floor(total * (1 - target) + 1e-9);
+  // Use the decimal SLO shown to the learner. Binary cancellation or an
+  // epsilon before flooring could permit an extra failure at a tight boundary.
+  const [mantissa, exponent = "0"] = String(target).split("e");
+  const [whole, fractional = ""] = mantissa!.split(".");
+  const denominator = 10n ** BigInt(fractional.length - Number(exponent));
+  const numerator = BigInt(whole! + fractional);
+  const failed = total - succeeded;
+  const budget = Number((BigInt(total) * (denominator - numerator)) / denominator);
   return { sli: succeeded / total, failed, budget, remaining: budget - failed };
 }
 

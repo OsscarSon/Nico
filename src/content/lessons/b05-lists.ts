@@ -24,7 +24,7 @@ export const b05: Lesson = lessonSchema.parse({
       title: "列表和下标",
       body: [
         "用方括号创建列表：`scores = [80, 95, 70]`。里面的每一项有一个**下标**，**从 0 开始**：`scores[0]` 是 80，`scores[2]` 是 70。`len(scores)` 是项数 3。",
-        "`scores.append(88)` 在末尾加一项。最后一项的下标永远是 `len(scores) - 1`，访问超出范围的下标会报 IndexError。",
+        "`scores.append(88)` 在末尾加一项。非空列表最后一项的非负下标是 `len(scores) - 1`，访问超出范围的下标会报 IndexError。",
       ],
     },
     {
@@ -34,7 +34,7 @@ export const b05: Lesson = lessonSchema.parse({
         "`for s in scores:` 让 s 依次取列表里的每一项，不用管下标。上一课学的循环，现在直接套在列表上。",
         "找最大值的套路叫「擂台」：先让第一项站上擂台（`best = nums[0]`），再依次和每一项比，谁更大谁留在擂台上。",
       ],
-      callout: "别把擂台初始值设成 0：如果所有数都是负数，0 反而会赢。用第一项当初始值最稳。",
+      callout: "别把擂台初始值设成 0：如果所有数都是负数，0 反而会赢。非空时用第一项当初始值。空列表没有最大值，应先约定返回什么或报什么错。",
     },
     {
       type: "sim",

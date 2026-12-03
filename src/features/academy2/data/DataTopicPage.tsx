@@ -364,6 +364,19 @@ export default function DataTopicPage({ id }: { id: string }) {
             )}
           </section>
         )}
+        {material.questions?.length ? (
+          <details>
+            <summary>结构化推理练习</summary>
+            {material.questions.map((question) => (
+              <QuestionCard
+                key={question.id}
+                question={question}
+                onAttempt={(response) => save(question, response)}
+                last={data.questionBank?.[id]?.[question.id]?.lastCorrect}
+              />
+            ))}
+          </details>
+        ) : null}
         {item.programming && (
           <details>
             <summary>打开 Python 自动判题</summary>

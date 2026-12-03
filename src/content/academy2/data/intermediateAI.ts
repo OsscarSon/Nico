@@ -546,6 +546,51 @@ export const intermediateAI = {
       formula:
         "\\mathrm{MSE}=\\mathrm{Bias}^2+\\mathrm{Var}+\\sigma^2,\\quad J_{\\lambda}=J+\\frac\\lambda2\\lVert w\\rVert^2",
       recipe: "linear",
+      extra: [
+        {
+          type: "sequence",
+          kind: "proof",
+          title: "固定一个测试输入，展开期望平方误差",
+          strategy: "在固定 x 处令 Y=f(x)+ε，噪声均值为 0，方差为 σ²。模型预测 f̂(x) 因训练样本而变，测试噪声与训练独立。",
+          steps: [
+            { title: "分出未来噪声", body: "展开 (Y−预测)²。交叉项的期望为零，因为在给定预测后，测试噪声的条件期望仍是零。剩下 E[(f−预测)²]+σ²。" },
+            { title: "分出偏差与方差", body: "设 m 是重复训练得到的平均预测。将 f−预测写成 (f−m)+(m−预测)。第二个括号的期望是零，故交叉项再次消失。", formula: String.raw`E[(Y-\widehat f(x))^2]=(f(x)-m)^2+E[(\widehat f(x)-m)^2]+\sigma^2` },
+            { title: "理解评价对象", body: "方差来自重复采样与训练，噪声来自尚未观测的测试结果。没有独立测试数据时，训练误差不能代替上式的测试风险。" },
+          ],
+          check: "这是固定 x 的平方损失分解。也可对目标输入分布再取期望，但不能直接替换成 Accuracy 或 F1。",
+        },
+        {
+          type: "example",
+          kind: "statistics",
+          level: "application",
+          title: "用四种训练与测试组合验证分解",
+          given: "真实条件均值为 10。重复训练得到 9 或 13，各占一半。独立测试结果为 7 或 13，各占一半。",
+          goal: "分别求偏差平方、方差、噪声方差与测试 MSE。",
+          method: "先各自计算三项，再对四种等概率配对直接算误差。",
+          assumptions: "固定测试输入。训练抽样与测试噪声相互独立。",
+          steps: [
+            { title: "重复训练", body: "平均预测为 11，偏差平方为 1。两个预测偏离均值 ±2，预测方差为 4。" },
+            { title: "未来数据", body: "两个测试结果偏离真实均值 ±3，噪声方差为 9。" },
+            { title: "独立枚举", body: "预测 9 的误差平方是 4、16。预测 13 的误差平方是 36、0。四项平均为 14。" },
+          ],
+          answer: "1+4+9=14，与直接枚举一致。",
+          check: "只看到某次预测恰好对上测试值 13，不能断言平均预测更准确。",
+          reveal: true,
+        },
+      ],
+      questions: [{
+        id: "audit-bias-variance-enumeration",
+        type: "steps",
+        level: "analysis",
+        prompt: "固定测试输入。重复训练预测 4 或 8，独立测试结果为 3 或 7，两对各自等概率。求预测偏差平方、方差与测试均方误差。",
+        hint: "真值先取测试分布的均值。然后可以枚举四个预测与测试组合。",
+        explanation: "真实条件均值 5，噪声方差 4。MSE 等于 1+4+4，也等于四个平方误差的平均。",
+        fields: [
+          { label: "偏差平方", answer: 1, tolerance: 0, hint: "平均预测是 6，真实条件均值是 5。" },
+          { label: "预测方差", answer: 4, tolerance: 0, hint: "预测围绕 6 偏离 ±2。" },
+          { label: "测试 MSE", answer: 9, tolerance: 0, hint: "直接核对 1、9、25、1 四项的平均。" },
+        ],
+      }],
     },
   ),
   "k-b15b40dc83c6": d(

@@ -11,6 +11,7 @@ export type AlgorithmProgramming = {
   example: string;
   cases: Case[];
   hint: string;
+  tolerance?: number;
 };
 const exercises: Record<string, AlgorithmProgramming> = {
   ...additionalPrograms,
@@ -405,7 +406,7 @@ export function algorithmCode(model: string, seed?: number) {
             ...verificationCases(model, seed + 9749),
           ]),
     ],
-    tolerance: 0,
+    tolerance: entry.tolerance ?? 0,
   };
   return {
     title: entry.title,

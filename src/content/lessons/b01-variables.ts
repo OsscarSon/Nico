@@ -31,9 +31,9 @@ export const b01: Lesson = lessonSchema.parse({
       type: "explain",
       title: "变量：贴了名字的盒子",
       body: [
-        "变量就是给一个值起的名字。`price = 12` 的意思是：把 12 放进叫 price 的盒子里。以后写 price，Python 就知道你说的是 12。",
+        "在这个例子中，赋值让一个名字绑定到一个对象。`price = 12` 的意思是：把 12 放进叫 price 的盒子里。以后写 price，Python 就知道你说的是 12。",
         "这里的 `=` **不是**数学里的「相等」，而是「把右边的值放进左边的名字」。所以 `count = count + 1` 完全合理：先算右边，再把结果放回去。",
-        "变量名可以用字母、数字和下划线，但不能以数字开头，中间不能有空格。大小写不同就是不同的名字：Price 和 price 是两个变量。",
+        "对本课的 ASCII 名字，首字符用字母或下划线，后面可带数字。名字不能是 Python 保留关键字。Python 也允许符合规则的某些 Unicode 字符。大小写不同就是不同的名字：Price 和 price 是两个变量。",
       ],
       callout: "名字起得有意义，代码才读得懂：price 比 p 好，total_price 比 x 好。",
     },

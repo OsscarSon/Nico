@@ -111,10 +111,69 @@ try {
       "0.3333333",
     );
     await fit(page);
+
+    await page.goto(site + "/#/topics/k-597e14981a0f");
+    await page.getByRole("heading", { name: "从零点分布推导插值余项" }).waitFor();
+    await page.getByText("Python 判题与种子变式", { exact: true }).click();
+    await page.getByText(/根据互异节点 nodes/).first().waitFor();
+    if (width === 390) {
+      await button(page, "换一组核验数据").click();
+      await page.locator(".study-program .cm-content").fill(
+        "from math import prod\ndef interpolate_value(nodes, values, query):\n    x=query[0]\n    return sum(y*prod((x-z)/(u-z) for j,z in enumerate(nodes) if j!=i) for i,(u,y) in enumerate(zip(nodes,values)))",
+      );
+      await button(page, "运行并检查代码").click();
+      await page.getByText("已通过 6 组运行核验。", { exact: true }).waitFor({ timeout: 90_000 });
+    }
+    await fit(page);
+
+    await page.goto(site + "/#/topics/k-11a0fefaed56");
+    await page.getByRole("heading", { name: "在 ON 过滤与在 WHERE 过滤的结果" }).waitFor();
+    const joinPanel = page.locator("details").filter({
+      has: page.getByText("结构化推理练习", { exact: true }),
+    });
+    await joinPanel.locator("summary").click();
+    await joinPanel.getByLabel("ON 版本输出行数", { exact: true }).fill("2");
+    await button(joinPanel, "核对本步").click();
+    await joinPanel.getByRole("status").filter({ hasText: "订单 2 和 3" }).waitFor();
+    for (const [label, answer] of [
+      ["ON 版本输出行数", "4"],
+      ["ON 版本 COUNT(支付 ID)", "2"],
+      ["WHERE 版本输出行数", "2"],
+    ]) {
+      await joinPanel.getByLabel(label, { exact: true }).fill(answer);
+      const step = button(joinPanel, "核对本步");
+      if (await step.count()) await step.click();
+    }
+    await button(joinPanel, "提交答案").click();
+    await joinPanel.getByRole("status").filter({ hasText: "不会自动去重" }).waitFor();
+    await fit(page);
+    if (width === 390) {
+      await page.screenshot({ path: join(output, "join-reasoning-390.png") });
+    }
+
+    await page.goto(site + "/#/topics/k-bfa7cb28f42b");
+    await page.getByRole("heading", { name: "指数只落在覆盖预算上" }).waitFor();
+    await fit(page);
+
+    await page.goto(site + "/#/topics/k-4c987da02542");
+    const elbo = page.getByRole("heading", { name: "从边缘似然推导 ELBO，并验算一个高斯解码器" });
+    await elbo.waitFor();
+    await fit(page);
+    if (width === 1440) {
+      await elbo.scrollIntoViewIfNeeded();
+      await page.screenshot({ path: join(output, "vae-elbo-1440.png") });
+    }
+
+    await page.goto(site + "/#/topics/k-40a5551cd1da");
+    await page.getByRole("heading", { name: "从成功率不等式推导整数错误预算" }).waitFor();
+    await page.getByText("结构化推理与独立变式", { exact: true }).click();
+    await page.getByText(/这批有效请求为 1250 个/).waitFor();
+    await page.getByText(/在 20,000 次请求上/).waitFor();
+    await fit(page);
     assert.deepEqual(errors, []);
     await context.close();
     console.log(
-      "PASS " + width + "px · 极端二项推导、逐步判分及单位不变的随机化检验",
+      "PASS " + width + "px · 二项功效、插值、SQL 连接、参数化算法、随机化检验、VAE 与 SLO",
     );
   }
 } finally {

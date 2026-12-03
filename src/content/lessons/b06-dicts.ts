@@ -32,10 +32,10 @@ export const b06: Lesson = lessonSchema.parse({
       type: "explain",
       title: "遍历和计数",
       body: [
-        "`for name in prices:` 依次拿到每一个**键**，再用 `prices[name]` 取对应的值。字典会记住键第一次出现的顺序。",
+        "`for name in prices:` 依次拿到每一个**键**，再用 `prices[name]` 取对应的值。Python 3.7 起，字典的遍历顺序按当前键的插入顺序。更新已有键不改顺序，删掉键再插入会把它放到末尾。",
         "统计次数的套路：遇到一个词，如果已经在字典里就加 1，不在就设为 1。",
       ],
-      callout: "键必须是不会变的东西：文字、数字都可以；列表不行。",
+      callout: "键必须可哈希。这里的字符串和整数可以作键，列表不行。元组只有在所有成员都可哈希时才可以作键。",
     },
     {
       type: "sim",

@@ -168,14 +168,16 @@ export function quantize(values: number[], bits: number) {
   )
     throw Error("输入 2–16 位与有限权重。");
   const qmax = 2 ** (bits - 1) - 1,
-    scale = (Math.max(...values.map(Math.abs)) || 1) / qmax;
-  const integer = values.map((x) => Math.round(x / scale));
+    scale = (values.reduce((peak, value) => Math.max(peak, Math.abs(value)), 0) || 1) / qmax;
+  if (!(scale > 0) || !Number.isFinite(scale * qmax))
+    throw Error("量化尺度或端点超出浮点范围。请先调整权重的单位。");
+  const integer = values.map((x) => Math.max(-qmax, Math.min(qmax, Math.round(x / scale))));
   const restored = integer.map((x) => x * scale);
   return {
     scale,
     integer,
     restored,
-    maxError: Math.max(...values.map((x, i) => Math.abs(x - restored[i]!))),
+    maxError: values.reduce((peak, x, i) => Math.max(peak, Math.abs(x - restored[i]!)), 0),
   };
 }
 
