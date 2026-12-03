@@ -90,7 +90,12 @@ const measured: Record<string, string> = {
   "k-f9cc7290740d": "复跑三条观测的 Kaplan–Meier 乘积，交叉检查删失不立即改变生存率。",
 };
 const safe = (value: string) =>
-  value.replaceAll("|", "\\|").replaceAll("\n", " ");
+  value
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll("|", "\\|")
+    .replaceAll("\n", " ");
 function leaves(blocks: TeachingBlock[]): TeachingBlock[] {
   return blocks.flatMap((item) =>
     "blocks" in item ? [item, ...leaves(item.blocks)] : [item],
