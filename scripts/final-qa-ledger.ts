@@ -7,7 +7,6 @@ import { extendedQuestions } from "../src/content/academy2/teaching/p1/variants"
 import { mathBenches } from "../src/content/academy2/p1/mathBenches";
 import { statBenches } from "../src/content/academy2/p1/statBenches";
 import { findAlgorithmLesson } from "../src/content/academy2/algorithms";
-import { algorithmCode } from "../src/content/academy2/algorithms/python";
 import { findDataLesson } from "../src/content/academy2/data";
 import { findP4Lesson } from "../src/content/academy2/advanced";
 import { p4LegacyLesson } from "../src/content/academy2/advanced/legacy";
@@ -20,6 +19,7 @@ import {
   qaSources,
 } from "../src/content/academy2/advanced/qaEnrichment";
 import { qaPrograms } from "../src/content/academy2/advanced/qaPrograms";
+import { academicPrograms } from "../src/content/academy2/advanced/academicPrograms";
 import { getLesson } from "../src/content";
 import { lessonSchema } from "../src/content/schema";
 import {
@@ -27,6 +27,7 @@ import {
   type TeachingBlock,
 } from "../src/content/academy2/teaching/schema";
 import { renderFormula } from "../src/features/academy2/teaching/renderFormula";
+import { academicChecks } from "./academic-review-notes";
 
 const measured: Record<string, string> = {
   "k-c47d7505d81e": "二项尾部按整数枚举与 SciPy 对照，含 n=1999 和 p=.99。",
@@ -149,7 +150,6 @@ const all = knowledgeRegistry.map((topic) => {
     );
   const programming =
     current.filter((question) => question.type === "program").length +
-    Number(Boolean(algorithm && algorithmCode(algorithm.material.model))) +
     (legacy?.blocks.filter(
       (block) =>
         block.type === "sim" && block.mode === "challenge" && block.code,
@@ -160,11 +160,14 @@ const all = knowledgeRegistry.map((topic) => {
     ),
   ).length;
   const hasNewCode = Boolean(
-    advanced && Object.hasOwn(qaPrograms, advanced.spec.lab),
+    advanced &&
+      (Object.hasOwn(qaPrograms, advanced.spec.lab) ||
+        Object.hasOwn(academicPrograms, topic.id)),
   );
   const notes = [
+    academicChecks[topic.id],
     measured[topic.id],
-    p1 ? "P1 独立答案夹具覆盖主练习和闭合补充题，理论与例题仍需逐条核对。" : "",
+    p1 ? "独立答案夹具覆盖主练习和封闭补充题。" : "",
     qaEnrichment[topic.id] ? "新增推导并核对前提。" : "",
     qaSources[topic.id] ? "补专项参考。" : "",
     qaFixedQuestions[topic.id] || qaVariants[topic.id]
@@ -189,17 +192,24 @@ const all = knowledgeRegistry.map((topic) => {
     typed,
     programming,
     checked: Boolean(measured[topic.id]),
+    academicCheck: Boolean(academicChecks[topic.id]),
     work: notes.join(" ") || "本轮仅核结构与材料索引，学术结论待逐条。",
   };
 });
 if (all.length !== 604 || academyCourses.length !== 30)
   throw Error("新目录大小异常");
+if (
+  all.some((row) => !row.academicCheck) ||
+  Object.keys(academicChecks).length !== all.length
+) {
+  throw Error("学术复核记录须覆盖每个稳定 ID");
+}
 const pages = [
   "# 604 个知识点逐项台账",
   "",
-  "目录以 Word 蓝图对应的稳定 ID 为索引。结构检查包含内容绑定和 Schema，公式列只登记数目与解析结果。个别知识点可引用旧互动课。每行最后一栏列具体证据；如只列出新增材料或结构统计，学术正确性仍待核对。",
+  "目录以 Word 蓝图对应的稳定 ID 为索引。结构检查包含内容绑定和 Schema，公式列只登记数目与解析结果。每行最后一栏列出已实核的具体命题、算例或运行证据，核验范围以列出的项目为准。个别知识点可引用旧互动课。",
   "",
-  "列内斜线依次表示独立项目数。练习列为旧检查/结构化/编程，三列不含开放题及其他题型。旧课例题和证明散在旧教学块中，本表不将其自动计为现代结构块。",
+  "列内斜线依次表示独立项目数。练习列为旧检查/结构化/编程，三列不含开放题及其他题型。已做学术复核的知识点仍可能有未查的补充证明、参考资料或练习。旧课例题和证明散在旧教学块中，本表不将其自动计为现代结构块。",
   "",
 ];
 for (const course of academyCourses) {
@@ -238,6 +248,7 @@ for (const course of academyCourses) {
 const summary = (rows: typeof all) => ({
   nodes: rows.length,
   counterexamples: rows.filter((row) => row.checked).length,
+  academicChecks: rows.filter((row) => row.academicCheck).length,
   typed: rows.filter((row) => row.typed > 0).length,
   programming: rows.filter((row) => row.programming > 0).length,
   structuredQuestions: rows.reduce((sum, row) => sum + row.typed, 0),

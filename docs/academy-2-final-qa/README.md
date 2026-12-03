@@ -1,8 +1,9 @@
 # Nico Academy 2.0 Final QA
 
-本轮在 PR #25 中修正了学术内容、数值计算、判分及备份恢复问题，并为 30 门课程的 604 个知识点留下逐项证据和待查项。**604 个知识点的完整学术核验尚未完成。** 继续保留草稿状态和已有稳定 ID，未补写试学记录。
+本轮在 PR #25 中修正了学术内容、数值计算、判分及备份恢复问题，并为 30 门课程的 604 个知识点留下逐项证据和待查项。**604 个知识点均有逐点学术复核记录。** 各项具体核验范围与待查内容以台账和本轮报告为准。 继续保留草稿状态和已有稳定 ID，未补写试学记录。
 
 - [604 个知识点逐项台账](LEDGER.md)
+- [逐课学术复核与教学补强](ACADEMIC_REVIEW.md)
 - [题库与教学覆盖](ASSESSMENTS.md)
 - [回归、工具链、性能及实际截图](../qa/academy-2-final-qa/README.md)
 
@@ -20,12 +21,12 @@
 | 统一备份 | 导入失败后，成功回滚仍残留一个可能很大的恢复副本。回滚成功后清理该副本，无法回滚时保留手工恢复入口。 | 存储配额、部分写入、回滚及后续导入回归。现有备份版本与数据键保留。 |
 | AI Tutor | 讲解推导时上下文缺少明确的步骤公式和正文。将这些公开教学内容限于推导模式，答题提示只选取公开步骤标题。 | 输入输出边界单测及启停回归，未调用真实第三方服务。 |
 
-旧课和进阶内容的来源包括 [CSS Color 4](https://www.w3.org/TR/css-color-4/#hex-notation)、[Unicode 标准](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-2/)、[RFC 3021](https://www.rfc-editor.org/rfc/rfc3021)、[RFC 1034](https://www.rfc-editor.org/rfc/rfc1034)、[RFC 2308](https://www.rfc-editor.org/rfc/rfc2308)、[NIST 二项分布](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm)、[Welch 与 Bishop 的 Kalman 教材](https://www.cs.unc.edu/~welch/media/pdf/kalman_intro.pdf)及 [PostgreSQL 事务隔离文档](https://www.postgresql.org/docs/current/transaction-iso.html)。
+旧课和进阶内容的来源包括 [CSS Color 4](https://www.w3.org/TR/css-color-4/#hex-notation)、[Unicode 标准](https://www.unicode.org/versions/Unicode16.0.0/core-spec/chapter-2/)、[RFC 3021](https://www.rfc-editor.org/rfc/rfc3021)、[RFC 1034](https://www.rfc-editor.org/rfc/rfc1034)、[RFC 2308](https://www.rfc-editor.org/rfc/rfc2308)、[NIST 二项分布](https://www.itl.nist.gov/div898/handbook/eda/section3/eda366i.htm)、[Welch 与 Bishop 的 Kalman 教材](https://homepages.inf.ed.ac.uk/rbf/CVonline/LOCAL_COPIES/WELCH/kalman.html)及 [PostgreSQL 事务隔离文档](https://www.postgresql.org/docs/current/transaction-iso.html)。
 
 ## 审核范围与剩余证据
 
-- 全 604 项已对应正式课时或原版互动课、原有稳定 ID 和可追溯的引用字段。250 条独立公式及分步公式通过解析检查。解析检查仅验证排版输入，台账另外记录 58 项带具体算例、标准对照或工具链执行证据的知识点。
-- 82 个 P1 课时的主练习和有封闭答案的补充练习复跑独立答案夹具。例题、数学证明、开放问题及深度仍需按知识点阅读全文并复算。
+- 全 604 项已对应正式课时或原版互动课、原有稳定 ID 和可追溯的引用字段。268 条独立公式及分步公式通过解析检查。解析检查仅验证排版输入，台账另有 604 项逐点复核记录，并保留首轮 58 项反例、标准对照或工具链执行证据。
+- 82 个 P1 课时的主练习和有封闭答案的补充练习复跑独立答案夹具。已复算台账列出的核心例题与证明。补充例题和开放问题仍有未重跑项。
 - P4 的 248 个课时仍有大量题型、复杂例题和编程覆盖缺口。各主题引用链接的题材关联和可访问性也未全部核验。七大实验室已做浏览器回归和特定实验对照，尚未逐个对照独立计算所有模型、全部参数组合和导出数据。
 - 实际工具链以隔离的小例子为界。Unity 编辑器和场景、物理 Arduino 板与传感器、CUDA 硬件、多主机集群、生产云服务、真实 AI 服务及辅助技术设备未验证。
 
