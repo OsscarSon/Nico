@@ -23,8 +23,8 @@ const google = {
   url: "https://developers.google.com/apps-script/guides/support/best-practices",
 };
 const graphics = {
-  title: "Khronos · OpenGL Rendering Pipeline",
-  url: "https://wikis.khronos.org/opengl/Rendering_Pipeline_Overview",
+  title: "Khronos · OpenGL 4.6 Core Specification",
+  url: "https://registry.khronos.org/OpenGL/specs/gl/glspec46.core.pdf",
 };
 const robot = {
   title: "Modern Robotics · Wheeled Mobile Robots",
@@ -66,7 +66,7 @@ export const appliedSources: Record<string, { title: string; url: string }> = {
   },
   "procedural-terrain": {
     title: "Perlin · Improving Noise",
-    url: "https://dl.acm.org/doi/10.1145/566654.566636",
+    url: "https://www.cs.rpi.edu/~cutler/classes/advancedgraphics/S23/papers/perlin_improving_noise_2002.pdf",
   },
   "arduino-board": arduino,
   "sensor-calibration": {
@@ -79,7 +79,7 @@ export const appliedSources: Record<string, { title: string; url: string }> = {
   },
   "closed-loop": {
     title: "Åström & Murray · Feedback Systems",
-    url: "https://fbsbook.org/",
+    url: "https://fbswiki.org/wiki/index.php/Main_Page",
   },
   "embedded-queue": {
     title: "FreeRTOS · Inter-task communication",
@@ -88,12 +88,12 @@ export const appliedSources: Record<string, { title: string; url: string }> = {
   "signal-sampling": signal,
   "robot-control": {
     title: "Åström & Murray · Feedback Systems",
-    url: "https://fbsbook.org/",
+    url: "https://fbswiki.org/wiki/index.php/Main_Page",
   },
   "robot-pose": robot,
   "robot-filter": {
     title: "Welch & Bishop · An Introduction to the Kalman Filter",
-    url: "https://www.cs.unc.edu/~welch/media/pdf/kalman_intro.pdf",
+    url: "https://homepages.inf.ed.ac.uk/rbf/CVonline/LOCAL_COPIES/WELCH/kalman.html",
   },
   "robot-particles": {
     title: "Labbe · Kalman and Bayesian Filters in Python",

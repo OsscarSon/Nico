@@ -41,7 +41,7 @@ export const intermediateALessons = [
     ],
     transfer: ["修复后 7 项服务检查中有 6 项通过，另外 3 项访客访问检查都成功地拒绝访问。总计多少项满足预期？", 9, "运行检查成功 6 项，权限检查成功 3 项，共 9 项。"],
     review: ["调用身份决定同一条读操作的结果。", "先查日志证据再施加最小权限修复。", "验证服务恢复也验证越权仍被拒绝。"],
-    sources: [["Linux man-pages · inode(7)", "https://man7.org/linux/man-pages/man7/inode.7.html"], ["systemd · systemctl", "https://www.freedesktop.org/software/systemd/man/latest/systemctl.html"]],
+    sources: [["Linux man-pages · inode(7)", "https://man7.org/linux/man-pages/man7/inode.7.html"], ["systemd · systemctl", "https://man7.org/linux/man-pages/man1/systemctl.1.html"]],
   }),
   abLesson({
     id: "a-i03", lab: "protocol", title: "网络协议进阶：地址族、流控与 TLS",

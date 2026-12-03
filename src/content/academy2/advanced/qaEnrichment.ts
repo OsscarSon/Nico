@@ -538,6 +538,10 @@ export const qaEnrichment: Record<string, TeachingBlock[]> = {
 };
 
 export const qaSources: Record<string, { title: string; url: string }> = {
+  "k-4c987da02542": {
+    title: "Kingma & Welling · Auto-Encoding Variational Bayes",
+    url: "https://arxiv.org/abs/1312.6114",
+  },
   "k-26792901cd39": {
     title: "MIT OCW · Numerical Methods",
     url: "https://ocw.mit.edu/courses/18-335j-introduction-to-numerical-methods-spring-2019/",
@@ -572,7 +576,7 @@ export const qaSources: Record<string, { title: string; url: string }> = {
   },
   "k-4b2ec24bd26e": {
     title: "Welch & Bishop · An Introduction to the Kalman Filter",
-    url: "https://www.cs.unc.edu/~welch/media/pdf/kalman_intro.pdf",
+    url: "https://homepages.inf.ed.ac.uk/rbf/CVonline/LOCAL_COPIES/WELCH/kalman.html",
   },
   "k-e0f6db5129ce": {
     title:
@@ -580,8 +584,8 @@ export const qaSources: Record<string, { title: string; url: string }> = {
     url: "https://raft.github.io/raft.pdf",
   },
   "k-a6c1950517e3": {
-    title: "Gilbert & Lynch · Brewer’s Conjecture",
-    url: "https://doi.org/10.1145/564585.564601",
+    title: "Gilbert & Lynch · Perspectives on the CAP Theorem",
+    url: "https://dspace.mit.edu/entities/publication/dfcb6512-af44-4fc9-8e8b-1a8f28f1b53a",
   },
   "k-c59f6c75c263": {
     title: "PostgreSQL · Transaction Isolation",
