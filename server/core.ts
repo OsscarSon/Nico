@@ -1,7 +1,7 @@
-import { feedbackOutputSchema, parseReadingOutput } from "../src/ai/immersionProtocol";
+import { feedbackOutputSchema, parseReadingOutput, readingPromptRevision } from "../src/ai/immersionProtocol";
 import { ERROR_TEXT, HTTP_STATUS } from "../src/ai/messages";
 import { cleanText, leaksCanary, parseJsonLoose, randomHex } from "../src/ai/guard";
-import { buildCritiquePrompt, buildImmersionPrompt, buildRunPrompt, buildTutorPrompt, PROMPT_VERSION, type BuiltPrompt } from "../src/ai/prompts";
+import { buildCritiquePrompt, buildImmersionPrompt, buildRunPrompt, buildTutorPrompt, PROMPT_VERSION, TUTOR_PROMPT_VERSION, type BuiltPrompt } from "../src/ai/prompts";
 import { aiRequestSchema, critiqueOutputSchema, LIMITS, type AiErrorCode, type AiRequest } from "../src/ai/protocol";
 import { callModel, UpstreamError, type ProviderConfig } from "./providers";
 import { checkQuota, limitsFromEnv, type QuotaStore } from "./quota";
@@ -166,9 +166,9 @@ export async function handleAiRequest(request: Request, env: Env, deps: Deps): P
       if (!output) return fail("bad_output", cors);
       const text = JSON.stringify(output);
       if (text.length > 5800) return fail("bad_output", cors);
-      return ok({ ok: true, kind: req.kind, text, model: cfg.model, promptVersion: PROMPT_VERSION }, cors);
+      return ok({ ok: true, kind: req.kind, text, model: cfg.model, promptVersion: readingPromptRevision }, cors);
     }
-    return ok({ ok: true, kind: req.kind, text: reply.text.slice(0, 4000), model: cfg.model, promptVersion: PROMPT_VERSION }, cors);
+    return ok({ ok: true, kind: req.kind, text: reply.text.slice(0, 4000), model: cfg.model, promptVersion: req.kind === "tutor" ? TUTOR_PROMPT_VERSION : PROMPT_VERSION }, cors);
   } catch (e) {
     if (e instanceof UpstreamError) {
       console.error(`[ai] ${e.code}: ${e.message}`); // 只记错误类别，不记学习者写了什么

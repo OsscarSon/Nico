@@ -1,3 +1,5 @@
+import { editions } from "../src/features/immersion/editions";
+import { englishPractice, hasEnglishEdition } from "../src/content/immersion/coverage";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { academyCourses } from "../src/content/academy2/model";
@@ -22,12 +24,13 @@ export function snapshot(write: boolean) {
     .sort()
     .map(path => [path, hash(readFileSync("public/art" + path))]);
   const topics = knowledgeRegistry.map(({ id }) => {
-    const modern = findAlgorithmLesson(id)?.lesson ?? findDataLesson(id)?.lesson ??
-      findP4Lesson(id)?.lesson ?? (findP1Lesson(id) ? enhanceLesson(id) : undefined);
+    const p1 = findP1Lesson(id);
+    const modern = findAlgorithmLesson(id) ?? findDataLesson(id) ?? findP4Lesson(id) ??
+      (p1 ? { base: p1, lesson: enhanceLesson(id) } : undefined);
     const legacy = p4LegacyLesson(id);
     const source = modern ?? (legacy ? getLesson(legacy) : undefined);
     if (!source) throw new Error("Unmapped topic " + id);
-    return [id, legacy ?? null, source.blocks.length, hash(source)];
+    return [id, legacy ?? null, modern?.lesson?.blocks.length ?? (legacy ? getLesson(legacy)?.blocks.length : 0), hash(source)];
   });
   const data = {
     main: "eea1b9b63e75c5d43afc90abe891a16481d9668f",
@@ -42,4 +45,31 @@ export function snapshot(write: boolean) {
   if (write) writeFileSync(output, text);
   else if (readFileSync(output, "utf8") !== text) throw new Error("Nico 2.0 curriculum, graph, grading source, or art diverged");
   console.log(JSON.stringify({ courses: data.courses.length, modules: academyCourses.reduce((n, c) => n + c.modules.length, 0), topics: topics.length, legacy: data.legacyLessons.length, art: data.artCount }));
+}
+
+export function coverage() {
+  const baseline = JSON.parse(readFileSync(output, "utf8")) as {
+    topics: [id: string, legacy: string | null, blocks: number, revision: string][];
+    legacyLessons: [id: string, revision: string][];
+  };
+  const sources = new Map(baseline.topics.map(([id, legacy, blocks, revision]) => [id, { legacy, blocks, revision }]));
+  const quote = (value: string | number) => '"' + String(value).replaceAll('"', '""') + '"';
+  const header = ["topic_id", "course_id", "module_id", "legacy_lesson_id", "source_sha256", "source_blocks", "english_status", "english_revision", "english_reading_blocks", "english_core_questions", "academic_review", "pending"];
+  const rows = knowledgeRegistry.map(({ id, course, module }) => {
+    const source = sources.get(id);
+    if (!source) throw new Error("Missing source revision for " + id);
+    const edition = hasEnglishEdition(id) ? editions[id] : undefined;
+    return [
+      id, course, module, source.legacy ?? "", source.revision, source.blocks,
+      edition ? "partial" : "untranslated", edition?.revision ?? "", edition?.blocks.length ?? 0,
+      hasEnglishEdition(id) ? englishPractice[id].length : 0,
+      edition ? "editorial review of English core and arithmetic" : "no English academic review",
+      edition ? "expanded exercises, lab, project, and associated UI" : "English reading, questions, and linked experience",
+    ];
+  });
+  writeFileSync("docs/academy-2-1/TOPIC_COVERAGE.csv", [header, ...rows].map(row => row.map(quote).join(",")).join("\n") + "\n");
+  const blockRows = ["topic_id,edition_revision,block_id,chinese_source", ...Object.entries(editions).flatMap(([id, edition]) => (
+    edition.blocks.map(block => [id, edition.revision, block.id, block.source].map(quote).join(","))
+  ))];
+  writeFileSync("docs/academy-2-1/BLOCK_ALIGNMENT.csv", blockRows.join("\n") + "\n");
 }

@@ -4,6 +4,12 @@ export function hasEnglishEdition(id: string): id is EditionId {
   return editionIds.some(value => value === id);
 }
 
+export const englishTitles = {
+  "fm-sets": "Sets and membership",
+  "fm-numbers": "Number systems",
+  "is-clt": "Central limit theorem",
+} as const satisfies Record<EditionId, string>;
+
 export const englishPractice = {
   "fm-sets": [
     ["How many elements are in the set $\\{1,2,2,3\\}$?", "Count each distinct element once."],

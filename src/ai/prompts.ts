@@ -6,7 +6,8 @@ import type { AiRequest, CritiqueRequest, RunRequest, TutorRequest } from "./pro
  * Nico 的全部提示词都在这个文件里。改提示词就改这里，并改 PROMPT_VERSION，
  * 方便以后对照“哪一版提示词出了问题”。设计理由见 docs/AI.md。
  */
-export const PROMPT_VERSION = "2026-12-04.1";
+export const PROMPT_VERSION = "2026-11-15.1";
+export const TUTOR_PROMPT_VERSION = "2026-12-04.1";
 
 export type BuiltPrompt = {
   system: string;

@@ -40,11 +40,12 @@
   overflow: auto;
   overflow-wrap: anywhere;
 }
-.immersion-reading-result header { justify-content: space-between; }
+.immersion-reading-result header { justify-content: space-between; margin-bottom: .75rem; }
 .immersion-reading-result header h2 { margin: 0; }
 .immersion-reading-result blockquote { margin-inline: 0; padding-inline-start: .75rem; border-inline-start: 3px solid var(--grid); white-space: pre-line; }
 .immersion-result-text { white-space: pre-line; }
-.immersion-assist-actions { flex-wrap: wrap; }
+.immersion-assist-actions { flex-wrap: wrap; margin-top: .75rem; }
+.immersion-sense h3, .immersion-edition [data-immersion-reading] h3 { margin-top: 1rem; margin-bottom: .25rem; }
 .immersion-edition { min-width: 0; overflow-wrap: anywhere; }
 .immersion-edition textarea { width: 100%; min-height: 6rem; }
 .immersion-edition details { margin-block: .75rem; }

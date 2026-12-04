@@ -6,9 +6,10 @@ const vite = await createServer({
   server: { middlewareMode: true, watch: null, ws: false },
 });
 try {
-  const { snapshot } = await vite.ssrLoadModule("/scripts/immersion-baseline.ts");
+  const { coverage, snapshot } = await vite.ssrLoadModule("/scripts/immersion-baseline.ts");
   if (process.argv.includes("--record")) snapshot(true);
   else snapshot(false);
+  if (process.argv.includes("--coverage")) coverage();
 } finally {
   await vite.close();
 }

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, usePath } from "../../app/router";
 import { findKnowledge, knowledgeLink } from "../../content/academy2/knowledgeRegistry";
 import { indexVocabulary, searchVocabulary } from "../../content/immersion/search";
-import { loadVocabulary, vocabularyDomains, type VocabularyDomain, type VocabularySense } from "../../content/immersion/vocabulary";
+import { loadVocabulary, resetVocabularyCache, vocabularyDomains, type VocabularyDomain, type VocabularySense } from "../../content/immersion/vocabulary";
 import { useStudy } from "../../progress/study";
 import "./immersion.css";
 
@@ -99,7 +99,7 @@ export default function VocabularyPage() {
       <header className="page-head"><h1>Technical Vocabulary</h1></header>
       {warning && <p role="status">Your browser could not save the last change. Existing stored data was kept.</p>}
       <div className="a2-panel immersion-filter">
-        <label>Search a term, abbreviation or <span lang="zh-Hans">中文</span>
+        <label><span>Search a term, abbreviation or <span lang="zh-Hans">中文</span></span>
           <input type="search" value={query} maxLength={160} onChange={event => { setQuery(event.target.value); clearSelection(); }} />
         </label>
         <label>Domain
@@ -113,7 +113,7 @@ export default function VocabularyPage() {
           setQuery(""); setDomain(""); setSavedOnly(false); clearSelection();
         }}>Clear filters</button>}
       </div>
-      {error ? <p role="alert">The vocabulary files could not be opened. <button type="button" className="btn ghost" onClick={() => { setError(false); setAttempt(attempt + 1); }}>Try again</button></p> : !entries.length ? <p role="status">Loading Technical Vocabulary…</p> : (
+      {error ? <p role="alert">The vocabulary files could not be opened. <button type="button" className="btn ghost" onClick={async () => { await resetVocabularyCache(); setError(false); setAttempt(attempt + 1); }}>Try again</button></p> : !entries.length ? <p role="status">Loading Technical Vocabulary…</p> : (
         <>
           <p aria-live="polite">{results.length} {results.length === 1 ? "sense" : "senses"}</p>
           <div className={"immersion-dictionary-grid" + (mobileDetail ? " immersion-show-detail" : "")}>

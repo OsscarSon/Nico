@@ -96,6 +96,7 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
     document.addEventListener("keydown", onKey);
     window.addEventListener("resize", update);
     window.addEventListener("scroll", update, scrollOptions);
+    update();
     return () => {
       cancelAnimationFrame(frame);
       activeRequest.current?.abort();
@@ -210,7 +211,7 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
       {actions.map(mode => <button key={mode} type="button" className="btn secondary" onClick={() => void run(mode)}>{mode}</button>)}
     </div> : <section className="immersion-reading-result" ref={panel} tabIndex={-1} aria-label={action + " reading result"}>
       <header className="row"><h2>{action}</h2><button type="button" className="btn secondary" onClick={close}>Close</button></header>
-      <blockquote><ProtectedText text={selection.text} selection={selection} /></blockquote>
+
       {busy && <p role="status">Looking up this selection…</p>}
       {result && <div aria-live="polite">
         <p className="muted">{result.source}</p>
@@ -221,6 +222,10 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
         </li>)}</ul>}
       </div>}
       {message && <p role="status">{message}</p>}
+      <details open={selection.text.length <= 160}>
+        <summary>Selected text</summary>
+        <blockquote><ProtectedText text={selection.text} selection={selection} /></blockquote>
+      </details>
       {!busy && <div className="row immersion-assist-actions">
         {actions.map(mode => <button key={mode} type="button" className="btn secondary" onClick={() => void run(mode)}>{action === mode ? (mode === "Save" ? "Save again" : "Retry " + mode.toLowerCase()) : mode}</button>)}
         <button type="button" className="btn ghost" onClick={() => setMessage(clearReadingCache() ? "Temporary reading cache cleared." : "The cache could not be cleared.")}>Clear reading cache</button>

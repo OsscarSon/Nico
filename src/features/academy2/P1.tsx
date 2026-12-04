@@ -23,7 +23,7 @@ import { RichText } from "./teaching/math";
 import { ReadingTools } from "./study/reading";
 import { BlockList } from "./teaching/TeachingBlocks";
 
-import { englishPractice, hasEnglishEdition } from "../../content/immersion/coverage";
+import { englishPractice, englishTitles, hasEnglishEdition } from "../../content/immersion/coverage";
 
 const EnglishReading = lazy(() => import("../immersion/EnglishReading"));
 const P1Teaching = lazy(() => import("./teaching/P1Teaching"));
@@ -136,14 +136,14 @@ export function KnowledgeLessonPage({ id }:{id:string}) {
   const reasoning=proofPractice[id];
   const englishId = hasEnglishEdition(id) ? id : undefined;
   return <div className={"a2-page p1-page study-anchors"+(focus?" study-focus":"")}>
-    <div className="a2-crumbs"><Link to={courseLink(course.id,location.module,location.title)}>{course.title}</Link><span>/</span><span>{module.title}</span></div>
-    <PageHeading title={location.title} english={id.toUpperCase()} intro="概念、推导、例题与练习" />
+    <div className="a2-crumbs"><Link to={courseLink(course.id,location.module,location.title)}>{englishId ? course.english : course.title}</Link><span>/</span><span lang="zh-Hans">{module.title}</span></div>
+    <div lang={englishId ? "en" : "zh-Hans"}><PageHeading title={englishId ? englishTitles[englishId] : location.title} english={id.toUpperCase()} intro={englishId ? "Concepts, worked examples, and practice" : "概念、推导、例题与练习"} /></div>
     <div className="row"><LearningStatus status={knowledgeStatus(record,Date.now())}/><span className="pill draft">草稿 · 尚未经真实试学</span></div>
     {warning&&<p role="status">{warning}</p>}
+    {englishId && <Suspense fallback={<p role="status">Loading the English reading…</p>}><EnglishReading id={englishId} /></Suspense>}
     <ReadingTools id={id} title={location.title} focus={focus} onFocus={()=>setFocus(value=>!value)}/>
     {englishId
-      ? <><Suspense fallback={<p role="status">Loading the English reading…</p>}><EnglishReading id={englishId} /></Suspense>
-        <details id="reading-theory" lang="en"><summary>Original Chinese reading</summary><div className="p1-teaching" lang="zh-Hans"><BlockList blocks={legacyBlocks(lesson)} sectionClass="a2-panel" /></div></details></>
+      ? <details id="reading-theory" lang="en"><summary>Original Chinese reading</summary><div className="p1-teaching" lang="zh-Hans"><BlockList blocks={legacyBlocks(lesson)} sectionClass="a2-panel" /></div></details>
       : <div className="p1-teaching" id="reading-theory"><BlockList blocks={legacyBlocks(lesson)} sectionClass="a2-panel"/></div>}
     <div id="reading-enhanced"><Suspense fallback={<p role="status">正在加载专题例题与进阶练习…</p>}><P1Teaching id={id}/></Suspense></div>
     {dependenciesOf(id).length>0&&<section className="a2-panel"><h2>先修与关联</h2><Prerequisites targets={dependenciesOf(id)} /></section>}
@@ -155,8 +155,8 @@ export function KnowledgeLessonPage({ id }:{id:string}) {
     </details>
     <div className="a2-quick-links"><Link to={benchLink(location.course+"/"+location.module,id)}>在实验室中打开 ↗</Link><Link to={"/projects/"+course.id}>打开本课程实践项目 ↗</Link></div>
     <section className="a2-panel p1-exercises" id="reading-practice">
-      <h2>练习与迁移核验</h2>
-      <p>三道分层练习答对后记录完成。再通过独立迁移题记录掌握。数字可写分数或小数（近似题保留至少三位小数）。</p>
+      <h2>{englishId ? "Practice and transfer" : "练习与迁移核验"}</h2>
+      <p>{englishId ? "Complete the three practice questions to unlock the transfer question. Use fractions or decimals. Round approximations to at least three decimal places." : "三道分层练习答对后记录完成。再通过独立迁移题记录掌握。数字可写分数或小数（近似题保留至少三位小数）。"}</p>
       {indexes.map(index=>{
         const original = lesson.exercises[index];
         const translation = englishId && englishPractice[englishId][index];
@@ -165,19 +165,20 @@ export function KnowledgeLessonPage({ id }:{id:string}) {
           answer: typeof original.answer === "number" || !translation[2] ? original.answer : [...original.answer, ...translation[2]],
         } : original;
         const attempted=index===3?record?.verification:record?.practice[index];
-        return <form key={index} onSubmit={event=>{
+        const scale = englishId ? (["Concept", "Application", "Challenge", "Transfer"] as const)[index] : scales[index];
+        return <form key={index} lang={englishId ? "en" : "zh-Hans"} onSubmit={event=>{
           event.preventDefault();
           if (!answers[index]!.trim()||index===3&&!completed) return;
           const submitted=answers[index]!;
           updateKnowledge(state=>gradeTopic(state,id,index,exercise,submitted,Date.now()));
           setFeedback(old=>{const next=[...old];next[index]=gradeExercise(exercise,submitted);return next;});
         }}>
-          <h3>{scales[index]} {attempted&&<small>· {attempted.lastCorrect?"已答对":"请复习后重试"}</small>}</h3><p lang={translation ? "en" : "zh-Hans"}><RichText text={exercise.prompt}/></p>
+          <h3>{scale} {attempted&&<small>· {attempted.lastCorrect ? (englishId ? "Correct" : "已答对") : (englishId ? "Review and retry" : "请复习后重试")}</small>}</h3><p lang={translation ? "en" : "zh-Hans"}><RichText text={exercise.prompt}/></p>
           {translation && <details lang="en"><summary>Original Chinese question</summary><div lang="zh-Hans"><RichText text={original.prompt} /></div></details>}
-          <div className="row"><label className="sr-only" htmlFor={"p1-answer-"+index}>{scales[index]}答案</label><input id={"p1-answer-"+index} value={answers[index]} maxLength={80}
+          <div className="row"><label className="sr-only" htmlFor={"p1-answer-"+index}>{englishId ? scale + " answer" : scale + "答案"}</label><input id={"p1-answer-"+index} value={answers[index]} maxLength={80}
             onChange={event=>setAnswers(old=>old.map((value,i)=>i===index?event.target.value:value))} disabled={index===3&&!completed} required />
-            <button className="btn secondary" disabled={index===3&&!completed}>{index===3?"核验掌握":"检查"+scales[index]}</button></div>
-          {feedback[index]!==undefined&&<p role="status" className={"feedback "+(feedback[index]?"ok":"bad")}>{feedback[index]?<RichText text={exercise.explanation}/>:"答案和计算结果不同。请回看定义、单位和例题后再试。"}</p>}
+            <button className="btn secondary" disabled={index===3&&!completed}>{englishId ? (index===3 ? "Check transfer" : "Check " + scale.toLowerCase()) : (index===3 ? "核验掌握" : "检查"+scale)}</button></div>
+          {feedback[index]!==undefined&&<p role="status" className={"feedback "+(feedback[index]?"ok":"bad")}>{feedback[index]?<RichText text={exercise.explanation}/>:(englishId ? "Review the definition, units, and worked example before trying again." : "答案和计算结果不同。请回看定义、单位和例题后再试。")}</p>}
         </form>;
       })}
     </section>

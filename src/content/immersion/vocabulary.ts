@@ -38,6 +38,15 @@ export const vocabularySenseSchema = z.object({
 export type VocabularySense = z.infer<typeof vocabularySenseSchema>;
 export const vocabularyRevision = 1;
 
+export async function resetVocabularyCache() {
+  vocabularyRequest = undefined;
+  try {
+    const cache = await caches.open("nico-immersion-v1");
+    const urls = (await cache.keys()).filter(request => /\/immersion\/[a-z-]+\.v1\.json$/.test(new URL(request.url).pathname));
+    await Promise.all(urls.map(request => cache.delete(request)));
+  } catch { /* Browsers without Cache Storage can still retry online. */ }
+}
+
 let vocabularyRequest: Promise<VocabularySense[]> | undefined;
 
 export function loadVocabulary(): Promise<VocabularySense[]> {

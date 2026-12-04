@@ -1,3 +1,4 @@
+import immersionAiRevisions from "./fixtures/immersion-ai-revisions.json";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -28,7 +29,7 @@ describe("P3-A teaching integration and protected baseline", () => {
   });
   it("checks the P3-A protected baseline and the pinned Final QA lesson revisions", () => {
     const redesigned = new Set(["src/pages/pages.tsx", "src/features/profile/ProfilePage.tsx", "src/features/profile/ProfileEditor.tsx"]);
-    const revised: Record<string, string> = finalQaRevisions.p3a;
+    const revised: Record<string, string> = { ...finalQaRevisions.p3a, ...immersionAiRevisions };
     for (const [file, hash] of Object.entries(protectedFiles)) {
       if (redesigned.has(file)) continue; // These three shell files have behavioral coverage in smoke:academy2 and smoke:p2.
       expect(createHash("sha256").update(protectedBytes(file)).digest("hex"), file).toBe(revised[file] ?? hash);

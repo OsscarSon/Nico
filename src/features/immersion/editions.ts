@@ -1,5 +1,5 @@
 import { parseReadingOutput, type ReadingMode, type ReadingOutput } from "../../ai/immersionProtocol";
-import { hasEnglishEdition, type EditionId } from "../../content/immersion/coverage";
+import { englishTitles, hasEnglishEdition, type EditionId } from "../../content/immersion/coverage";
 import type { VocabularyDomain } from "../../content/immersion/vocabulary";
 import type { ReadingSelection } from "./selection";
 
@@ -25,7 +25,7 @@ type Edition = {
 
 export const editions: Record<EditionId, Edition> = {
   "fm-sets": {
-    title: "Sets and membership",
+    title: englishTitles["fm-sets"],
     domain: "mathematics",
     revision: "fm-sets-en1",
     blocks: [
@@ -56,7 +56,7 @@ export const editions: Record<EditionId, Edition> = {
     source: ["MIT Mathematics for Computer Science", "https://openlearninglibrary.mit.edu/courses/course-v1:OCW+6.042J+2T2019/about"],
   },
   "fm-numbers": {
-    title: "Number systems",
+    title: englishTitles["fm-numbers"],
     domain: "mathematics",
     revision: "fm-numbers-en1",
     blocks: [
@@ -82,7 +82,7 @@ export const editions: Record<EditionId, Edition> = {
     source: ["OpenStax College Algebra 2e · Real Numbers", "https://openstax.org/books/college-algebra-2e/pages/1-1-real-numbers-algebra-essentials"],
   },
   "is-clt": {
-    title: "Central limit theorem",
+    title: englishTitles["is-clt"],
     domain: "statistics",
     revision: "is-clt-en1",
     blocks: [
@@ -105,7 +105,7 @@ export const editions: Record<EditionId, Edition> = {
         source: "intermediateStats / is-clt / theory; teaching/p1/intermediateStats / is-clt / formulas",
         simplify: "Independence lets us add the variances. The variance of the sample mean is «MATH_1» and its standard error is «MATH_2». The centered and scaled mean is «MATH_3». For a single standardized observation, the characteristic function near zero is «MATH_4». Replace t by «MATH_5» and multiply n copies because the observations are independent. The limit «MATH_6» is the characteristic function of the standard normal distribution." },
       { id: "example", title: "Worked example: a service-time threshold",
-        en: "Suppose 100 independent service times from the same process have population mean 50 and standard deviation 10 minutes. The standard error of their mean is $10/\\sqrt{100}=1$ minute. A threshold of 52 minutes is $z=(52-50)/1=2$. The normal upper-tail area above 2 is approximately 0.0228, so the probability is about 2.3% under this approximation.",
+        en: "Suppose 100 independent service times from the same distribution have mean 50 and standard deviation 10 minutes. The standard error of their mean is $10/\\sqrt{100}=1$ minute. A threshold of 52 minutes is $z=(52-50)/1=2$. The normal upper-tail area above 2 is approximately 0.0228, so the probability is about 2.3% under this approximation.",
         zh: "假设 100 次服务时间互相独立且来自同一过程，总体均值为 50 分钟，标准差为 10 分钟。样本均值的标准误是 «MATH_1» 分钟。52 分钟对应 «MATH_2»。标准正态分布在 2 右侧的上尾面积约为 0.0228，所以近似概率约为 2.3%。",
         source: "teaching/p1/intermediateStats / is-clt / service-time example" },
       { id: "limits", title: "When to check the approximation",
