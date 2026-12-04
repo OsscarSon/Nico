@@ -115,9 +115,11 @@ export function App() {
       </nav>
       <main id="main" className="main" tabIndex={-1} ref={mainRef}>
         <header className="academy-topbar" lang="en"><Link to="/" className="brand mobile-brand"><Logo /><span>Nico<small>ACADEMY</small></span></Link><span className="academy-breadcrumb">Nico Academy / Learning space</span><div className="topbar-actions"><Link to="/settings" className="topbar-settings">Appearance</Link><Link to="/me" className="topbar-profile" aria-label="Open your learning profile"><NavIcon name="me" /></Link></div></header>
-        {(route.name === "lesson" || (route.name === "knowledge-lesson" && !hasEnglishEdition(route.id))) &&
+        {(route.name === "knowledge-lesson" && !hasEnglishEdition(route.id)) &&
           <p className="a2-panel" lang="en">English edition pending. This lesson is available in its original language.</p>}
         {page}
+        {route.name === "lesson" &&
+          <p className="a2-panel" lang="en">English edition pending. This lesson is available in its original language.</p>}
       </main>
       <nav className="bottomnav" lang="en" aria-label="Mobile navigation">
         <NavLinks path={path} />

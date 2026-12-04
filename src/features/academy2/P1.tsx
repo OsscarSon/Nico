@@ -135,10 +135,15 @@ export function KnowledgeLessonPage({ id }:{id:string}) {
   const completed=practicePassed(record);
   const reasoning=proofPractice[id];
   const englishId = hasEnglishEdition(id) ? id : undefined;
+  const status = knowledgeStatus(record, Date.now());
+  const englishStatus = { new: "Not started", learning: "In progress", complete: "Complete", mastered: "Mastered", review: "Review needed" }[status];
   return <div className={"a2-page p1-page study-anchors"+(focus?" study-focus":"")}>
-    <div className="a2-crumbs"><Link to={courseLink(course.id,location.module,location.title)}>{englishId ? course.english : course.title}</Link><span>/</span><span lang="zh-Hans">{module.title}</span></div>
+    <div className="a2-crumbs"><Link to={courseLink(course.id,location.module,location.title)}>{englishId ? course.english : course.title}</Link><span>/</span><span lang={englishId ? "en" : "zh-Hans"}>{englishId ? (englishId === "is-clt" ? "Sampling and limit theorems" : "Algebra") : module.title}</span></div>
     <div lang={englishId ? "en" : "zh-Hans"}><PageHeading title={englishId ? englishTitles[englishId] : location.title} english={id.toUpperCase()} intro={englishId ? "Concepts, worked examples, and practice" : "概念、推导、例题与练习"} /></div>
-    <div className="row"><LearningStatus status={knowledgeStatus(record,Date.now())}/><span className="pill draft">草稿 · 尚未经真实试学</span></div>
+    <div className="row" lang={englishId ? "en" : "zh-Hans"}>
+      {englishId ? <span className={"p1-state p1-" + status}>{englishStatus}</span> : <LearningStatus status={status} />}
+      <span className="pill draft">{englishId ? "Draft · learner trial pending" : "草稿 · 尚未经真实试学"}</span>
+    </div>
     {warning&&<p role="status">{warning}</p>}
     {englishId && <Suspense fallback={<p role="status">Loading the English reading…</p>}><EnglishReading id={englishId} /></Suspense>}
     <ReadingTools id={id} title={location.title} focus={focus} onFocus={()=>setFocus(value=>!value)}/>

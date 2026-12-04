@@ -103,6 +103,9 @@ try {
   for (let course = 0; course < ids.length; course++) {
     const id = ids[course]; await p.goto(`${BASE}/#/lesson/${id}`); await p.locator(".hook").waitFor();
     check(`${id} 默认深色且为草稿`, await p.locator("html").getAttribute("data-theme") === "dark" && await p.locator(".pill.draft").count() === 1);
+    const openingArt = p.locator(".lesson-art");
+    await openingArt.scrollIntoViewIfNeeded();
+    await openingArt.evaluate(img => img.decode());
     check(`${id} 居中新插画加载且没有待补占位`, await p.locator(".lesson-art").evaluate((el, file) => el.complete && el.naturalWidth === 1672 && el.naturalHeight === 941 && new URL(el.src).pathname.endsWith(`/art/${file}`), id === "a12-packets" ? "lesson-a12-packets-centered-batch02.png" : `lesson-${id}.png`) && await p.locator(".foundation-art-pending").count() === 0);
     await toFree(p); check(`${id} 自由实验标模拟`, await p.locator(".device header .pill").innerText() === "模拟");
     if (course === 0) {

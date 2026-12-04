@@ -126,3 +126,26 @@ describe("English core practice", () => {
     expect(gradeExercise(findP1Lesson("fm-numbers")!.exercises[0], "是")).toBe(true);
   });
 });
+
+describe("English worked-example calculation checks", () => {
+  it("checks the union partition and the exact repeating decimal independently", () => {
+    const a = [2, 4, 6], b = [4, 6, 8];
+    const universe = [2, 4, 6, 8, 10];
+    expect(a.filter(item => b.includes(item))).toEqual([4, 6]);
+    expect(universe.filter(item => !a.includes(item) && !b.includes(item))).toEqual([10]);
+    expect(new Set([...a, ...b]).size).toBe(4);
+    expect(27n * 11n).toBe(99n * 3n);
+  });
+
+  it("integrates the standard normal upper tail in the English service-time example", () => {
+    const z = (52 - 50) / (10 / Math.sqrt(100));
+    // Midpoint quadrature beyond eight standard deviations has negligible truncation at the stated precision.
+    const steps = 12_000, step = (8 - z) / steps;
+    let mass = 0;
+    for (let i = 0; i < steps; i++) {
+      const x = z + (i + 0.5) * step;
+      mass += Math.exp(-0.5 * x * x) / Math.sqrt(2 * Math.PI) * step;
+    }
+    expect(mass).toBeCloseTo(0.0228, 4);
+  });
+});

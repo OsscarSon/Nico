@@ -61,7 +61,7 @@ export const editions: Record<EditionId, Edition> = {
     revision: "fm-numbers-en1",
     blocks: [
       { id: "concept", title: "Classify a number by its definition",
-        en: "In this lesson the natural numbers include zero. The integers add negative whole numbers. A rational number can be written as $p/q$, where p and q are integers and q is nonzero. Irrational numbers are real numbers that cannot be written that way. Complex numbers have the form $a+bi$ with real a and b and $i^2=-1$.",
+        en: "In this lesson the natural numbers include zero. The integers consist of zero and the positive and negative counting numbers. A rational number can be written as $p/q$, where p and q are integers and q is nonzero. Irrational numbers are real numbers that cannot be written that way. Complex numbers have the form $a+bi$ with real a and b and $i^2=-1$.",
         zh: "本课的自然数包含零。整数还包含负整数。有理数可以写成 «MATH_1»，其中 p 和 q 是整数，q 不为零。无理数是不能这样表示的实数。复数形如 «MATH_2»，a 和 b 为实数，且 «MATH_3»。",
         source: "foundationMath / fm-numbers / concept; teaching/p1/foundationMath / fm-numbers" },
       { id: "proof", title: "Why the square root of two is irrational",
