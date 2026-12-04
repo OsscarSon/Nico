@@ -41,8 +41,8 @@ try {
     await go(p, "/settings");
     check(`${width}: four settings groups and the later full backup panel; removed modules stay absent`,
       await p.locator(".settings-grid .settings-list").count() === 4 &&
-      await p.getByRole("region", { name: "完整学习备份", exact: true })
-        .getByRole("link", { name: "打开完整备份 ↗", exact: true })
+      await p.getByRole("region", { name: "Complete learning backup", exact: true })
+        .getByRole("link", { name: "Open full backup ↗", exact: true })
         .getAttribute("href") === "#/study?view=backup" &&
       !/关于 Nico|v0\.1\.0|配置状态|已配置服务地址|未检测连接|尚未提供：/.test(await p.locator("main").innerText()) &&
       await p.locator(".profile-editor").count() === 0 &&

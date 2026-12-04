@@ -146,7 +146,7 @@ try {
     await fit(page);
     await go(page, "/settings");
     await button(page, "亮色").click();
-    await page.getByRole("link", { name: /打开完整备份/ }).click();
+    await page.getByRole("link", { name: /Open full backup/ }).click();
     const downloading = page.waitForEvent("download");
     await button(page, "导出完整备份").click();
     const file = await downloading,
