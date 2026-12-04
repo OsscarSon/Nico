@@ -4,6 +4,11 @@ import { buildImmersionPrompt } from "../src/ai/prompts";
 import { parseReadingOutput, readingRequestSchema } from "../src/ai/immersionProtocol";
 import { findKnowledge } from "../src/content/academy2/knowledgeRegistry";
 import { getLesson } from "../src/content";
+import { englishFoundationVariant } from "../src/content/immersion/foundationVariants";
+import { createVariant } from "../src/content/academy2/teaching/p1/variants";
+import { mathBenches } from "../src/content/academy2/p1/mathBenches";
+import { projectsP1 } from "../src/content/academy2/p1/projects";
+import { englishFoundationWorkbench, englishFunctionProject, englishProjectMarkdown } from "../src/content/immersion/foundationWorkbench";
 import { englishLegacyLesson } from "../src/content/immersion/legacyEdition";
 import { localizeFoundationExtensions } from "../src/content/immersion/foundationExtensions";
 import { enhanceLesson } from "../src/content/academy2/teaching/p1";
@@ -214,6 +219,53 @@ describe("English core practice", () => {
       expect(gradeExercise({ prompt, explanation, answer }, String(typeof original.answer === "number" ? original.answer : original.answer[0]))).toBe(true);
     }));
     expect(gradeExercise(findP1Lesson("fm-numbers")!.exercises[0], "是")).toBe(true);
+  });
+});
+
+describe("English foundation labs and project", () => {
+  it("preserves all four workbench plots and numerical readings", () => {
+    for (const [id, original] of Object.entries(mathBenches).filter(([id]) => id.startsWith("foundation-mathematics/"))) {
+      const english = englishFoundationWorkbench(id, original);
+      const settings = original.fields.map(field => field.initial);
+      const result = english.run(settings);
+      const reference = original.run(settings);
+      expect(result.plot).toEqual(reference.plot);
+      expect(result.values.filter(([, value]) => typeof value === "number").map(([, value]) => value))
+        .toEqual(reference.values.filter(([, value]) => typeof value === "number").map(([, value]) => value));
+      expect(JSON.stringify(result), id).not.toMatch(/\p{Script=Han}/u);
+    }
+  });
+  it("preserves the official quadratic project's evidence and exports English without altering learner notes", () => {
+    const original = projectsP1["foundation-mathematics"]!;
+    const project = englishFunctionProject(original);
+    expect(() => project.evidence(["0", "0", "1"])).toThrow(/leading coefficient 1/);
+    const values = ["1", "-4", "3"];
+    const questions = project.evidence(values);
+    expect(questions.map(question => question.answer)).toEqual(original.evidence(values).map(question => question.answer));
+    expect(questions.map(question => question.answer)).toEqual([2, -1, 3]);
+    const result = project.bench.run(values);
+    expect(result.plot).toEqual(original.bench.run(values).plot);
+    const report = englishProjectMarkdown({
+      title: project.bench.title, settings: project.bench.fields.map((field, i) => [field.name, values[i]!] as const),
+      measures: result.values, measuredEvidence: questions.map(item => ({ prompt: item.prompt, answer: String(item.answer) })),
+      note: "原样保存我的笔记", limits: "The visible x-range is finite.", readings: project.bench.sources,
+    });
+    expect(report).toContain("## Numerical evidence (automatically checked)");
+    expect(report).toContain("- Function value at x = 4: 3");
+    expect(report).toContain("原样保存我的笔记");
+  });
+  it("keeps the source ID and numeric answer for every foundation variant seed", () => {
+    for (const id of ["fm-equations", "fm-exponential", "fm-polynomial", "fm-sequences", "fm-dot"]) {
+      for (let seed = 0; seed < 7; seed++) {
+        for (const verify of [false, true]) {
+          const original = createVariant(id, seed, verify);
+          const localized = englishFoundationVariant(original, id, seed, verify);
+          expect(localized).toMatchObject({ id: original?.id, type: "number" });
+          expect(localized?.prompt).not.toMatch(/\p{Script=Han}/u);
+          expect(localized && "answer" in localized ? localized.answer : null).toEqual(original && "answer" in original ? original.answer : null);
+        }
+      }
+    }
   });
 });
 

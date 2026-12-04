@@ -70,7 +70,7 @@ export function coverage() {
       edition?.blocks.length ?? (legacyEdition ? 4 : 0),
       hasEnglishEdition(id) ? englishPractice[id].length : legacyEdition ? 4 : 0,
       edition ? "editorial review of English core and practice" : legacyEdition ? "editorial review of English legacy player" : "no English academic review",
-      edition ? (hasEnglishExtensions(id) ? "lab, code comparisons, project, and associated UI" : "expanded exercises, lab, project, and associated UI")
+      edition ? (hasEnglishExtensions(id) ? "specialized labs, executable code comparisons, and associated UI" : "expanded exercises, lab, project, and associated UI")
         : legacyEdition ? "catalogue and linked experience" : "English reading, questions, and linked experience",
     ];
   });
@@ -87,7 +87,9 @@ export function coverage() {
     ...baseline.legacyLessons.map(([id]) => ["legacy_lesson", id, "/lesson/" + id, hasLegacyEdition(id) ? "partial" : "untranslated",
       hasLegacyEdition(id) ? "English player, switch simulator and questions; linked catalogue pending" : "Original player, lab and assessment retained"]),
     ...laboratories.map(({ id, english }) => ["laboratory", id, "/lab/" + id, "untranslated", english + " instructions, controls, and reports pending"]),
-    ...academyCourses.map(({ id }) => ["project", id, "/projects/" + id, "untranslated", "Brief, rubric, and report pending"]),
+    ...academyCourses.map(({ id }) => ["project", id, "/projects/" + id, id === "foundation-mathematics" ? "english-ui" : "untranslated",
+      id === "foundation-mathematics" ? "Brief, rubric, workbench, numeric checks, JSON labels and Markdown report in English" : "Brief, rubric, and report pending"]),
+    ["laboratory-workbenches", "foundation-mathematics", "/lab/math?bench=foundation-mathematics/functions", "partial", "Four course workbenches in English; specialized Math Lab tools and directory pending"],
     ["assessment", "p1-core-practice", "/topics/fm-sets", "partial", "64 reviewed English core questions across sixteen topics"],
     ["assessment", "extended-question-bank", "/courses", "untranslated", "Structured items, variants, code tasks, hints, and feedback pending"],
     ["system", "navigation-shell", "/", "partial", "Desktop and mobile navigation, top bar, and loading states"],

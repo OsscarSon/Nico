@@ -5,6 +5,7 @@ import { laboratories } from "../../content/academy2/resources";
 import { initialSortInput, insertionFrames, parseSortInput, sampleBernoulliDistribution, samplePolynomial } from "../../grading/academy2/labs";
 import { BitSwitches } from "../../sims/BitSwitches";
 import { PageHeading } from "./Curriculum";
+import { englishFoundationWorkbench } from "../../content/immersion/foundationWorkbench";
 import { benches, Workbench } from "./P1";
 import { benchLink } from "../../content/academy2/p1/navigation";
 import { findP1Lesson } from "../../content/academy2/p1";
@@ -119,14 +120,15 @@ export function AcademyLabPage({ id }: { id: string }) {
   const subject=id==="math" ? "-mathematics/" : id==="statistics" ? "-statistics/" : null;
   const labs=subject ? Object.entries(benches).filter(([key])=>key.includes(subject)) : [];
   const selected=labs.find(([key])=>key===bench);
+  const english = selected?.[0].startsWith("foundation-mathematics/") ?? false;
   const lab = laboratories.find(item => item.id === id);
   if (!lab) return <EmptyState title="找不到这个实验室" action={<Link to="/lab" className="btn">查看实验室</Link>}>请从实验室目录选择一个场景。</EmptyState>;
   return <div className="a2-page">
-    <div className="a2-crumbs"><Link to="/lab">实验室</Link><span>/</span><span>{lab.title}</span></div>
-    <PageHeading title={lab.title} english={lab.english} intro={lab.intro} />
+    <div className="a2-crumbs"><Link to="/lab">{english ? "Labs" : "实验室"}</Link><span>/</span><span>{english ? lab.english : lab.title}</span></div>
+    <PageHeading title={english ? lab.english : lab.title} english={english ? "Foundation Mathematics" : lab.english} intro={english ? "Change the inputs and compare the calculation with the graph or data." : lab.intro} />
     {selected&&<>
-      {from&&findP1Lesson(from)&&<Link to={knowledgeLink(from)}>← 返回知识点学习</Link>}
-      <Workbench key={selected[0]} bench={selected[1]} />
+      {from&&findP1Lesson(from)&&<Link to={knowledgeLink(from)}>← {english ? "Return to lesson" : "返回知识点学习"}</Link>}
+      <Workbench key={selected[0]} bench={englishFoundationWorkbench(selected[0], selected[1])} english={english} />
     </>}
     {!advanced&&(id==="math"||id==="statistics")&&<Suspense fallback={<p role="status">正在加载实验…</p>}><ExperimentPanel domain={id} value={experiment} from={from}/></Suspense>}
     {!advanced&&!experiment&&!selected&&id === "math" && <MathWorkbench />}

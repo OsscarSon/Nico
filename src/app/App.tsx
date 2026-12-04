@@ -65,7 +65,10 @@ export function App() {
   const legacy = params.get("view") === "legacy";
   const mainRef = useRef<HTMLElement>(null);
   const immersion = route.name === "knowledge-lesson" ? readingScope("topic", route.id)
-    : route.name === "lesson" ? readingScope("legacy", route.lessonId) : undefined;
+    : route.name === "lesson" ? readingScope("legacy", route.lessonId)
+    : route.name === "academy-project" && route.id === "foundation-mathematics" ? readingScope("course", route.id)
+    : route.name === "academy-lab" && params.get("bench")?.startsWith("foundation-mathematics/")
+      ? readingScope("course", "foundation-mathematics") : undefined;
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.hash.split("?")[1]);
