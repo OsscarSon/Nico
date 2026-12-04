@@ -176,6 +176,19 @@ try {
     await translated.locator(".immersion-result-text .teaching-math-inline").first().waitFor();
     assert.equal(await translated.locator(".immersion-result-text .teaching-math-inline").count(), 6);
     await noOverflow(page);
+    if (width < 800) {
+      const actionsOnScreen = await translated.evaluate(panel => {
+        const boundary = panel.getBoundingClientRect();
+        const navigation = document.querySelector(".bottomnav").getBoundingClientRect();
+        const buttons = [...panel.querySelectorAll("footer button")];
+        return buttons.length === 5 && buttons.every(button => {
+          const rect = button.getBoundingClientRect();
+          return rect.top >= boundary.top && rect.bottom <= Math.min(boundary.bottom, navigation.top)
+            && rect.left >= boundary.left && rect.right <= boundary.right;
+        });
+      });
+      assert.ok(actionsOnScreen, "mobile translation actions remain visible for long results");
+    }
     await page.screenshot({ path: evidence + "/translation-" + width + ".png" });
     await translated.getByRole("button", { name: "Close", exact: true }).click();
     await page.getByText("Practice explaining in English", { exact: true }).click();

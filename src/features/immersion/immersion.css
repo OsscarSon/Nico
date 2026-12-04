@@ -37,14 +37,18 @@
   width: min(36rem, calc(100vw - 2.5rem));
   padding: 1rem;
   max-height: min(70dvh, 40rem);
-  overflow: auto;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  overflow: hidden;
   overflow-wrap: anywhere;
 }
+.immersion-reading-body { min-height: 0; overflow: auto; overscroll-behavior: contain; padding-inline-end: .25rem; }
+.immersion-reading-body .teaching-math-inline { max-width: 100%; overflow-x: auto; vertical-align: middle; }
 .immersion-reading-result header { justify-content: space-between; margin-bottom: .75rem; }
 .immersion-reading-result header h2 { margin: 0; }
 .immersion-reading-result blockquote { margin-inline: 0; padding-inline-start: .75rem; border-inline-start: 3px solid var(--grid); white-space: pre-line; }
 .immersion-result-text { white-space: pre-line; }
-.immersion-assist-actions { flex-wrap: wrap; margin-top: .75rem; }
+.immersion-assist-actions { flex-wrap: wrap; gap: .4rem; margin-top: .6rem; padding-top: .6rem; border-top: 1px solid var(--grid); }
 .immersion-sense h3, .immersion-edition [data-immersion-reading] h3 { margin-top: 1rem; margin-bottom: .25rem; }
 .immersion-edition { min-width: 0; overflow-wrap: anywhere; }
 .immersion-edition textarea { width: 100%; min-height: 6rem; }
@@ -52,7 +56,9 @@
 .immersion-edition .teaching-math-inline { max-width: 100%; overflow-x: auto; vertical-align: middle; }
 @media (max-width: 760px), (pointer: coarse) {
   .immersion-selection-tools, .immersion-reading-result { inset: auto .5rem max(5.5rem, env(safe-area-inset-bottom)) .5rem; width: auto; }
-  .immersion-reading-result { max-height: 60dvh; }
+  .immersion-reading-result { max-height: 64dvh; padding: .75rem; }
+  .immersion-assist-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .immersion-assist-actions .btn { white-space: normal; padding-inline: .4rem; }
 }
 
 .immersion-page-head { margin-bottom: .25rem; }

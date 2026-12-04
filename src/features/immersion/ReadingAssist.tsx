@@ -229,36 +229,38 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
     </div> : <section className="immersion-reading-result" ref={panel} tabIndex={-1} aria-label={action + " reading result"}>
       <header className="row"><h2>{action}</h2><button type="button" className="btn secondary" onClick={close}>Close</button></header>
 
-      {busy && <p role="status">Looking up this selection…</p>}
-      {result && <div aria-live="polite">
-        <p className="muted">{result.source}</p>
-        <p lang={result.output.mode === "Simplify" ? "en" : "zh-Hans"} className="immersion-result-text"><ProtectedText text={result.output.text} selection={selection} /></p>
-        {result.output.mode === "Break down" && <dl>{result.output.parts.map((part, index) => <div key={index}><dt>{part.role}</dt><dd><ProtectedText text={part.text} selection={selection} /> <span lang="zh-Hans">{part.meaning}</span></dd></div>)}</dl>}
-        {result.senses && <ul>{result.senses.map(sense => <li key={sense.id}>
-          {result.senses!.length > 1 && (result.output.mode === "Translate" || result.output.mode === "Explain") &&
-            <button type="button" className="btn ghost" onClick={() => {
-              const mode = result.output.mode;
-              if (mode === "Translate" || mode === "Explain") setResult(senseResult(mode, sense, result.senses!));
-            }}><span lang="zh-Hans">{sense.meaningZh}</span></button>}
-          <Link to={"/vocabulary?sense=" + sense.id}>{sense.term} · {vocabularyDomains[sense.domain]}</Link>{" · "}<a href={sense.sources[0]?.url} rel="noreferrer" target="_blank">{sense.sources[0]?.title}</a>
-        </li>)}</ul>}
-      </div>}
-      {message && <p role="status">{message}</p>}
-      {senseChoices.length > 0 && <ul className="immersion-related">
-        {senseChoices.map(sense => <li key={sense.id}><button type="button" className="btn secondary" onClick={() => {
-          const saved = saveSense(sense.id, true);
-          setSenseChoices([]);
-          setMessage(saved ? `Saved ${sense.term} · ${sense.meaningZh}.` : "Your browser could not save this term.");
-        }}>{vocabularyDomains[sense.domain]} <span lang="zh-Hans">{sense.meaningZh}</span></button></li>)}
-      </ul>}
-      <details open={selection.text.length <= 160}>
-        <summary>Selected text</summary>
-        <blockquote><ProtectedText text={selection.text} selection={selection} /></blockquote>
-      </details>
-      {!busy && <div className="row immersion-assist-actions">
+      <div className="immersion-reading-body" tabIndex={0} role="group" aria-label="Reading result content">
+        {busy && <p role="status">Looking up this selection…</p>}
+        {result && <div aria-live="polite">
+          <p className="muted">{result.source}</p>
+          <p lang={result.output.mode === "Simplify" ? "en" : "zh-Hans"} className="immersion-result-text"><ProtectedText text={result.output.text} selection={selection} /></p>
+          {result.output.mode === "Break down" && <dl>{result.output.parts.map((part, index) => <div key={index}><dt>{part.role}</dt><dd><ProtectedText text={part.text} selection={selection} /> <span lang="zh-Hans">{part.meaning}</span></dd></div>)}</dl>}
+          {result.senses && <ul>{result.senses.map(sense => <li key={sense.id}>
+            {result.senses!.length > 1 && (result.output.mode === "Translate" || result.output.mode === "Explain") &&
+              <button type="button" className="btn ghost" onClick={() => {
+                const mode = result.output.mode;
+                if (mode === "Translate" || mode === "Explain") setResult(senseResult(mode, sense, result.senses!));
+              }}><span lang="zh-Hans">{sense.meaningZh}</span></button>}
+            <Link to={"/vocabulary?sense=" + sense.id}>{sense.term} · {vocabularyDomains[sense.domain]}</Link>{" · "}<a href={sense.sources[0]?.url} rel="noreferrer" target="_blank">{sense.sources[0]?.title}</a>
+          </li>)}</ul>}
+        </div>}
+        {message && <p role="status">{message}</p>}
+        {senseChoices.length > 0 && <ul className="immersion-related">
+          {senseChoices.map(sense => <li key={sense.id}><button type="button" className="btn secondary" onClick={() => {
+            const saved = saveSense(sense.id, true);
+            setSenseChoices([]);
+            setMessage(saved ? `Saved ${sense.term} · ${sense.meaningZh}.` : "Your browser could not save this term.");
+          }}>{vocabularyDomains[sense.domain]} <span lang="zh-Hans">{sense.meaningZh}</span></button></li>)}
+        </ul>}
+        <details open={selection.text.length <= 160}>
+          <summary>Selected text</summary>
+          <blockquote><ProtectedText text={selection.text} selection={selection} /></blockquote>
+        </details>
+        {!busy && <button type="button" className="btn ghost" onClick={() => setMessage(clearReadingCache() ? "Temporary reading cache cleared." : "The cache could not be cleared.")}>Clear reading cache</button>}
+      </div>
+      {!busy && <footer className="row immersion-assist-actions">
         {actions.map(mode => <button key={mode} type="button" className="btn secondary" onClick={() => void run(mode)}>{action === mode ? (mode === "Save" ? "Save again" : "Retry " + mode.toLowerCase()) : mode}</button>)}
-        <button type="button" className="btn ghost" onClick={() => setMessage(clearReadingCache() ? "Temporary reading cache cleared." : "The cache could not be cleared.")}>Clear reading cache</button>
-      </div>}
+      </footer>}
     </section>}
   </div>;
 }
