@@ -132,7 +132,7 @@ export function KnowledgeGraphPage() {
 }
 
 export function ResourcesPage() {
-  return <div className="a2-page">
+  return <div className="a2-page"><p lang="en"><Link className="btn secondary" to="/vocabulary">Technical Vocabulary ↗</Link></p>
     <PageHeading title="教材、教学标准与建设计划" english="ACADEMIC RESOURCES" intro="用公开课程、教材及大学框架核对内容范围。每个领域的正式课时持续建设。" />
     <div className="a2-quick-links"><Link to="/study?view=terms">中英文术语词典 ↗</Link><Link to="/study?view=formulas">公式手册 ↗</Link><Link to="/study?view=summaries">知识总结 ↗</Link></div>
     <section className="a2-resource-section"><h2>大学公开资源</h2><div className="a2-resource-grid">{universityResources.map(([title, area, url]) => <a className="a2-panel" key={title} href={url} target="_blank" rel="noreferrer"><strong>{title} <span aria-hidden="true">↗</span></strong><p>{area}</p></a>)}</div></section>

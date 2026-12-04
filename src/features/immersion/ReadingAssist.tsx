@@ -43,6 +43,7 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
   const snapshot = useRef<ReadingSelection | null>(null);
   const activeRequest = useRef<AbortController | null>(null);
   const drawerOpen = useRef(false);
+  const dismissed = useRef<ReadingSelection | null>(null);
 
   useEffect(() => {
     let frame = 0;
@@ -51,6 +52,8 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
       frame = requestAnimationFrame(() => {
         if (drawerOpen.current) return;
         const next = captureSelection(window.getSelection());
+        if (!next) dismissed.current = null;
+        if (next && dismissed.current?.source === next.source && dismissed.current.text === next.text) return;
         snapshot.current = next;
         setSelection(next);
       });
@@ -64,6 +67,7 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
       setResult(null);
       setMessage("");
       const source = snapshot.current?.source;
+      if (restore) dismissed.current = snapshot.current;
       snapshot.current = null;
       setSelection(null);
       if (restore && source?.isConnected) source.focus({ preventScroll: true });
@@ -114,6 +118,7 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
     setResult(null);
     setMessage("");
     const source = snapshot.current?.source;
+    dismissed.current = snapshot.current;
     snapshot.current = null;
     setSelection(null);
     if (source?.isConnected) source.focus({ preventScroll: true });
