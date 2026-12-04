@@ -1,64 +1,20 @@
-import { lazy, Suspense, useEffect, useRef, useState } from "react";
-import { askAi } from "../../ai/client";
-import { aiEnabled } from "../../ai/config";
-import { parseJsonLoose } from "../../ai/guard";
-import { feedbackOutputSchema, type EnglishFeedback } from "../../ai/immersionProtocol";
+import { useState } from "react";
 import { Link } from "../../app/router";
 import type { EditionId } from "../../content/immersion/coverage";
-import { usePreferences } from "../../preferences/store";
 import { RichText } from "../academy2/teaching/math";
-import { editions, localReading } from "./editions";
+import EnglishFeedback from "./EnglishFeedback";
+import { editions } from "./editions";
 import "./immersion.css";
 
-const Assist = lazy(() => import("./ReadingAssist"));
-
 function OpenResponse({ id, task }: { id: EditionId; task: string }) {
-  const { showAiLinks } = usePreferences();
   const [answer, setAnswer] = useState("");
-  const [result, setResult] = useState<EnglishFeedback>();
-  const [status, setStatus] = useState("");
-  const active = useRef<AbortController | null>(null);
-  useEffect(() => () => active.current?.abort(), []);
-  return (
-    <details data-immersion-exclude>
-      <summary>Practice explaining in English</summary>
-      <form onSubmit={async event => {
-        event.preventDefault();
-        if (active.current || !answer.trim() || !showAiLinks || !aiEnabled()) return;
-        const request = new AbortController();
-        active.current = request;
-        setResult(undefined);
-        setStatus("Requesting feedback…");
-        try {
-          const reply = await askAi({ kind: "english-feedback", topic: id, task, answer: answer.trim() }, { signal: request.signal });
-          if (request.signal.aborted) return;
-          const parsed = reply.ok && reply.kind === "english-feedback" && feedbackOutputSchema.safeParse(parseJsonLoose(reply.text));
-          if (parsed && parsed.success) {
-            setResult(parsed.data);
-            setStatus("");
-          } else {
-            setStatus("Feedback is unavailable. Your draft is still here.");
-          }
-        } finally {
-          if (active.current === request) active.current = null;
-        }
-      }}>
-        <p>{task}</p>
-        <label htmlFor={"english-draft-" + id}>Your explanation</label>
-        <textarea id={"english-draft-" + id} value={answer} maxLength={1800} required onChange={event => setAnswer(event.target.value)} />
-        {showAiLinks && aiEnabled()
-          ? <p>Submitting sends this draft and its prompt to the configured AI service for feedback.</p>
-          : <p>AI feedback is unavailable. You can still work on your explanation here.</p>}
-        <button className="btn secondary" type="submit" disabled={!answer.trim() || !showAiLinks || !aiEnabled() || status === "Requesting feedback…"}>Request feedback</button>
-        {status && <p role="status">{status}</p>}
-        {result && <div aria-live="polite">
-          <p className="muted">AI-assisted feedback · separate from mastery</p>
-          <h3>Technical Correctness</h3><p>{result.technical}</p>
-          <h3>English Expression</h3><p>{result.expression}</p>
-        </div>}
-      </form>
-    </details>
-  );
+  return <details data-immersion-exclude>
+    <summary>Practice explaining in English</summary>
+    <p>{task}</p>
+    <label htmlFor={"english-draft-" + id}>Your explanation</label>
+    <textarea id={"english-draft-" + id} value={answer} maxLength={1800} onChange={event => setAnswer(event.target.value)} />
+    <EnglishFeedback topic={id} task={task} answer={answer} />
+  </details>;
 }
 
 export default function EnglishReading({ id }: { id: EditionId }) {
@@ -80,6 +36,5 @@ export default function EnglishReading({ id }: { id: EditionId }) {
       </li>)}</ul>
     </details>
     <OpenResponse id={id} task={edition.openQuestion} />
-    <Suspense fallback={null}><Assist localReading={localReading} /></Suspense>
   </section>;
 }

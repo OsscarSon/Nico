@@ -3,10 +3,16 @@ import { describe, expect, it } from "vitest";
 import { buildImmersionPrompt } from "../src/ai/prompts";
 import { parseReadingOutput, readingRequestSchema } from "../src/ai/immersionProtocol";
 import { findKnowledge } from "../src/content/academy2/knowledgeRegistry";
+import { getLesson } from "../src/content";
+import { englishLegacyLesson } from "../src/content/immersion/legacyEdition";
+import { localizeFoundationExtensions } from "../src/content/immersion/foundationExtensions";
+import { enhanceLesson } from "../src/content/academy2/teaching/p1";
+import { topicLessonSchema } from "../src/content/academy2/teaching/schema";
+import { lessonSchema } from "../src/content/schema";
 import { findP1Lesson } from "../src/content/academy2/p1";
 import { englishPractice, editionIds } from "../src/content/immersion/coverage";
-import { exactVocabulary, indexVocabulary, searchVocabulary } from "../src/content/immersion/search";
-import { vocabularyDomains, vocabularySenseSchema } from "../src/content/immersion/vocabulary";
+import { exactVocabulary, indexVocabulary, searchVocabulary, vocabularySuggestions } from "../src/content/immersion/search";
+import { vocabularyDomains, vocabularyRevision, vocabularySenseSchema } from "../src/content/immersion/vocabulary";
 import { emptyKnowledge, gradeExercise } from "../src/grading/academy2/p1/progress";
 import { DEFAULT_PREFERENCES } from "../src/preferences/model";
 import { applyBackup, mergeBackup, readBackup, type Backup } from "../src/progress/backup";
@@ -17,7 +23,7 @@ import { editions, localReading } from "../src/features/immersion/editions";
 import type { ReadingSelection } from "../src/features/immersion/selection";
 
 const senses = Object.keys(vocabularyDomains).flatMap(domain => {
-  const shard = JSON.parse(readFileSync(new URL("../public/immersion/" + domain + ".v1.json", import.meta.url), "utf8")) as unknown[];
+  const shard = JSON.parse(readFileSync(new URL("../public/immersion/" + domain + ".v" + vocabularyRevision + ".json", import.meta.url), "utf8")) as unknown[];
   return shard.map(value => {
     const sense = vocabularySenseSchema.parse(value);
     expect(sense.domain).toBe(domain);
@@ -48,6 +54,16 @@ describe("Technical Vocabulary", () => {
     expect(best("Ｃ＋＋")?.term).toBe("C++");
     expect(searchVocabulary(index, "qwxzq")).toEqual([]);
     expect(searchVocabulary(index, "pca", { domain: "academic" })).toEqual([]);
+  });
+  it("keeps distinct domain and examination senses and suggests specific spelling corrections", () => {
+    expect(exactVocabulary(index, "Set").map(entry => entry.id)).toEqual(expect.arrayContaining(["set", "py-set"]));
+    expect(exactVocabulary(index, "Range").map(entry => entry.id)).toEqual(expect.arrayContaining(["range", "range-interval"]));
+    expect(exactVocabulary(index, "Evaluate").map(entry => entry.id)).toEqual(expect.arrayContaining(["evaluate-expression", "evaluate-evidence"]));
+    expect(exactVocabulary(index, "Set", "programming")[0]?.id).toBe("py-set");
+    expect(vocabularySuggestions(index, "eigenvaule")[0]?.sense.id).toBe("eigenvalue");
+    expect(vocabularySuggestions(index, "PC")).toEqual([]);
+    expect(searchVocabulary(index, "rounded data", { domain: "applied" })).toEqual([]);
+    expect(searchVocabulary(index, "极差")[0]?.sense.id).toBe("range-interval");
   });
   it("distinguishes kernel senses without hiding other disciplines", () => {
     const results = exactVocabulary(index, "KERNEL", "systems");
@@ -107,6 +123,20 @@ describe("Reading assistance contracts", () => {
     expect(await readingKey("Translate", { ...facts, formulas: ["2"] })).not.toBe(key);
     expect(await readingKey("Translate", { ...facts, revision: "r2" })).not.toBe(key);
   });
+  it("keeps the exact formula order for all authored local translations", () => {
+    for (const [topic, edition] of Object.entries(editions)) {
+      for (const block of edition.blocks) {
+        const formulas: string[] = [];
+        const text = block.en.replace(/(?<!\\)\$([^$\r\n]+?)(?<!\\)\$/g, (_match, latex: string) => {
+          formulas.push(latex);
+          return "«MATH_" + formulas.length + "»";
+        });
+        const selection = { topic, domain: edition.domain, revision: edition.revision, blocks: [block.id], text, formulas } as ReadingSelection;
+        expect(localReading(selection, "Translate")?.text, topic + "/" + block.id).toBe(block.zh);
+      }
+    }
+  });
+
   it("aligns the reviewed CLT clause only for the matching English edition", () => {
     const edition = editions["is-clt"];
     const block = edition.blocks[0]!;
@@ -117,19 +147,71 @@ describe("Reading assistance contracts", () => {
   });
 });
 
+describe("English legacy player copy", () => {
+  it("retains the published ID, art, simulator values, progression and assessment contract for A01", () => {
+    const original = getLesson("a01-binary")!;
+    const english = englishLegacyLesson(original);
+    expect(lessonSchema.safeParse(english).success).toBe(true);
+    expect(english).toMatchObject({ id: original.id, art: original.art, quality: original.quality });
+    const topology = (blocks: typeof original.blocks) => blocks.map(block => {
+      if (block.type === "sim") return [block.type, block.sim, block.mode, block.targets];
+      if (block.type === "quiz") return [block.type, block.items.map(item => [item.answer, item.options.length])];
+      if (block.type === "transfer") return [block.type, block.answer];
+      if (block.type === "summary") return [block.type, block.next];
+      return [block.type];
+    });
+    expect(topology(english.blocks)).toEqual(topology(original.blocks));
+    expect(english.blocks[0]).toMatchObject({ type: "hook", text: expect.stringContaining("eight switches") });
+    expect(original.blocks[0]).toMatchObject({ text: expect.stringContaining("你手机") });
+  });
+});
+
+describe("English foundation extensions", () => {
+  it("renders four algebra topics in English without changing standalone LaTeX or question correctness", () => {
+    for (const id of ["fm-sets", "fm-numbers", "fm-algebra", "fm-equations"]) {
+      const source = enhanceLesson(id);
+      const localized = localizeFoundationExtensions(source);
+      expect(topicLessonSchema.safeParse(localized).success).toBe(true);
+      expect(JSON.stringify(localized), id).not.toMatch(/\p{Script=Han}/u);
+      const formulas = (data: unknown) => JSON.stringify(data).match(/"latex":"(?:\\.|[^"\\])*"/g);
+      expect(formulas(localized.blocks)).toEqual(formulas(source.blocks));
+      for (const [i, question] of localized.questions.entries()) {
+        expect(question.id).toBe(source.questions[i]?.id);
+        if ("answer" in question) expect(question.answer).toEqual((source.questions[i] as typeof question).answer);
+        if ("options" in question) expect(question.options.map(option => option.id)).toEqual(
+          (source.questions[i] as typeof question).options.map(option => option.id));
+      }
+    }
+  });
+});
+
 describe("English core practice", () => {
   it("keeps the original numerical outcomes and adds only the reviewed yes alias", () => {
     // Independently calculate the answers from the English wording.
-    const expected = [
-      [new Set([1, 2, 2, 3]).size, 15 + 12 - 5, 40 - (17 + 18 - 7), 20 - 8 - 9],
-      ["yes", 9 / 3, 1000 / 125, 99 / 9],
-      [0, 12 / Math.sqrt(36), (0.60 - 0.5) / Math.sqrt(0.5 * 0.5 / 100), 2 / (8 / Math.sqrt(64))],
-    ];
-    editionIds.forEach((id, row) => englishPractice[id].forEach(([prompt, explanation, aliases], column) => {
+    const expected = {
+      "fm-sets": [new Set([1, 2, 2, 3]).size, 15 + 12 - 5, 40 - (17 + 18 - 7), 20 - 8 - 9],
+      "fm-numbers": ["yes", 9 / 3, 1000 / 125, 99 / 9],
+      "fm-algebra": [3 + 5, 3 * (2 * -2 - 1) - (-2), 3, -4 - 4],
+      "fm-equations": [-6 / 3, 8 / -4, 3 - (-3), (3 - 5) + (3 + 5)],
+      "fm-inverse": [2 * 3 + 1, (7 + 5) / 4, -Math.sqrt(16), (9 - 3) / 2 + 4],
+      "fm-polynomial": [5, 2 * 2 ** 2 - 3 * 2 + 4, 2 ** 3 - 4 * 2 + 7, (18 - 9) / 3],
+      "fm-exponential": [Math.log2(32), Math.log2(64) - 1, 1 + Math.sqrt(1 + 3), Math.log(1 / 64) / Math.log(.25)],
+      "fm-sequences": [2 + 3 * 4, [4, 8, 16, 32].reduce((a, b) => a + b), 7 * (7 + -5) / 2, Math.cbrt(24 / 3)],
+      "fm-trig": [Math.sin(Math.PI / 2), Math.tan(3 * Math.PI / 4), Math.sqrt(1 - .6 ** 2), Math.sin(-Math.PI / 6)],
+      "fm-coordinate": [Math.hypot(6, 8), (2 - 5) / (4 + 2), (6 - 2) ** 2 + (0 + 3) ** 2, 5 - 2 * 3],
+      "fm-vector": [Math.hypot(3, 4), 1 + 2 * -3, -8 / Math.hypot(-8, 6), Math.hypot(-1 - 2, 5 - 1)],
+      "fm-matrix": [3 * 2, [1, 2, 3].length, 2 - 4 + 6, 7],
+      "fm-dot": [1 * 3 + 2 * 4, 2 * 3 + 3 * -2, (3 * 0 + 4 * 2) / (Math.hypot(3, 4) * 2), -1 * 5],
+      "fm-logic": ["false", "true", [true, false].flatMap(p => [true, false].map(q => !p || q)).filter(Boolean).length, 1],
+      "fm-proof": ["no", (2 * 9 + 1) ** 2 % 2, "no", 9 * 10 % 2],
+      "is-clt": [0, 12 / Math.sqrt(36), (0.60 - 0.5) / Math.sqrt(0.5 * 0.5 / 100), 2 / (8 / Math.sqrt(64))],
+    } as const satisfies Record<typeof editionIds[number], readonly [number | string, number | string, number | string, number | string]>;
+    editionIds.forEach(id => englishPractice[id].forEach(([prompt, explanation, aliases], column) => {
       const original = findP1Lesson(id)!.exercises[column]!;
       const answer = typeof original.answer === "number" || !aliases ? original.answer : [...original.answer, ...aliases];
-      expect(gradeExercise({ prompt, explanation, answer }, String(expected[row]?.[column]))).toBe(true);
+      expect(gradeExercise({ prompt, explanation, answer }, String(expected[id][column])), id + " question " + (column + 1)).toBe(true);
       expect(gradeExercise({ prompt, explanation, answer }, "-999")).toBe(false);
+      expect(gradeExercise({ prompt, explanation, answer }, String(typeof original.answer === "number" ? original.answer : original.answer[0]))).toBe(true);
     }));
     expect(gradeExercise(findP1Lesson("fm-numbers")!.exercises[0], "是")).toBe(true);
   });

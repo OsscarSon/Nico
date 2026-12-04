@@ -2,6 +2,7 @@ import { parseReadingOutput, type ReadingMode, type ReadingOutput } from "../../
 import { englishTitles, hasEnglishEdition, type EditionId } from "../../content/immersion/coverage";
 import type { VocabularyDomain } from "../../content/immersion/vocabulary";
 import type { ReadingSelection } from "./selection";
+import { foundationMathEditions } from "./foundationMathEditions";
 
 type ReadingBlock = {
   id: string;
@@ -13,7 +14,7 @@ type ReadingBlock = {
   explain?: string;
   breakdown?: Extract<ReadingOutput, { mode: "Break down" }>["parts"];
 };
-type Edition = {
+export type Edition = {
   title: string;
   domain: VocabularyDomain;
   revision: string;
@@ -24,6 +25,7 @@ type Edition = {
 };
 
 export const editions: Record<EditionId, Edition> = {
+  ...foundationMathEditions,
   "fm-sets": {
     title: englishTitles["fm-sets"],
     domain: "mathematics",

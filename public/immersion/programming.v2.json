@@ -1,0 +1,376 @@
+[
+  {
+    "id": "variable",
+    "term": "Variable",
+    "meaningZh": "变量",
+    "definitionEn": "A named binding or storage location whose exact semantics depend on the language.",
+    "exampleEn": "Assignment in Python binds a name to an object.",
+    "domain": "programming",
+    "topicIds": [
+      "k-632e838df0a4"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Python language reference",
+        "url": "https://docs.python.org/3/reference/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "closure",
+    "term": "Closure",
+    "meaningZh": "闭包",
+    "definitionEn": "A function together with the lexical environment needed to resolve its free variables.",
+    "exampleEn": "The returned incrementer closes over the counter defined in its enclosing function.",
+    "domain": "programming",
+    "topicIds": [
+      "k-9d9e1bbe4d2f"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Python language reference",
+        "url": "https://docs.python.org/3/reference/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "iterator",
+    "term": "Iterator",
+    "meaningZh": "迭代器",
+    "definitionEn": "An object or protocol for retrieving successive elements of a sequence.",
+    "exampleEn": "After the Python iterator is exhausted, next raises StopIteration.",
+    "domain": "programming",
+    "topicIds": [
+      "k-9fc3945f4df2"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Python language reference",
+        "url": "https://docs.python.org/3/reference/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "generator",
+    "term": "Generator",
+    "meaningZh": "生成器",
+    "definitionEn": "An iterator that suspends execution or otherwise produces values on demand.",
+    "exampleEn": "The generator yields the next valid row without materializing the entire file.",
+    "domain": "programming",
+    "topicIds": [
+      "k-0f05b0cce91f"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Python language reference",
+        "url": "https://docs.python.org/3/reference/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "type-inference",
+    "term": "Type inference",
+    "meaningZh": "类型推导",
+    "definitionEn": "Derivation of types for expressions or declarations using language rules and available constraints.",
+    "exampleEn": "If the only addition signature accepts integers, x + 2 constrains x to be an integer.",
+    "domain": "programming",
+    "topicIds": [
+      "k-7922011b4bea"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Crafting Interpreters",
+        "url": "https://craftinginterpreters.com/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "cpp",
+    "term": "C++",
+    "meaningZh": "C++ 编程语言",
+    "definitionEn": "A statically typed general-purpose language with deterministic object lifetime and support for generic programming.",
+    "exampleEn": "A C++ vector can reallocate its storage when its capacity is exceeded.",
+    "domain": "programming",
+    "topicIds": [
+      "k-948cf8729a99"
+    ],
+    "aliases": [
+      "C plus plus"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "C++ standard draft",
+        "url": "https://eel.is/c++draft/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "abstract-syntax-tree",
+    "term": "Abstract syntax tree",
+    "meaningZh": "抽象语法树",
+    "definitionEn": "A tree representation of a program that retains essential syntax and omits redundant surface details.",
+    "exampleEn": "The AST for 2 + 3 * 4 has addition at its root.",
+    "domain": "programming",
+    "topicIds": [
+      "k-f85bfced2ed8"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Crafting Interpreters",
+        "url": "https://craftinginterpreters.com/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "AST"
+  },
+  {
+    "id": "exception",
+    "term": "Exception",
+    "meaningZh": "异常",
+    "definitionEn": "A signal that interrupts normal control flow and can be handled by a matching handler.",
+    "exampleEn": "The CSV reader catches a missing-file exception but lets a malformed value fail explicitly.",
+    "domain": "programming",
+    "topicIds": [
+      "k-9c1a218a3da4"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Python language reference",
+        "url": "https://docs.python.org/3/reference/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "recursion",
+    "term": "Recursion",
+    "meaningZh": "递归",
+    "definitionEn": "A definition or computation that uses instances of the same problem, with a base case in terminating recursion.",
+    "exampleEn": "The recursive factorial function stops at zero.",
+    "domain": "programming",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Python language reference",
+        "url": "https://docs.python.org/3/reference/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "py-set",
+    "term": "Set",
+    "domain": "programming",
+    "definitionEn": "A mutable Python collection of distinct hashable elements.",
+    "meaningZh": "集合类型",
+    "aliases": [],
+    "exampleEn": "The Python expression set([2, 2, 3]) produces a collection with two elements.",
+    "relatedSenseIds": [
+      "set"
+    ],
+    "topicIds": [
+      "k-7e7a378810db"
+    ],
+    "sources": [
+      {
+        "title": "Python Documentation · Glossary",
+        "url": "https://docs.python.org/3/glossary.html"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "py-dictionary",
+    "term": "Dictionary",
+    "domain": "programming",
+    "definitionEn": "In Python, a mutable mapping from hashable keys to values.",
+    "meaningZh": "字典类型；映射",
+    "aliases": [],
+    "exampleEn": "The dictionary lookup prices[\"bread\"] returns the value associated with the key \"bread\".",
+    "relatedSenseIds": [
+      "py-set"
+    ],
+    "topicIds": [
+      "k-6508dfce0876"
+    ],
+    "sources": [
+      {
+        "title": "Python Documentation · Glossary",
+        "url": "https://docs.python.org/3/glossary.html"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "function-parameter",
+    "term": "Parameter",
+    "domain": "programming",
+    "definitionEn": "A name in a function definition that receives a value when the function is called.",
+    "meaningZh": "形参",
+    "aliases": [],
+    "exampleEn": "In def area(radius), radius is a parameter.",
+    "relatedSenseIds": [
+      "function-argument"
+    ],
+    "topicIds": [
+      "k-0e4fe1769048"
+    ],
+    "sources": [
+      {
+        "title": "Python Documentation · Glossary",
+        "url": "https://docs.python.org/3/glossary.html"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "function-argument",
+    "term": "Argument",
+    "domain": "programming",
+    "definitionEn": "A value supplied in a function call.",
+    "meaningZh": "实参",
+    "aliases": [],
+    "exampleEn": "In area(3), 3 is the argument passed by the caller.",
+    "relatedSenseIds": [
+      "function-parameter"
+    ],
+    "topicIds": [
+      "k-0e4fe1769048"
+    ],
+    "sources": [
+      {
+        "title": "Python Documentation · Glossary",
+        "url": "https://docs.python.org/3/glossary.html"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "iterable",
+    "term": "Iterable",
+    "domain": "programming",
+    "definitionEn": "A Python object capable of yielding items one at a time through an iterator.",
+    "meaningZh": "可迭代对象",
+    "aliases": [],
+    "exampleEn": "A list is iterable. Each call to iter on it can create a new iterator.",
+    "relatedSenseIds": [
+      "iterator"
+    ],
+    "topicIds": [
+      "k-9fc3945f4df2"
+    ],
+    "sources": [
+      {
+        "title": "Python Documentation · Glossary",
+        "url": "https://docs.python.org/3/glossary.html"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "immutable",
+    "term": "Immutable",
+    "domain": "programming",
+    "definitionEn": "Describes an object whose value cannot be modified after construction.",
+    "meaningZh": "不可变",
+    "aliases": [],
+    "exampleEn": "A Python string is immutable. Replacing text returns a string rather than editing the original object.",
+    "relatedSenseIds": [
+      "py-dictionary"
+    ],
+    "topicIds": [
+      "k-6508dfce0876"
+    ],
+    "sources": [
+      {
+        "title": "Python Documentation · Glossary",
+        "url": "https://docs.python.org/3/glossary.html"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "context-manager",
+    "term": "Context manager",
+    "domain": "programming",
+    "definitionEn": "An object that defines actions on entry and exit from a with block.",
+    "meaningZh": "上下文管理器",
+    "aliases": [],
+    "exampleEn": "A file used as a context manager is closed when the block exits.",
+    "relatedSenseIds": [
+      "exception"
+    ],
+    "topicIds": [
+      "k-9fc3945f4df2"
+    ],
+    "sources": [
+      {
+        "title": "Python Documentation · Glossary",
+        "url": "https://docs.python.org/3/glossary.html"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "short-circuit",
+    "term": "Short-circuit evaluation",
+    "domain": "programming",
+    "definitionEn": "Evaluation that skips a later operand once the result can be determined.",
+    "meaningZh": "短路求值",
+    "aliases": [],
+    "exampleEn": "In Python, x is not None and x > 0 does not compare None with zero.",
+    "relatedSenseIds": [
+      "function-argument"
+    ],
+    "topicIds": [
+      "k-0e4fe1769048"
+    ],
+    "sources": [
+      {
+        "title": "Python Documentation · Glossary",
+        "url": "https://docs.python.org/3/glossary.html"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  }
+]

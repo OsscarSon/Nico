@@ -329,6 +329,7 @@ export default function DataTopicPage({ id }: { id: string }) {
             </button>
             {variant && (
               <QuestionCard
+                topic={id}
                 key={variant.id}
                 question={variant}
                 onAttempt={(response) => save(variant, response)}
@@ -357,6 +358,7 @@ export default function DataTopicPage({ id }: { id: string }) {
               )}
             {transfer && (
               <QuestionCard
+                topic={id}
                 key={transfer.id}
                 question={transfer}
                 onAttempt={(response) => save(transfer, response, true)}
@@ -369,6 +371,7 @@ export default function DataTopicPage({ id }: { id: string }) {
             <summary>结构化推理练习</summary>
             {material.questions.map((question) => (
               <QuestionCard
+                topic={id}
                 key={question.id}
                 question={question}
                 onAttempt={(response) => save(question, response)}
@@ -381,6 +384,7 @@ export default function DataTopicPage({ id }: { id: string }) {
           <details>
             <summary>打开 Python 自动判题</summary>
             <QuestionCard
+                topic={id}
               question={item.programming.question}
               onAttempt={(response) =>
                 save(item.programming!.question, response)
@@ -398,6 +402,7 @@ export default function DataTopicPage({ id }: { id: string }) {
               扩展编程判题 · {item.extension.question.functionName}
             </summary>
             <QuestionCard
+                topic={id}
               question={item.extension.question}
               onAttempt={(response) => save(item.extension!.question, response)}
               last={

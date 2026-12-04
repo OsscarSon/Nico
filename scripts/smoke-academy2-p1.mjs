@@ -7,7 +7,7 @@ const out=process.env.SCREENSHOT_DIR ?? "test-results/academy2-p1";
 mkdirSync(out,{recursive:true});
 const browser=await chromium.launch();
 const cases=[
- {phase:"p1a",course:"foundation-mathematics",id:"fm-equations",title:"方程与不等式",answers:["-2","-2","6","6"],count:15,project:["1","-4","3"],results:["2","-1","3"]},
+ {phase:"p1a",course:"foundation-mathematics",id:"fm-equations",title:"Equations and inequalities",english:true,answers:["-2","-2","6","6"],count:15,project:["1","-4","3"],results:["2","-1","3"]},
  {phase:"p1b",course:"foundation-statistics",id:"fs-variance",title:"方差",answers:["0","4","4","12"],count:17,project:["1","3","setosa"],results:["50","1.462",".267176"]},
  {phase:"p1c",course:"intermediate-mathematics",id:"im-eigen",title:"特征值与特征向量",answers:["5","1","1","9"],count:27,project:["3","0","0","-2","2","1",".1","A-B,B-C,C-D,A-C","A","D"],results:["-6","3.28","2"]},
  {phase:"p1d",course:"intermediate-statistics",id:"is-pvalue",title:"p-value",answers:[".06",".02","否","1"],count:23,project:["200","40","200","63","用户"],results:["11.5",".008537689","3.004342"]},
@@ -46,27 +46,31 @@ try {
      await go("/topics/"+spec.id);
      await p.getByRole("heading",{name:spec.title,exact:true}).waitFor();
      const pageStatus=p.locator(".p1-page > .row .p1-state");
-     assert.equal(await pageStatus.innerText(),"学习中");
+     const state=(en,zh)=>spec.english?en:zh;
+     const answerLabel=level=>spec.english?level+" answer":level+"答案";
+     const checkLevel=level=>spec.english?"Check "+level.toLowerCase():"检查"+level;
+     const mastery=state("Check transfer","核验掌握");
+     assert.equal(await pageStatus.innerText(),state("In progress","学习中"));
      assert.equal(await p.locator(".p1-teaching > section").count(),4);
      if(width!==360) await p.screenshot({path:out+"/"+spec.phase+"-lesson-"+width+".png"});
-     assert.ok(await btn(p,"核验掌握").isDisabled());
-     await p.getByLabel("基础题答案",{exact:true}).fill("错误");
-     await btn(p,"检查基础题").click();
-     assert.match(await p.locator(".p1-exercises .feedback.bad").innerText(),/不同/);
-     for(const [index,label] of ["基础题","应用题","挑战题"].entries()){
-       await p.getByLabel(label+"答案",{exact:true}).fill(spec.answers[index]);
-       await btn(p,"检查"+label).press("Enter");
+     assert.ok(await btn(p,mastery).isDisabled());
+     await p.getByLabel(answerLabel(state("Concept","基础题")),{exact:true}).fill("错误");
+     await btn(p,checkLevel(state("Concept","基础题"))).click();
+     assert.match(await p.locator(".p1-exercises .feedback.bad").innerText(),spec.english?/Review the definition/:/不同/);
+     for(const [index,label] of [state("Concept","基础题"),state("Application","应用题"),state("Challenge","挑战题")].entries()){
+       await p.getByLabel(answerLabel(label),{exact:true}).fill(spec.answers[index]);
+       await btn(p,checkLevel(label)).press("Enter");
      }
-     assert.equal(await pageStatus.innerText(),"已完成");
-     const transfer=p.getByLabel("迁移核验答案",{exact:true});
+     assert.equal(await pageStatus.innerText(),state("Complete","已完成"));
+     const transfer=p.getByLabel(answerLabel(state("Transfer","迁移核验")),{exact:true});
      await transfer.fill("错误");
-     await btn(p,"核验掌握").click();
-     assert.equal(await pageStatus.innerText(),"需要复习");
+     await btn(p,mastery).click();
+     assert.equal(await pageStatus.innerText(),state("Review needed","需要复习"));
      await transfer.fill(spec.answers[3]);
-     await btn(p,"核验掌握").click();
-     assert.equal(await pageStatus.innerText(),"已掌握");
+     await btn(p,mastery).click();
+     assert.equal(await pageStatus.innerText(),state("Mastered","已掌握"));
      await p.reload();
-     await pageStatus.waitFor();assert.equal(await pageStatus.innerText(),"已掌握");
+     await pageStatus.waitFor();assert.equal(await pageStatus.innerText(),state("Mastered","已掌握"));
      await p.getByRole("link",{name:/在实验室中打开/}).click();
      await btn(p,"运行计算").waitFor();
      if(width===360) await btn(p,"运行计算").tap(); else await btn(p,"运行计算").click();

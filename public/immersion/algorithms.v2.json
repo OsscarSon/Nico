@@ -1,0 +1,341 @@
+[
+  {
+    "id": "asymptotic-bound",
+    "term": "Asymptotic upper bound",
+    "meaningZh": "渐近上界",
+    "definitionEn": "A bound on a function up to a constant factor for sufficiently large input size.",
+    "exampleEn": "A linear scan is O(n), even when it stops early for some inputs.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [
+      "Big O"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "invariant",
+    "term": "Loop invariant",
+    "meaningZh": "循环不变量",
+    "definitionEn": "A property that is true before and after each iteration, and helps establish correctness.",
+    "exampleEn": "In insertion sort, the processed prefix is sorted after each iteration.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "stable-sort",
+    "term": "Stable sort",
+    "meaningZh": "稳定排序",
+    "definitionEn": "A sorting algorithm that preserves the input order of records with equal keys.",
+    "exampleEn": "A stable sort by date retains the original sequence among records with the same date.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "bfs",
+    "term": "Breadth-first search",
+    "meaningZh": "广度优先搜索",
+    "definitionEn": "A graph traversal that processes vertices in increasing unweighted distance from the starting vertices.",
+    "exampleEn": "Breadth-first search finds a path using the fewest edges in an unweighted graph.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "BFS"
+  },
+  {
+    "id": "dfs",
+    "term": "Depth-first search",
+    "meaningZh": "深度优先搜索",
+    "definitionEn": "A traversal that explores an unvisited branch as far as possible before backtracking.",
+    "exampleEn": "A DFS back edge to the active stack can expose a directed cycle.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "DFS"
+  },
+  {
+    "id": "relaxation",
+    "term": "Edge relaxation",
+    "meaningZh": "边松弛",
+    "definitionEn": "An update that improves a tentative distance by trying a route through an edge.",
+    "exampleEn": "If d(u) + w(u,v) is smaller than d(v), relaxation lowers d(v).",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "dynamic-programming",
+    "term": "Dynamic programming",
+    "meaningZh": "动态规划",
+    "definitionEn": "A strategy that computes and reuses the solutions of related subproblems.",
+    "exampleEn": "A dynamic program can count paths by summing counts at predecessor cells.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "DP"
+  },
+  {
+    "id": "amortized-analysis",
+    "term": "Amortized analysis",
+    "meaningZh": "摊还分析",
+    "definitionEn": "Bounding the cost of a sequence of operations, allowing occasional expensive operations.",
+    "exampleEn": "Although an append may trigger a resize, its amortized cost in a geometrically growing array is constant.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "time-complexity",
+    "term": "Time complexity",
+    "domain": "algorithms",
+    "definitionEn": "The growth of the time or counted operations of an algorithm as a function of input size under a stated model.",
+    "meaningZh": "时间复杂度",
+    "aliases": [],
+    "exampleEn": "A linear scan needs at most n comparisons on a list of length n.",
+    "relatedSenseIds": [
+      "asymptotic-bound"
+    ],
+    "topicIds": [
+      "k-7c9c2d87892c"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "space-complexity",
+    "term": "Space complexity",
+    "domain": "algorithms",
+    "definitionEn": "The growth of memory use as a function of input size, with the counted categories stated.",
+    "meaningZh": "空间复杂度",
+    "aliases": [],
+    "exampleEn": "An iterative scan needs constant auxiliary space beyond its input list.",
+    "relatedSenseIds": [
+      "time-complexity"
+    ],
+    "topicIds": [
+      "k-7c9c2d87892c"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "binary-search",
+    "term": "Binary search",
+    "domain": "algorithms",
+    "definitionEn": "A search that halves the remaining search range by testing a midpoint in ordered data or a monotone predicate.",
+    "meaningZh": "二分查找",
+    "aliases": [],
+    "exampleEn": "Binary search can locate the first index where a sorted array is at least 10.",
+    "relatedSenseIds": [
+      "invariant"
+    ],
+    "topicIds": [
+      "k-2ff5b3b7875e"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "hash-collision",
+    "term": "Hash collision",
+    "domain": "algorithms",
+    "definitionEn": "The event that different inputs have the same hash value.",
+    "meaningZh": "哈希碰撞",
+    "aliases": [],
+    "exampleEn": "Two distinct keys in a hash table may hash to the same bucket.",
+    "relatedSenseIds": [
+      "hash-function"
+    ],
+    "topicIds": [],
+    "sources": [
+      {
+        "title": "MIT OCW · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "shortest-path",
+    "term": "Shortest path",
+    "domain": "algorithms",
+    "definitionEn": "A path of minimum total edge weight between specified vertices, when a minimum exists.",
+    "meaningZh": "最短路径",
+    "aliases": [],
+    "exampleEn": "With nonnegative edge weights, Dijkstra's algorithm finds a shortest path from the source to every reachable vertex.",
+    "relatedSenseIds": [
+      "relaxation"
+    ],
+    "topicIds": [
+      "k-58cba2ff9cb8"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "topological-order",
+    "term": "Topological ordering",
+    "domain": "algorithms",
+    "definitionEn": "An ordering of vertices of a directed acyclic graph in which every edge points from an earlier to a later vertex.",
+    "meaningZh": "拓扑序",
+    "aliases": [],
+    "exampleEn": "A build can compile prerequisite packages before their dependents by following a topological order.",
+    "relatedSenseIds": [
+      "dfs"
+    ],
+    "topicIds": [
+      "k-8d6c83aa3300"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "greedy",
+    "term": "Greedy algorithm",
+    "domain": "algorithms",
+    "definitionEn": "An algorithm that commits to a choice based on a current criterion without revisiting earlier choices.",
+    "meaningZh": "贪心算法",
+    "aliases": [],
+    "exampleEn": "Choosing the compatible interval that ends earliest gives an optimal interval schedule for the unweighted problem.",
+    "relatedSenseIds": [
+      "dynamic-programming"
+    ],
+    "topicIds": [
+      "k-0afaa924aaa3"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "heap",
+    "term": "Binary heap",
+    "domain": "algorithms",
+    "definitionEn": "A complete binary tree arranged so each parent has priority at least as high as its children under a chosen ordering.",
+    "meaningZh": "二叉堆",
+    "aliases": [],
+    "exampleEn": "In a min-heap the smallest key is at the root.",
+    "relatedSenseIds": [
+      "shortest-path"
+    ],
+    "topicIds": [
+      "k-58cba2ff9cb8"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-fall-2011/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  }
+]

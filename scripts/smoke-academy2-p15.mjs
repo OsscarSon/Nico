@@ -7,7 +7,7 @@ const base = process.env.BASE_URL ?? "http://localhost:4173";
 const out = process.env.SCREENSHOT_DIR ?? "test-results/academy2-p15";
 mkdirSync(out, { recursive: true });
 const phaseSamples = [
-  { name: "p1a", id: "fm-equations", title: "区间、绝对值与方程分类" },
+  { name: "p1a", id: "fm-equations", title: "Intervals, absolute value, and equation types" },
   { name: "p1b", id: "fs-bayes", title: "贝叶斯更新：先验、似然、后验" },
   { name: "p1c", id: "im-svd", title: "完整手算 SVD，以及与 PCA 的连接" },
   { name: "p1d", id: "is-ttest", title: "单样本、独立双样本、Welch 与配对 t" },
@@ -107,7 +107,7 @@ try {
       assert.equal(await page.locator("[data-math-fallback]").count(), 0);
       const example = panel
         .locator("details")
-        .filter({ has: page.getByText("展开逐步解答", { exact: true }) })
+        .filter({ has: page.getByText(spec.name === "p1a" ? "Show worked solution" : "展开逐步解答", { exact: true }) })
         .first();
       assert.equal(await example.evaluate((node) => node.open), false);
       await example.locator("summary").first().press("Enter");
@@ -173,20 +173,20 @@ try {
     await go(page, "/topics/fm-equations");
     const bank = page.locator(".teaching-bank");
     await bank.locator("summary").press("Enter");
-    const vector = bank.getByRole("textbox", { name: /向量答案/ });
+    const vector = bank.getByRole("textbox", { name: /Vector answer/ });
     const vectorForm = vector.locator("xpath=ancestor::form");
     await vector.fill("5,1");
-    await vectorForm.getByRole("button", { name: "提交答案" }).click();
-    assert.match(await vectorForm.getByRole("status").innerText(), /不等式/);
+    await vectorForm.getByRole("button", { name: "Submit answer" }).click();
+    assert.match(await vectorForm.getByRole("status").innerText(), /inequality/);
     await vector.fill("（1/1，5）");
-    await vectorForm.getByRole("button", { name: "提交答案" }).click();
-    await vectorForm.getByText("已答对", { exact: false }).first().waitFor();
+    await vectorForm.getByRole("button", { name: "Submit answer" }).click();
+    await vectorForm.getByText("Correct", { exact: false }).first().waitFor();
     const inside=bank.getByRole("radio",{name:/14/}).first();
     await inside.check();
-    await inside.locator("xpath=ancestor::form").getByRole("button",{name:"提交答案"}).click();
+    await inside.locator("xpath=ancestor::form").getByRole("button",{name:"Submit answer"}).click();
     await page.reload();
     await bank.locator("summary").press("Enter");
-    await vectorForm.getByText("已答对", { exact: false }).first().waitFor();
+    await vectorForm.getByText("Correct", { exact: false }).first().waitFor();
     const progress = await page.evaluate(() =>
       JSON.parse(localStorage.getItem("nico-knowledge-progress")),
     );

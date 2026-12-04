@@ -10,8 +10,8 @@ export async function digest(text: string): Promise<string> {
   return [...new Uint8Array(hash)].map(byte => byte.toString(16).padStart(2, "0")).join("");
 }
 
-export function readingKey(mode: ReadingMode, selection: Pick<ReadingSelection, "topic" | "domain" | "blocks" | "revision" | "text" | "formulas">) {
-  return digest(JSON.stringify([readingPromptRevision, vocabularyRevision, mode, selection.topic, selection.domain, selection.blocks, selection.revision, selection.text, selection.formulas]));
+export function readingKey(mode: ReadingMode, selection: Pick<ReadingSelection, "topic" | "domain" | "blocks" | "revision" | "text" | "formulas" | "context">) {
+  return digest(JSON.stringify([readingPromptRevision, vocabularyRevision, mode, selection.topic, selection.domain, selection.blocks, selection.revision, selection.text, selection.context, selection.formulas]));
 }
 
 function entries(): [string, unknown][] {

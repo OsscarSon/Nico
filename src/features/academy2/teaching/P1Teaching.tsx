@@ -5,6 +5,7 @@ import { findP1Lesson } from "../../../content/academy2/p1";
 import { Link } from "../../../app/router";
 import { topicExperiments } from "../../../content/academy2/experiments";
 import TopicTutor from "../study/TopicTutor";
+import { hasEnglishExtensions, localizeExtensionQuestion, localizeFoundationExtensions } from "../../../content/immersion/foundationExtensions";
 import { enhanceLesson } from "../../../content/academy2/teaching/p1";
 import {
   recordAnswer,
@@ -24,11 +25,12 @@ const CodeComparison=lazy(()=>import("./CodeComparison"));
 const widgets = { "probability-tree": () => <ProbabilityTree /> };
 
 export default function P1Teaching({ id }: { id: string }) {
-  const lesson = enhanceLesson(id);
+  const lesson = localizeFoundationExtensions(enhanceLesson(id));
+  const english = hasEnglishExtensions(id);
   const { data } = useKnowledgeProgress();
   const record = data.questionBank?.[lesson.id];
   const linked=topicExperiments(id);
-  const questions=[...lesson.questions,...(extendedQuestions[id]??[])];
+  const questions=[...lesson.questions,...(extendedQuestions[id]??[]).map(question => localizeExtensionQuestion(id, question))];
   const summary = summarizeBank(questions, record);
   const prior=data.records[id];
   const main=prior?.practice.filter(item=>item?.lastCorrect).length??0;
@@ -36,7 +38,7 @@ export default function P1Teaching({ id }: { id: string }) {
   return (
     <div className="teaching-engine">
       <div className="a2-panel">
-        <BlockList blocks={lesson.blocks} widgets={widgets} topic={id} />
+        <BlockList blocks={lesson.blocks} widgets={widgets} topic={id} english={english} />
       </div>
       {linked.length>0&&<div className="a2-quick-links">{linked.map(item=><Link to={item.path} key={item.path}>{item.title} ↗</Link>)}</div>}
       <TopicTutor id={id} experiment={linked[0]}/>
@@ -44,16 +46,19 @@ export default function P1Teaching({ id }: { id: string }) {
       <VariantQuestions id={id}/>
       {questions.length > 0 && (
         <details className="a2-panel p1-inside p1-exercises teaching-bank">
-          <summary>进阶题库 · {questions.length} 题</summary>
+          <summary>{english ? `Extension questions · ${questions.length}` : `进阶题库 · ${questions.length} 题`}</summary>
           <p aria-live="polite">
-            判分题已答对 {summary.passed} / {summary.scored} · 待复核{" "}
-            {summary.needsReview} · 开放题 {summary.open}
+            {english ? `Correct ${summary.passed} / ${summary.scored} · Review ${summary.needsReview} · Open questions ${summary.open}` :
+              `判分题已答对 ${summary.passed} / ${summary.scored} · 待复核 ${summary.needsReview} · 开放题 ${summary.open}`}
           </p>
           <p>
-            主练习已答对 {main} / {legacy?.exercises.length?3:0} · 独立核验 {prior?.verification?.lastCorrect?"通过":"待完成"}。完成主练习后可用迁移题或参数变式核验掌握。
+            {english ? `Core practice ${main} / ${legacy?.exercises.length ? 3 : 0} · Transfer check ${prior?.verification?.lastCorrect ? "passed" : "pending"}. After core practice, verify mastery on a transfer question or a variant.` :
+              `主练习已答对 ${main} / ${legacy?.exercises.length ? 3 : 0} · 独立核验 ${prior?.verification?.lastCorrect ? "通过" : "待完成"}。完成主练习后可用迁移题或参数变式核验掌握。`}
           </p>
           {questions.map((question) => (
             <QuestionCard
+              topic={id}
+              english={english}
               key={question.id}
               question={question}
               last={record?.[question.id]?.lastCorrect}

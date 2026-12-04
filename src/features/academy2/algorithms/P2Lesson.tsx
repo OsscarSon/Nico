@@ -278,6 +278,7 @@ export default function P2Lesson({ id }: { id: string }) {
             </button>
             {variant && (
               <QuestionCard
+                topic={id}
                 key={variant.id}
                 question={variant}
                 last={attempts?.[variant.id]?.lastCorrect}
@@ -300,6 +301,7 @@ export default function P2Lesson({ id }: { id: string }) {
             )}
             {verification && (
               <QuestionCard
+                topic={id}
                 key={verification.id}
                 question={verification}
                 last={attempts?.[verification.id]?.lastCorrect}
@@ -312,6 +314,7 @@ export default function P2Lesson({ id }: { id: string }) {
           <details>
             <summary>打开 Python 编程任务</summary>
             <QuestionCard
+                topic={id}
               question={programming.question}
               last={attempts?.[programming.question.id]?.lastCorrect}
               onAttempt={(response) => save(programming.question, response)}
@@ -339,6 +342,7 @@ export default function P2Lesson({ id }: { id: string }) {
             )}
             {programCheck && (
               <QuestionCard
+                topic={id}
                 key={programCheck.id}
                 question={programCheck}
                 last={attempts?.[programCheck.id]?.lastCorrect}

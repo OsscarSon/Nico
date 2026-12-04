@@ -1,3 +1,5 @@
+import { hasLegacyEdition } from "../src/content/immersion/legacyEdition";
+import { hasEnglishExtensions } from "../src/content/immersion/foundationExtensions";
 import { editions } from "../src/features/immersion/editions";
 import { englishPractice, hasEnglishEdition } from "../src/content/immersion/coverage";
 import { createHash } from "node:crypto";
@@ -60,25 +62,33 @@ export function coverage() {
     const source = sources.get(id);
     if (!source) throw new Error("Missing source revision for " + id);
     const edition = hasEnglishEdition(id) ? editions[id] : undefined;
+    const legacyEdition = source.legacy ? hasLegacyEdition(source.legacy) : false;
     return [
       id, course, module, source.legacy ?? "", source.revision, source.blocks,
-      edition ? "partial" : "untranslated", edition?.revision ?? "", edition?.blocks.length ?? 0,
-      hasEnglishEdition(id) ? englishPractice[id].length : 0,
-      edition ? "editorial review of English core and arithmetic" : "no English academic review",
-      edition ? "expanded exercises, lab, project, and associated UI" : "English reading, questions, and linked experience",
+      edition || legacyEdition ? "partial" : "untranslated",
+      edition?.revision ?? (legacyEdition ? "legacy-en1" : ""),
+      edition?.blocks.length ?? (legacyEdition ? 4 : 0),
+      hasEnglishEdition(id) ? englishPractice[id].length : legacyEdition ? 4 : 0,
+      edition ? "editorial review of English core and practice" : legacyEdition ? "editorial review of English legacy player" : "no English academic review",
+      edition ? (hasEnglishExtensions(id) ? "lab, code comparisons, project, and associated UI" : "expanded exercises, lab, project, and associated UI")
+        : legacyEdition ? "catalogue and linked experience" : "English reading, questions, and linked experience",
     ];
   });
   writeFileSync("docs/academy-2-1/TOPIC_COVERAGE.csv", [header, ...rows].map(row => row.map(quote).join(",")).join("\n") + "\n");
+  const legacyKnowledge = baseline.topics.find(([, legacy]) => legacy === "a01-binary")?.[0];
+  if (!legacyKnowledge) throw new Error("A01 knowledge mapping missing");
+  const legacyBlocks = ["opening", "explain-1-1", "explain-1-2", "explain-1-3", "explain-2-1", "explain-2-2", "explain-2-3", "summary-1", "summary-2", "summary-3"];
   const blockRows = ["topic_id,edition_revision,block_id,chinese_source", ...Object.entries(editions).flatMap(([id, edition]) => (
     edition.blocks.map(block => [id, edition.revision, block.id, block.source].map(quote).join(","))
-  ))];
+  )), ...legacyBlocks.map(id => [legacyKnowledge, "legacy-en1", id, "src/content/lessons/a01-binary.ts"].map(quote).join(","))];
   writeFileSync("docs/academy-2-1/BLOCK_ALIGNMENT.csv", blockRows.join("\n") + "\n");
   const surfaces = [
     ["type", "id", "route", "english_status", "notes"],
-    ...baseline.legacyLessons.map(([id]) => ["legacy_lesson", id, "/lesson/" + id, "untranslated", "Original player, lab and assessment retained"]),
+    ...baseline.legacyLessons.map(([id]) => ["legacy_lesson", id, "/lesson/" + id, hasLegacyEdition(id) ? "partial" : "untranslated",
+      hasLegacyEdition(id) ? "English player, switch simulator and questions; linked catalogue pending" : "Original player, lab and assessment retained"]),
     ...laboratories.map(({ id, english }) => ["laboratory", id, "/lab/" + id, "untranslated", english + " instructions, controls, and reports pending"]),
     ...academyCourses.map(({ id }) => ["project", id, "/projects/" + id, "untranslated", "Brief, rubric, and report pending"]),
-    ["assessment", "p1-core-practice", "/topics/fm-sets", "partial", "12 reviewed English core questions across three topics"],
+    ["assessment", "p1-core-practice", "/topics/fm-sets", "partial", "64 reviewed English core questions across sixteen topics"],
     ["assessment", "extended-question-bank", "/courses", "untranslated", "Structured items, variants, code tasks, hints, and feedback pending"],
     ["system", "navigation-shell", "/", "partial", "Desktop and mobile navigation, top bar, and loading states"],
     ["system", "settings", "/settings", "partial", "Full-backup link translated; settings, import, and export messages pending"],

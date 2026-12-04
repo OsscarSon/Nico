@@ -1,0 +1,719 @@
+[
+  {
+    "id": "derive",
+    "term": "Derive",
+    "meaningZh": "推导",
+    "definitionEn": "Obtain a result from stated premises through justified steps.",
+    "exampleEn": "Derive the update by differentiating the loss and setting the derivative to zero.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "verb"
+  },
+  {
+    "id": "justify",
+    "term": "Justify",
+    "meaningZh": "论证",
+    "definitionEn": "Give evidence or reasoning that supports a claim or choice.",
+    "exampleEn": "Justify why a finite-sample statistic needs a particular denominator.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "verb"
+  },
+  {
+    "id": "compare",
+    "term": "Compare",
+    "meaningZh": "比较",
+    "definitionEn": "Explain relevant similarities and differences using a stated criterion.",
+    "exampleEn": "Compare the two methods using their data assumptions and time complexity.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "verb"
+  },
+  {
+    "id": "contrast",
+    "term": "Contrast",
+    "meaningZh": "对比",
+    "definitionEn": "Identify the relevant differences between two ideas or results.",
+    "exampleEn": "Contrast a cache miss with a failed request.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "verb"
+  },
+  {
+    "id": "necessary-condition",
+    "term": "Necessary condition",
+    "meaningZh": "必要条件",
+    "definitionEn": "A condition that must hold whenever the stated conclusion holds.",
+    "exampleEn": "Divisibility by two is a necessary condition for an integer to be divisible by four.",
+    "domain": "academic",
+    "topicIds": [
+      "fm-proof"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "sufficient-condition"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "sufficient-condition",
+    "term": "Sufficient condition",
+    "meaningZh": "充分条件",
+    "definitionEn": "A condition whose truth guarantees a stated conclusion.",
+    "exampleEn": "Divisibility by four is a sufficient condition for an integer to be even.",
+    "domain": "academic",
+    "topicIds": [
+      "fm-proof"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "necessary-condition"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "provided-that",
+    "term": "Provided that",
+    "meaningZh": "在……条件下",
+    "definitionEn": "A connective introducing a condition that must hold for the preceding statement to apply.",
+    "exampleEn": "The estimator is unbiased provided that the sample is drawn under the stated model.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "id": "unless",
+    "term": "Unless",
+    "meaningZh": "除非",
+    "definitionEn": "A connective introducing an exception to the stated rule.",
+    "exampleEn": "The test must check the field unless the field is absent.",
+    "domain": "academic",
+    "topicIds": [
+      "k-eff2108a127b"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "id": "whereas",
+    "term": "Whereas",
+    "meaningZh": "而、然而",
+    "definitionEn": "A connective identifying a relevant contrast between clauses.",
+    "exampleEn": "The cache serves local data, whereas the database controls durable state.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "id": "convergence-in-probability",
+    "term": "Convergence in probability",
+    "meaningZh": "依概率收敛",
+    "definitionEn": "Convergence for which the probability of deviating from the limit by more than any fixed positive threshold tends to zero.",
+    "exampleEn": "For independent identically distributed integrable observations, the sample mean converges in probability to the population mean.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [
+      "almost-sure-convergence",
+      "clt"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Probabilistic Systems Analysis and Applied Probability",
+        "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "almost-sure-convergence",
+    "term": "Almost sure convergence",
+    "meaningZh": "几乎必然收敛",
+    "definitionEn": "Convergence that holds for all outcomes in an event of probability one.",
+    "exampleEn": "Almost sure convergence implies convergence in probability, but the converse need not hold.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [
+      "convergence-in-probability"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Probabilistic Systems Analysis and Applied Probability",
+        "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "define",
+    "term": "Define",
+    "domain": "academic",
+    "definitionEn": "Give the exact meaning of a term, including essential conditions.",
+    "meaningZh": "给出定义",
+    "aliases": [],
+    "exampleEn": "Define a subspace and state which operations it must be closed under.",
+    "relatedSenseIds": [
+      "derive"
+    ],
+    "topicIds": [
+      "fm-sets"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "state",
+    "term": "State",
+    "domain": "academic",
+    "definitionEn": "Give the requested fact or result directly.",
+    "meaningZh": "陈述；写出",
+    "aliases": [],
+    "exampleEn": "State the central limit theorem for independent and identically distributed observations.",
+    "relatedSenseIds": [
+      "define"
+    ],
+    "topicIds": [
+      "is-clt"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "distinguish",
+    "term": "Distinguish",
+    "domain": "academic",
+    "definitionEn": "Identify the relevant difference between two concepts that may appear similar.",
+    "meaningZh": "辨析；区分",
+    "aliases": [],
+    "exampleEn": "Distinguish the probability of data under a model from the likelihood of that model.",
+    "relatedSenseIds": [
+      "contrast"
+    ],
+    "topicIds": [
+      "is-expectation"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "interpret",
+    "term": "Interpret",
+    "domain": "academic",
+    "definitionEn": "Explain what a result means in the context of the question or evidence.",
+    "meaningZh": "解释含义",
+    "aliases": [],
+    "exampleEn": "Interpret the slope using units of predicted sales per additional store.",
+    "relatedSenseIds": [
+      "justify"
+    ],
+    "topicIds": [
+      "is-regression"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "evaluate-expression",
+    "term": "Evaluate",
+    "domain": "academic",
+    "definitionEn": "Find the value of a given expression or function under stated inputs.",
+    "meaningZh": "求值",
+    "aliases": [],
+    "exampleEn": "Evaluate the polynomial at x = 2 using Horner's method.",
+    "relatedSenseIds": [
+      "derive",
+      "evaluate-evidence"
+    ],
+    "topicIds": [
+      "fm-polynomial"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "evaluate-evidence",
+    "term": "Evaluate",
+    "domain": "academic",
+    "definitionEn": "Judge a result or claim against relevant evidence and its limitations.",
+    "meaningZh": "评估",
+    "aliases": [],
+    "exampleEn": "Evaluate whether the sampling procedure supports a population-level conclusion.",
+    "relatedSenseIds": [
+      "interpret",
+      "evaluate-expression"
+    ],
+    "topicIds": [
+      "fs-population"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "infer",
+    "term": "Infer",
+    "domain": "academic",
+    "definitionEn": "Draw a conclusion from stated premises or available evidence.",
+    "meaningZh": "推断",
+    "aliases": [],
+    "exampleEn": "Infer the missing variable type from the operation applied to it.",
+    "relatedSenseIds": [
+      "justify"
+    ],
+    "topicIds": [
+      "k-0e4fe1769048"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "deduce",
+    "term": "Deduce",
+    "domain": "academic",
+    "definitionEn": "Obtain a conclusion that must follow if the stated premises are true.",
+    "meaningZh": "演绎推出",
+    "aliases": [],
+    "exampleEn": "Deduce that the function is continuous at the point from differentiability.",
+    "relatedSenseIds": [
+      "infer"
+    ],
+    "topicIds": [
+      "im-derivative"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "estimate",
+    "term": "Estimate",
+    "domain": "academic",
+    "definitionEn": "Find an approximate value using data, a model, or a calculation.",
+    "meaningZh": "估计",
+    "aliases": [],
+    "exampleEn": "Estimate the population mean using the sample mean and report uncertainty.",
+    "relatedSenseIds": [
+      "evaluate-expression"
+    ],
+    "topicIds": [
+      "is-sampling"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "quantify",
+    "term": "Quantify",
+    "domain": "academic",
+    "definitionEn": "Express the quantity or extent of an effect numerically.",
+    "meaningZh": "量化",
+    "aliases": [],
+    "exampleEn": "Quantify the difference in validation accuracy in percentage points.",
+    "relatedSenseIds": [
+      "estimate"
+    ],
+    "topicIds": [
+      "k-f78393575f88"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "with-respect-to",
+    "term": "With respect to",
+    "domain": "academic",
+    "definitionEn": "Identifies the variable, reference, or aspect being considered.",
+    "meaningZh": "关于；相对于",
+    "aliases": [],
+    "exampleEn": "Differentiate with respect to x while holding y fixed.",
+    "relatedSenseIds": [
+      "provided-that"
+    ],
+    "topicIds": [
+      "im-partial"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "at-most",
+    "term": "At most",
+    "domain": "academic",
+    "definitionEn": "Specifies an inclusive upper bound.",
+    "meaningZh": "至多",
+    "aliases": [],
+    "exampleEn": "At most four samples may be missing, so four is permitted.",
+    "relatedSenseIds": [
+      "necessary-condition"
+    ],
+    "topicIds": [
+      "fm-equations"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "at-least",
+    "term": "At least",
+    "domain": "academic",
+    "definitionEn": "Specifies an inclusive lower bound.",
+    "meaningZh": "至少",
+    "aliases": [],
+    "exampleEn": "At least one event occurs when an outcome is in their union.",
+    "relatedSenseIds": [
+      "at-most"
+    ],
+    "topicIds": [
+      "fm-sets"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "respectively",
+    "term": "Respectively",
+    "domain": "academic",
+    "definitionEn": "Matches listed items to the other list in the same order.",
+    "meaningZh": "分别对应",
+    "aliases": [],
+    "exampleEn": "x and y are 2 and 5, respectively, so x is 2.",
+    "relatedSenseIds": [
+      "with-respect-to"
+    ],
+    "topicIds": [
+      "fm-coordinate"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "conditional-on",
+    "term": "Conditional on",
+    "domain": "academic",
+    "definitionEn": "Identifies an event or quantity treated as given in a probability statement.",
+    "meaningZh": "以……为条件",
+    "aliases": [],
+    "exampleEn": "Conditional on a positive test, compute the probability of the condition.",
+    "relatedSenseIds": [
+      "provided-that"
+    ],
+    "topicIds": [
+      "fs-conditional"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "without-loss",
+    "term": "Without loss of generality",
+    "domain": "academic",
+    "definitionEn": "Indicates that a case can be chosen without excluding any essentially different cases.",
+    "meaningZh": "不失一般性",
+    "aliases": [],
+    "exampleEn": "By symmetry, assume without loss of generality that a is no greater than b.",
+    "relatedSenseIds": [
+      "justify"
+    ],
+    "topicIds": [
+      "fm-proof"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "WLOG"
+  },
+  {
+    "id": "counterexample",
+    "term": "Counterexample",
+    "domain": "academic",
+    "definitionEn": "An instance that satisfies the premises of a universal claim but makes its conclusion false.",
+    "meaningZh": "反例",
+    "aliases": [],
+    "exampleEn": "The function absolute value of x at zero is a counterexample to the claim that continuity implies differentiability.",
+    "relatedSenseIds": [
+      "sufficient-condition"
+    ],
+    "topicIds": [
+      "fm-proof"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "conversely",
+    "term": "Conversely",
+    "domain": "academic",
+    "definitionEn": "Introduces a statement that reverses the direction of an implication.",
+    "meaningZh": "反过来",
+    "aliases": [],
+    "exampleEn": "Differentiability implies continuity. Conversely, continuity need not imply differentiability.",
+    "relatedSenseIds": [
+      "sufficient-condition"
+    ],
+    "topicIds": [
+      "fm-logic"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "follows-that",
+    "term": "It follows that",
+    "domain": "academic",
+    "definitionEn": "Introduces a conclusion supported by the preceding statements.",
+    "meaningZh": "由此可得",
+    "aliases": [],
+    "exampleEn": "The determinant is nonzero. It follows that the square matrix is invertible.",
+    "relatedSenseIds": [
+      "deduce"
+    ],
+    "topicIds": [
+      "fm-proof"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "caveat",
+    "term": "Caveat",
+    "domain": "academic",
+    "definitionEn": "An important qualification that limits how a statement or result should be applied.",
+    "meaningZh": "注意事项；限制条件",
+    "aliases": [],
+    "exampleEn": "A caveat is that the validation set contains only one survey year.",
+    "relatedSenseIds": [
+      "evaluate-evidence"
+    ],
+    "topicIds": [
+      "is-clt"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "robust-to",
+    "term": "Robust to",
+    "domain": "academic",
+    "definitionEn": "Able to retain a useful property under a specified kind of change or disturbance.",
+    "meaningZh": "对……稳健",
+    "aliases": [],
+    "exampleEn": "The median is relatively robust to a small number of extreme observations.",
+    "relatedSenseIds": [
+      "caveat"
+    ],
+    "topicIds": [
+      "fs-median"
+    ],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  }
+]

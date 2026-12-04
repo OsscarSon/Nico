@@ -1,12 +1,20 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, usePath } from "../../app/router";
+import { getAcademyCourse } from "../../content/academy2/model";
+import { englishTitles, hasEnglishEdition } from "../../content/immersion/coverage";
 import { findKnowledge, knowledgeLink } from "../../content/academy2/knowledgeRegistry";
-import { indexVocabulary, searchVocabulary } from "../../content/immersion/search";
+import { indexVocabulary, normalizeVocabulary, searchVocabulary, vocabularySuggestions } from "../../content/immersion/search";
 import { loadVocabulary, resetVocabularyCache, vocabularyDomains, type VocabularyDomain, type VocabularySense } from "../../content/immersion/vocabulary";
 import { useStudy } from "../../progress/study";
 import "./immersion.css";
 
 import { saveSense } from "./saved";
+
+function Bookmark({ saved = false }: { saved?: boolean }) {
+  return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.6">
+    <path d="M6 4h12v16l-6-4-6 4z" strokeLinejoin="round" />
+  </svg>;
+}
 
 function SenseDetails({ sense, related, onSense }: {
   sense: VocabularySense;
@@ -17,31 +25,52 @@ function SenseDetails({ sense, related, onSense }: {
   const saved = data.vocabulary?.[sense.id]?.active ?? false;
   return (
     <>
-      <h2>{sense.term} {sense.abbreviation && <small>({sense.abbreviation})</small>}</h2>
-      <p className="muted">{vocabularyDomains[sense.domain]}{sense.partOfSpeech && " · " + sense.partOfSpeech}</p>
-      <p>{sense.definitionEn}</p>
-      <p lang="zh-Hans" className="immersion-meaning">{sense.meaningZh}</p>
-      {sense.aliases.length > 0 && <p><strong>Also called</strong> {sense.aliases.join(", ")}</p>}
-      <h3>Example</h3>
-      <p>{sense.exampleEn}</p>
-      <button className="btn secondary" type="button" aria-pressed={saved} onClick={() => saveSense(sense.id, !saved)}>
-        {saved ? "Saved" : "Save"}
-      </button>
+      <header className="immersion-sense-head">
+        <p className="immersion-domain">{vocabularyDomains[sense.domain]}{sense.partOfSpeech && " · " + sense.partOfSpeech}</p>
+        <h2>{sense.term}</h2>
+        <p lang="zh-Hans" className="immersion-meaning">{sense.meaningZh}</p>
+        {(sense.abbreviation || sense.aliases.length > 0) && <p className="immersion-aliases">
+          {[...new Set([sense.abbreviation, ...sense.aliases].filter(Boolean))].map(alias => <span key={alias}>{alias}</span>)}
+        </p>}
+      </header>
+      <div className="immersion-sense-definition">
+        <h3>Definition</h3>
+        <p>{sense.definitionEn}</p>
+      </div>
+      <figure className="immersion-sense-example">
+        <figcaption>Example in context</figcaption>
+        <blockquote>{sense.exampleEn}</blockquote>
+      </figure>
       {related.length > 0 && <>
         <h3>Related senses</h3>
-        <ul>{related.map(item => <li key={item.id}><button type="button" className="btn ghost" onClick={() => onSense(item.id)}>{item.term} · {vocabularyDomains[item.domain]}</button></li>)}</ul>
+        <ul className="immersion-related">
+          {related.map(item => <li key={item.id}><button type="button" className="btn ghost" onClick={() => onSense(item.id)}>
+            <strong>{item.term}</strong><span>{vocabularyDomains[item.domain]}</span>
+          </button></li>)}
+        </ul>
       </>}
       {sense.topicIds.length > 0 && <>
         <h3>Related lessons</h3>
         <ul className="a2-link-list">{sense.topicIds.map(id => {
           const lesson = findKnowledge(id);
-          return lesson ? <li key={id}><Link to={knowledgeLink(id)}>{sense.term} lesson <small>{id}</small> ↗</Link></li> : null;
+          if (!lesson) return null;
+          const title = hasEnglishEdition(id) ? englishTitles[id] : lesson.title;
+          const course = getAcademyCourse(lesson.course);
+          return <li key={id}><Link to={knowledgeLink(id)}>
+            <span lang={hasEnglishEdition(id) ? "en" : "zh-Hans"}>{title}</span>
+            {course && <small className="immersion-course-name">{course.english}</small>}
+          </Link></li>;
         })}</ul>
       </>}
       <h3>Sources</h3>
       <ul className="a2-link-list">{sense.sources.map(({ title, url, section }) => (
         <li key={url}><a href={url} target="_blank" rel="noreferrer">{title}{section && " · " + section} ↗</a></li>
       ))}</ul>
+      <footer className="immersion-sense-actions">
+        <button className="btn secondary" type="button" aria-pressed={saved} onClick={() => saveSense(sense.id, !saved)}>
+          <Bookmark saved={saved} /> {saved ? "Saved" : "Save"}
+        </button>
+      </footer>
     </>
   );
 }
@@ -72,14 +101,22 @@ export default function VocabularyPage() {
     searchVocabulary(index, query, { domain: domain || undefined })
       .filter(({ sense }) => !savedOnly || data.vocabulary?.[sense.id]?.active),
     [index, query, domain, savedOnly, data.vocabulary]);
-  const active = entries.find(entry => entry.id === selected) ?? results[0]?.sense;
+  const active = index.byId.get(selected) ?? results[0]?.sense;
+  const suggestions = useMemo(() => {
+    if (savedOnly || !query || results.some(hit => hit.score > 66)) return [];
+    return [...new Set(vocabularySuggestions(index, query, { domain: domain || undefined }).map(({ sense }) => sense.term))]
+      .filter(term => normalizeVocabulary(term) !== normalizeVocabulary(query)).slice(0, 4);
+  }, [savedOnly, query, results, index, domain]);
   const personal = Object.entries(data.vocabulary ?? {}).filter(([, value]) => value.active && value.personal);
   function select(id: string) {
     const mobile = window.matchMedia("(max-width: 760px)").matches;
     if (mobile && !mobileDetail) restore.current = { scroll: window.scrollY, selected: id };
     setSelected(id);
     setMobileDetail(true);
-    if (mobile) requestAnimationFrame(() => detail.current?.focus());
+    if (mobile) requestAnimationFrame(() => {
+      detail.current?.scrollIntoView({ block: "start" });
+      detail.current?.focus({ preventScroll: true });
+    });
   }
   function back() {
     setMobileDetail(false);
@@ -96,11 +133,14 @@ export default function VocabularyPage() {
 
   return (
     <article className="a2-page immersion-vocabulary" lang="en">
-      <header className="page-head"><h1>Technical Vocabulary</h1></header>
+      <header className="page-head immersion-page-head">
+        <h1>Technical Vocabulary</h1>
+        {entries.length > 0 && <p className="muted">{entries.length.toLocaleString("en")} senses across {Object.keys(vocabularyDomains).length} domains</p>}
+      </header>
       {warning && <p role="status">Your browser could not save the last change. Existing stored data was kept.</p>}
-      <div className="a2-panel immersion-filter">
+      <div className="a2-panel immersion-filter" role="search" aria-label="Dictionary filters">
         <label><span>Search a term, abbreviation or <span lang="zh-Hans">中文</span></span>
-          <input type="search" value={query} maxLength={160} onChange={event => { setQuery(event.target.value); clearSelection(); }} />
+          <input type="search" placeholder="e.g. PCA, kernel, or 特征值" value={query} maxLength={160} onChange={event => { setQuery(event.target.value); clearSelection(); }} />
         </label>
         <label>Domain
           <select value={domain} onChange={event => { setDomain(event.target.value as VocabularyDomain | ""); clearSelection(); }}>
@@ -108,14 +148,18 @@ export default function VocabularyPage() {
             {Object.entries(vocabularyDomains).map(([id, title]) => <option key={id} value={id}>{title}</option>)}
           </select>
         </label>
-        <button className="btn secondary" type="button" aria-pressed={savedOnly} onClick={() => { setSavedOnly(!savedOnly); clearSelection(); }}>Saved only</button>
+        <button className="btn secondary" type="button" aria-pressed={savedOnly} onClick={() => { setSavedOnly(!savedOnly); clearSelection(); }}><Bookmark saved={savedOnly} /> Saved only</button>
         {(query || domain || savedOnly) && <button className="btn ghost" type="button" onClick={() => {
           setQuery(""); setDomain(""); setSavedOnly(false); clearSelection();
         }}>Clear filters</button>}
       </div>
       {error ? <p role="alert">The vocabulary files could not be opened. <button type="button" className="btn ghost" onClick={async () => { await resetVocabularyCache(); setError(false); setAttempt(attempt + 1); }}>Try again</button></p> : !entries.length ? <p role="status">Loading Technical Vocabulary…</p> : (
         <>
-          <p aria-live="polite">{results.length} {results.length === 1 ? "sense" : "senses"}</p>
+          {suggestions.length > 0 && <div className="immersion-suggestions">
+            <span>Did you mean</span>
+            {suggestions.map(term => <button key={term} className="btn ghost" type="button" onClick={() => { setQuery(term); clearSelection(); }}>{term}</button>)}
+          </div>}
+          <p aria-live="polite" className="immersion-results-count">{results.length} {results.length === 1 ? "sense" : "senses"}</p>
           <div className={"immersion-dictionary-grid" + (mobileDetail ? " immersion-show-detail" : "")}>
             <section className="a2-panel immersion-results" aria-label="Vocabulary results">
               {!results.length && <p>{savedOnly ? "No saved senses match these filters." : "No matches. Try a shorter term, abbreviation, or another spelling."}</p>}
@@ -133,7 +177,7 @@ export default function VocabularyPage() {
             </section>
             {active && <section className="a2-panel immersion-sense" ref={detail} tabIndex={-1} aria-label="Sense details">
               <button className="btn ghost immersion-back" type="button" onClick={back}>Back to results</button>
-              <SenseDetails sense={active} related={active.relatedSenseIds.flatMap(id => entries.filter(entry => entry.id === id))} onSense={select} />
+              <SenseDetails sense={active} related={active.relatedSenseIds.flatMap(id => index.byId.get(id) ?? [])} onSense={select} />
             </section>}
           </div>
           {savedOnly && !domain && personal.length > 0 && <section className="a2-panel">

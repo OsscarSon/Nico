@@ -19,6 +19,8 @@ import { dataTopic, isDataCourse } from "../content/academy2/data/registry";
 
 import { p4Topic } from "../content/academy2/advanced/registry";
 import { p4LegacyLesson } from "../content/academy2/advanced/legacy";
+import { hasLegacyEdition } from "../content/immersion/legacyEdition";
+import { readingScope } from "../content/immersion/readingScope";
 import { hasEnglishEdition } from "../content/immersion/coverage";
 import { projectLabs } from "../content/academy2/advanced/projects";
 
@@ -28,6 +30,7 @@ const P3Lesson=lazy(()=>import("../features/academy2/data/DataTopicPage"));
 const DataProject=lazy(()=>import("../features/academy2/data/DataProject"));
 const P2Lesson=lazy(()=>import("../features/academy2/algorithms/P2Lesson"));
 const AlgorithmProject=lazy(()=>import("../features/academy2/algorithms/AlgorithmProject"));
+const CourseAssist=lazy(()=>import("../features/immersion/CourseAssist"));
 const VocabularyPage=lazy(()=>import("../features/immersion/VocabularyPage"));
 const StudyPage=lazy(()=>import("../features/academy2/study/StudyPage"));
 
@@ -61,6 +64,8 @@ export function App() {
   const params = new URLSearchParams(path.split("?")[1]);
   const legacy = params.get("view") === "legacy";
   const mainRef = useRef<HTMLElement>(null);
+  const immersion = route.name === "knowledge-lesson" ? readingScope("topic", route.id)
+    : route.name === "lesson" ? readingScope("legacy", route.lessonId) : undefined;
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.hash.split("?")[1]);
@@ -113,12 +118,13 @@ export function App() {
         <NavLinks path={path} />
         <p className="nav-footer">Learn by doing.<br />Build on what you know.</p>
       </nav>
-      <main id="main" className="main" tabIndex={-1} ref={mainRef}>
+      <main id="main" className="main" {...immersion} tabIndex={-1} ref={mainRef}>
         <header className="academy-topbar" lang="en"><Link to="/" className="brand mobile-brand"><Logo /><span>Nico<small>ACADEMY</small></span></Link><span className="academy-breadcrumb">Nico Academy / Learning space</span><div className="topbar-actions"><Link to="/settings" className="topbar-settings">Appearance</Link><Link to="/me" className="topbar-profile" aria-label="Open your learning profile"><NavIcon name="me" /></Link></div></header>
-        {(route.name === "knowledge-lesson" && !hasEnglishEdition(route.id)) &&
+        {(route.name === "knowledge-lesson" && !hasEnglishEdition(route.id) && !hasLegacyEdition(p4LegacyLesson(route.id) ?? "")) &&
           <p className="a2-panel" lang="en">English edition pending. This lesson is available in its original language.</p>}
         {page}
-        {route.name === "lesson" &&
+        {immersion && <Suspense fallback={null}><CourseAssist key={routePath} /></Suspense>}
+        {route.name === "lesson" && !hasLegacyEdition(route.lessonId) &&
           <p className="a2-panel" lang="en">English edition pending. This lesson is available in its original language.</p>}
       </main>
       <nav className="bottomnav" lang="en" aria-label="Mobile navigation">

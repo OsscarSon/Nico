@@ -135,10 +135,14 @@ export function KnowledgeLessonPage({ id }:{id:string}) {
   const completed=practicePassed(record);
   const reasoning=proofPractice[id];
   const englishId = hasEnglishEdition(id) ? id : undefined;
+  const englishModule = ({
+    algebra: "Algebra", functions: "Functions and sequences", vectors: "Geometry and vectors",
+    proof: "Logic and proof", sampling: "Sampling and limit theorems",
+  } as Record<string, string>)[module.id];
   const status = knowledgeStatus(record, Date.now());
   const englishStatus = { new: "Not started", learning: "In progress", complete: "Complete", mastered: "Mastered", review: "Review needed" }[status];
   return <div className={"a2-page p1-page study-anchors"+(focus?" study-focus":"")}>
-    <div className="a2-crumbs"><Link to={courseLink(course.id,location.module,location.title)}>{englishId ? course.english : course.title}</Link><span>/</span><span lang={englishId ? "en" : "zh-Hans"}>{englishId ? (englishId === "is-clt" ? "Sampling and limit theorems" : "Algebra") : module.title}</span></div>
+    <div className="a2-crumbs"><Link to={courseLink(course.id,location.module,location.title)}>{englishId ? course.english : course.title}</Link><span>/</span><span lang={englishId ? "en" : "zh-Hans"}>{englishId ? (englishModule ?? module.title) : module.title}</span></div>
     <div lang={englishId ? "en" : "zh-Hans"}><PageHeading title={englishId ? englishTitles[englishId] : location.title} english={id.toUpperCase()} intro={englishId ? "Concepts, worked examples, and practice" : "概念、推导、例题与练习"} /></div>
     <div className="row" lang={englishId ? "en" : "zh-Hans"}>
       {englishId ? <span className={"p1-state p1-" + status}>{englishStatus}</span> : <LearningStatus status={status} />}
@@ -148,8 +152,8 @@ export function KnowledgeLessonPage({ id }:{id:string}) {
     {englishId && <Suspense fallback={<p role="status">Loading the English reading…</p>}><EnglishReading id={englishId} /></Suspense>}
     <ReadingTools id={id} title={location.title} focus={focus} onFocus={()=>setFocus(value=>!value)}/>
     {englishId
-      ? <details id="reading-theory" lang="en"><summary>Original Chinese reading</summary><div className="p1-teaching" lang="zh-Hans"><BlockList blocks={legacyBlocks(lesson)} sectionClass="a2-panel" /></div></details>
-      : <div className="p1-teaching" id="reading-theory"><BlockList blocks={legacyBlocks(lesson)} sectionClass="a2-panel"/></div>}
+      ? <details id="reading-theory" lang="en"><summary>Original Chinese reading</summary><div className="p1-teaching" lang="zh-Hans"><BlockList blocks={legacyBlocks(lesson)} prefix="p1-source" sectionClass="a2-panel" /></div></details>
+      : <div className="p1-teaching" id="reading-theory"><BlockList blocks={legacyBlocks(lesson)} prefix="p1-source" sectionClass="a2-panel"/></div>}
     <div id="reading-enhanced"><Suspense fallback={<p role="status">正在加载专题例题与进阶练习…</p>}><P1Teaching id={id}/></Suspense></div>
     {dependenciesOf(id).length>0&&<section className="a2-panel"><h2>先修与关联</h2><Prerequisites targets={dependenciesOf(id)} /></section>}
     {reasoning&&<section className="a2-panel p1-inside"><h2>开放推理练习</h2><p>{reasoning[0]}</p>

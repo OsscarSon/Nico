@@ -1,3 +1,4 @@
+import immersionContentRevisions from "./fixtures/immersion-content-revisions.json";
 import immersionAiRevisions from "./fixtures/immersion-ai-revisions.json";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
@@ -65,7 +66,7 @@ describe("P2 deterministic route consistency without new lesson semantics", () =
 describe("P2 art and implementation protection", () => {
   it("preserves all 86 baseline art files byte for byte", () => { expect(Object.keys(protectedArt)).toHaveLength(86); for (const [file, digest] of Object.entries(protectedArt)) expect(hash(readFileSync(file)), file).toBe(digest); });
   it("checks all protected implementations against the baseline or the pinned Final QA lesson revisions", () => {
-    const revised: Record<string, string> = { ...finalQaRevisions.p2, ...immersionAiRevisions };
+    const revised: Record<string, string> = { ...finalQaRevisions.p2, ...immersionAiRevisions, ...immersionContentRevisions };
     for (const [file, entry] of Object.entries(protectedImplementation.files)) {
       let bytes = protectedBytes(file);
       if (entry.mode === "lesson-art") bytes = bytes.toString().replace(/\bart(?:Pending)?\s*:\s*(?:"[^"]+"|true|false)\s*,?/g, "ART_METADATA,");

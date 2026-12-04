@@ -7,7 +7,7 @@ export function enableImmersionOffline() {
     // Prime a first visit as well as later controlled visits. Only cache public, same-origin shell files.
     if (!("caches" in window)) return;
     const scope = new URL(base, document.baseURI);
-    const cache = await caches.open("nico-immersion-v1");
+    const cache = await caches.open("nico-immersion-v2");
     const shell = new URL("index.html", scope);
     if (await cache.match(shell.href)) return;
     const files = [shell.href, ...Array.from(document.querySelectorAll<HTMLLinkElement | HTMLScriptElement>('script[type="module"][src], link[rel="stylesheet"], link[rel="modulepreload"]'), node => node instanceof HTMLScriptElement ? node.src : node.href)]

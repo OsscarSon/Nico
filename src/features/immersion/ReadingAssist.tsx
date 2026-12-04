@@ -4,7 +4,7 @@ import { askAi } from "../../ai/client";
 import { aiEnabled } from "../../ai/config";
 import { parseJsonLoose } from "../../ai/guard";
 import { parseReadingOutput, readingModes, type ReadingMode, type ReadingOutput } from "../../ai/immersionProtocol";
-import { exactVocabulary, indexVocabulary, normalizeVocabulary } from "../../content/immersion/search";
+import { exactVocabulary, glossaryInContext, indexVocabulary, normalizeVocabulary } from "../../content/immersion/search";
 import { loadVocabulary, vocabularyDomains, type VocabularySense } from "../../content/immersion/vocabulary";
 import { usePreferences } from "../../preferences/store";
 import { MathText } from "../academy2/teaching/math";
@@ -31,11 +31,20 @@ function ProtectedText({ text, selection }: { text: string; selection: ReadingSe
   })}</>;
 }
 
-export default function ReadingAssist({ localReading }: { localReading: (selection: ReadingSelection, mode: ReadingMode) => ReadingOutput | undefined }) {
+function senseResult(mode: "Translate" | "Explain", sense: VocabularySense, senses: VocabularySense[]): Result {
+  return {
+    output: { mode, text: mode === "Translate" ? sense.meaningZh : sense.meaningZh + "\n\n" + sense.definitionEn + "\n\n" + sense.exampleEn },
+    source: mode === "Translate" ? "Technical Vocabulary · " + vocabularyDomains[sense.domain] : "Technical Vocabulary · Chinese gloss and English definition",
+    senses,
+  };
+}
+
+export default function ReadingAssist({ localReading }: { localReading: (selection: ReadingSelection, mode: ReadingMode) => ReadingOutput | undefined | Promise<ReadingOutput | undefined> }) {
   const { showAiLinks } = usePreferences();
   const [selection, setSelection] = useState<ReadingSelection | null>(null);
   const [action, setAction] = useState<(typeof actions)[number] | null>(null);
   const [result, setResult] = useState<Result | null>(null);
+  const [senseChoices, setSenseChoices] = useState<VocabularySense[]>([]);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
@@ -65,6 +74,7 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
       setAction(null);
       setBusy(false);
       setResult(null);
+      setSenseChoices([]);
       setMessage("");
       const source = snapshot.current?.source;
       if (restore) dismissed.current = snapshot.current;
@@ -117,6 +127,7 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
     setAction(null);
     setBusy(false);
     setResult(null);
+    setSenseChoices([]);
     setMessage("");
     const source = snapshot.current?.source;
     dismissed.current = snapshot.current;
@@ -135,26 +146,32 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
     drawerOpen.current = true;
     setAction(mode);
     setResult(null);
+    setSenseChoices([]);
     setMessage("");
     setBusy(true);
     requestAnimationFrame(() => { if (!controller.signal.aborted) panel.current?.focus({ preventScroll: true }); });
     try {
       if (mode !== "Save") {
-        const aligned = localReading(selected, mode);
+        const aligned = await localReading(selected, mode);
+        if (controller.signal.aborted) return;
         if (aligned) {
           setResult({ output: aligned, source: "Reviewed lesson edition" });
           return;
         }
       }
-      let senses: VocabularySense[] = [];
-      if (selected.text.length <= 160 && !selected.formulas.length) {
-        const entries = await loadVocabulary().catch(() => []);
-        if (controller.signal.aborted) return;
-        senses = exactVocabulary(indexVocabulary(entries), selected.text, selected.domain, selected.topic);
-      }
+      const entries = await loadVocabulary().catch(() => []);
+      if (controller.signal.aborted) return;
+      const index = indexVocabulary(entries);
+      const senses = selected.text.length <= 160 && !selected.formulas.length
+        ? exactVocabulary(index, selected.text, selected.domain, selected.topic, selected.context) : [];
       if (mode === "Save") {
         if (selected.text.length > 120 || selected.formulas.length || selected.blocks.length > 1) {
           setMessage("Select a term or a short phrase to save it.");
+          return;
+        }
+        if (senses.length > 1) {
+          setSenseChoices(senses);
+          setMessage("Choose which meaning to save.");
           return;
         }
         const entry = senses[0];
@@ -166,11 +183,7 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
       }
       if (senses.length && (mode === "Translate" || mode === "Explain")) {
         const entry = senses[0]!;
-        setResult({
-          output: { mode, text: mode === "Translate" ? entry.meaningZh : entry.meaningZh + "\n\n" + entry.definitionEn + "\n\n" + entry.exampleEn },
-          source: mode === "Translate" ? "Technical Vocabulary" : "Technical Vocabulary · Chinese gloss and English definition",
-          senses,
-        });
+        setResult(senseResult(mode, entry, senses));
         return;
       }
       const key = await readingKey(mode, selected);
@@ -184,7 +197,9 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
       const output = await askAi({
         kind: "reading", mode, selected: selected.text, topic: selected.topic,
         domain: selected.domain, blocks: selected.blocks,
-        glossary: senses.map(sense => sense.term + ": " + sense.meaningZh).join("\n").slice(0, 600),
+        glossary: glossaryInContext(index, selected.text, {
+          topic: selected.topic, contextDomain: selected.domain, context: selected.context,
+        }).map(sense => sense.term + " (" + vocabularyDomains[sense.domain] + "): " + sense.meaningZh).join("\n").slice(0, 600),
       }, { signal: controller.signal });
       if (controller.signal.aborted) return;
       if (!output.ok) { setMessage(errors[output.code] ?? "The configured AI service could not provide this result."); return; }
@@ -220,10 +235,22 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
         <p lang={result.output.mode === "Simplify" ? "en" : "zh-Hans"} className="immersion-result-text"><ProtectedText text={result.output.text} selection={selection} /></p>
         {result.output.mode === "Break down" && <dl>{result.output.parts.map((part, index) => <div key={index}><dt>{part.role}</dt><dd><ProtectedText text={part.text} selection={selection} /> <span lang="zh-Hans">{part.meaning}</span></dd></div>)}</dl>}
         {result.senses && <ul>{result.senses.map(sense => <li key={sense.id}>
+          {result.senses!.length > 1 && (result.output.mode === "Translate" || result.output.mode === "Explain") &&
+            <button type="button" className="btn ghost" onClick={() => {
+              const mode = result.output.mode;
+              if (mode === "Translate" || mode === "Explain") setResult(senseResult(mode, sense, result.senses!));
+            }}><span lang="zh-Hans">{sense.meaningZh}</span></button>}
           <Link to={"/vocabulary?sense=" + sense.id}>{sense.term} · {vocabularyDomains[sense.domain]}</Link>{" · "}<a href={sense.sources[0]?.url} rel="noreferrer" target="_blank">{sense.sources[0]?.title}</a>
         </li>)}</ul>}
       </div>}
       {message && <p role="status">{message}</p>}
+      {senseChoices.length > 0 && <ul className="immersion-related">
+        {senseChoices.map(sense => <li key={sense.id}><button type="button" className="btn secondary" onClick={() => {
+          const saved = saveSense(sense.id, true);
+          setSenseChoices([]);
+          setMessage(saved ? `Saved ${sense.term} · ${sense.meaningZh}.` : "Your browser could not save this term.");
+        }}>{vocabularyDomains[sense.domain]} <span lang="zh-Hans">{sense.meaningZh}</span></button></li>)}
+      </ul>}
       <details open={selection.text.length <= 160}>
         <summary>Selected text</summary>
         <blockquote><ProtectedText text={selection.text} selection={selection} /></blockquote>

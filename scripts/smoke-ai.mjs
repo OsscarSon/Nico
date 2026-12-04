@@ -123,7 +123,7 @@ if (aiOff) {
   await page.goto(`${BASE}/#/lab/tutor`);
   await soon("AI 关闭：导师页如实说明用不了", async () => (await body()).includes("AI 功能还没有接上服务器"));
   await page.goto(`${BASE}/#/lesson/a01-binary`);
-  await soon("AI 关闭：课时页不显示“问 AI 导师”", async () => !(await body()).includes("问 AI 导师"));
+  await soon("AI 关闭：课时页不显示“问 AI 导师”", async () => !(await body()).includes("Ask the AI tutor"));
   check("AI 关闭：没有发出任何网络请求到 AI", calls.length === 0);
 } else {
   check("AI 开启：看得到两个 AI 按钮，并提醒不要写隐私", (await btn("请 AI 点评").count()) === 1 && (await body()).includes("请不要写入密码"));
@@ -167,7 +167,7 @@ if (aiOff) {
   check("恶意回复：没有执行脚本，也没有生成危险链接或图片", (await page.evaluate(() => window.__pwned === undefined && !document.querySelector(".aibox img") && ![...document.querySelectorAll(".aibox a")].some((a) => a.href.startsWith("javascript:")))));
   check("导师页手机宽度无溢出", await noOverflow());
   await page.goto(`${BASE}/#/lesson/a01-binary`);
-  await soon("AI 开启：课时页出现“问 AI 导师”入口", async () => (await body()).includes("问 AI 导师"));
+  await soon("AI 开启：课时页出现“问 AI 导师”入口", async () => (await body()).includes("Ask the AI tutor"));
 }
 
 await page.goto(`${BASE}/#/settings`);

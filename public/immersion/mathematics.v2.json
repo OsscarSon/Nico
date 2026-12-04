@@ -1,0 +1,907 @@
+[
+  {
+    "id": "set",
+    "term": "Set",
+    "meaningZh": "集合",
+    "definitionEn": "A collection determined by its members.",
+    "exampleEn": "The set {2, 4} has two members.",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-sets"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "subset",
+      "union",
+      "intersection",
+      "py-set"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "subset",
+    "term": "Subset",
+    "meaningZh": "子集",
+    "definitionEn": "A set whose members all belong to another set.",
+    "exampleEn": "The empty set is a subset of every set.",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-sets"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "union",
+    "term": "Union",
+    "meaningZh": "并集",
+    "definitionEn": "The set of elements belonging to at least one of the input sets.",
+    "exampleEn": "A union with the empty set leaves the original set.",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-sets"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "intersection",
+    "term": "Intersection",
+    "meaningZh": "交集",
+    "definitionEn": "The set of elements common to all the input sets.",
+    "exampleEn": "The intersection of {1, 2} and {2, 3} is {2}.",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-sets"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "domain",
+    "term": "Domain",
+    "meaningZh": "定义域",
+    "definitionEn": "The set of inputs on which a function is defined.",
+    "exampleEn": "The real square-root function has domain [0, infinity).",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-inverse"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "range",
+    "term": "Range",
+    "meaningZh": "值域",
+    "definitionEn": "The set of output values that a function actually attains.",
+    "exampleEn": "The range of the square function on the reals is nonnegative.",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-inverse"
+    ],
+    "aliases": [
+      "image"
+    ],
+    "relatedSenseIds": [
+      "range-interval"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "eigenvalue",
+    "term": "Eigenvalue",
+    "meaningZh": "特征值",
+    "definitionEn": "A scalar by which a linear map multiplies a nonzero eigenvector.",
+    "exampleEn": "A diagonal matrix with diagonal entries 2 and 5 has eigenvalues 2 and 5.",
+    "domain": "mathematics",
+    "topicIds": [
+      "im-eigen"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "eigenvector",
+      "singular-value"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "eigenvector",
+    "term": "Eigenvector",
+    "meaningZh": "特征向量",
+    "definitionEn": "A nonzero vector mapped to a scalar multiple of itself.",
+    "exampleEn": "For the diagonal matrix diag(2, 5), the first coordinate vector is an eigenvector.",
+    "domain": "mathematics",
+    "topicIds": [
+      "im-eigen"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "eigenvalue",
+      "pca"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "gradient",
+    "term": "Gradient",
+    "meaningZh": "梯度",
+    "definitionEn": "The vector of first partial derivatives of a scalar-valued function in Cartesian coordinates.",
+    "exampleEn": "At (1, 2), the gradient of x² + y² is (2, 4).",
+    "domain": "mathematics",
+    "topicIds": [
+      "im-gradient"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "hessian",
+      "jacobian",
+      "backpropagation"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "hessian",
+    "term": "Hessian matrix",
+    "meaningZh": "海森矩阵",
+    "definitionEn": "The matrix of second partial derivatives of a scalar-valued function.",
+    "exampleEn": "The Hessian of x² + y² is twice the identity matrix.",
+    "domain": "mathematics",
+    "topicIds": [
+      "im-hessian"
+    ],
+    "aliases": [
+      "Hessian"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "jacobian",
+    "term": "Jacobian matrix",
+    "meaningZh": "雅可比矩阵",
+    "definitionEn": "The matrix of first partial derivatives of the components of a vector-valued function.",
+    "exampleEn": "The Jacobian of a differentiable map gives its first-order linearization.",
+    "domain": "mathematics",
+    "topicIds": [
+      "im-jacobian"
+    ],
+    "aliases": [
+      "Jacobian"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "singular-value",
+    "term": "Singular value",
+    "meaningZh": "奇异值",
+    "definitionEn": "A nonnegative square root of an eigenvalue of a matrix's Gram matrix AᵀA.",
+    "exampleEn": "The first singular value equals the spectral norm of the matrix.",
+    "domain": "mathematics",
+    "topicIds": [
+      "im-svd"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "dot-product",
+    "term": "Dot product",
+    "meaningZh": "点积",
+    "definitionEn": "The sum of the products of corresponding coordinates of two real vectors.",
+    "exampleEn": "The dot product of (1, 2) and (2, −1) is zero.",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-dot"
+    ],
+    "aliases": [
+      "scalar product"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "absolute-value",
+    "term": "Absolute value",
+    "domain": "mathematics",
+    "definitionEn": "The distance of a real number from zero on the number line.",
+    "meaningZh": "绝对值",
+    "aliases": [],
+    "exampleEn": "The absolute value of −7 is 7, the same as that of 7.",
+    "relatedSenseIds": [
+      "interval"
+    ],
+    "topicIds": [
+      "fm-equations"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "interval",
+    "term": "Interval",
+    "domain": "mathematics",
+    "definitionEn": "A subset of the real line that contains every number between any two of its members.",
+    "meaningZh": "区间",
+    "aliases": [],
+    "exampleEn": "The interval (2, 5] excludes 2 and includes 5.",
+    "relatedSenseIds": [
+      "absolute-value"
+    ],
+    "topicIds": [
+      "fm-equations"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "coefficient",
+    "term": "Coefficient",
+    "domain": "mathematics",
+    "definitionEn": "A factor multiplying a specified term or power in an expression.",
+    "meaningZh": "系数",
+    "aliases": [],
+    "exampleEn": "The coefficient of x in −3x + 4 is −3.",
+    "relatedSenseIds": [
+      "polynomial"
+    ],
+    "topicIds": [
+      "fm-algebra"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "polynomial",
+    "term": "Polynomial",
+    "domain": "mathematics",
+    "definitionEn": "A finite sum of powers with nonnegative integer exponents and fixed coefficients.",
+    "meaningZh": "多项式",
+    "aliases": [],
+    "exampleEn": "3x² − x + 1 is a polynomial of degree two.",
+    "relatedSenseIds": [
+      "coefficient"
+    ],
+    "topicIds": [
+      "fm-polynomial"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "remainder-theorem",
+    "term": "Remainder theorem",
+    "domain": "mathematics",
+    "definitionEn": "The remainder when a polynomial f(x) is divided by x − a is the constant f(a).",
+    "meaningZh": "余式定理",
+    "aliases": [],
+    "exampleEn": "The remainder of x² + 1 divided by x − 2 is 5.",
+    "relatedSenseIds": [
+      "polynomial"
+    ],
+    "topicIds": [
+      "fm-polynomial"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "one-to-one",
+    "term": "One-to-one function",
+    "domain": "mathematics",
+    "definitionEn": "A function that maps distinct elements of the domain to distinct outputs.",
+    "meaningZh": "单射函数",
+    "aliases": [
+      "injective function"
+    ],
+    "exampleEn": "The square function is one-to-one on the nonnegative reals.",
+    "relatedSenseIds": [
+      "inverse-function"
+    ],
+    "topicIds": [
+      "fm-inverse"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "inverse-function",
+    "term": "Inverse function",
+    "domain": "mathematics",
+    "definitionEn": "The function from the image of a one-to-one function back to its domain that reverses the original input-output pairing.",
+    "meaningZh": "反函数",
+    "aliases": [],
+    "exampleEn": "The inverse of f(x) = 3x − 6 is (x + 6)/3.",
+    "relatedSenseIds": [
+      "one-to-one"
+    ],
+    "topicIds": [
+      "fm-inverse"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "arithmetic-sequence",
+    "term": "Arithmetic sequence",
+    "domain": "mathematics",
+    "definitionEn": "A sequence in which the difference between consecutive terms is constant.",
+    "meaningZh": "等差数列",
+    "aliases": [
+      "arithmetic progression"
+    ],
+    "exampleEn": "The sequence 4, 7, 10, 13 has common difference 3.",
+    "relatedSenseIds": [
+      "geometric-sequence"
+    ],
+    "topicIds": [
+      "fm-sequences"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "geometric-sequence",
+    "term": "Geometric sequence",
+    "domain": "mathematics",
+    "definitionEn": "A sequence in which each term after the first is the preceding term multiplied by a constant.",
+    "meaningZh": "等比数列",
+    "aliases": [
+      "geometric progression"
+    ],
+    "exampleEn": "The sequence 16, 8, 4, 2 has common ratio 1/2.",
+    "relatedSenseIds": [
+      "arithmetic-sequence"
+    ],
+    "topicIds": [
+      "fm-sequences"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "radian",
+    "term": "Radian",
+    "domain": "mathematics",
+    "definitionEn": "The angular unit for which an angle of one subtends an arc equal in length to the circle's radius.",
+    "meaningZh": "弧度",
+    "aliases": [],
+    "exampleEn": "A full revolution is 2π radians.",
+    "relatedSenseIds": [
+      "unit-circle"
+    ],
+    "topicIds": [
+      "fm-trig"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "unit-circle",
+    "term": "Unit circle",
+    "domain": "mathematics",
+    "definitionEn": "A circle with radius one, usually centered at the origin when used for coordinates.",
+    "meaningZh": "单位圆",
+    "aliases": [],
+    "exampleEn": "On the unit circle, an angle of π/2 corresponds to the point (0, 1).",
+    "relatedSenseIds": [
+      "radian"
+    ],
+    "topicIds": [
+      "fm-trig"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "transpose",
+    "term": "Transpose",
+    "domain": "mathematics",
+    "definitionEn": "The matrix formed by interchanging rows and columns.",
+    "meaningZh": "转置",
+    "aliases": [],
+    "exampleEn": "The transpose of a 2 × 3 matrix is a 3 × 2 matrix.",
+    "relatedSenseIds": [
+      "dot-product"
+    ],
+    "topicIds": [
+      "fm-matrix"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "projection",
+    "term": "Orthogonal projection",
+    "domain": "mathematics",
+    "definitionEn": "The unique point in a subspace whose difference from the original vector is perpendicular to the entire subspace.",
+    "meaningZh": "正交投影",
+    "aliases": [],
+    "exampleEn": "Projecting (3, 4) onto the horizontal axis yields (3, 0).",
+    "relatedSenseIds": [
+      "orthogonal"
+    ],
+    "topicIds": [
+      "fm-dot"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "orthogonal",
+    "term": "Orthogonal",
+    "domain": "mathematics",
+    "definitionEn": "Describes vectors whose inner product is zero.",
+    "meaningZh": "正交",
+    "aliases": [],
+    "exampleEn": "Vectors (2, 1) and (1, −2) are orthogonal.",
+    "relatedSenseIds": [
+      "dot-product"
+    ],
+    "topicIds": [
+      "fm-dot"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "linear-independence",
+    "term": "Linear independence",
+    "domain": "mathematics",
+    "definitionEn": "A set of vectors is linearly independent when only the all-zero coefficients give a linear combination equal to zero.",
+    "meaningZh": "线性无关",
+    "aliases": [],
+    "exampleEn": "The two standard coordinate vectors in the plane are linearly independent.",
+    "relatedSenseIds": [
+      "eigenvector"
+    ],
+    "topicIds": [
+      "im-basis"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "rank",
+    "term": "Rank of a matrix",
+    "domain": "mathematics",
+    "definitionEn": "The dimension of a matrix's column space, equivalently the dimension of its row space.",
+    "meaningZh": "矩阵的秩",
+    "aliases": [],
+    "exampleEn": "A nonzero matrix with two identical nonzero rows has rank one if it has no additional independent rows.",
+    "relatedSenseIds": [
+      "linear-independence"
+    ],
+    "topicIds": [
+      "im-rank"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "slope",
+    "term": "Slope",
+    "domain": "mathematics",
+    "definitionEn": "The change in vertical coordinate divided by the change in horizontal coordinate along a nonvertical line.",
+    "meaningZh": "斜率",
+    "aliases": [],
+    "exampleEn": "From (1, 2) to (5, 5), the rise is three and the run is four, so the slope is 3/4.",
+    "relatedSenseIds": [
+      "midpoint"
+    ],
+    "topicIds": [
+      "fm-coordinate"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "midpoint",
+    "term": "Midpoint",
+    "domain": "mathematics",
+    "definitionEn": "The point halfway between the two endpoints of a line segment.",
+    "meaningZh": "中点",
+    "aliases": [],
+    "exampleEn": "The midpoint of (1, 2) and (5, 5) is (3, 3.5).",
+    "relatedSenseIds": [
+      "slope"
+    ],
+    "topicIds": [
+      "fm-coordinate"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "euclidean-vector",
+    "term": "Vector",
+    "domain": "mathematics",
+    "definitionEn": "An element of a vector space, represented in Cartesian coordinates by components in a chosen basis.",
+    "meaningZh": "向量",
+    "aliases": [],
+    "exampleEn": "In the standard plane basis, the displacement (3, 4) has Euclidean length five.",
+    "relatedSenseIds": [
+      "unit-vector"
+    ],
+    "topicIds": [
+      "fm-vector"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "unit-vector",
+    "term": "Unit vector",
+    "domain": "mathematics",
+    "definitionEn": "A vector whose norm is one under the specified norm.",
+    "meaningZh": "单位向量",
+    "aliases": [],
+    "exampleEn": "The Euclidean unit vector pointing in the direction of (3, 4) is (0.6, 0.8).",
+    "relatedSenseIds": [
+      "euclidean-vector",
+      "orthogonal"
+    ],
+    "topicIds": [
+      "fm-vector"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "matrix-dimensions",
+    "term": "Matrix dimensions",
+    "domain": "mathematics",
+    "definitionEn": "The number of rows followed by the number of columns in a matrix.",
+    "meaningZh": "矩阵维数",
+    "aliases": [],
+    "exampleEn": "A two-by-three matrix multiplies a compatible three-component column vector to give two outputs.",
+    "relatedSenseIds": [
+      "transpose"
+    ],
+    "topicIds": [
+      "fm-matrix"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "contrapositive",
+    "term": "Contrapositive",
+    "domain": "mathematics",
+    "definitionEn": "The implication from not Q to not P corresponding to the original implication from P to Q.",
+    "meaningZh": "逆否命题",
+    "aliases": [],
+    "exampleEn": "The contrapositive of “if divisible by four, then even” is “if not even, then not divisible by four.”",
+    "relatedSenseIds": [
+      "sufficient-condition",
+      "counterexample"
+    ],
+    "topicIds": [
+      "fm-logic"
+    ],
+    "sources": [
+      {
+        "title": "MIT OCW · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "distributive-law",
+    "term": "Distributive law",
+    "domain": "mathematics",
+    "definitionEn": "An identity that expresses a product with a sum as a sum of products.",
+    "meaningZh": "分配律",
+    "aliases": [],
+    "exampleEn": "The product 3(x + 2) equals 3x + 6.",
+    "relatedSenseIds": [
+      "coefficient"
+    ],
+    "topicIds": [
+      "fm-algebra"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "quadratic-discriminant",
+    "term": "Discriminant of a quadratic",
+    "domain": "mathematics",
+    "definitionEn": "The quantity b² − 4ac used to distinguish the real-root cases of ax² + bx + c = 0 for a nonzero a.",
+    "meaningZh": "二次方程判别式",
+    "aliases": [],
+    "exampleEn": "For x² + 1 = 0 the discriminant is −4, so there are no real roots.",
+    "relatedSenseIds": [
+      "polynomial"
+    ],
+    "topicIds": [
+      "fm-equations"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "horner-method",
+    "term": "Horner's method",
+    "domain": "mathematics",
+    "definitionEn": "Evaluation of a polynomial through nested multiply-add operations.",
+    "meaningZh": "霍纳法；秦九韶算法",
+    "aliases": [],
+    "exampleEn": "Evaluate 2x² − 3x + 4 as (2x − 3)x + 4.",
+    "relatedSenseIds": [
+      "remainder-theorem"
+    ],
+    "topicIds": [
+      "fm-polynomial"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "change-of-base",
+    "term": "Change-of-base formula",
+    "domain": "mathematics",
+    "definitionEn": "The identity log base b of x equals ln(x) divided by ln(b) for positive x and a positive base b different from one.",
+    "meaningZh": "对数换底公式",
+    "aliases": [],
+    "exampleEn": "The base-two logarithm of eight is ln(8)/ln(2), which equals three.",
+    "relatedSenseIds": [
+      "domain",
+      "inverse-function"
+    ],
+    "topicIds": [
+      "fm-exponential"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · College Algebra 2e",
+        "url": "https://openstax.org/details/books/college-algebra-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  }
+]

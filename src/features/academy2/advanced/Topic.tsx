@@ -256,6 +256,7 @@ export default function AdvancedTopic({ id }: { id: string }) {
             )}
             {reasoning.map((question) => (
               <QuestionCard
+                topic={id}
                 key={question.id}
                 question={question}
                 last={data.questionBank?.[id]?.[question.id]?.lastCorrect}
@@ -275,6 +276,7 @@ export default function AdvancedTopic({ id }: { id: string }) {
               换一组核验数据
             </button>
             <QuestionCard
+                topic={id}
               key={program.id}
               question={program}
               last={data.questionBank?.[id]?.[program.id]?.lastCorrect}

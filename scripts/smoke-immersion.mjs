@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 
 const base = (process.env.BASE_URL ?? "http://localhost:4173").replace(/\/$/, "") + "/";
 const aiBase = process.env.IMMERSION_AI_BASE?.replace(/\/$/, "") + "/";
-const evidence = "test-results/immersion";
+const evidence = process.env.SCREENSHOT_DIR ?? "test-results/immersion";
 mkdirSync(evidence, { recursive: true });
 
 async function noOverflow(page) {
@@ -92,7 +92,7 @@ try {
     page.on("pageerror", error => errors.push(error.message));
     page.on("request", request => {
       if (request.method() === "POST") aiCalls.push(request.url());
-      if (/\/immersion\/[a-z-]+\.v1\.json$/.test(request.url())) shards.push(request.url());
+      if (/\/immersion\/[a-z-]+\.v2\.json$/.test(request.url())) shards.push(request.url());
     });
     if (width === 360) await page.addInitScript(() => localStorage.setItem("nico-preferences", JSON.stringify({ schemaVersion: 1, theme: "light", showAiLinks: false })));
     await page.goto(base);
@@ -177,6 +177,15 @@ try {
     await unavailable.getByRole("button", { name: "Save", exact: true }).click();
     await page.getByText("Saved as a personal term awaiting review.").waitFor();
     assert.equal(aiCalls.length, 0);
+    await page.goto(base + "#/lesson/a01-binary");
+    await page.getByRole("heading", { name: "Binary: how computers represent numbers" }).waitFor();
+    await noOverflow(page);
+    await page.screenshot({ path: evidence + "/legacy-binary-" + width + ".png" });
+    await select(page, "opening");
+    const legacy = await clickMode(page, "Translate");
+    await legacy.getByText("Reviewed lesson edition").waitFor();
+    await legacy.getByText(/你手机里的一张照片/).waitFor();
+    await legacy.getByRole("button", { name: "Close", exact: true }).click();
     if (width === 360) await checkEnglishMastery(page);
     assert.deepEqual(errors, []);
     await context.close();

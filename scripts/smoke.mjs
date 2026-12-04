@@ -42,7 +42,7 @@ page.on("console", (m) => {
 
 const text = async (sel) => (await page.locator(sel).first().innerText()).trim();
 const btn = (name) => page.getByRole("button", { name, exact: false }).first();
-const nextBtn = () => page.getByRole("button", { name: "下一步", exact: true });
+const nextBtn = () => page.getByRole("button", { name: /^(Next step|下一步)$/ });
 const noOverflow = async () =>
   page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
 
@@ -70,7 +70,7 @@ await page.goto(`${BASE}/#/`);
 // ---- 开始 A01 ----
 await page.getByRole("link", { name: "开始这一课" }).click();
 await soon("A01 课头插图加载成功", async () => (await page.locator(".lesson-art").count()) === 1 && (await imagesOk()));
-await soon("进入课时页", async () => (await text("h1")).includes("二进制"));
+await soon("进入课时页", async () => (await text("h1")).includes("Binary:"));
 await soon("课时显示为草稿，不冒充正式", async () => (await page.locator(".pill.draft").count()) === 1);
 check("第一步前进按钮可用（开场不需要互动）", await nextBtn().isEnabled());
 await nextBtn().click(); // -> 讲解 1
@@ -80,7 +80,7 @@ check("简化提示（callout）出现", (await page.locator(".callout").count()
 await nextBtn().click(); // -> 自由练习
 
 // ---- 自由练习：位开关 ----
-const sw = (pv) => page.getByRole("switch", { name: new RegExp(`分量 ${pv}，`) });
+const sw = (pv) => page.getByRole("switch", { name: new RegExp(`(?:分量 ${pv}，|Place value ${pv},)`) });
 await sw(32).click();
 await sw(4).click();
 await sw(1).click();
@@ -92,35 +92,35 @@ await nextBtn().click(); // -> 挑战
 // ---- 挑战：前进按钮被门控 ----
 check("挑战未完成时『下一步』被禁用", await nextBtn().isDisabled());
 await sw(32).click(); // 目标 5，故意拨错
-await btn("检查").click();
-check("拨错时给出具体差值", (await text(".feedback")).includes("多了 27"));
+await btn("Check").click();
+check("拨错时给出具体差值", (await text(".feedback")).includes("27 above the target"));
 await sw(32).click(); // 关掉
 await sw(4).click();
 await sw(1).click();
-await btn("检查").click();
-check("拨对目标 5 得到正确反馈", (await text(".feedback")).includes("正确"));
-await btn("下一个目标").click();
+await btn("Check").click();
+check("拨对目标 5 得到正确反馈", (await text(".feedback")).includes("Correct"));
+await btn("Next target").click();
 for (const [target, pvs] of [[37, [32, 4, 1]], [200, [128, 64, 8]]]) {
   for (const pv of pvs) await sw(pv).click();
-  await btn("检查").click();
-  check(`拨对目标 ${target}`, (await text(".feedback")).includes("正确"));
-  await btn(target === 200 ? "完成" : "下一个目标").click();
+  await btn("Check").click();
+  check(`拨对目标 ${target}`, (await text(".feedback")).includes("Correct"));
+  await btn(target === 200 ? "Finish challenge" : "Next target").click();
 }
 await soon("三个目标完成后门控解除", () => nextBtn().isEnabled());
 
 // ---- 续学：刷新后回到同一步 ----
 await page.reload();
-await soon("刷新后仍在课时页", async () => (await text("h1")).includes("二进制"));
-check("刷新后回到续学的步骤（目录标记当前步）", (await text('.steps li[aria-current="step"]')).includes("拨出指定的数"));
+await soon("刷新后仍在课时页", async () => (await text("h1")).includes("Binary:"));
+check("刷新后回到续学的步骤（目录标记当前步）", (await text('.steps li[aria-current="step"]')).includes("set the target number"));
 check("续学后挑战步骤仍需重新完成（门控生效）", await nextBtn().isDisabled());
-await page.getByRole("button", { name: "上一步", exact: true }).click();
+await page.getByRole("button", { name: "Previous step", exact: true }).click();
 await soon("续学后可以回到上一步，且不被门控卡住", () => nextBtn().isEnabled());
 await nextBtn().click();
 // 重新完成挑战以继续
 for (const [, pvs, last] of [[5, [4, 1], false], [37, [32, 4, 1], false], [200, [128, 64, 8], true]]) {
   for (const pv of pvs) await sw(pv).click();
-  await btn("检查").click();
-  await btn(last ? "完成" : "下一个目标").click();
+  await btn("Check").click();
+  await btn(last ? "Finish challenge" : "Next target").click();
 }
 await nextBtn().click(); // -> 检查题
 
@@ -130,30 +130,30 @@ await page.getByRole("button", { name: /^11/ }).click(); // 第 1 题故意选�
 check("选错显示诊断提示", (await text(".feedback")).includes("00001011"));
 await page.getByRole("button", { name: /^13/ }).click();
 check("选对显示解释", (await text(".feedback")).includes("8 + 4 + 1 = 13"));
-await btn("下一题").click();
+await btn("Next question").click();
 await page.getByRole("button", { name: /^32/ }).click();
-await btn("下一题").click();
-await page.getByRole("button", { name: /更不容易|可靠得多/ }).first().click();
-await btn("完成检查").click();
-check("检查完成后显示第一次答对数", (await text(".feedback")).includes("第一次就答对 2 / 3"));
+await btn("Next question").click();
+await page.getByRole("button", { name: /reliable to distinguish two voltage ranges/ }).first().click();
+await btn("Finish quiz").click();
+check("检查完成后显示第一次答对数", (await text(".feedback")).includes("First attempts correct: 2 / 3"));
 await nextBtn().click(); // -> 迁移题
 
 // ---- 迁移题 ----
 const input = page.getByRole("textbox");
 await input.fill("很多");
-await btn("检查答案").click();
-check("非整数输入给出清晰提示", (await text(".feedback")).includes("请输入一个整数"));
+await btn("Check answer").click();
+check("非整数输入给出清晰提示", (await text(".feedback")).includes("Enter a whole number"));
 await input.fill("512");
-await btn("检查答案").click();
-check("答错给出提示", (await text(".feedback")).includes("翻了几倍"));
+await btn("Check answer").click();
+check("答错给出提示", (await text(".feedback")).includes("By what factor"));
 await input.fill("1,024");
-await btn("检查答案").click();
-check("接受带千分位的正确答案", (await text(".feedback")).includes("答对了"));
+await btn("Check answer").click();
+check("接受带千分位的正确答案", (await text(".feedback")).includes("Correct"));
 await nextBtn().click(); // -> 小结
 
 // ---- 小结与完成 ----
 check("小结有三点", (await page.locator(".points li").count()) === 3);
-check("A01 小结的『下一课』指向已开放的 A02", (await page.getByRole("link", { name: "下一课", exact: true }).count()) === 1);
+check("A01 小结的『下一课』指向已开放的 A02", (await page.getByRole("link", { name: "Next lesson", exact: true }).count()) === 1);
 const saved = await page.evaluate(() => JSON.parse(localStorage.getItem("nico-progress") ?? "null"));
 check("完成后进度已保存", saved?.lessons?.["a01-binary"]?.quizTotal === 4, JSON.stringify(saved));
 check("记录了真实的一次性答对数（3 道选择题 2 对 + 迁移题错过 → 2/4）", saved?.lessons?.["a01-binary"]?.firstTryCorrect === 2, JSON.stringify(saved?.lessons));
