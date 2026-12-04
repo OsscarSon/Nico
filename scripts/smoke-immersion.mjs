@@ -124,6 +124,15 @@ try {
     await page.getByRole("button", { name: /Kernel.*内核/i }).waitFor();
 
     if (width === 1440) {
+      await page.waitForFunction(async () => {
+        const origin = window.location.origin;
+        const assets = window.performance.getEntriesByType("resource").map(entry => entry.name)
+          .filter(name => name.startsWith(origin) && /\/assets\/[^/?]+\.(?:js|css)$/.test(name));
+        const shell = new URL("index.html", document.baseURI).href;
+        const mark = new URL("art/nico-academy-mark-final.svg", document.baseURI).href;
+        const matches = await Promise.all([...new Set([shell, mark, ...assets])].map(url => window.caches.match(url)));
+        return assets.length > 0 && matches.every(Boolean);
+      });
       await context.setOffline(true);
       await page.reload({ waitUntil: "domcontentloaded" });
       await page.getByRole("searchbox").fill("PCA");

@@ -25,8 +25,10 @@ self.addEventListener("fetch", event => {
   event.respondWith((async () => {
     const cache = await caches.open(dictionaryCache).catch(() => null);
     const shell = new URL("index.html", scope).href;
-    const key = navigation ? shell : request;
-    const cached = await cache?.match(key).catch(() => null);
+    // These paths contain only same-origin public build resources. The response
+    // bytes do not vary between a prefetch and a browser script or stylesheet load.
+    const key = navigation ? shell : request.url;
+    const cached = await cache?.match(key, { ignoreVary: true }).catch(() => null);
     if (!navigation && cached) return cached;
     try {
       const response = await fetch(request);

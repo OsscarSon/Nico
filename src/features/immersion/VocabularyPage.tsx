@@ -9,6 +9,7 @@ import { useStudy } from "../../progress/study";
 import "./immersion.css";
 
 import { saveSense } from "./saved";
+import { keepVocabularyPageOffline } from "./offline";
 
 function Bookmark({ saved = false }: { saved?: boolean }) {
   return <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.6">
@@ -92,7 +93,11 @@ export default function VocabularyPage() {
 
   useEffect(() => {
     let active = true;
-    void loadVocabulary().then(value => { if (active) setEntries(value); }, () => { if (active) setError(true); });
+    void loadVocabulary().then(value => {
+      if (!active) return;
+      setEntries(value);
+      keepVocabularyPageOffline();
+    }, () => { if (active) setError(true); });
     return () => { active = false; };
   }, [attempt]);
 
