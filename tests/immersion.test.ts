@@ -9,9 +9,9 @@ import { exactVocabulary, indexVocabulary, searchVocabulary } from "../src/conte
 import { vocabularyDomains, vocabularySenseSchema } from "../src/content/immersion/vocabulary";
 import { emptyKnowledge, gradeExercise } from "../src/grading/academy2/p1/progress";
 import { DEFAULT_PREFERENCES } from "../src/preferences/model";
-import { mergeBackup, readBackup, type Backup } from "../src/progress/backup";
+import { applyBackup, mergeBackup, readBackup, type Backup } from "../src/progress/backup";
 import { emptyProgress } from "../src/progress/store";
-import { emptyStudy } from "../src/progress/study";
+import { emptyStudy, STUDY_KEY, studySchema } from "../src/progress/study";
 import { readingKey } from "../src/features/immersion/cache";
 import { editions, localReading } from "../src/features/immersion/editions";
 import type { ReadingSelection } from "../src/features/immersion/selection";
@@ -68,6 +68,14 @@ describe("Technical Vocabulary", () => {
     const merged = mergeBackup(mine, other, false);
     expect(merged.library.vocabulary?.["kernel-os"]?.active).toBe(false);
     expect(merged.library.vocabulary?.["personal-widget"]?.personal?.term).toBe("Widget");
+    const store = new Map<string, string>();
+    const storage = {
+      getItem: (key: string) => store.get(key) ?? null,
+      setItem: (key: string, value: string) => store.set(key, value),
+      removeItem: (key: string) => store.delete(key),
+    } as unknown as Storage;
+    applyBackup(storage, merged);
+    expect(studySchema.parse(JSON.parse(store.get(STUDY_KEY)!)).vocabulary).toEqual(merged.library.vocabulary);
   });
 });
 

@@ -3,6 +3,7 @@ import { englishPractice, hasEnglishEdition } from "../src/content/immersion/cov
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { academyCourses } from "../src/content/academy2/model";
+import { laboratories } from "../src/content/academy2/resources";
 import { knowledgeRegistry } from "../src/content/academy2/knowledgeRegistry";
 import { knowledgeEdges } from "../src/content/academy2/knowledgeGraph";
 import { lessons, getLesson } from "../src/content";
@@ -72,4 +73,22 @@ export function coverage() {
     edition.blocks.map(block => [id, edition.revision, block.id, block.source].map(quote).join(","))
   ))];
   writeFileSync("docs/academy-2-1/BLOCK_ALIGNMENT.csv", blockRows.join("\n") + "\n");
+  const surfaces = [
+    ["type", "id", "route", "english_status", "notes"],
+    ...baseline.legacyLessons.map(([id]) => ["legacy_lesson", id, "/lesson/" + id, "untranslated", "Original player, lab and assessment retained"]),
+    ...laboratories.map(({ id, english }) => ["laboratory", id, "/lab/" + id, "untranslated", english + " instructions, controls, and reports pending"]),
+    ...academyCourses.map(({ id }) => ["project", id, "/projects/" + id, "untranslated", "Brief, rubric, and report pending"]),
+    ["assessment", "p1-core-practice", "/topics/fm-sets", "partial", "12 reviewed English core questions across three topics"],
+    ["assessment", "extended-question-bank", "/courses", "untranslated", "Structured items, variants, code tasks, hints, and feedback pending"],
+    ["system", "navigation-shell", "/", "partial", "Desktop and mobile navigation, top bar, and loading states"],
+    ["system", "settings", "/settings", "partial", "Full-backup link translated; settings, import, and export messages pending"],
+    ["system", "profile", "/me", "untranslated", "Profile, progress, and achievement copy pending"],
+    ["system", "course-catalog", "/courses", "untranslated", "Catalog, module headings, filters, and empty states pending"],
+    ["system", "path-guides", "/paths", "untranslated", "Paths and knowledge graph copy pending"],
+    ["system", "study", "/study", "partial", "English vocabulary entry; study tools and backup copy pending"],
+    ["system", "technical-vocabulary", "/vocabulary", "english-ui", "Bilingual definitions by design; expansion and independent review pending"],
+    ["system", "ai-tutor", "/lab/tutor", "partial", "English default responses; UI and live-service validation pending"],
+    ["system", "prompt-lab", "/lab/prompt", "untranslated", "Original prompt lab and assessment preserved"],
+  ];
+  writeFileSync("docs/academy-2-1/SURFACE_COVERAGE.csv", surfaces.map(row => row.map(quote).join(",")).join("\n") + "\n");
 }
