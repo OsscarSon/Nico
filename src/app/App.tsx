@@ -30,13 +30,13 @@ const AlgorithmProject=lazy(()=>import("../features/academy2/algorithms/Algorith
 const StudyPage=lazy(()=>import("../features/academy2/study/StudyPage"));
 
 const nav = [
-  { to: "/", label: "首页", icon: "home", match: (p: string) => p === "/" },
-  { to: "/paths", label: "路线", icon: "paths", match: (p: string) => p.startsWith("/paths") || p === "/graph" },
-  { to: "/courses", label: "课程", icon: "courses", match: (p: string) => p.startsWith("/courses") || p.startsWith("/lesson") || p.startsWith("/topics") },
-  { to: "/lab", label: "实验", icon: "lab", match: (p: string) => p.startsWith("/lab") },
-  { to: "/projects", label: "作品", icon: "projects", match: (p: string) => p.startsWith("/projects") },
-  { to: "/me", label: "我的", icon: "me", match: (p: string) => p.startsWith("/me") },
-  { to: "/settings", label: "设置", icon: "settings", match: (p: string) => p.startsWith("/settings") },
+  { to: "/", label: "Home", icon: "home", match: (p: string) => p === "/" },
+  { to: "/paths", label: "Paths", icon: "paths", match: (p: string) => p.startsWith("/paths") || p === "/graph" },
+  { to: "/courses", label: "Courses", icon: "courses", match: (p: string) => p.startsWith("/courses") || p.startsWith("/lesson") || p.startsWith("/topics") },
+  { to: "/lab", label: "Labs", icon: "lab", match: (p: string) => p.startsWith("/lab") },
+  { to: "/projects", label: "Projects", icon: "projects", match: (p: string) => p.startsWith("/projects") },
+  { to: "/me", label: "Profile", icon: "me", match: (p: string) => p.startsWith("/me") },
+  { to: "/settings", label: "Settings", icon: "settings", match: (p: string) => p.startsWith("/settings") },
 ] as const;
 
 function NavLinks({ path }: { path: string }) {
@@ -76,26 +76,26 @@ export function App() {
       case "track": return <TrackPage trackId={route.trackId} />;
       case "lesson": return <LessonPlayer lessonId={route.lessonId} />;
       case "knowledge-lesson": return algorithmTopic(route.id)
-        ? <Suspense fallback={<p role="status">加载算法课时…</p>}><P2Lesson key={route.id} id={route.id}/></Suspense>
+        ? <Suspense fallback={<p role="status">Loading the algorithms lesson…</p>}><P2Lesson key={route.id} id={route.id}/></Suspense>
         : dataTopic(route.id)
-        ? <Suspense fallback={<p role="status">加载数据与 AI 课时…</p>}><P3Lesson key={route.id} id={route.id}/></Suspense>
-        : p4Topic(route.id) ? <Suspense fallback={<p role="status">加载进阶课时…</p>}><P4Lesson key={route.id} id={route.id}/></Suspense> : p4LegacyLesson(route.id) ? <LessonPlayer key={route.id} lessonId={p4LegacyLesson(route.id)!}/> : <KnowledgeLessonPage key={route.id} id={route.id} />;
+        ? <Suspense fallback={<p role="status">Loading the data and AI lesson…</p>}><P3Lesson key={route.id} id={route.id}/></Suspense>
+        : p4Topic(route.id) ? <Suspense fallback={<p role="status">Loading the advanced lesson…</p>}><P4Lesson key={route.id} id={route.id}/></Suspense> : p4LegacyLesson(route.id) ? <LessonPlayer key={route.id} lessonId={p4LegacyLesson(route.id)!}/> : <KnowledgeLessonPage key={route.id} id={route.id} />;
       case "lab": return <LabsHomePage />;
       case "academy-lab": return <AcademyLabPage key={route.id} id={route.id} />;
       case "knowledge": return <KnowledgeGraphPage />;
       case "resources": return <ResourcesPage />;
-      case "study": return <Suspense fallback={<p role="status">加载学习资料…</p>}><StudyPage/></Suspense>;
+      case "study": return <Suspense fallback={<p role="status">Loading the study library…</p>}><StudyPage/></Suspense>;
       case "prompt-lab": return <PromptLab />;
       case "tutor": return <TutorPage lessonId={route.lessonId} />;
       case "projects": return <ProjectsPage />;
       case "academy-project": return isAlgorithmCourse(route.id)
-        ? <Suspense fallback={<p role="status">加载算法项目…</p>}><AlgorithmProject key={route.id} courseId={route.id}/></Suspense>
+        ? <Suspense fallback={<p role="status">Loading the algorithms project…</p>}><AlgorithmProject key={route.id} courseId={route.id}/></Suspense>
         : isDataCourse(route.id)
-        ? <Suspense fallback={<p role="status">加载数据与 AI 项目…</p>}><DataProject key={route.id} courseId={route.id}/></Suspense>
-        : projectLabs[route.id] ? <Suspense fallback={<p role="status">加载项目…</p>}><P4Project key={route.id} courseId={route.id}/></Suspense> : <AcademyProjectPage key={route.id} courseId={route.id} />;
+        ? <Suspense fallback={<p role="status">Loading the data and AI project…</p>}><DataProject key={route.id} courseId={route.id}/></Suspense>
+        : projectLabs[route.id] ? <Suspense fallback={<p role="status">Loading the project…</p>}><P4Project key={route.id} courseId={route.id}/></Suspense> : <AcademyProjectPage key={route.id} courseId={route.id} />;
       case "me": return <MePage />;
-      case "settings": return <><SettingsPage/><section className="panel settings-list" aria-label="完整学习备份">
-        <h2>在设备间迁移学习资料</h2><Link to="/study?view=backup" className="btn secondary">打开完整备份 ↗</Link>
+      case "settings": return <><SettingsPage/><section className="panel settings-list" aria-label="Complete learning backup">
+        <h2>Move your learning data between devices</h2><Link to="/study?view=backup" className="btn secondary">Open full backup ↗</Link>
       </section></>;
       default: return <NotFoundPage />;
     }
@@ -103,18 +103,18 @@ export function App() {
 
   return (
     <div className="app">
-      <a className="skip-link" href="#main" onClick={(e) => { e.preventDefault(); mainRef.current?.focus(); }}>跳到主要内容</a>
-      <nav className="sidenav" aria-label="主导航">
-        <Link to="/" className="brand" aria-label="Nico Academy 首页"><Logo /><span>Nico<small>ACADEMY</small></span></Link>
-        <span className="nav-caption">学习空间</span>
+      <a className="skip-link" lang="en" href="#main" onClick={(e) => { e.preventDefault(); mainRef.current?.focus(); }}>Skip to content</a>
+      <nav className="sidenav" lang="en" aria-label="Main navigation">
+        <Link to="/" className="brand" aria-label="Nico Academy home"><Logo /><span>Nico<small>ACADEMY</small></span></Link>
+        <span className="nav-caption">Learning space</span>
         <NavLinks path={path} />
-        <p className="nav-footer">从入门到深入<br />每天一点，动手理解。</p>
+        <p className="nav-footer">Learn by doing.<br />Build on what you know.</p>
       </nav>
       <main id="main" className="main" tabIndex={-1} ref={mainRef}>
-        <header className="academy-topbar"><Link to="/" className="brand mobile-brand"><Logo /><span>Nico<small>ACADEMY</small></span></Link><span className="academy-breadcrumb">Nico Academy / 学习空间</span><div className="topbar-actions"><Link to="/settings" className="topbar-settings">外观设置</Link><Link to="/me" className="topbar-profile" aria-label="打开我的学习档案"><NavIcon name="me" /></Link></div></header>
+        <header className="academy-topbar" lang="en"><Link to="/" className="brand mobile-brand"><Logo /><span>Nico<small>ACADEMY</small></span></Link><span className="academy-breadcrumb">Nico Academy / Learning space</span><div className="topbar-actions"><Link to="/settings" className="topbar-settings">Appearance</Link><Link to="/me" className="topbar-profile" aria-label="Open your learning profile"><NavIcon name="me" /></Link></div></header>
         {page}
       </main>
-      <nav className="bottomnav" aria-label="主导航（手机）">
+      <nav className="bottomnav" lang="en" aria-label="Mobile navigation">
         <NavLinks path={path} />
       </nav>
     </div>

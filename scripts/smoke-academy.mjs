@@ -109,9 +109,9 @@ try {
       check(`${width}: 旧入口 ${path} 无溢出且非空`, await noOverflow(page) && (await page.locator("main").innerText()).length > 30);
     }
     if (width < 900) {
-      const bottom = page.getByRole("navigation", { name: "主导航（手机）" });
+      const bottom = page.getByRole("navigation", { name: "Mobile navigation" });
       check(`${width}: 手机底栏有五个可见入口`, await bottom.locator("a:visible").count() === 5);
-      for (const [label, hash] of [["首页", "#/"], ["路线", "#/paths"], ["课程", "#/courses"], ["设置", "#/settings"], ["我的", "#/me"]]) {
+      for (const [label, hash] of [["Home", "#/"], ["Paths", "#/paths"], ["Courses", "#/courses"], ["Settings", "#/settings"], ["Profile", "#/me"]]) {
         await bottom.getByRole("link", { name: label, exact: true }).click();
         await page.waitForURL(url => url.hash === hash);
         check(`${width}: 底栏 ${label} 可用`, new URL(page.url()).hash === hash);

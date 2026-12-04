@@ -23,8 +23,8 @@ try {
       await go(p, path); await p.locator("h1,h2").first().waitFor();
       check(`${width}${path}: default dark / content / no horizontal overflow`, await p.locator("html").getAttribute("data-theme") === "dark" && (await p.locator("main").innerText()).length > 30 && await noOverflow(p));
     }
-    const navigation = p.getByRole("navigation", { name: width >= 900 ? "主导航" : "主导航（手机）", exact: true });
-    await navigation.getByRole("link", { name: "课程", exact: true }).focus(); await p.keyboard.press("Enter"); await p.waitForURL(url => url.hash === "#/courses");
+    const navigation = p.getByRole("navigation", { name: width >= 900 ? "Main navigation" : "Mobile navigation", exact: true });
+    await navigation.getByRole("link", { name: "Courses", exact: true }).focus(); await p.keyboard.press("Enter"); await p.waitForURL(url => url.hash === "#/courses");
     check(`${width}: named navigation works by keyboard`, new URL(p.url()).hash === "#/courses");
     await go(p, "/paths/a");
     check(`${width}: 22 lesson links, four units`, await p.locator("a.pm-card").count() === 22 && await p.locator(".pm-card.planned").count() === 0 && await p.locator(".route-unit").count() === 4 && await p.locator(".pm-card.planned a").count() === 0);
