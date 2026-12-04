@@ -1,5 +1,7 @@
+import { vocabularyRevision } from "../../content/immersion/vocabulary";
+
 const base = import.meta.env.BASE_URL;
-const cacheName = "nico-immersion-v2";
+const cacheName = "nico-immersion-v" + vocabularyRevision;
 const assetPath = /^assets\/[\w.-]+\.(?:js|css|woff2)$/;
 
 async function primeOfflineShell(includeLoadedAssets: boolean) {

@@ -1,0 +1,1347 @@
+[
+  {
+    "id": "sample",
+    "term": "Sample",
+    "meaningZh": "样本",
+    "definitionEn": "A set of observations obtained from a population or process.",
+    "exampleEn": "This sample contains 40 randomly selected households.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-population"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST · Engineering Statistics Handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "sampling-frame",
+    "term": "Sampling frame",
+    "meaningZh": "抽样框",
+    "definitionEn": "The operational list or representation of the units eligible to be sampled.",
+    "exampleEn": "Omitting off-campus students from the sampling frame can bias the survey.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-population"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST · Engineering Statistics Handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "variance",
+    "term": "Variance",
+    "meaningZh": "方差",
+    "definitionEn": "The expected squared deviation of a random variable from its mean, when it exists.",
+    "exampleEn": "A constant random variable has variance zero.",
+    "domain": "statistics",
+    "topicIds": [
+      "is-variance"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST · Engineering Statistics Handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "standard-deviation",
+    "term": "Standard deviation",
+    "meaningZh": "标准差",
+    "definitionEn": "The nonnegative square root of the variance.",
+    "exampleEn": "If variance is 9 m², the standard deviation is 3 m.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-sd"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST · Engineering Statistics Handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "SD"
+  },
+  {
+    "id": "p-value",
+    "term": "P-value",
+    "meaningZh": "p 值",
+    "definitionEn": "Under the null reference model, the probability of a test statistic at least as extreme as the observed one, as defined by the test.",
+    "exampleEn": "A p-value of 0.03 is not the probability that the null is true.",
+    "domain": "statistics",
+    "topicIds": [
+      "is-testing"
+    ],
+    "aliases": [
+      "p value"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST · Engineering Statistics Handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "confidence-interval",
+    "term": "Confidence interval",
+    "meaningZh": "置信区间",
+    "definitionEn": "An interval produced by a procedure whose coverage has a specified long-run frequency under its assumptions.",
+    "exampleEn": "A 95% confidence procedure covers the fixed parameter in 95% of repeated samples under its assumptions.",
+    "domain": "statistics",
+    "topicIds": [
+      "is-ci"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST · Engineering Statistics Handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "CI"
+  },
+  {
+    "id": "likelihood",
+    "term": "Likelihood",
+    "meaningZh": "似然",
+    "definitionEn": "The probability mass or density of the observed data viewed as a function of a model parameter.",
+    "exampleEn": "The binomial likelihood compares different success probabilities for the same observed count.",
+    "domain": "statistics",
+    "topicIds": [
+      "k-6f9d06efbba4"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST · Engineering Statistics Handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "unbiased-estimator",
+    "term": "Unbiased estimator",
+    "meaningZh": "无偏估计量",
+    "definitionEn": "An estimator whose expectation equals its estimand for every parameter value in its model.",
+    "exampleEn": "The sample mean is unbiased for the common population mean under random sampling.",
+    "domain": "statistics",
+    "topicIds": [
+      "is-expectation"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST · Engineering Statistics Handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "confounding",
+    "term": "Confounding",
+    "meaningZh": "混杂",
+    "definitionEn": "Distortion of a target causal association by an open noncausal path, such as a shared cause of treatment and outcome.",
+    "exampleEn": "Disease severity can confound a comparison between treated and untreated patients.",
+    "domain": "statistics",
+    "topicIds": [
+      "k-11b346041e54"
+    ],
+    "aliases": [
+      "confounder"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST · Engineering Statistics Handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "clt",
+    "term": "Central limit theorem",
+    "meaningZh": "中心极限定理",
+    "definitionEn": "A family of results giving asymptotically normal behavior for suitably normalized sums under stated conditions.",
+    "exampleEn": "For independent identically distributed observations with finite positive variance, the standardized sample mean converges in distribution to a standard normal variable.",
+    "domain": "statistics",
+    "topicIds": [
+      "is-clt"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "variance",
+      "convergence-in-probability"
+    ],
+    "sources": [
+      {
+        "title": "NIST · Engineering Statistics Handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "CLT"
+  },
+  {
+    "id": "pmf",
+    "term": "Probability mass function",
+    "meaningZh": "概率质量函数",
+    "definitionEn": "A function giving the probability at each value of a discrete random variable.",
+    "exampleEn": "For a fair die the mass function assigns 1/6 to each face.",
+    "domain": "statistics",
+    "topicIds": [
+      "is-variable"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST · Engineering Statistics Handbook",
+        "url": "https://www.itl.nist.gov/div898/handbook/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "PMF"
+  },
+  {
+    "id": "median",
+    "term": "Median",
+    "domain": "statistics",
+    "definitionEn": "A measure of center that splits the ordered observations into two halves. For an even sample size the usual sample median is the average of the middle pair.",
+    "meaningZh": "中位数",
+    "aliases": [],
+    "exampleEn": "The median of 2, 4, 8, and 100 is 6.",
+    "relatedSenseIds": [
+      "quantile"
+    ],
+    "topicIds": [
+      "fs-median"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "quantile",
+    "term": "Quantile",
+    "domain": "statistics",
+    "definitionEn": "A value corresponding to a specified cumulative probability, with the convention stated for discrete or finite samples.",
+    "meaningZh": "分位数",
+    "aliases": [],
+    "exampleEn": "The second quartile is the 0.5 quantile under the usual sample convention.",
+    "relatedSenseIds": [
+      "median"
+    ],
+    "topicIds": [
+      "fs-percentiles"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "interquartile-range",
+    "term": "Interquartile range",
+    "domain": "statistics",
+    "definitionEn": "The third quartile minus the first quartile.",
+    "meaningZh": "四分位距",
+    "aliases": [],
+    "exampleEn": "If Q1 is 4 and Q3 is 14, the interquartile range is 10.",
+    "relatedSenseIds": [
+      "quantile"
+    ],
+    "topicIds": [
+      "fs-quartiles"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "IQR"
+  },
+  {
+    "id": "standard-error",
+    "term": "Standard error",
+    "domain": "statistics",
+    "definitionEn": "The standard deviation of an estimator's sampling distribution.",
+    "meaningZh": "标准误",
+    "aliases": [],
+    "exampleEn": "For an independent sample mean, standard error decreases with the square root of sample size.",
+    "relatedSenseIds": [
+      "standard-deviation"
+    ],
+    "topicIds": [
+      "is-sampling"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "SE"
+  },
+  {
+    "id": "null-hypothesis",
+    "term": "Null hypothesis",
+    "domain": "statistics",
+    "definitionEn": "The statement about a parameter or model used to determine the test statistic's reference distribution.",
+    "meaningZh": "原假设",
+    "aliases": [],
+    "exampleEn": "The null hypothesis for an equality-of-means test is that the population means are equal.",
+    "relatedSenseIds": [
+      "p-value"
+    ],
+    "topicIds": [
+      "is-testing"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "H0"
+  },
+  {
+    "id": "statistical-power",
+    "term": "Statistical power",
+    "domain": "statistics",
+    "definitionEn": "The probability of rejecting the null hypothesis under a specified alternative and study design.",
+    "meaningZh": "检验力",
+    "aliases": [
+      "test power"
+    ],
+    "exampleEn": "For a fixed effect size and significance level, increasing sample size often increases power.",
+    "relatedSenseIds": [
+      "null-hypothesis"
+    ],
+    "topicIds": [
+      "is-testing"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "cumulative-distribution",
+    "term": "Cumulative distribution function",
+    "domain": "statistics",
+    "definitionEn": "The function F(x) giving the probability that a random variable is at most x.",
+    "meaningZh": "累积分布函数",
+    "aliases": [],
+    "exampleEn": "For a fair die, the cumulative distribution function at 3 equals 0.5.",
+    "relatedSenseIds": [
+      "pmf"
+    ],
+    "topicIds": [
+      "is-variable"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "CDF"
+  },
+  {
+    "id": "probability-density",
+    "term": "Probability density function",
+    "domain": "statistics",
+    "definitionEn": "A nonnegative function whose integral over a set gives the probability that an absolutely continuous variable falls in that set.",
+    "meaningZh": "概率密度函数",
+    "aliases": [],
+    "exampleEn": "For a uniform distribution on [0, 0.5], the density is 2 on its support. The probability over the full support is one.",
+    "relatedSenseIds": [
+      "cumulative-distribution"
+    ],
+    "topicIds": [
+      "is-variable"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "PDF"
+  },
+  {
+    "id": "covariance",
+    "term": "Covariance",
+    "domain": "statistics",
+    "definitionEn": "The expected product of the deviations of two variables from their means, when it exists.",
+    "meaningZh": "协方差",
+    "aliases": [],
+    "exampleEn": "When Y = −X, their covariance is the negative variance of X.",
+    "relatedSenseIds": [
+      "variance"
+    ],
+    "topicIds": [
+      "is-expectation"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "conditional-probability",
+    "term": "Conditional probability",
+    "domain": "statistics",
+    "definitionEn": "The probability of A given B, defined as P(A and B) divided by P(B) when P(B) is positive.",
+    "meaningZh": "条件概率",
+    "aliases": [],
+    "exampleEn": "If six of ten positive tests are true positives, the observed proportion of true positives among positive tests is 0.6.",
+    "relatedSenseIds": [
+      "conditional-on"
+    ],
+    "topicIds": [
+      "fs-conditional"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "range-interval",
+    "term": "Range",
+    "domain": "statistics",
+    "definitionEn": "The largest numerical observation minus the smallest observation.",
+    "meaningZh": "极差",
+    "aliases": [
+      "sample range"
+    ],
+    "exampleEn": "The range of 2, 4, and 11 is 9.",
+    "relatedSenseIds": [
+      "range"
+    ],
+    "topicIds": [
+      "fs-quartiles"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "population",
+    "term": "Statistical population",
+    "meaningZh": "总体",
+    "definitionEn": "The complete collection of units or outcomes a study aims to describe.",
+    "exampleEn": "The population comprises all students enrolled this term, including students who missed the survey.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-population"
+    ],
+    "aliases": [
+      "Population",
+      "研究总体"
+    ],
+    "relatedSenseIds": [
+      "sample",
+      "sampling-frame"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Sampling and Data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "sample-statistic",
+    "term": "Sample statistic",
+    "meaningZh": "样本统计量",
+    "definitionEn": "A quantity computed from observed sample values, such as the sample mean or proportion.",
+    "exampleEn": "The sample statistic was a mean of 26 minutes.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-population"
+    ],
+    "aliases": [
+      "Statistic",
+      "统计量"
+    ],
+    "relatedSenseIds": [
+      "sample",
+      "population"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Sampling and Data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "population-parameter",
+    "term": "Population parameter",
+    "meaningZh": "总体参数",
+    "definitionEn": "A numerical characteristic of a population or of an assumed probability model.",
+    "exampleEn": "The share of all students who commute by bicycle is a population parameter.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-population"
+    ],
+    "aliases": [
+      "Parameter"
+    ],
+    "relatedSenseIds": [
+      "sample-statistic",
+      "population"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Sampling and Data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "srs",
+    "term": "Simple random sampling",
+    "meaningZh": "简单随机抽样",
+    "definitionEn": "For a fixed-size sample drawn without replacement, a design that makes all subsets of that size equally likely.",
+    "exampleEn": "A simple random sample of 80 students was drawn from the enrolment list.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-population"
+    ],
+    "aliases": [
+      "Simple random sample"
+    ],
+    "relatedSenseIds": [
+      "sample",
+      "sampling-frame"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Sampling and Data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "SRS"
+  },
+  {
+    "id": "undercoverage",
+    "term": "Undercoverage",
+    "meaningZh": "覆盖不足",
+    "definitionEn": "A shortfall in the sampling frame that leaves part of the target population unable or less able to be selected.",
+    "exampleEn": "The school email list undercovered students who had not activated their accounts.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-population"
+    ],
+    "aliases": [
+      "Coverage error",
+      "覆盖误差"
+    ],
+    "relatedSenseIds": [
+      "sampling-frame",
+      "population"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Sampling and Data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "nonresponse-bias",
+    "term": "Nonresponse bias",
+    "meaningZh": "非回应偏差",
+    "definitionEn": "Systematic error that arises when response patterns are related to the quantity being estimated and are inadequately accounted for.",
+    "exampleEn": "The estimate may suffer nonresponse bias if long-distance commuters are less likely to reply.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-population"
+    ],
+    "aliases": [
+      "Non-response bias",
+      "无应答偏差"
+    ],
+    "relatedSenseIds": [
+      "undercoverage",
+      "population-parameter"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Sampling and Data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "categorical-variable",
+    "term": "Categorical variable",
+    "meaningZh": "类别变量",
+    "definitionEn": "A variable whose recorded values indicate category membership.",
+    "exampleEn": "Postal code is categorical even when it contains only digits.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-variables"
+    ],
+    "aliases": [
+      "Qualitative variable",
+      "分类变量",
+      "定性变量"
+    ],
+    "relatedSenseIds": [
+      "nominal-scale",
+      "ordinal-scale"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Sampling and Data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "quantitative-variable",
+    "term": "Quantitative variable",
+    "meaningZh": "数值变量",
+    "definitionEn": "A variable whose values represent counts or measurements of a quantity.",
+    "exampleEn": "The number of returned books is a discrete quantitative variable.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-variables"
+    ],
+    "aliases": [
+      "Numerical variable",
+      "定量变量"
+    ],
+    "relatedSenseIds": [
+      "categorical-variable",
+      "sample-statistic"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Sampling and Data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "nominal-scale",
+    "term": "Nominal scale",
+    "meaningZh": "名义尺度",
+    "definitionEn": "A measurement level in which values distinguish unordered categories.",
+    "exampleEn": "The survey used a nominal scale for travel mode.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-scales"
+    ],
+    "aliases": [
+      "Nominal level",
+      "定类尺度"
+    ],
+    "relatedSenseIds": [
+      "ordinal-scale",
+      "categorical-variable"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Sampling and Data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "ordinal-scale",
+    "term": "Ordinal scale",
+    "meaningZh": "顺序尺度",
+    "definitionEn": "A measurement level in which categories have order without a guaranteed meaningful distance between successive categories.",
+    "exampleEn": "A five-level satisfaction rating is ordinarily treated as ordinal.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-scales"
+    ],
+    "aliases": [
+      "Ordinal level",
+      "定序尺度"
+    ],
+    "relatedSenseIds": [
+      "nominal-scale",
+      "interval-scale"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Sampling and Data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "interval-scale",
+    "term": "Interval scale",
+    "meaningZh": "等距尺度",
+    "definitionEn": "A measurement level with meaningful equal differences and a conventional zero point.",
+    "exampleEn": "Celsius temperature differences are meaningful on an interval scale.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-scales"
+    ],
+    "aliases": [
+      "Interval level",
+      "区间尺度"
+    ],
+    "relatedSenseIds": [
+      "ordinal-scale",
+      "ratio-scale"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Sampling and Data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "ratio-scale",
+    "term": "Ratio scale",
+    "meaningZh": "比率尺度",
+    "definitionEn": "A measurement level with meaningful equal differences and a zero that makes ratio comparisons meaningful.",
+    "exampleEn": "A mass of eight kilograms is twice a mass of four kilograms.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-scales"
+    ],
+    "aliases": [
+      "Ratio level",
+      "定比尺度"
+    ],
+    "relatedSenseIds": [
+      "interval-scale",
+      "quantitative-variable"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Sampling and Data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "arithmetic-mean",
+    "term": "Arithmetic mean",
+    "meaningZh": "算术平均数",
+    "definitionEn": "The sum of the values divided by their number.",
+    "exampleEn": "The arithmetic mean of 2, 3, and 7 is 4.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-mean"
+    ],
+    "aliases": [
+      "Mean",
+      "Average",
+      "均值"
+    ],
+    "relatedSenseIds": [
+      "weighted-mean",
+      "median",
+      "sample-statistic"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Descriptive Statistics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "weighted-mean",
+    "term": "Weighted mean",
+    "meaningZh": "加权平均数",
+    "definitionEn": "The sum of each observation multiplied by its weight, divided by the sum of the weights.",
+    "exampleEn": "A pooled weighted mean uses the group sizes as weights.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-mean"
+    ],
+    "aliases": [
+      "Weighted average",
+      "加权均值"
+    ],
+    "relatedSenseIds": [
+      "arithmetic-mean",
+      "sample-statistic"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Descriptive Statistics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "mode-statistics",
+    "term": "Mode",
+    "meaningZh": "众数",
+    "definitionEn": "A value with the highest observed frequency in a sample, allowing ties.",
+    "exampleEn": "Blue and green are modes because both occur five times.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-mode"
+    ],
+    "aliases": [
+      "Most frequent value"
+    ],
+    "relatedSenseIds": [
+      "median",
+      "frequency-density"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Descriptive Statistics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "frequency-density",
+    "term": "Frequency density",
+    "meaningZh": "频数密度",
+    "definitionEn": "The count within an interval divided by that interval's width.",
+    "exampleEn": "The bin has frequency density 3 per minute because it contains 12 observations over 4 minutes.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-charts"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "histogram",
+      "mode-statistics"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Descriptive Statistics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "histogram",
+    "term": "Histogram",
+    "meaningZh": "直方图",
+    "definitionEn": "A graph of a quantitative distribution in which bar intervals are numeric bins and bar areas represent counts or proportions on a density scale.",
+    "exampleEn": "A histogram compares the distribution of delays before and after a change.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-charts"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "frequency-density",
+      "box-plot"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Descriptive Statistics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "percentile",
+    "term": "Percentile",
+    "meaningZh": "百分位数",
+    "definitionEn": "A quantile indexed by a level stated as a percentage.",
+    "exampleEn": "The reported 90th percentile of the response times is 240 milliseconds.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-percentiles"
+    ],
+    "aliases": [
+      "Percentile threshold"
+    ],
+    "relatedSenseIds": [
+      "quantile",
+      "quartile"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Descriptive Statistics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "quartile",
+    "term": "Quartile",
+    "meaningZh": "四分位数",
+    "definitionEn": "A cut point at the 25th, 50th, or 75th percentile.",
+    "exampleEn": "The difference between the third and first quartiles gives the interquartile range.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-quartiles"
+    ],
+    "aliases": [
+      "Quartile cut point"
+    ],
+    "relatedSenseIds": [
+      "quantile",
+      "interquartile-range",
+      "percentile"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Descriptive Statistics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "box-plot",
+    "term": "Box plot",
+    "meaningZh": "箱线图",
+    "definitionEn": "A graphic with a box between the first and third quartiles, a median marker, and whiskers drawn according to a stated convention.",
+    "exampleEn": "The box plot flagged three observations above its upper whisker.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-charts"
+    ],
+    "aliases": [
+      "Boxplot",
+      "Box-and-whisker plot",
+      "箱形图"
+    ],
+    "relatedSenseIds": [
+      "quartile",
+      "tukey-fence",
+      "histogram"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Descriptive Statistics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "tukey-fence",
+    "term": "Tukey fence",
+    "meaningZh": "Tukey 围栏",
+    "definitionEn": "An exploratory outlier threshold obtained by extending the first or third quartile by a chosen multiple of the interquartile range, commonly 1.5.",
+    "exampleEn": "Crossing a Tukey fence prompted a review of the original measurement.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-outliers"
+    ],
+    "aliases": [
+      "IQR fence",
+      "四分位距围栏"
+    ],
+    "relatedSenseIds": [
+      "box-plot",
+      "interquartile-range"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Descriptive Statistics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "sample-space",
+    "term": "Sample space",
+    "meaningZh": "样本空间",
+    "definitionEn": "The set of possible outcomes of a random experiment.",
+    "exampleEn": "The sample space for one standard die roll is the set of integers from one to six.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-probability"
+    ],
+    "aliases": [
+      "Outcome space"
+    ],
+    "relatedSenseIds": [
+      "complement-event",
+      "mutually-exclusive"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Probability Topics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "complement-event",
+    "term": "Complementary event",
+    "meaningZh": "补事件",
+    "definitionEn": "The event containing the outcomes of the sample space that are outside the given event.",
+    "exampleEn": "The complement of at least one head is that every toss is tails.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-probability"
+    ],
+    "aliases": [
+      "Event complement",
+      "补集"
+    ],
+    "relatedSenseIds": [
+      "sample-space",
+      "mutually-exclusive"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Probability Topics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "mutually-exclusive",
+    "term": "Mutually exclusive events",
+    "meaningZh": "互斥事件",
+    "definitionEn": "Events with no common outcomes.",
+    "exampleEn": "Rolling an odd number and rolling an even number are mutually exclusive on a single roll.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-probability"
+    ],
+    "aliases": [
+      "Disjoint events",
+      "不相交事件"
+    ],
+    "relatedSenseIds": [
+      "sample-space",
+      "independent-events"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Probability Topics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "independent-events",
+    "term": "Independent events",
+    "meaningZh": "独立事件",
+    "definitionEn": "Events whose joint probability equals the product of their individual probabilities.",
+    "exampleEn": "With fair independent flips, heads on the second flip is equally probable after either first outcome.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-conditional"
+    ],
+    "aliases": [
+      "Statistical independence"
+    ],
+    "relatedSenseIds": [
+      "conditional-probability",
+      "mutually-exclusive"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Probability Topics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "bayes-rule",
+    "term": "Bayes’ rule",
+    "meaningZh": "贝叶斯法则",
+    "definitionEn": "The identity expressing the posterior as the prior times the conditional likelihood divided by the evidence probability, whenever that form is defined.",
+    "exampleEn": "Bayes’ rule separates the fraction of flagged defective parts from the inspection's detection rate.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-bayes"
+    ],
+    "aliases": [
+      "Bayes theorem",
+      "Bayes' theorem",
+      "Bayes formula",
+      "贝叶斯公式",
+      "贝叶斯定理"
+    ],
+    "relatedSenseIds": [
+      "prior-probability",
+      "posterior-probability",
+      "conditional-probability",
+      "likelihood"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Probability Topics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "prior-probability",
+    "term": "Prior probability",
+    "meaningZh": "先验概率",
+    "definitionEn": "The probability assigned to a hypothesis before incorporating the evidence currently under consideration.",
+    "exampleEn": "A two-percent baseline defect rate is the prior probability for an item drawn from this lot.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-bayes"
+    ],
+    "aliases": [
+      "Prior",
+      "Base rate"
+    ],
+    "relatedSenseIds": [
+      "bayes-rule",
+      "posterior-probability"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Probability Topics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "posterior-probability",
+    "term": "Posterior probability",
+    "meaningZh": "后验概率",
+    "definitionEn": "The conditional probability of a hypothesis after taking the current evidence into account.",
+    "exampleEn": "The posterior probability of a defect among flagged items was around 27 percent.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-bayes"
+    ],
+    "aliases": [
+      "Posterior"
+    ],
+    "relatedSenseIds": [
+      "bayes-rule",
+      "prior-probability",
+      "likelihood"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Probability Topics"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "pearson-correlation",
+    "term": "Pearson correlation",
+    "meaningZh": "Pearson 相关系数",
+    "definitionEn": "The normalized dot product of two nonconstant centred data columns, measuring the direction and magnitude of sample linear association.",
+    "exampleEn": "When the measured pairs lie on a decreasing line, Pearson correlation equals −1.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-correlation"
+    ],
+    "aliases": [
+      "Pearson's r",
+      "Pearson r",
+      "皮尔逊相关系数"
+    ],
+    "relatedSenseIds": [
+      "covariance",
+      "scatter-plot",
+      "confounding"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Linear Regression and Correlation"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "scatter-plot",
+    "term": "Scatter plot",
+    "meaningZh": "散点图",
+    "definitionEn": "A plot that represents each paired numerical observation as one point in a coordinate plane.",
+    "exampleEn": "The scatter plot revealed a curved relationship despite near-zero Pearson correlation.",
+    "domain": "statistics",
+    "topicIds": [
+      "fs-charts"
+    ],
+    "aliases": [
+      "Scatterplot",
+      "Scatter chart"
+    ],
+    "relatedSenseIds": [
+      "pearson-correlation",
+      "histogram"
+    ],
+    "sources": [
+      {
+        "title": "OpenStax · Introductory Statistics 2e",
+        "url": "https://openstax.org/details/books/introductory-statistics-2e",
+        "section": "Linear Regression and Correlation"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  }
+]

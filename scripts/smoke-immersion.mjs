@@ -66,17 +66,16 @@ async function checkNativeCopy(page) {
   await page.getByRole("group", { name: "Reading assistance" }).waitFor({ state: "hidden" });
 }
 
-async function checkEnglishMastery(page) {
-  await page.goto(base + "#/topics/fm-numbers");
-  await page.getByRole("heading", { name: "Number systems", exact: true }).waitFor();
+async function checkEnglishMastery(page, topic, title, answers) {
+  await page.goto(base + "#/topics/" + topic);
+  await page.getByRole("heading", { name: title, exact: true }).waitFor();
   const exercises = page.locator("#reading-practice");
   assert.ok(await exercises.getByRole("button", { name: "Check transfer", exact: true }).isDisabled());
-  const inputs = [["Concept", "yes"], ["Application", "3"], ["Challenge", "8"], ["Transfer", "11"]];
-  for (const [level, answer] of inputs) {
-    await exercises.getByRole("textbox", { name: level + " answer", exact: true }).fill(answer);
+  for (const [i, level] of ["Concept", "Application", "Challenge", "Transfer"].entries()) {
+    await exercises.getByRole("textbox", { name: level + " answer", exact: true }).fill(answers[i]);
     await exercises.getByRole("button", { name: "Check " + level.toLowerCase(), exact: true }).click();
   }
-  const record = await page.evaluate(() => JSON.parse(localStorage.getItem("nico-knowledge-progress")).records["fm-numbers"]);
+  const record = await page.evaluate(id => JSON.parse(localStorage.getItem("nico-knowledge-progress")).records[id], topic);
   assert.equal(record.verification.lastCorrect, true);
   assert.ok(record.practice.every(attempt => attempt.passed));
 }
@@ -92,7 +91,7 @@ try {
     page.on("pageerror", error => errors.push(error.message));
     page.on("request", request => {
       if (request.method() === "POST") aiCalls.push(request.url());
-      if (/\/immersion\/[a-z-]+\.v2\.json$/.test(request.url())) shards.push(request.url());
+      if (/\/immersion\/[a-z-]+\.v[123]\.json$/.test(request.url())) shards.push(request.url());
     });
     if (width === 360) await page.addInitScript(() => localStorage.setItem("nico-preferences", JSON.stringify({ schemaVersion: 1, theme: "light", showAiLinks: false })));
     await page.goto(base);
@@ -115,6 +114,9 @@ try {
     await page.screenshot({ path: evidence + "/vocabulary-" + width + ".png" });
     if (width < 800) await detail.getByRole("button", { name: "Back to results" }).click();
     assert.equal(await search.inputValue(), "kernel");
+    assert.equal(new Set(shards).size, 11, "each offline dictionary shard is loaded");
+    await search.fill("简单随机抽样");
+    await list.getByRole("button", { name: /Simple random sampling/i }).waitFor();
     await search.fill("特征值");
     await list.getByRole("button", { name: /Eigenvalue/ }).waitFor();
     await search.fill("eigenvaleu");
@@ -198,7 +200,19 @@ try {
     await legacy.getByText("Reviewed lesson edition").waitFor();
     await legacy.getByText(/你手机里的一张照片/).waitFor();
     await legacy.getByRole("button", { name: "Close", exact: true }).click();
-    if (width === 360) await checkEnglishMastery(page);
+    await page.goto(base + "#/topics/fs-variance");
+    await page.getByRole("heading", { name: "Variance · English reading" }).waitFor();
+    await page.locator('[data-immersion-block="theory"] .katex').first().waitFor();
+    await noOverflow(page);
+    await page.screenshot({ path: evidence + "/variance-" + width + ".png" });
+    await select(page, "theory");
+    const variance = await clickMode(page, "Translate");
+    await variance.getByText("Reviewed lesson edition", { exact: true }).waitFor();
+    assert.equal(await variance.locator(".teaching-math-inline").count(), 5);
+    if (width === 360) {
+      await checkEnglishMastery(page, "fm-numbers", "Number systems", ["yes", "3", "8", "11"]);
+      await checkEnglishMastery(page, "fs-charts", "Choosing statistical charts", ["scatter plot", "3", "line graph", "15"]);
+    }
     assert.deepEqual(errors, []);
     await context.close();
     console.log("Immersion", width, "dictionary, layout, reading, keyboard/touch, and AI-off passed");
