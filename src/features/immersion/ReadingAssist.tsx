@@ -126,8 +126,10 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
   }
 
   async function run(mode: (typeof actions)[number]) {
-    const selected = snapshot.current;
+    const selected = drawerOpen.current ? snapshot.current : captureSelection(window.getSelection()) ?? snapshot.current;
     if (!selected || activeRequest.current) return;
+    snapshot.current = selected;
+    setSelection(selected);
     const controller = new AbortController();
     activeRequest.current = controller;
     drawerOpen.current = true;

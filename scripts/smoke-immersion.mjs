@@ -62,6 +62,8 @@ async function checkNativeCopy(page) {
   await page.getByRole("group", { name: "Reading assistance" }).waitFor();
   await page.keyboard.press("ControlOrMeta+c");
   assert.equal(await page.evaluate(() => window.navigator.clipboard.readText()), selected);
+  await page.evaluate(() => window.getSelection()?.removeAllRanges());
+  await page.getByRole("group", { name: "Reading assistance" }).waitFor({ state: "hidden" });
 }
 
 async function checkEnglishMastery(page) {
