@@ -6,6 +6,7 @@ export type ClientOptions = {
   endpoint?: string;
   timeoutMs?: number;
   fetchImpl?: typeof fetch;
+  signal?: AbortSignal;
 };
 
 const KNOWN: AiErrorCode[] = [
@@ -30,6 +31,9 @@ export async function askAi(req: AiRequest, opts: ClientOptions = {}): Promise<A
   if (!endpoint) return fail("disabled");
 
   const controller = new AbortController();
+  const abort = () => controller.abort();
+  if (opts.signal?.aborted) abort();
+  opts.signal?.addEventListener("abort", abort, { once: true });
   const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? 25_000);
   try {
     let res: Response;
@@ -68,5 +72,6 @@ export async function askAi(req: AiRequest, opts: ClientOptions = {}): Promise<A
     return { ok: true, kind: req.kind, text: b.text.slice(0, 6000), model: b.model };
   } finally {
     clearTimeout(timer);
+    opts.signal?.removeEventListener("abort", abort);
   }
 }

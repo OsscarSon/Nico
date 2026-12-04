@@ -20,3 +20,36 @@
   .immersion-show-detail .immersion-results { display: none; }
   .immersion-show-detail .immersion-back { display: inline-flex; min-height: 44px; }
 }
+
+.immersion-selection-tools, .immersion-reading-result {
+  position: fixed;
+  z-index: 60;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--grid);
+  border-radius: .7rem;
+  box-shadow: 0 8px 30px rgb(0 0 0 / 25%);
+}
+.immersion-selection-tools { display: flex; flex-wrap: wrap; gap: .35rem; padding: .4rem; max-width: calc(100vw - 2rem); }
+.immersion-selection-tools .btn, .immersion-reading-result .btn { min-height: 44px; }
+.immersion-reading-result {
+  inset: auto 1.25rem 1rem auto;
+  width: min(36rem, calc(100vw - 2.5rem));
+  padding: 1rem;
+  max-height: min(70dvh, 40rem);
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.immersion-reading-result header { justify-content: space-between; }
+.immersion-reading-result header h2 { margin: 0; }
+.immersion-reading-result blockquote { margin-inline: 0; padding-inline-start: .75rem; border-inline-start: 3px solid var(--grid); white-space: pre-line; }
+.immersion-result-text { white-space: pre-line; }
+.immersion-assist-actions { flex-wrap: wrap; }
+.immersion-edition { min-width: 0; overflow-wrap: anywhere; }
+.immersion-edition textarea { width: 100%; min-height: 6rem; }
+.immersion-edition details { margin-block: .75rem; }
+.immersion-edition .teaching-math-inline { max-width: 100%; overflow-x: auto; vertical-align: middle; }
+@media (max-width: 760px), (pointer: coarse) {
+  .immersion-selection-tools, .immersion-reading-result { inset: auto .5rem max(5.5rem, env(safe-area-inset-bottom)) .5rem; width: auto; }
+  .immersion-reading-result { max-height: 60dvh; }
+}
