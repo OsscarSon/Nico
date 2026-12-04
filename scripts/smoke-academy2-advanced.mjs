@@ -126,7 +126,7 @@ try {
     if (width !== 360)
       await page.screenshot({ path: `${path}/multiclass-final-${width}.png` });
 
-    await go(page, "/topics/k-07387eec8e2c", "二进制：电脑只认 0 和 1");
+    await go(page, "/topics/k-07387eec8e2c", "Binary: how computers represent numbers");
     await fit(page);
     assert.deepEqual(errors, []);
     console.log(

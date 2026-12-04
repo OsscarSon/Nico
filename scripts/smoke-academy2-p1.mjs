@@ -8,7 +8,7 @@ mkdirSync(out,{recursive:true});
 const browser=await chromium.launch();
 const cases=[
  {phase:"p1a",course:"foundation-mathematics",id:"fm-equations",title:"Equations and inequalities",english:true,answers:["-2","-2","6","6"],count:15,project:["1","-4","3"],results:["2","-1","3"]},
- {phase:"p1b",course:"foundation-statistics",id:"fs-variance",title:"方差",answers:["0","4","4","12"],count:17,project:["1","3","setosa"],results:["50","1.462",".267176"]},
+ {phase:"p1b",course:"foundation-statistics",id:"fs-variance",title:"Variance",englishCore:true,answers:["0","4","4","12"],count:17,project:["1","3","setosa"],results:["50","1.462",".267176"]},
  {phase:"p1c",course:"intermediate-mathematics",id:"im-eigen",title:"特征值与特征向量",answers:["5","1","1","9"],count:27,project:["3","0","0","-2","2","1",".1","A-B,B-C,C-D,A-C","A","D"],results:["-6","3.28","2"]},
  {phase:"p1d",course:"intermediate-statistics",id:"is-pvalue",title:"p-value",answers:[".06",".02","否","1"],count:23,project:["200","40","200","63","用户"],results:["11.5",".008537689","3.004342"]},
 ];
@@ -46,9 +46,11 @@ try {
      await go("/topics/"+spec.id);
      await p.getByRole("heading",{name:spec.title,exact:true}).waitFor();
      const pageStatus=p.locator(".p1-page > .row .p1-state");
-     const state=(en,zh)=>spec.english?en:zh;
-     const answerLabel=level=>spec.english?level+" answer":level+"答案";
-     const checkLevel=level=>spec.english?"Check "+level.toLowerCase():"检查"+level;
+     const englishCore=spec.english||spec.englishCore;
+     const state=(en,zh)=>englishCore?en:zh;
+     const surface=(en,zh)=>spec.english?en:zh;
+     const answerLabel=level=>englishCore?level+" answer":level+"答案";
+     const checkLevel=level=>englishCore?"Check "+level.toLowerCase():"检查"+level;
      const mastery=state("Check transfer","核验掌握");
      assert.equal(await pageStatus.innerText(),state("In progress","学习中"));
      assert.equal(await p.locator(".p1-teaching > section").count(),4);
@@ -56,7 +58,7 @@ try {
      assert.ok(await btn(p,mastery).isDisabled());
      await p.getByLabel(answerLabel(state("Concept","基础题")),{exact:true}).fill("错误");
      await btn(p,checkLevel(state("Concept","基础题"))).click();
-     assert.match(await p.locator(".p1-exercises .feedback.bad").innerText(),spec.english?/Review the definition/:/不同/);
+     assert.match(await p.locator(".p1-exercises .feedback.bad").innerText(),englishCore?/Review the definition/:/不同/);
      for(const [index,label] of [state("Concept","基础题"),state("Application","应用题"),state("Challenge","挑战题")].entries()){
        await p.getByLabel(answerLabel(label),{exact:true}).fill(spec.answers[index]);
        await btn(p,checkLevel(label)).press("Enter");
@@ -72,8 +74,8 @@ try {
      await p.reload();
      await pageStatus.waitFor();assert.equal(await pageStatus.innerText(),state("Mastered","已掌握"));
      await p.getByRole("link",{name:spec.english ? /Open in the lab/ : /在实验室中打开/}).click();
-     await btn(p,state("Run calculation","运行计算")).waitFor();
-     if(width===360) await btn(p,state("Run calculation","运行计算")).tap(); else await btn(p,state("Run calculation","运行计算")).click();
+     await btn(p,surface("Run calculation","运行计算")).waitFor();
+     if(width===360) await btn(p,surface("Run calculation","运行计算")).tap(); else await btn(p,surface("Run calculation","运行计算")).click();
      assert.equal(await p.locator(".p1-result dl > div").count()>2,true);
      assert.equal(await p.locator(".p1-code pre").count(),2);
      await fit(p);
@@ -87,36 +89,36 @@ try {
        await p.locator(".a2-module .p1-learning").count()>0);
 
      await go("/projects/"+spec.course);
-     await btn(p,state("Run calculation","运行计算")).click();
-     assert.equal(await btn(p,state("Verify results","验证项目结果")).count(),0);
-     await btn(p,state("Use this run for comparison","以当前结果作对照")).click();
+     await btn(p,surface("Run calculation","运行计算")).click();
+     assert.equal(await btn(p,surface("Verify results","验证项目结果")).count(),0);
+     await btn(p,surface("Use this run for comparison","以当前结果作对照")).click();
      const fields=p.locator(".p1-bench .p1-fields input");
      assert.equal(await fields.count(),spec.project.length);
      for (const [index,value] of spec.project.entries()) await fields.nth(index).fill(value);
-     await btn(p,state("Run calculation","运行计算")).click();
+     await btn(p,surface("Run calculation","运行计算")).click();
      const got=p.locator(".p1-exercises .p1-fields input");
      await got.first().waitFor();
      for (const [index,value] of spec.results.entries()) await got.nth(index).fill(index===0?"0":value);
-     await btn(p,state("Verify results","验证项目结果")).click();
+     await btn(p,surface("Verify results","验证项目结果")).click();
      assert.match(await p.locator(".p1-exercises [role=status]").innerText(),spec.english ? /Recheck results/ : /需要复核/);
      await got.first().fill(spec.results[0]);
-     await p.getByLabel(state("Analysis notes (optional, included in the report)","分析记录（可选，随报告导出）"),{exact:true}).fill("用专业库独立核对数值，记录样本和模型适用条件。");
-     await btn(p,state("Verify results","验证项目结果")).click();
+     await p.getByLabel(surface("Analysis notes (optional, included in the report)","分析记录（可选，随报告导出）"),{exact:true}).fill("用专业库独立核对数值，记录样本和模型适用条件。");
+     await btn(p,surface("Verify results","验证项目结果")).click();
      assert.match(await p.locator(".p1-exercises [role=status]").innerText(),spec.english ? /all three numerical results passed/ : /三项数值证据通过/);
      const pending=p.waitForEvent("download");
-     await btn(p,state("Export project report","导出项目报告")).click();
+     await btn(p,surface("Export project report","导出项目报告")).click();
      const download=await pending;
      assert.equal(download.suggestedFilename(),"nico-"+spec.course+"-report.json");
      const report=JSON.parse(readFileSync(await download.path(),"utf8"));
      assert.equal(report.measuredEvidence.length,3);
      assert.ok(report.comparison?.measures.length>0);
      const readable=p.waitForEvent("download");
-     await btn(p,state("Download Markdown report","下载可读报告")).click();
+     await btn(p,surface("Download Markdown report","下载可读报告")).click();
      const markdown=readFileSync(await (await readable).path(),"utf8");
      assert.match(markdown,spec.english ? /Numerical evidence/ : /独立数值证据/);
      assert.match(markdown,spec.english ? /Comparison run/ : /对照运行/);
      assert.match(markdown,spec.english ? /Interpretation/ : /研究解释/);
-     await btn(p,state("Save report to Study","保存项目到学习资料")).click();
+     await btn(p,surface("Save report to Study","保存项目到学习资料")).click();
      const saved=await p.evaluate(()=>Object.values(JSON.parse(localStorage.getItem("nico-study-library")).reports));
      assert.ok(saved.some(item=>item.kind==="project"&&item.markdown.includes(markdown.split("\n")[0])));
      if(spec.phase==="p1b") assert.match(report.reference,/uci/);

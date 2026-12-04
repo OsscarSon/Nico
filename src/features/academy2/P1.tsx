@@ -24,7 +24,8 @@ import { ReadingTools } from "./study/reading";
 import { BlockList } from "./teaching/TeachingBlocks";
 
 import { englishFoundationWorkbench, englishFunctionProject, englishProjectMarkdown, functionProjectRubric } from "../../content/immersion/foundationWorkbench";
-import { englishPractice, englishTitles, hasEnglishEdition } from "../../content/immersion/coverage";
+import { englishTitles, hasEnglishEdition } from "../../content/immersion/coverage";
+import { englishPractice } from "../../content/immersion/practice";
 
 const EnglishReading = lazy(() => import("../immersion/EnglishReading"));
 const P1Teaching = lazy(() => import("./teaching/P1Teaching"));

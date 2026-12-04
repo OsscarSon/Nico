@@ -10,8 +10,6 @@ import {
 import { SettingsPage } from "../features/settings/SettingsPage";
 import { CurriculumPage, CoursePage } from "../features/academy2/Curriculum";
 import { KnowledgeGraphPage, LabsHomePage, LearningPathsPage, ResourcesPage } from "../features/academy2/Guides";
-import { AcademyLabPage } from "../features/academy2/Labs";
-import { KnowledgeLessonPage, AcademyProjectPage } from "../features/academy2/P1";
 
 import { algorithmTopic, isAlgorithmCourse } from "../content/academy2/algorithms/registry";
 
@@ -30,6 +28,9 @@ const P3Lesson=lazy(()=>import("../features/academy2/data/DataTopicPage"));
 const DataProject=lazy(()=>import("../features/academy2/data/DataProject"));
 const P2Lesson=lazy(()=>import("../features/academy2/algorithms/P2Lesson"));
 const AlgorithmProject=lazy(()=>import("../features/academy2/algorithms/AlgorithmProject"));
+const KnowledgeLessonPage = lazy(() => import("../features/academy2/P1").then(module => ({ default: module.KnowledgeLessonPage })));
+const AcademyProjectPage = lazy(() => import("../features/academy2/P1").then(module => ({ default: module.AcademyProjectPage })));
+const AcademyLabPage = lazy(() => import("../features/academy2/Labs").then(module => ({ default: module.AcademyLabPage })));
 const CourseAssist=lazy(()=>import("../features/immersion/CourseAssist"));
 const VocabularyPage=lazy(()=>import("../features/immersion/VocabularyPage"));
 const StudyPage=lazy(()=>import("../features/academy2/study/StudyPage"));
@@ -89,9 +90,9 @@ export function App() {
         ? <Suspense fallback={<p role="status">Loading the algorithms lesson…</p>}><P2Lesson key={route.id} id={route.id}/></Suspense>
         : dataTopic(route.id)
         ? <Suspense fallback={<p role="status">Loading the data and AI lesson…</p>}><P3Lesson key={route.id} id={route.id}/></Suspense>
-        : p4Topic(route.id) ? <Suspense fallback={<p role="status">Loading the advanced lesson…</p>}><P4Lesson key={route.id} id={route.id}/></Suspense> : p4LegacyLesson(route.id) ? <LessonPlayer key={route.id} lessonId={p4LegacyLesson(route.id)!}/> : <KnowledgeLessonPage key={route.id} id={route.id} />;
+        : p4Topic(route.id) ? <Suspense fallback={<p role="status">Loading the advanced lesson…</p>}><P4Lesson key={route.id} id={route.id}/></Suspense> : p4LegacyLesson(route.id) ? <LessonPlayer key={route.id} lessonId={p4LegacyLesson(route.id)!}/> : <Suspense fallback={<p role="status">Loading the lesson…</p>}><KnowledgeLessonPage key={route.id} id={route.id} /></Suspense>;
       case "lab": return <LabsHomePage />;
-      case "academy-lab": return <AcademyLabPage key={route.id} id={route.id} />;
+      case "academy-lab": return <Suspense fallback={<p role="status">Loading the lab…</p>}><AcademyLabPage key={route.id} id={route.id} /></Suspense>;
       case "knowledge": return <KnowledgeGraphPage />;
       case "resources": return <ResourcesPage />;
       case "vocabulary": return <Suspense fallback={<p lang="en" role="status">Loading Technical Vocabulary…</p>}><VocabularyPage key={path}/></Suspense>;
@@ -103,7 +104,7 @@ export function App() {
         ? <Suspense fallback={<p role="status">Loading the algorithms project…</p>}><AlgorithmProject key={route.id} courseId={route.id}/></Suspense>
         : isDataCourse(route.id)
         ? <Suspense fallback={<p role="status">Loading the data and AI project…</p>}><DataProject key={route.id} courseId={route.id}/></Suspense>
-        : projectLabs[route.id] ? <Suspense fallback={<p role="status">Loading the project…</p>}><P4Project key={route.id} courseId={route.id}/></Suspense> : <AcademyProjectPage key={route.id} courseId={route.id} />;
+        : projectLabs[route.id] ? <Suspense fallback={<p role="status">Loading the project…</p>}><P4Project key={route.id} courseId={route.id}/></Suspense> : <Suspense fallback={<p role="status">Loading the project…</p>}><AcademyProjectPage key={route.id} courseId={route.id} /></Suspense>;
       case "me": return <MePage />;
       case "settings": return <><SettingsPage/><section className="panel settings-list" aria-label="Complete learning backup">
         <h2>Move your learning data between devices</h2><Link to="/study?view=backup" className="btn secondary">Open full backup ↗</Link>

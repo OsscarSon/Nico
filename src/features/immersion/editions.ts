@@ -3,6 +3,7 @@ import { englishTitles, hasEnglishEdition, type EditionId } from "../../content/
 import type { VocabularyDomain } from "../../content/immersion/vocabulary";
 import type { ReadingSelection } from "./selection";
 import { foundationMathEditions } from "./foundationMathEditions";
+import { foundationStatsEditions } from "./foundationStatsEditions";
 
 type ReadingBlock = {
   id: string;
@@ -26,6 +27,7 @@ export type Edition = {
 
 export const editions: Record<EditionId, Edition> = {
   ...foundationMathEditions,
+  ...foundationStatsEditions,
   "fm-sets": {
     title: englishTitles["fm-sets"],
     domain: "mathematics",

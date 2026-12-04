@@ -15,7 +15,8 @@ import { enhanceLesson } from "../src/content/academy2/teaching/p1";
 import { topicLessonSchema } from "../src/content/academy2/teaching/schema";
 import { lessonSchema } from "../src/content/schema";
 import { findP1Lesson } from "../src/content/academy2/p1";
-import { englishPractice, editionIds } from "../src/content/immersion/coverage";
+import { editionIds } from "../src/content/immersion/coverage";
+import { englishPractice } from "../src/content/immersion/practice";
 import { exactVocabulary, indexVocabulary, searchVocabulary, vocabularySuggestions } from "../src/content/immersion/search";
 import { vocabularyDomains, vocabularyRevision, vocabularySenseSchema } from "../src/content/immersion/vocabulary";
 import { emptyKnowledge, gradeExercise } from "../src/grading/academy2/p1/progress";
@@ -191,8 +192,23 @@ describe("English foundation extensions", () => {
 });
 
 describe("English core practice", () => {
-  it("keeps the original numerical outcomes and adds only the reviewed yes alias", () => {
+  it("keeps numerical outcomes and both English and original open-text answers", () => {
     // Independently calculate the answers from the English wording.
+    const mean = (values: number[]) => values.reduce((a, b) => a + b, 0) / values.length;
+    const variance = (values: number[], denominator: number) => mean(values.map(value => (value - mean(values)) ** 2)) * values.length / denominator;
+    const quantile = (values: number[], p: number) => {
+      const index = (values.length - 1) * p;
+      const left = Math.floor(index);
+      return values[left]! + (index - left) * (values[Math.ceil(index)]! - values[left]!);
+    };
+    const positions = [0, 1, 2, 3, 4, 5, 6, 7];
+    const roleFreeTriples = positions.flatMap(a => positions.flatMap(b => positions.filter(c => a < b && b < c)));
+    const fairDie = [1, 2, 3, 4, 5, 6];
+    const pearson = (x: number[], y: number[]) => {
+      const a = x.map(value => value - mean(x));
+      const b = y.map(value => value - mean(y));
+      return a.reduce((sum, value, i) => sum + value * b[i]!, 0) / (Math.hypot(...a) * Math.hypot(...b));
+    };
     const expected = {
       "fm-sets": [new Set([1, 2, 2, 3]).size, 15 + 12 - 5, 40 - (17 + 18 - 7), 20 - 8 - 9],
       "fm-numbers": ["yes", 9 / 3, 1000 / 125, 99 / 9],
@@ -209,6 +225,23 @@ describe("English core practice", () => {
       "fm-dot": [1 * 3 + 2 * 4, 2 * 3 + 3 * -2, (3 * 0 + 4 * 2) / (Math.hypot(3, 4) * 2), -1 * 5],
       "fm-logic": ["false", "true", [true, false].flatMap(p => [true, false].map(q => !p || q)).filter(Boolean).length, 1],
       "fm-proof": ["no", (2 * 9 + 1) ** 2 % 2, "no", 9 * 10 % 2],
+      "fs-population": [80, 100 * 120 / 1200, "no", 110 - 12],
+      "fs-variables": ["no", 2, "continuous", 2],
+      "fs-scales": ["nominal", "ordinal", "no", 12 / 3],
+      "fs-mean": [mean([2, 3, 7]), mean([10, 10, 10, 20, 20]), (8 * 20 + 16) / 8, (5 * 12 - 20) / 4],
+      "fs-median": [quantile([1, 3, 7], .5), quantile([1, 2, 8, 50], .5), quantile([3, 4, 7, 12, 200], .5) - quantile([3, 4, 7, 12, 100], .5), quantile([5, 6, 8, 99], .5)],
+      "fs-mode": [1, 2, [7, 11, 8].indexOf(Math.max(7, 11, 8)) + 1, 9 - 8 + 1],
+      "fs-variance": [variance([2, 2, 2], 3), variance([0, 4], 2), variance([1, 3, 5], 2), (-2) ** 2 * 3],
+      "fs-sd": [Math.sqrt(16), 7, 12 / 10, Math.abs(-4) * 3],
+      "fs-quartiles": [quantile([1, 2, 3, 4, 5], .25), quantile([0, 4, 8, 12], .75), quantile([1, 3, 5, 9], .75) - quantile([1, 3, 5, 9], .25), quantile([-6, -2, 2, 6, 10], .75) - quantile([-6, -2, 2, 6, 10], .25)],
+      "fs-percentiles": [50 / 100, quantile([3, 7, 11], .75), quantile([0, 10, 20, 30, 40], .9), quantile([1, 3, 9, 11, 21], .1)],
+      "fs-outliers": [20 + 1.5 * (20 - 10), [-1, 0, 6, 13].filter(x => x < 0 || x > 12).length, 5 + 1.5 * (5 - 3), "no"],
+      "fs-counting": [3 * 4, positions.slice(0, 6).flatMap(a => positions.slice(0, 6).filter(b => a < b)).length, 5 * 4 * 3, roleFreeTriples.length],
+      "fs-probability": [1 - .3, .5 + .4 - .2, fairDie.filter(x => x % 2 === 0 || x > 3).length / fairDie.length, 1 - .5 ** 3],
+      "fs-conditional": [.2 / .5, 18 / 30, "yes", .7 * .6],
+      "fs-bayes": [10 / 40, .1 * .8 + .9 * .2, (.1 * .8) / (.1 * .8 + .9 * .2), 16 / (16 + 18)],
+      "fs-correlation": [pearson(fairDie, fairDie.map(x => 2 * x + 1)), pearson(fairDie, fairDie.map(x => 10 - 3 * x)), .6, "no"],
+      "fs-charts": ["scatter plot", 12 / 4, "line chart", 3 * 5],
       "is-clt": [0, 12 / Math.sqrt(36), (0.60 - 0.5) / Math.sqrt(0.5 * 0.5 / 100), 2 / (8 / Math.sqrt(64))],
     } as const satisfies Record<typeof editionIds[number], readonly [number | string, number | string, number | string, number | string]>;
     editionIds.forEach(id => englishPractice[id].forEach(([prompt, explanation, aliases], column) => {

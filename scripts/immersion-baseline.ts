@@ -1,7 +1,8 @@
 import { hasLegacyEdition } from "../src/content/immersion/legacyEdition";
 import { hasEnglishExtensions } from "../src/content/immersion/foundationExtensions";
 import { editions } from "../src/features/immersion/editions";
-import { englishPractice, hasEnglishEdition } from "../src/content/immersion/coverage";
+import { hasEnglishEdition } from "../src/content/immersion/coverage";
+import { englishPractice } from "../src/content/immersion/practice";
 import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { academyCourses } from "../src/content/academy2/model";
@@ -90,7 +91,7 @@ export function coverage() {
     ...academyCourses.map(({ id }) => ["project", id, "/projects/" + id, id === "foundation-mathematics" ? "english-ui" : "untranslated",
       id === "foundation-mathematics" ? "Brief, rubric, workbench, numeric checks, JSON labels and Markdown report in English" : "Brief, rubric, and report pending"]),
     ["laboratory-workbenches", "foundation-mathematics", "/lab/math?bench=foundation-mathematics/functions", "partial", "Four course workbenches in English; specialized Math Lab tools and directory pending"],
-    ["assessment", "p1-core-practice", "/topics/fm-sets", "partial", "64 reviewed English core questions across sixteen topics"],
+    ["assessment", "p1-core-practice", "/topics/fm-sets", "partial", "132 English core questions across 33 topics with matched original answer contracts"],
     ["assessment", "extended-question-bank", "/courses", "untranslated", "Structured items, variants, code tasks, hints, and feedback pending"],
     ["system", "navigation-shell", "/", "partial", "Desktop and mobile navigation, top bar, and loading states"],
     ["system", "settings", "/settings", "partial", "Full-backup link translated; settings, import, and export messages pending"],

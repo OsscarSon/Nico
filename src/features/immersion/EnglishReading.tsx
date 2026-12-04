@@ -21,7 +21,7 @@ export default function EnglishReading({ id }: { id: EditionId }) {
   const edition = editions[id];
   return <section className="a2-panel immersion-edition" lang="en">
     <h2>{edition.title} · English reading</h2>
-    <p className="muted">English reading and core practice are available. Extension activities and lab instructions remain in the source language.</p>
+    <p className="muted">English reading and core practice are available. Some linked activities are still shown in Chinese while their English editions are prepared.</p>
     <section data-immersion-reading={edition.revision} data-immersion-topic={id} data-immersion-domain={edition.domain}>
       {edition.blocks.map(block => <div key={block.id}>
         <h3>{block.title}</h3>

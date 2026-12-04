@@ -71,7 +71,7 @@ try {
     const prerequisite = topics.getByRole("link", { name: /向量点积/ });
     assert.equal(await prerequisite.getAttribute("href"), "#/topics/fm-dot");
     await prerequisite.click();
-    await page.getByRole("heading", { name: "向量点积", exact: true, level: 1 }).waitFor();
+    await page.getByRole("heading", { name: "The dot product", exact: true, level: 1 }).waitFor();
     await page.locator(".a2-crumbs a").first().click();
     const review = page.getByRole("link", { name: "向量点积", exact: true }).and(page.locator('[aria-current="location"]'));
     await review.waitFor();
