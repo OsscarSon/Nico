@@ -62,3 +62,13 @@ npm run preview -- --port 4173
 - Playwright 在 1440、390、360px 验证深浅色、字典、收藏持久化、离线重新加载、选区跨段和六个公式占位符，还验证真实鼠标拖选与复制、键盘激活、触屏操作、关闭与焦点恢复，以及手机端英文答案写入原有掌握记录。AI 模拟流程验证只在明确操作后发送选区、恶意 HTML 作为普通文本显示、缓存命中、清除、断网失败及分项英文反馈。
 - 旧流程测试保留原功能断言。英文导航和备份入口的断言使用新可访问名称。路线插画测试在读取固有尺寸前等待真实图片解码。直接下载 CDN Pyodide 时首次超时，随后用同一版本的本地真实发行件复跑 B 路线。
 - 兼容性与保护检查可重现。旧版与新版备份可解析和合并，移除记录的时间戳保留，3 个英文题组仍通过原判分模型。未进行真实模型调用和真机测试。
+
+27 套既有 Playwright smoke 与新增 `smoke:immersion` 均通过。先在候选构建上运行既有套件，随后在最终应用构建复跑网络、P2 最终验收、数据科学与机器学习，以及新增阅读流程。网络复跑 331/331，P2 最终验收 58/58。数据科学首次用的本地缓存只含运行时，缺少 NumPy 等 wheels；切换到完整本地发行件后，浏览器实际执行了 NumPy、Pandas、Polars、Seaborn 和 scikit-learn。
+
+| 既有套件 | 结果 |
+| --- | --- |
+| `smoke`、`smoke:b`、`smoke:ai`、`smoke:academy`、`smoke:foundation`、`smoke:network`、`smoke:web`、`smoke:security`、`smoke:p2`、`smoke:p2-final` | 通过 |
+| `smoke:p3a`、`smoke:intermediate`、`smoke:p3b`、`smoke:c`、`smoke:d`、`smoke:e`、`smoke:f`、`smoke:ab-courses` | 通过 |
+| `smoke:academy2`、`smoke:academy2-p1`、`smoke:academy2-p15`、`smoke:academy2-completion`、`smoke:academy2-algorithms`、`smoke:academy2-data-ml`、`smoke:academy2-advanced`、`smoke:academy2-applied`、`smoke:academy2-final-qa` | 通过 |
+
+`smoke:academy2-applied` 同时打开了全部 604 个知识点进行路由与手机布局回归。英文与学术核验覆盖仍以两张 CSV 台账为准。
