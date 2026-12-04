@@ -8,9 +8,9 @@ import "./immersion.css";
 
 function OpenResponse({ id, task }: { id: EditionId; task: string }) {
   const [answer, setAnswer] = useState("");
-  return <details data-immersion-exclude>
+  return <details>
     <summary>Practice explaining in English</summary>
-    <p>{task}</p>
+    <p data-immersion-block="open-response-prompt" tabIndex={-1}>{task}</p>
     <label htmlFor={"english-draft-" + id}>Your explanation</label>
     <textarea id={"english-draft-" + id} value={answer} maxLength={1800} onChange={event => setAnswer(event.target.value)} />
     <EnglishFeedback topic={id} task={task} answer={answer} />

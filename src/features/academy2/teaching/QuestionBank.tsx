@@ -47,13 +47,13 @@ export function QuestionCard({
       onAttempt?.(response);
   }
   return (
-    <form onSubmit={handle} lang={english ? "en" : "zh-Hans"} data-immersion-exclude>
+    <form onSubmit={handle} lang={english ? "en" : "zh-Hans"}>
       <fieldset>
         <legend>
           {english ? englishLevel[question.level] : captions[question.level]}
           {last !== undefined && <small> · {last ? caption("Correct", "已答对") : caption("Review needed", "待复核")}</small>}
         </legend>
-        <p id={name + "-prompt"}>
+        <p id={name + "-prompt"} data-immersion-block={"practice-" + question.id} tabIndex={-1}>
           <RichText text={question.prompt} />
         </p>
         {question.type === "number" && (

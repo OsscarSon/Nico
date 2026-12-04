@@ -263,6 +263,17 @@ try {
     assert.equal(await page.evaluate(() => localStorage.getItem("nico-knowledge-progress")), prior);
     await page.getByRole("heading", { name: "Technical Correctness" }).scrollIntoViewIfNeeded();
     await page.screenshot({ path: evidence + "/english-feedback-mocked-1440.png" });
+    await page.goto(aiBase + "#/topics/fs-mean");
+    await page.getByRole("heading", { name: "The arithmetic mean", exact: true }).waitFor();
+    await select(page, "core-question-1");
+    const questionTranslation = await clickMode(page, "Translate");
+    await questionTranslation.getByText("AI-assisted", { exact: true }).waitFor();
+    const questionRequest = posted.at(-1);
+    assert.equal(questionRequest.topic, "fs-mean");
+    assert.deepEqual(questionRequest.blocks, ["core-question-1"]);
+    assert.equal(questionRequest.selected, "Find the arithmetic mean of 2, 3, and 7.");
+    assert.deepEqual(Object.keys(questionRequest).sort(), ["blocks", "domain", "glossary", "kind", "mode", "selected", "topic"]);
+    assert.doesNotMatch(JSON.stringify(questionRequest), /Their sum is 12|Divide by three|Correct answer/);
     await context.close();
     console.log("Immersion mocked AI: explicit requests, literal output, deduplication, cache clearing, network failure, and separate feedback passed");
   }

@@ -143,7 +143,10 @@ export function KnowledgeLessonPage({ id }:{id:string}) {
   const englishModule = ({
     algebra: "Algebra", functions: "Functions and sequences", vectors: "Geometry and vectors",
     proof: "Logic and proof", sampling: "Sampling and limit theorems",
+    data: "Samples and descriptive statistics", distribution: "Quantiles and outliers",
+    probability: "Counting and probability", visualization: "Correlation and statistical charts",
   } as Record<string, string>)[module.id];
+  const topicTitle = (topic: typeof previousTopic) => topic && hasEnglishEdition(topic.id) ? englishTitles[topic.id] : topic?.title;
   const status = knowledgeStatus(record, Date.now());
   const englishStatus = { new: "Not started", learning: "In progress", complete: "Complete", mastered: "Mastered", review: "Review needed" }[status];
   return <div className={"a2-page p1-page study-anchors"+(focus?" study-focus":"")}>
@@ -187,7 +190,7 @@ export function KnowledgeLessonPage({ id }:{id:string}) {
           updateKnowledge(state=>gradeTopic(state,id,index,exercise,submitted,Date.now()));
           setFeedback(old=>{const next=[...old];next[index]=gradeExercise(exercise,submitted);return next;});
         }}>
-          <h3>{scale} {attempted&&<small>· {attempted.lastCorrect ? (englishId ? "Correct" : "已答对") : (englishId ? "Review and retry" : "请复习后重试")}</small>}</h3><p lang={translation ? "en" : "zh-Hans"}><RichText text={exercise.prompt}/></p>
+          <h3>{scale} {attempted&&<small>· {attempted.lastCorrect ? (englishId ? "Correct" : "已答对") : (englishId ? "Review and retry" : "请复习后重试")}</small>}</h3><p lang={translation ? "en" : "zh-Hans"} data-immersion-block={translation ? "core-question-" + (index + 1) : undefined} tabIndex={translation ? -1 : undefined}><RichText text={exercise.prompt}/></p>
           {translation && <details lang="en"><summary>Original Chinese question</summary><div lang="zh-Hans"><RichText text={original.prompt} /></div></details>}
           <div className="row"><label className="sr-only" htmlFor={"p1-answer-"+index}>{englishId ? scale + " answer" : scale + "答案"}</label><input id={"p1-answer-"+index} value={answers[index]} maxLength={80}
             onChange={event=>setAnswers(old=>old.map((value,i)=>i===index?event.target.value:value))} disabled={index===3&&!completed} required />
@@ -196,7 +199,7 @@ export function KnowledgeLessonPage({ id }:{id:string}) {
         </form>;
       })}
     </section>
-    <nav className="study-nav" aria-label="相邻课时">{previousTopic&&<Link className="btn secondary" to={knowledgeLink(previousTopic.id)}>← {previousTopic.title}</Link>}{nextTopic&&<Link className="btn secondary p1-next" to={knowledgeLink(nextTopic.id)}>继续：{nextTopic.title} ↗</Link>}</nav>
+    <nav className="study-nav" aria-label={englishId ? "Adjacent lessons" : "相邻课时"}>{previousTopic&&<Link className="btn secondary" to={knowledgeLink(previousTopic.id)}>← {englishId ? topicTitle(previousTopic) : previousTopic.title}</Link>}{nextTopic&&<Link className="btn secondary p1-next" to={knowledgeLink(nextTopic.id)}>{englishId ? "Continue to " + topicTitle(nextTopic) : "继续：" + nextTopic.title} ↗</Link>}</nav>
   </div>;
 }
 
