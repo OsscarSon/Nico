@@ -1,0 +1,297 @@
+[
+  {
+    "id": "set",
+    "term": "Set",
+    "meaningZh": "集合",
+    "definitionEn": "A collection determined by its members.",
+    "exampleEn": "The set {2, 4} has two members.",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-sets"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "subset",
+      "union",
+      "intersection"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "subset",
+    "term": "Subset",
+    "meaningZh": "子集",
+    "definitionEn": "A set whose members all belong to another set.",
+    "exampleEn": "The empty set is a subset of every set.",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-sets"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "union",
+    "term": "Union",
+    "meaningZh": "并集",
+    "definitionEn": "The set of elements belonging to at least one of the input sets.",
+    "exampleEn": "A union with the empty set leaves the original set.",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-sets"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "intersection",
+    "term": "Intersection",
+    "meaningZh": "交集",
+    "definitionEn": "The set of elements common to all the input sets.",
+    "exampleEn": "The intersection of {1, 2} and {2, 3} is {2}.",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-sets"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "domain",
+    "term": "Domain",
+    "meaningZh": "定义域",
+    "definitionEn": "The set of inputs on which a function is defined.",
+    "exampleEn": "The real square-root function has domain [0, infinity).",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-inverse"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "range",
+    "term": "Range",
+    "meaningZh": "值域",
+    "definitionEn": "The set of output values that a function actually attains.",
+    "exampleEn": "The range of the square function on the reals is nonnegative.",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-inverse"
+    ],
+    "aliases": [
+      "image"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "eigenvalue",
+    "term": "Eigenvalue",
+    "meaningZh": "特征值",
+    "definitionEn": "A scalar by which a linear map multiplies a nonzero eigenvector.",
+    "exampleEn": "A diagonal matrix with diagonal entries 2 and 5 has eigenvalues 2 and 5.",
+    "domain": "mathematics",
+    "topicIds": [
+      "im-eigen"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "eigenvector",
+      "singular-value"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "eigenvector",
+    "term": "Eigenvector",
+    "meaningZh": "特征向量",
+    "definitionEn": "A nonzero vector mapped to a scalar multiple of itself.",
+    "exampleEn": "For the diagonal matrix diag(2, 5), the first coordinate vector is an eigenvector.",
+    "domain": "mathematics",
+    "topicIds": [
+      "im-eigen"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "eigenvalue",
+      "pca"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "gradient",
+    "term": "Gradient",
+    "meaningZh": "梯度",
+    "definitionEn": "The vector of first partial derivatives of a scalar-valued function in Cartesian coordinates.",
+    "exampleEn": "At (1, 2), the gradient of x² + y² is (2, 4).",
+    "domain": "mathematics",
+    "topicIds": [
+      "im-gradient"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "hessian",
+      "jacobian",
+      "backpropagation"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "hessian",
+    "term": "Hessian matrix",
+    "meaningZh": "海森矩阵",
+    "definitionEn": "The matrix of second partial derivatives of a scalar-valued function.",
+    "exampleEn": "The Hessian of x² + y² is twice the identity matrix.",
+    "domain": "mathematics",
+    "topicIds": [
+      "im-hessian"
+    ],
+    "aliases": [
+      "Hessian"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "jacobian",
+    "term": "Jacobian matrix",
+    "meaningZh": "雅可比矩阵",
+    "definitionEn": "The matrix of first partial derivatives of the components of a vector-valued function.",
+    "exampleEn": "The Jacobian of a differentiable map gives its first-order linearization.",
+    "domain": "mathematics",
+    "topicIds": [
+      "im-jacobian"
+    ],
+    "aliases": [
+      "Jacobian"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Multivariable Calculus",
+        "url": "https://ocw.mit.edu/courses/18-02sc-multivariable-calculus-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "singular-value",
+    "term": "Singular value",
+    "meaningZh": "奇异值",
+    "definitionEn": "A nonnegative square root of an eigenvalue of a matrix's Gram matrix AᵀA.",
+    "exampleEn": "The first singular value equals the spectral norm of the matrix.",
+    "domain": "mathematics",
+    "topicIds": [
+      "im-svd"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "dot-product",
+    "term": "Dot product",
+    "meaningZh": "点积",
+    "definitionEn": "The sum of the products of corresponding coordinates of two real vectors.",
+    "exampleEn": "The dot product of (1, 2) and (2, −1) is zero.",
+    "domain": "mathematics",
+    "topicIds": [
+      "fm-dot"
+    ],
+    "aliases": [
+      "scalar product"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Linear Algebra",
+        "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  }
+]

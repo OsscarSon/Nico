@@ -64,6 +64,7 @@ export default function StudyPage() {
         intro="找回上次读到的位置、公式与个人资料。"
       />
       <nav className="a2-quick-links" aria-label="学习资料分类">
+        <Link to="/vocabulary" lang="en">Technical Vocabulary</Link>
         {panels.map(([id, name]) => (
           <Link
             key={id}

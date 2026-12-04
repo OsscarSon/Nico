@@ -1,0 +1,159 @@
+[
+  {
+    "id": "asymptotic-bound",
+    "term": "Asymptotic upper bound",
+    "meaningZh": "渐近上界",
+    "definitionEn": "A bound on a function up to a constant factor for sufficiently large input size.",
+    "exampleEn": "A linear scan is O(n), even when it stops early for some inputs.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [
+      "Big O"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "invariant",
+    "term": "Loop invariant",
+    "meaningZh": "循环不变量",
+    "definitionEn": "A property that is true before and after each iteration, and helps establish correctness.",
+    "exampleEn": "In insertion sort, the processed prefix is sorted after each iteration.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "stable-sort",
+    "term": "Stable sort",
+    "meaningZh": "稳定排序",
+    "definitionEn": "A sorting algorithm that preserves the input order of records with equal keys.",
+    "exampleEn": "A stable sort by date retains the original sequence among records with the same date.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "bfs",
+    "term": "Breadth-first search",
+    "meaningZh": "广度优先搜索",
+    "definitionEn": "A graph traversal that processes vertices in increasing unweighted distance from the starting vertices.",
+    "exampleEn": "Breadth-first search finds a path using the fewest edges in an unweighted graph.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "BFS"
+  },
+  {
+    "id": "dfs",
+    "term": "Depth-first search",
+    "meaningZh": "深度优先搜索",
+    "definitionEn": "A traversal that explores an unvisited branch as far as possible before backtracking.",
+    "exampleEn": "A DFS back edge to the active stack can expose a directed cycle.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "DFS"
+  },
+  {
+    "id": "relaxation",
+    "term": "Edge relaxation",
+    "meaningZh": "边松弛",
+    "definitionEn": "An update that improves a tentative distance by trying a route through an edge.",
+    "exampleEn": "If d(u) + w(u,v) is smaller than d(v), relaxation lowers d(v).",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "dynamic-programming",
+    "term": "Dynamic programming",
+    "meaningZh": "动态规划",
+    "definitionEn": "A strategy that computes and reuses the solutions of related subproblems.",
+    "exampleEn": "A dynamic program can count paths by summing counts at predecessor cells.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "DP"
+  },
+  {
+    "id": "amortized-analysis",
+    "term": "Amortized analysis",
+    "meaningZh": "摊还分析",
+    "definitionEn": "Bounding the cost of a sequence of operations, allowing occasional expensive operations.",
+    "exampleEn": "Although an append may trigger a resize, its amortized cost in a geometrically growing array is constant.",
+    "domain": "algorithms",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Introduction to Algorithms",
+        "url": "https://ocw.mit.edu/courses/6-006-introduction-to-algorithms-spring-2020/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  }
+]

@@ -27,6 +27,7 @@ const P3Lesson=lazy(()=>import("../features/academy2/data/DataTopicPage"));
 const DataProject=lazy(()=>import("../features/academy2/data/DataProject"));
 const P2Lesson=lazy(()=>import("../features/academy2/algorithms/P2Lesson"));
 const AlgorithmProject=lazy(()=>import("../features/academy2/algorithms/AlgorithmProject"));
+const VocabularyPage=lazy(()=>import("../features/immersion/VocabularyPage"));
 const StudyPage=lazy(()=>import("../features/academy2/study/StudyPage"));
 
 const nav = [
@@ -84,6 +85,7 @@ export function App() {
       case "academy-lab": return <AcademyLabPage key={route.id} id={route.id} />;
       case "knowledge": return <KnowledgeGraphPage />;
       case "resources": return <ResourcesPage />;
+      case "vocabulary": return <Suspense fallback={<p lang="en" role="status">Loading Technical Vocabulary…</p>}><VocabularyPage key={path}/></Suspense>;
       case "study": return <Suspense fallback={<p role="status">Loading the study library…</p>}><StudyPage/></Suspense>;
       case "prompt-lab": return <PromptLab />;
       case "tutor": return <TutorPage lessonId={route.lessonId} />;

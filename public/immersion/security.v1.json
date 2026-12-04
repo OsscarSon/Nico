@@ -1,0 +1,203 @@
+[
+  {
+    "id": "authentication",
+    "term": "Authentication",
+    "meaningZh": "身份验证",
+    "definitionEn": "Establishing that a user, service, or device is associated with a claimed identity.",
+    "exampleEn": "The server authenticates the user before checking whether the action is allowed.",
+    "domain": "security",
+    "topicIds": [
+      "k-3ecc23bc8487"
+    ],
+    "aliases": [
+      "authn"
+    ],
+    "relatedSenseIds": [
+      "authorization",
+      "digital-signature"
+    ],
+    "sources": [
+      {
+        "title": "NIST Computer Security Resource Center · Glossary",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "authorization",
+    "term": "Authorization",
+    "meaningZh": "授权",
+    "definitionEn": "Deciding whether a principal may perform a specified action on a resource.",
+    "exampleEn": "A signed-in reader can still lack authorization to edit a record.",
+    "domain": "security",
+    "topicIds": [
+      "k-3ecc23bc8487"
+    ],
+    "aliases": [
+      "authz"
+    ],
+    "relatedSenseIds": [
+      "least-privilege",
+      "authentication"
+    ],
+    "sources": [
+      {
+        "title": "NIST Computer Security Resource Center · Glossary",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "least-privilege",
+    "term": "Least privilege",
+    "meaningZh": "最小权限",
+    "definitionEn": "Granting only the privileges necessary to perform the intended task for the relevant scope and time.",
+    "exampleEn": "The reporting job can read the summary table without write access to raw records.",
+    "domain": "security",
+    "topicIds": [
+      "k-774d3b699a8f"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST Computer Security Resource Center · Glossary",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "hash-function",
+    "term": "Cryptographic hash function",
+    "meaningZh": "密码学哈希函数",
+    "definitionEn": "A function mapping messages to fixed-length digests with security goals such as resistance to collisions and preimages.",
+    "exampleEn": "The digest alone does not authenticate the source of a public message.",
+    "domain": "security",
+    "topicIds": [
+      "k-763caebb118e"
+    ],
+    "aliases": [
+      "hash"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST Computer Security Resource Center · Glossary",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "digital-signature",
+    "term": "Digital signature",
+    "meaningZh": "数字签名",
+    "definitionEn": "A value generated with a private key that a verifier can check against a message and the associated public key.",
+    "exampleEn": "Changing a signed message invalidates verification under the original signature.",
+    "domain": "security",
+    "topicIds": [
+      "k-e922d216e8ea"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST Computer Security Resource Center · Glossary",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "phishing",
+    "term": "Phishing",
+    "meaningZh": "钓鱼",
+    "definitionEn": "A social-engineering attempt to induce disclosure or unsafe actions by posing as a trusted party.",
+    "exampleEn": "The learner verifies an unexpected financial request through a previously known channel.",
+    "domain": "security",
+    "topicIds": [
+      "k-155f2ffff48b"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST Computer Security Resource Center · Glossary",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "confidentiality",
+    "term": "Confidentiality",
+    "meaningZh": "机密性",
+    "definitionEn": "Protection of information against disclosure to parties without authorization.",
+    "exampleEn": "Authenticated encryption protects the confidentiality of the message body.",
+    "domain": "security",
+    "topicIds": [
+      "k-d2b5691ed782"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST Computer Security Resource Center · Glossary",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "differential-privacy",
+    "term": "Differential privacy",
+    "meaningZh": "差分隐私",
+    "definitionEn": "A bound on how much the output distribution of a randomized mechanism can change between neighboring datasets.",
+    "exampleEn": "The privacy bound is defined before a noisy statistic is released.",
+    "domain": "security",
+    "topicIds": [
+      "k-3cb614ed175b"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "NIST Computer Security Resource Center · Glossary",
+        "url": "https://csrc.nist.gov/glossary"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "reproducibility",
+    "term": "Reproducibility",
+    "meaningZh": "可复现性",
+    "definitionEn": "The ability to obtain consistent computational results using the stated input data, methods, code and conditions.",
+    "exampleEn": "The team records the data revision and seed so another group can rerun the analysis.",
+    "domain": "security",
+    "topicIds": [
+      "k-8107d88525a2"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "National Academies · Reproducibility and Replicability in Science",
+        "url": "https://doi.org/10.17226/25303"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  }
+]

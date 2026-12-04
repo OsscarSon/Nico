@@ -1,0 +1,192 @@
+[
+  {
+    "id": "variable",
+    "term": "Variable",
+    "meaningZh": "变量",
+    "definitionEn": "A named binding or storage location whose exact semantics depend on the language.",
+    "exampleEn": "Assignment in Python binds a name to an object.",
+    "domain": "programming",
+    "topicIds": [
+      "k-632e838df0a4"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Python language reference",
+        "url": "https://docs.python.org/3/reference/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "closure",
+    "term": "Closure",
+    "meaningZh": "闭包",
+    "definitionEn": "A function together with the lexical environment needed to resolve its free variables.",
+    "exampleEn": "The returned incrementer closes over the counter defined in its enclosing function.",
+    "domain": "programming",
+    "topicIds": [
+      "k-9d9e1bbe4d2f"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Python language reference",
+        "url": "https://docs.python.org/3/reference/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "iterator",
+    "term": "Iterator",
+    "meaningZh": "迭代器",
+    "definitionEn": "An object or protocol for retrieving successive elements of a sequence.",
+    "exampleEn": "After the Python iterator is exhausted, next raises StopIteration.",
+    "domain": "programming",
+    "topicIds": [
+      "k-9fc3945f4df2"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Python language reference",
+        "url": "https://docs.python.org/3/reference/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "generator",
+    "term": "Generator",
+    "meaningZh": "生成器",
+    "definitionEn": "An iterator that suspends execution or otherwise produces values on demand.",
+    "exampleEn": "The generator yields the next valid row without materializing the entire file.",
+    "domain": "programming",
+    "topicIds": [
+      "k-0f05b0cce91f"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Python language reference",
+        "url": "https://docs.python.org/3/reference/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "type-inference",
+    "term": "Type inference",
+    "meaningZh": "类型推导",
+    "definitionEn": "Derivation of types for expressions or declarations using language rules and available constraints.",
+    "exampleEn": "If the only addition signature accepts integers, x + 2 constrains x to be an integer.",
+    "domain": "programming",
+    "topicIds": [
+      "k-7922011b4bea"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Crafting Interpreters",
+        "url": "https://craftinginterpreters.com/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "cpp",
+    "term": "C++",
+    "meaningZh": "C++ 编程语言",
+    "definitionEn": "A statically typed general-purpose language with deterministic object lifetime and support for generic programming.",
+    "exampleEn": "A C++ vector can reallocate its storage when its capacity is exceeded.",
+    "domain": "programming",
+    "topicIds": [
+      "k-948cf8729a99"
+    ],
+    "aliases": [
+      "C plus plus"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "C++ standard draft",
+        "url": "https://eel.is/c++draft/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "abstract-syntax-tree",
+    "term": "Abstract syntax tree",
+    "meaningZh": "抽象语法树",
+    "definitionEn": "A tree representation of a program that retains essential syntax and omits redundant surface details.",
+    "exampleEn": "The AST for 2 + 3 * 4 has addition at its root.",
+    "domain": "programming",
+    "topicIds": [
+      "k-f85bfced2ed8"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Crafting Interpreters",
+        "url": "https://craftinginterpreters.com/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "AST"
+  },
+  {
+    "id": "exception",
+    "term": "Exception",
+    "meaningZh": "异常",
+    "definitionEn": "A signal that interrupts normal control flow and can be handled by a matching handler.",
+    "exampleEn": "The CSV reader catches a missing-file exception but lets a malformed value fail explicitly.",
+    "domain": "programming",
+    "topicIds": [
+      "k-9c1a218a3da4"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Python language reference",
+        "url": "https://docs.python.org/3/reference/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "recursion",
+    "term": "Recursion",
+    "meaningZh": "递归",
+    "definitionEn": "A definition or computation that uses instances of the same problem, with a base case in terminating recursion.",
+    "exampleEn": "The recursive factorial function stops at zero.",
+    "domain": "programming",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Python language reference",
+        "url": "https://docs.python.org/3/reference/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  }
+]

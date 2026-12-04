@@ -1,0 +1,233 @@
+[
+  {
+    "id": "derive",
+    "term": "Derive",
+    "meaningZh": "推导",
+    "definitionEn": "Obtain a result from stated premises through justified steps.",
+    "exampleEn": "Derive the update by differentiating the loss and setting the derivative to zero.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "verb"
+  },
+  {
+    "id": "justify",
+    "term": "Justify",
+    "meaningZh": "论证",
+    "definitionEn": "Give evidence or reasoning that supports a claim or choice.",
+    "exampleEn": "Justify why a finite-sample statistic needs a particular denominator.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "verb"
+  },
+  {
+    "id": "compare",
+    "term": "Compare",
+    "meaningZh": "比较",
+    "definitionEn": "Explain relevant similarities and differences using a stated criterion.",
+    "exampleEn": "Compare the two methods using their data assumptions and time complexity.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "verb"
+  },
+  {
+    "id": "contrast",
+    "term": "Contrast",
+    "meaningZh": "对比",
+    "definitionEn": "Identify the relevant differences between two ideas or results.",
+    "exampleEn": "Contrast a cache miss with a failed request.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "verb"
+  },
+  {
+    "id": "necessary-condition",
+    "term": "Necessary condition",
+    "meaningZh": "必要条件",
+    "definitionEn": "A condition that must hold whenever the stated conclusion holds.",
+    "exampleEn": "Divisibility by two is a necessary condition for an integer to be divisible by four.",
+    "domain": "academic",
+    "topicIds": [
+      "fm-proof"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "sufficient-condition"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "sufficient-condition",
+    "term": "Sufficient condition",
+    "meaningZh": "充分条件",
+    "definitionEn": "A condition whose truth guarantees a stated conclusion.",
+    "exampleEn": "Divisibility by four is a sufficient condition for an integer to be even.",
+    "domain": "academic",
+    "topicIds": [
+      "fm-proof"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "necessary-condition"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "provided-that",
+    "term": "Provided that",
+    "meaningZh": "在……条件下",
+    "definitionEn": "A connective introducing a condition that must hold for the preceding statement to apply.",
+    "exampleEn": "The estimator is unbiased provided that the sample is drawn under the stated model.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "id": "unless",
+    "term": "Unless",
+    "meaningZh": "除非",
+    "definitionEn": "A connective introducing an exception to the stated rule.",
+    "exampleEn": "The test must check the field unless the field is absent.",
+    "domain": "academic",
+    "topicIds": [
+      "k-eff2108a127b"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "id": "whereas",
+    "term": "Whereas",
+    "meaningZh": "而、然而",
+    "definitionEn": "A connective identifying a relevant contrast between clauses.",
+    "exampleEn": "The cache serves local data, whereas the database controls durable state.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "University of Manchester · Academic Phrasebank",
+        "url": "https://www.phrasebank.manchester.ac.uk/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "partOfSpeech": "conjunction"
+  },
+  {
+    "id": "convergence-in-probability",
+    "term": "Convergence in probability",
+    "meaningZh": "依概率收敛",
+    "definitionEn": "Convergence for which the probability of deviating from the limit by more than any fixed positive threshold tends to zero.",
+    "exampleEn": "For independent identically distributed integrable observations, the sample mean converges in probability to the population mean.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [
+      "almost-sure-convergence",
+      "clt"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Probabilistic Systems Analysis and Applied Probability",
+        "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "almost-sure-convergence",
+    "term": "Almost sure convergence",
+    "meaningZh": "几乎必然收敛",
+    "definitionEn": "Convergence that holds for all outcomes in an event of probability one.",
+    "exampleEn": "Almost sure convergence implies convergence in probability, but the converse need not hold.",
+    "domain": "academic",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [
+      "convergence-in-probability"
+    ],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Probabilistic Systems Analysis and Applied Probability",
+        "url": "https://ocw.mit.edu/courses/6-041sc-probabilistic-systems-analysis-and-applied-probability-fall-2013/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  }
+]

@@ -1,0 +1,181 @@
+[
+  {
+    "id": "api-contract",
+    "term": "API contract",
+    "meaningZh": "接口契约",
+    "definitionEn": "An agreed description of requests, responses, failure behavior, and the effects of operations.",
+    "exampleEn": "A successful creation response and its Location header are part of the booking API contract.",
+    "domain": "software",
+    "topicIds": [
+      "k-f11812a29924"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "IETF · HTTP Semantics",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "idempotency",
+    "term": "Idempotency",
+    "meaningZh": "幂等性",
+    "definitionEn": "The property that repeating an operation has the same intended effect as performing it once.",
+    "exampleEn": "The service uses a stable request identifier so a retry creates no second booking.",
+    "domain": "software",
+    "topicIds": [
+      "k-b7b3f5d1f4d7"
+    ],
+    "aliases": [
+      "idempotent"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "IETF · HTTP Semantics §9.2.2",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110#section-9.2.2"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "modular-monolith",
+    "term": "Modular monolith",
+    "meaningZh": "模块化单体",
+    "definitionEn": "A single deployable application organized into modules with explicit boundaries.",
+    "exampleEn": "The modular monolith deploys search and reservations together while keeping their interfaces separate.",
+    "domain": "software",
+    "topicIds": [
+      "k-30ab57070ad2"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Google · Site Reliability Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "observability",
+    "term": "Observability",
+    "meaningZh": "可观测性",
+    "definitionEn": "The ability to infer aspects of a system's internal state from its outputs, such as metrics, traces, and logs.",
+    "exampleEn": "Correlated traces help locate the dependency contributing to tail latency.",
+    "domain": "software",
+    "topicIds": [
+      "k-4d1ccc9a6167"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Google · Site Reliability Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "slo",
+    "term": "Service-level objective",
+    "meaningZh": "服务等级目标",
+    "definitionEn": "A target for measured service behavior over a specified window and population.",
+    "exampleEn": "The SLO is 99% successful valid requests in a rolling 30-day window.",
+    "domain": "software",
+    "topicIds": [
+      "k-40a5551cd1da"
+    ],
+    "aliases": [
+      "service level objective"
+    ],
+    "relatedSenseIds": [
+      "error-budget",
+      "observability"
+    ],
+    "sources": [
+      {
+        "title": "Google · Site Reliability Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "SLO"
+  },
+  {
+    "id": "error-budget",
+    "term": "Error budget",
+    "meaningZh": "错误预算",
+    "definitionEn": "The amount of unsuccessful service performance permitted by an objective over its measurement window.",
+    "exampleEn": "With a 99% target and 1000 eligible requests, the error budget is 10 failures.",
+    "domain": "software",
+    "topicIds": [
+      "k-40a5551cd1da"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "slo"
+    ],
+    "sources": [
+      {
+        "title": "Google · Site Reliability Engineering",
+        "url": "https://sre.google/sre-book/table-of-contents/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "pull-request",
+    "term": "Pull request",
+    "meaningZh": "拉取请求",
+    "definitionEn": "A proposal to integrate changes from a source branch, typically with review and checks.",
+    "exampleEn": "Updating the pull request changes its head commit even though its branch name remains the same.",
+    "domain": "software",
+    "topicIds": [
+      "k-c110cbecc58c"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "GitHub Docs · About pull requests",
+        "url": "https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "PR"
+  },
+  {
+    "id": "rollback",
+    "term": "Rollback",
+    "meaningZh": "回滚",
+    "definitionEn": "Reverting an operation or deployment to an earlier acceptable state according to its contract.",
+    "exampleEn": "A database rollback discards the uncommitted writes of the transaction.",
+    "domain": "software",
+    "topicIds": [
+      "k-699ecb67b353"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "PostgreSQL · Transactions",
+        "url": "https://www.postgresql.org/docs/current/tutorial-transactions.html"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  }
+]

@@ -1,0 +1,174 @@
+[
+  {
+    "id": "schema",
+    "term": "Schema",
+    "meaningZh": "数据模式",
+    "definitionEn": "A description of field names, types, and constraints for structured data.",
+    "exampleEn": "The schema requires a unique identifier and a nonnegative integer count.",
+    "domain": "data-science",
+    "topicIds": [],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "PostgreSQL documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "primary-key",
+    "term": "Primary key",
+    "meaningZh": "主键",
+    "definitionEn": "A selected key that uniquely identifies each row in a table and excludes null key values.",
+    "exampleEn": "The primary key distinguishes two readers who have the same name.",
+    "domain": "data-science",
+    "topicIds": [
+      "k-d104ac197bce"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "PostgreSQL documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "left-join",
+    "term": "Left join",
+    "meaningZh": "左连接",
+    "definitionEn": "A join that preserves left-side rows when no right-side row satisfies its join condition.",
+    "exampleEn": "An unmatched order appears in the left join with null payment fields.",
+    "domain": "data-science",
+    "topicIds": [
+      "k-11a0fefaed56"
+    ],
+    "aliases": [
+      "LEFT OUTER JOIN"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "PostgreSQL documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "window-function",
+    "term": "Window function",
+    "meaningZh": "窗口函数",
+    "definitionEn": "A function evaluated over a defined group of rows related to each current row without collapsing those rows into a single aggregate row.",
+    "exampleEn": "A window function computes each customer's running total while retaining the original transactions.",
+    "domain": "data-science",
+    "topicIds": [
+      "k-2ba5eb019fed"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "PostgreSQL documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "data-lineage",
+    "term": "Data lineage",
+    "meaningZh": "数据血缘",
+    "definitionEn": "A record of where data originates and which transformations produce downstream artifacts.",
+    "exampleEn": "The lineage report identifies the raw file that produced each daily summary.",
+    "domain": "data-science",
+    "topicIds": [
+      "k-951eea9ae749"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "OpenLineage · Documentation",
+        "url": "https://openlineage.io/docs/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "watermark",
+    "term": "Watermark",
+    "meaningZh": "水位线",
+    "definitionEn": "An estimate of event-time progress used by a stream processor to decide when windows can be emitted or finalized.",
+    "exampleEn": "An event can arrive after the watermark for its window has passed.",
+    "domain": "data-science",
+    "topicIds": [
+      "k-3224259a7c23"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Apache Beam · Programming Guide",
+        "url": "https://beam.apache.org/documentation/programming-guide/#watermarks-and-late-data"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "mvcc",
+    "term": "Multiversion concurrency control",
+    "meaningZh": "多版本并发控制",
+    "definitionEn": "A concurrency technique that retains multiple versions so that a reader can use an appropriate visibility snapshot.",
+    "exampleEn": "An older transaction may read a previous row version after another transaction commits.",
+    "domain": "data-science",
+    "topicIds": [
+      "k-c59f6c75c263"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "PostgreSQL documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "MVCC"
+  },
+  {
+    "id": "wal",
+    "term": "Write-ahead logging",
+    "meaningZh": "预写日志",
+    "definitionEn": "A recovery rule that makes the relevant log durable before a modified data page may become durable.",
+    "exampleEn": "Write-ahead logging allows the system to reconstruct after an interruption.",
+    "domain": "data-science",
+    "topicIds": [
+      "k-c2bc39bddbca"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "mvcc"
+    ],
+    "sources": [
+      {
+        "title": "PostgreSQL documentation",
+        "url": "https://www.postgresql.org/docs/current/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "WAL"
+  }
+]

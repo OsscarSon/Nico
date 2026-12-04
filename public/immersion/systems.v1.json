@@ -1,0 +1,229 @@
+[
+  {
+    "id": "os-kernel",
+    "term": "Kernel",
+    "meaningZh": "内核",
+    "definitionEn": "The privileged core of an operating system that manages hardware and enforces resource boundaries.",
+    "exampleEn": "The kernel schedules ready threads and mediates system calls.",
+    "domain": "systems",
+    "topicIds": [
+      "k-5b4841e41fe9"
+    ],
+    "aliases": [
+      "OS kernel"
+    ],
+    "relatedSenseIds": [
+      "process",
+      "virtual-memory"
+    ],
+    "sources": [
+      {
+        "title": "Operating Systems: Three Easy Pieces",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "process",
+    "term": "Process",
+    "meaningZh": "进程",
+    "definitionEn": "A running program instance with execution state and resources such as an address space.",
+    "exampleEn": "Launching two instances of an application can create two processes.",
+    "domain": "systems",
+    "topicIds": [
+      "k-551514b1fccb"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Operating Systems: Three Easy Pieces",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "thread",
+    "term": "Thread",
+    "meaningZh": "线程",
+    "definitionEn": "A schedulable execution context within a process that can share its address space with other threads.",
+    "exampleEn": "Threads in one process normally have separate stacks.",
+    "domain": "systems",
+    "topicIds": [
+      "k-551514b1fccb"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Operating Systems: Three Easy Pieces",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "virtual-memory",
+    "term": "Virtual memory",
+    "meaningZh": "虚拟内存",
+    "definitionEn": "An address-space abstraction that maps virtual addresses to physical storage through operating-system and hardware mechanisms.",
+    "exampleEn": "Different processes can use the same virtual address without sharing the same memory.",
+    "domain": "systems",
+    "topicIds": [
+      "k-299465b32055"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "Operating Systems: Three Easy Pieces",
+        "url": "https://pages.cs.wisc.edu/~remzi/OSTEP/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "binary",
+    "term": "Binary numeral",
+    "meaningZh": "二进制数",
+    "definitionEn": "A base-two representation using the digits zero and one.",
+    "exampleEn": "The binary numeral 101 represents five.",
+    "domain": "systems",
+    "topicIds": [
+      "k-07387eec8e2c"
+    ],
+    "aliases": [
+      "binary"
+    ],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Mathematics for Computer Science",
+        "url": "https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "cache",
+    "term": "Cache",
+    "meaningZh": "缓存",
+    "definitionEn": "A store of selected data or results kept to make future access faster.",
+    "exampleEn": "A cache hit lets the CPU read the value without fetching it from a slower tier.",
+    "domain": "systems",
+    "topicIds": [
+      "k-162615a59eb2"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "MIT OpenCourseWare · Computation Structures",
+        "url": "https://ocw.mit.edu/courses/6-004-computation-structures-spring-2017/"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1
+  },
+  {
+    "id": "dns",
+    "term": "Domain Name System",
+    "meaningZh": "域名系统",
+    "definitionEn": "A distributed naming system that resolves names to records including network addresses.",
+    "exampleEn": "A resolver may reuse a DNS answer until its cached time to live expires.",
+    "domain": "systems",
+    "topicIds": [
+      "k-b2d166f7263c"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "IETF · RFC 1034",
+        "url": "https://www.rfc-editor.org/rfc/rfc1034"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "DNS"
+  },
+  {
+    "id": "tcp",
+    "term": "Transmission Control Protocol",
+    "meaningZh": "传输控制协议",
+    "definitionEn": "A transport protocol that provides a reliable, ordered byte stream while its connection can operate.",
+    "exampleEn": "TCP sequence numbers normally count byte positions rather than application messages.",
+    "domain": "systems",
+    "topicIds": [
+      "k-a57d3ca6e891"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "http",
+      "tls"
+    ],
+    "sources": [
+      {
+        "title": "IETF · RFC 9293",
+        "url": "https://www.rfc-editor.org/rfc/rfc9293"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "TCP"
+  },
+  {
+    "id": "http",
+    "term": "Hypertext Transfer Protocol",
+    "meaningZh": "超文本传输协议",
+    "definitionEn": "An application-level protocol defining request and response semantics for resources.",
+    "exampleEn": "An HTTP 404 response normally indicates that the target resource was not found.",
+    "domain": "systems",
+    "topicIds": [
+      "k-2b26774dd390"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [],
+    "sources": [
+      {
+        "title": "IETF · RFC 9110",
+        "url": "https://www.rfc-editor.org/rfc/rfc9110"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "HTTP"
+  },
+  {
+    "id": "tls",
+    "term": "Transport Layer Security",
+    "meaningZh": "传输层安全协议",
+    "definitionEn": "A family of protocols for establishing authenticated channels and protecting data in transit.",
+    "exampleEn": "HTTPS commonly uses TLS to authenticate the requested server and protect HTTP traffic.",
+    "domain": "systems",
+    "topicIds": [
+      "k-8589e058be4a"
+    ],
+    "aliases": [],
+    "relatedSenseIds": [
+      "tcp",
+      "authentication"
+    ],
+    "sources": [
+      {
+        "title": "IETF · RFC 8446",
+        "url": "https://www.rfc-editor.org/rfc/rfc8446"
+      }
+    ],
+    "reviewStatus": "editorial-reviewed",
+    "revision": 1,
+    "abbreviation": "TLS"
+  }
+]
