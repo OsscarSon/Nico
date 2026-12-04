@@ -208,7 +208,11 @@ try {
     await select(page, "theory");
     const variance = await clickMode(page, "Translate");
     await variance.getByText("Reviewed lesson edition", { exact: true }).waitFor();
-    assert.equal(await variance.locator(".teaching-math-inline").count(), 5);
+    const formulas = async locator => locator.evaluateAll(nodes => nodes.map(node => node.dataset.immersionFormula));
+    const originalFormulas = await formulas(page.locator('[data-immersion-block="theory"] [data-immersion-formula]'));
+    assert.equal(originalFormulas.length, 5);
+    const translatedFormulas = await formulas(variance.locator(".immersion-result-text [data-immersion-formula]"));
+    assert.deepEqual(translatedFormulas, originalFormulas);
     if (width === 360) {
       await checkEnglishMastery(page, "fm-numbers", "Number systems", ["yes", "3", "8", "11"]);
       await checkEnglishMastery(page, "fs-charts", "Choosing statistical charts", ["scatter plot", "3", "line graph", "15"]);
