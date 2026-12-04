@@ -1,6 +1,7 @@
 /* global self, caches, fetch, URL, Response */
 const dictionaryCache = "nico-immersion-v2";
 const maxEntries = 220;
+const brandPath = "art/nico-academy-mark-final.svg";
 
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
@@ -19,7 +20,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || target.origin !== scope.origin || !target.pathname.startsWith(scope.pathname) || target.search) return;
   const path = target.pathname.slice(scope.pathname.length);
   const navigation = request.mode === "navigate" && (path === "" || path === "index.html");
-  const immutable = /^(assets\/[\w.-]+\.(?:js|css|woff2)|immersion\/[a-z-]+\.v[12]\.json)$/.test(path);
+  const immutable = path === brandPath || /^(assets\/[\w.-]+\.(?:js|css|woff2)|immersion\/[a-z-]+\.v[12]\.json)$/.test(path);
   if (!navigation && !immutable) return;
   event.respondWith((async () => {
     const cache = await caches.open(dictionaryCache).catch(() => null);
@@ -33,7 +34,8 @@ self.addEventListener("fetch", event => {
         try {
           await cache.put(key, response.clone());
           const files = await cache.keys();
-          const assets = files.filter(item => !item.url.includes("/immersion/") && item.url !== shell);
+          const brand = new URL(brandPath, scope).href;
+          const assets = files.filter(item => !item.url.includes("/immersion/") && item.url !== shell && item.url !== brand);
           await Promise.all(assets.slice(0, Math.max(0, files.length - maxEntries)).map(item => cache.delete(item)));
         } catch { /* Browsing remains available without cache storage. */ }
       }

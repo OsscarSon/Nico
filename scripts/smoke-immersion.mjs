@@ -128,6 +128,7 @@ try {
       await page.reload({ waitUntil: "domcontentloaded" });
       await page.getByRole("searchbox").fill("PCA");
       await page.getByRole("button", { name: /Principal Component Analysis/i }).waitFor();
+      await page.locator(".nico-logo").first().evaluate(image => image.decode());
       await context.setOffline(false);
     }
 
@@ -180,6 +181,8 @@ try {
     await page.goto(base + "#/lesson/a01-binary");
     await page.getByRole("heading", { name: "Binary: how computers represent numbers" }).waitFor();
     await noOverflow(page);
+    await page.locator(".nico-logo").first().evaluate(image => image.decode());
+    await page.locator(".lesson-art").evaluate(image => image.decode());
     await page.screenshot({ path: evidence + "/legacy-binary-" + width + ".png" });
     await select(page, "opening");
     const legacy = await clickMode(page, "Translate");

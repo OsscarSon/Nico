@@ -9,10 +9,11 @@ export function enableImmersionOffline() {
     const scope = new URL(base, document.baseURI);
     const cache = await caches.open("nico-immersion-v2");
     const shell = new URL("index.html", scope);
-    if (await cache.match(shell.href)) return;
-    const files = [shell.href, ...Array.from(document.querySelectorAll<HTMLLinkElement | HTMLScriptElement>('script[type="module"][src], link[rel="stylesheet"], link[rel="modulepreload"]'), node => node instanceof HTMLScriptElement ? node.src : node.href)]
+    const brand = new URL("art/nico-academy-mark-final.svg", scope);
+    const files = [shell.href, brand.href, ...Array.from(document.querySelectorAll<HTMLLinkElement | HTMLScriptElement>('script[type="module"][src], link[rel="stylesheet"], link[rel="modulepreload"]'), node => node instanceof HTMLScriptElement ? node.src : node.href)]
       .filter(url => url.startsWith(scope.href));
     await Promise.all(files.map(async url => {
+      if (await cache.match(url)) return;
       const response = await fetch(url, { credentials: "same-origin" });
       if (response.ok && response.type === "basic") await cache.put(url, response);
     }));
