@@ -41,6 +41,44 @@ async function clickMode(page, mode) {
   return page.getByRole("region", { name: mode + " reading result" });
 }
 
+async function checkNativeCopy(page) {
+  const points = await page.locator('[data-immersion-block="conditions"]').evaluate(paragraph => {
+    const node = paragraph.firstChild;
+    function point(offset) {
+      const range = document.createRange();
+      range.setStart(node, offset);
+      range.setEnd(node, offset);
+      const box = range.getBoundingClientRect();
+      return { x: box.x, y: box.top + box.height / 2 };
+    }
+    return { start: point(0), end: point(17) };
+  });
+  await page.mouse.move(points.start.x + 1, points.start.y);
+  await page.mouse.down();
+  await page.mouse.move(points.end.x, points.end.y, { steps: 15 });
+  await page.mouse.up();
+  const selected = await page.evaluate(() => window.getSelection().toString());
+  assert.match(selected, /^When observations/);
+  await page.getByRole("group", { name: "Reading assistance" }).waitFor();
+  await page.keyboard.press("ControlOrMeta+c");
+  assert.equal(await page.evaluate(() => window.navigator.clipboard.readText()), selected);
+}
+
+async function checkEnglishMastery(page) {
+  await page.goto(base + "#/topics/fm-numbers");
+  await page.getByRole("heading", { name: "Number systems", exact: true }).waitFor();
+  const exercises = page.locator("#reading-practice");
+  assert.ok(await exercises.getByRole("button", { name: "Check transfer", exact: true }).isDisabled());
+  const inputs = [["Concept", "yes"], ["Application", "3"], ["Challenge", "8"], ["Transfer", "11"]];
+  for (const [level, answer] of inputs) {
+    await exercises.getByRole("textbox", { name: level + " answer", exact: true }).fill(answer);
+    await exercises.getByRole("button", { name: "Check " + level.toLowerCase(), exact: true }).click();
+  }
+  const record = await page.evaluate(() => JSON.parse(localStorage.getItem("nico-knowledge-progress")).records["fm-numbers"]);
+  assert.equal(record.verification.lastCorrect, true);
+  assert.ok(record.practice.every(attempt => attempt.passed));
+}
+
 const browser = await chromium.launch({ headless: true });
 try {
   for (const width of [1440, 390, 360]) {
@@ -95,6 +133,10 @@ try {
     await page.getByRole("heading", { name: "Central limit theorem · English reading" }).waitFor();
     await noOverflow(page);
     await page.screenshot({ path: evidence + "/reading-" + width + ".png" });
+    if (width === 1440) {
+      await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+      await checkNativeCopy(page);
+    }
     await select(page, "conditions");
     const toolbar = page.getByRole("group", { name: "Reading assistance" });
     const breakdown = toolbar.getByRole("button", { name: "Break down", exact: true });
@@ -133,6 +175,7 @@ try {
     await unavailable.getByRole("button", { name: "Save", exact: true }).click();
     await page.getByText("Saved as a personal term awaiting review.").waitFor();
     assert.equal(aiCalls.length, 0);
+    if (width === 360) await checkEnglishMastery(page);
     assert.deepEqual(errors, []);
     await context.close();
     console.log("Immersion", width, "dictionary, layout, reading, keyboard/touch, and AI-off passed");
