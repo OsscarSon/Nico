@@ -105,7 +105,7 @@ try {
     const search = page.getByRole("searchbox");
     await search.fill("kernel");
     const list = page.getByRole("region", { name: "Vocabulary results" });
-    await list.getByRole("button", { name: /Kernel · Operating System|Kernel.*内核/i }).click();
+    await list.getByRole("button", { name: "Kernel 内核 Computer Systems", exact: true }).click();
     const detail = page.getByRole("region", { name: "Sense details" });
     await detail.getByRole("heading", { name: "Kernel", exact: true }).waitFor();
     await detail.getByRole("button", { name: "Save", exact: true }).click();
@@ -118,12 +118,12 @@ try {
     await search.fill("简单随机抽样");
     await list.getByRole("button", { name: /Simple random sampling/i }).waitFor();
     await search.fill("特征值");
-    await list.getByRole("button", { name: /Eigenvalue/ }).waitFor();
+    await list.locator('[data-sense="eigenvalue"]').waitFor();
     await search.fill("eigenvaleu");
-    await list.getByRole("button", { name: /Eigenvalue/ }).waitFor();
+    await list.locator('[data-sense="eigenvalue"]').waitFor();
     await page.reload();
     await page.getByRole("button", { name: "Saved only" }).click();
-    await page.getByRole("button", { name: /Kernel.*内核/i }).waitFor();
+    await page.getByRole("button", { name: "Kernel 内核 Computer Systems", exact: true }).waitFor();
 
     if (width === 1440) {
       await page.waitForFunction(async () => {
@@ -138,7 +138,7 @@ try {
       await context.setOffline(true);
       await page.reload({ waitUntil: "domcontentloaded" });
       await page.getByRole("searchbox").fill("PCA");
-      await page.getByRole("button", { name: /Principal Component Analysis/i }).waitFor();
+      await page.locator('[data-sense="pca"]').waitFor();
       await page.locator(".nico-logo").first().evaluate(image => image.decode());
       await context.setOffline(false);
     }
@@ -229,6 +229,35 @@ try {
     if (width === 360) {
       await checkEnglishMastery(page, "fm-numbers", "Number systems", ["yes", "3", "8", "11"]);
       await checkEnglishMastery(page, "fs-charts", "Choosing statistical charts", ["scatter plot", "3", "line graph", "15"]);
+    }
+    await page.goto(base + "#/topics/im-matrix");
+    await page.getByRole("heading", { name: "Linear Algebra · Matrix Operations", exact: true }).waitFor();
+    const matrix = page.locator("#reading-theory [data-immersion-block]").filter({ hasText: /The product of matrices/ });
+    await matrix.waitFor();
+    await matrix.locator(".katex").first().waitFor();
+    await noOverflow(page);
+    await page.screenshot({ path: evidence + "/matrix-edition-" + width + ".png" });
+    await select(page, await matrix.getAttribute("data-immersion-block"));
+    const aligned = await clickMode(page, "Translate");
+    await aligned.getByText("Reviewed lesson edition", { exact: true }).waitFor();
+    assert.match(await aligned.locator(".immersion-result-text").innerText(), /^矩阵/);
+    assert.deepEqual(
+      await aligned.locator(".immersion-result-text [data-immersion-formula]").evaluateAll(items => items.map(item => item.dataset.immersionFormula)),
+      await matrix.locator("[data-immersion-formula]").evaluateAll(items => items.map(item => item.dataset.immersionFormula)),
+    );
+    await aligned.getByRole("button", { name: "Close", exact: true }).click();
+    await page.goto(base + "#/settings");
+    await page.getByRole("heading", { name: "Settings", exact: true }).waitFor();
+    const theme = page.getByRole("group", { name: "Theme", exact: true });
+    await theme.getByRole("button", { name: "Dark", exact: true }).click();
+    assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
+    await noOverflow(page);
+    if (width === 390) await page.screenshot({ path: evidence + "/settings-390.png" });
+    if (width === 390) {
+      await page.goto(base + "#/study?view=search");
+      await page.getByRole("searchbox").fill("The product of matrices");
+      await page.locator(".study-search").getByRole("link", { name: "Linear Algebra · Matrix Operations", exact: true }).first().waitFor();
+      await noOverflow(page);
     }
     assert.deepEqual(errors, []);
     await context.close();

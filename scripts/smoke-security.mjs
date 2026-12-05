@@ -1,3 +1,4 @@
+import { legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // User-visible interactions only. One full 390px course flow; focused 1440/360px labs.
 // Exactly six review screenshots by default. No progress injection, eval-to-solve or live credentials/URLs.
 import { chromium } from "playwright";
@@ -9,7 +10,7 @@ const ids = ["a18-passwords", "a19-phishing", "a20-least-privilege"];
 const answers = [[1, 0, 2], [2, 0, 1], [0, 1, 2]], transfers = [1, 1, 5];
 const browser = await chromium.launch(), failures = []; let checks = 0;
 function check(name, ok) { checks++; console.log(`${ok ? "PASS" : "FAIL"} ${name}`); if (!ok) failures.push(name); }
-const button = (p, name) => p.getByRole("button", { name, exact: true });
+const button = (p, name) => p.getByRole("button", { name: legacySmokeMatch(p, name), exact: true });
 const click = (p, name) => button(p, name).click();
 const next = p => button(p, "下一步");
 const select = (p, label, value) => p.getByRole("combobox", { name: label, exact: true }).selectOption(value);
@@ -112,8 +113,8 @@ try {
           if (q === 0) { await p.locator(".option").nth((answers[course][q] + 1) % 3).click(); check(`${id}诊断错答且不放行`, await next(p).isDisabled() && (await p.locator(".feedback.bad").innerText()).length > 15); }
           await p.locator(".option").nth(answers[course][q]).click(); await click(p, q < 2 ? "下一题" : "完成检查");
         }
-        await next(p).click(); await p.getByLabel("你的答案（一个整数）").fill(String(transfers[course] + 1)); await click(p, "检查答案"); check(`${id}迁移错答未放行`, await next(p).isDisabled());
-        await p.getByLabel("你的答案（一个整数）").fill(String(transfers[course])); await click(p, "检查答案"); await next(p).click();
+        await next(p).click(); await p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）")).fill(String(transfers[course] + 1)); await click(p, "检查答案"); check(`${id}迁移错答未放行`, await next(p).isDisabled());
+        await p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）")).fill(String(transfers[course])); await click(p, "检查答案"); await next(p).click();
         check(`${id}三点总结与参考来源`, await p.locator(".points li").count() === 3 && await p.locator(".foundation-sources a").count() >= 3);
         check(`${id}可继续下一课`, await p.locator(".stepnav a").getAttribute("href") === (course < 2 ? `#/lesson/${ids[course + 1]}` : "#/lesson/a21-http-status"));
         const progress = await p.evaluate(() => JSON.parse(localStorage.getItem("nico-progress")));

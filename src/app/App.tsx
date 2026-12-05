@@ -19,6 +19,7 @@ import { p4Topic } from "../content/academy2/advanced/registry";
 import { p4LegacyLesson } from "../content/academy2/advanced/legacy";
 import { hasLegacyEdition } from "../content/immersion/legacyEdition";
 import { readingScope } from "../content/immersion/readingScope";
+import { useTopicEdition } from "../features/immersion/useTopicEdition";
 import { hasEnglishEdition } from "../content/immersion/coverage";
 import { projectLabs } from "../content/academy2/advanced/projects";
 
@@ -65,11 +66,16 @@ export function App() {
   const params = new URLSearchParams(path.split("?")[1]);
   const legacy = params.get("view") === "legacy";
   const mainRef = useRef<HTMLElement>(null);
+  const mappedLegacy = route.name === "knowledge-lesson" ? p4LegacyLesson(route.id) : undefined;
   const immersion = route.name === "knowledge-lesson" ? readingScope("topic", route.id)
     : route.name === "lesson" ? readingScope("legacy", route.lessonId)
     : route.name === "academy-project" && route.id === "foundation-mathematics" ? readingScope("course", route.id)
     : route.name === "academy-lab" && params.get("bench")?.startsWith("foundation-mathematics/")
       ? readingScope("course", "foundation-mathematics") : undefined;
+
+  const legacyScope = mappedLegacy ? readingScope("legacy", mappedLegacy) : undefined;
+  const editorialScope = route.name === "knowledge-lesson" || route.name === "lesson" ? legacyScope ?? immersion : undefined;
+  const edition = useTopicEdition(editorialScope?.["data-immersion-topic"] ?? "", editorialScope?.["data-immersion-domain"]);
 
   useEffect(() => {
     const query = new URLSearchParams(window.location.hash.split("?")[1]);
@@ -85,12 +91,12 @@ export function App() {
       case "courses": return legacy ? <CoursesPage /> : <CurriculumPage />;
       case "course": return <CoursePage key={route.courseId} courseId={route.courseId} />;
       case "track": return <TrackPage trackId={route.trackId} />;
-      case "lesson": return <LessonPlayer lessonId={route.lessonId} />;
+      case "lesson": return <LessonPlayer lessonId={route.lessonId} edition={edition} />;
       case "knowledge-lesson": return algorithmTopic(route.id)
-        ? <Suspense fallback={<p role="status">Loading the algorithms lesson…</p>}><P2Lesson key={route.id} id={route.id}/></Suspense>
+        ? <Suspense fallback={<p role="status">Loading the algorithms lesson…</p>}><P2Lesson key={route.id} id={route.id} edition={edition}/></Suspense>
         : dataTopic(route.id)
-        ? <Suspense fallback={<p role="status">Loading the data and AI lesson…</p>}><P3Lesson key={route.id} id={route.id}/></Suspense>
-        : p4Topic(route.id) ? <Suspense fallback={<p role="status">Loading the advanced lesson…</p>}><P4Lesson key={route.id} id={route.id}/></Suspense> : p4LegacyLesson(route.id) ? <LessonPlayer key={route.id} lessonId={p4LegacyLesson(route.id)!}/> : <Suspense fallback={<p role="status">Loading the lesson…</p>}><KnowledgeLessonPage key={route.id} id={route.id} /></Suspense>;
+        ? <Suspense fallback={<p role="status">Loading the data and AI lesson…</p>}><P3Lesson key={route.id} id={route.id} edition={edition}/></Suspense>
+        : p4Topic(route.id) ? <Suspense fallback={<p role="status">Loading the advanced lesson…</p>}><P4Lesson key={route.id} id={route.id} edition={edition}/></Suspense> : mappedLegacy ? <LessonPlayer key={route.id} lessonId={mappedLegacy} edition={edition}/> : <Suspense fallback={<p role="status">Loading the lesson…</p>}><KnowledgeLessonPage key={route.id} id={route.id} edition={edition} /></Suspense>;
       case "lab": return <LabsHomePage />;
       case "academy-lab": return <Suspense fallback={<p role="status">Loading the lab…</p>}><AcademyLabPage key={route.id} id={route.id} /></Suspense>;
       case "knowledge": return <KnowledgeGraphPage />;
@@ -122,14 +128,15 @@ export function App() {
         <NavLinks path={path} />
         <p className="nav-footer">Learn by doing.<br />Build on what you know.</p>
       </nav>
-      <main id="main" className="main" {...immersion} tabIndex={-1} ref={mainRef}>
+      <main id="main" className="main" {...immersion} data-immersion-reading={edition.revision ?? immersion?.["data-immersion-reading"]} tabIndex={-1} ref={mainRef}>
         <header className="academy-topbar" lang="en"><Link to="/" className="brand mobile-brand"><Logo /><span>Nico<small>ACADEMY</small></span></Link><span className="academy-breadcrumb">Nico Academy / Learning space</span><div className="topbar-actions"><Link to="/settings" className="topbar-settings">Appearance</Link><Link to="/me" className="topbar-profile" aria-label="Open your learning profile"><NavIcon name="me" /></Link></div></header>
-        {(route.name === "knowledge-lesson" && !hasEnglishEdition(route.id) && !hasLegacyEdition(p4LegacyLesson(route.id) ?? "")) &&
-          <p className="a2-panel" lang="en">English edition pending. This lesson is available in its original language.</p>}
-        {page}
+        {(route.name === "knowledge-lesson" && !edition.pending && !hasEnglishEdition(route.id) && !hasLegacyEdition(p4LegacyLesson(route.id) ?? "")) &&
+          <p className="a2-panel" lang="en">{edition.copy ? "English edition in progress. The English sections and original material are available here." : "English edition pending. This lesson is available in its original language."}</p>}
+        {edition.unavailable && <p role="status" lang="en">The English edition could not load. You can continue with the original lesson.</p>}
+        {edition.pending ? <p role="status" lang="en">Loading the English edition…</p> : page}
         {immersion && <Suspense fallback={null}><CourseAssist key={routePath} /></Suspense>}
-        {route.name === "lesson" && !hasLegacyEdition(route.lessonId) &&
-          <p className="a2-panel" lang="en">English edition pending. This lesson is available in its original language.</p>}
+        {route.name === "lesson" && !edition.pending && !hasLegacyEdition(route.lessonId) &&
+          <p className="a2-panel" lang="en">{edition.copy ? "English edition in progress. The English sections and original material are available here." : "English edition pending. This lesson is available in its original language."}</p>}
       </main>
       <nav className="bottomnav" lang="en" aria-label="Mobile navigation">
         <NavLinks path={path} />

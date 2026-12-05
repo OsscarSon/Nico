@@ -1,3 +1,4 @@
+import { legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
@@ -7,7 +8,7 @@ const base = process.env.BASE_URL ?? "http://localhost:4173";
 const out = process.env.SCREENSHOT_DIR ?? "test-results/c";
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
-const button = (page, name) => page.getByRole("button", { name, exact: true });
+const button = (page, name) => page.getByRole("button", { name: legacySmokeMatch(page, name), exact: true });
 const click = (page, name) => button(page, name).click();
 const next = page => button(page, "下一步");
 const shotLessons = new Set(["c02-tokens-context", "c07-output-format", "c11-rag", "c18-assistant-project"]);
@@ -67,7 +68,7 @@ try {
       await art.evaluate(img => img.decode());
       assert.ok(await art.evaluate(img => img.naturalWidth === 1600 && img.naturalHeight === 900
         && getComputedStyle(img).objectFit === "contain" && Math.abs(img.width / img.height - 16 / 9) < .02));
-      assert.match(await page.locator(".lesson-head").innerText(), /草稿/);
+      assert.equal(await page.locator(".lesson-head .pill.draft").count(), 1);
       await noOverflow(page);
       if (width !== 360 && shotLessons.has(sample.id)) {
         await page.screenshot({ path: `${out}/${sample.id}-${width}.png` });
@@ -95,7 +96,7 @@ try {
         await click(page, i < 2 ? "下一题" : "完成检查");
       }
       await next(page).click();
-      const answer = page.getByLabel("你的答案（一个整数）");
+      const answer = page.getByLabel(legacySmokeUi(page, "你的答案（一个整数）"));
       await answer.fill("99");
       await click(page, "检查答案");
       assert.ok(await next(page).isDisabled());

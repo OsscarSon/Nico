@@ -38,7 +38,7 @@ export function QuestionCard({
   const [stepFeedback,setStepFeedback]=useState("");
   const values=Array.isArray(response)?response:[];
   const change=(i:number,v:string)=>setResponse(previous=>{ const next=Array.isArray(previous)?[...previous]:[]; next[i]=v;return next; });
-  if(question.type==="program")return <Suspense fallback={<p role="status">加载编程题…</p>}><ProgramQuestion question={question} last={last} onAttempt={onAttempt}/></Suspense>;
+  if(question.type==="program")return <Suspense fallback={<p role="status">{caption("Loading the programming task…", "加载编程题…")}</p>}><ProgramQuestion question={question} english={english} last={last} onAttempt={onAttempt}/></Suspense>;
   function handle(event: FormEvent) {
     event.preventDefault();
     const result = evaluate(question, response);
@@ -66,7 +66,7 @@ export function QuestionCard({
         )}
         {question.type==="matrix"? <label>{caption("Matrix answer (commas between entries, semicolons or newlines between rows)", "矩阵答案（逗号分隔元素，分号或回车分行）")}<textarea required rows={3} maxLength={600} onChange={e=>setResponse(e.target.value)} /></label> :
           question.type==="order"||question.type==="match" ? <div className="study-answer-fields">
-            {(question.type==="order"?question.options.map((_,i)=>"第 "+(i+1)+" 步"):question.rows.map(row=>row.label)).map((label,i)=><label key={i}>{label}
+            {(question.type==="order"?question.options.map((_,i)=>english ? "Step " + (i + 1) : "第 " + (i + 1) + " 步"):question.rows.map(row=>row.label)).map((label,i)=><label key={i}>{label}
               <select required value={values[i]??""} onChange={e=>change(i,e.target.value)}><option value="">{caption("Select an option", "请选择")}</option>
                 {question.options.map(option=><option value={option.id} key={option.id}>{option.label}</option>)}
               </select></label>)}

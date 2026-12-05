@@ -38,13 +38,15 @@ try {
     const entries = loadFixture(size);
     const start = performance.now();
     const index = indexVocabulary(entries);
+    const exactIndexMs = Number((performance.now() - start).toFixed(2));
+    void index.engine;
     const indexBuildMs = Number((performance.now() - start).toFixed(2));
     const miniSearch = time(query => searchVocabulary(index, query));
     assert.equal(searchVocabulary(index, "特征值")[0]?.sense.id, "eigenvalue");
     assert.equal(searchVocabulary(index, "PCa")[0]?.sense.id, "pca");
     const scan = entries.map(sense => normalizeVocabulary([sense.term, sense.abbreviation, sense.meaningZh, ...sense.aliases, sense.definitionEn, sense.exampleEn].join(" ")));
     const linearSubstring = time(query => scan.filter(entry => entry.includes(normalizeVocabulary(query))));
-    console.log(JSON.stringify({ size, real: size === corpus.length, indexBuildMs, miniSearch, linearSubstring }));
+    console.log(JSON.stringify({ size, real: size === corpus.length, exactIndexMs, indexBuildMs, miniSearch, linearSubstring }));
   }
 } finally {
   await vite.close();

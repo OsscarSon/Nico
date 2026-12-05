@@ -62,7 +62,11 @@ const summary = [
   "A sequence of n bits has 2 to the power n distinct patterns. Adding one bit doubles the number.",
 ];
 
-export function hasLegacyEdition(id: string) { return id === "a01-binary"; }
+export function legacyEditionTitle(id: string) {
+  return id === "a01-binary" ? "Binary: how computers represent numbers" : undefined;
+}
+
+export function hasLegacyEdition(id: string) { return legacyEditionTitle(id) !== undefined; }
 
 export function englishLegacyLesson(source: Lesson): Lesson {
   if (!hasLegacyEdition(source.id)) return source;
@@ -87,7 +91,7 @@ export function englishLegacyLesson(source: Lesson): Lesson {
   });
   return {
     ...source, blocks,
-    title: "Binary: how computers represent numbers",
+    title: legacyEditionTitle(source.id)!,
     objectives: [
       "Explain what a bit is.",
       "Convert unsigned eight-bit binary values to decimal.",

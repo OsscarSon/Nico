@@ -1,3 +1,4 @@
+import { legacySmokeContains, legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // 浏览器冒烟测试：Prompt 训练场、AI 导师、C05 整节课。
 // 两种模式，脚本自己判断：
 //   · 构建时没有设 VITE_AI_ENDPOINT → 检查“AI 关闭”时界面是否诚实（本地检查可用，没有假的 AI 内容）。
@@ -43,7 +44,7 @@ const imagesOk = () =>
     return imgs.length > 0 && imgs.every((i) => i.naturalWidth > 0);
   });
 const body = () => page.locator("body").innerText();
-const btn = (name) => page.getByRole("button", { name, exact: false }).first();
+const btn = (name) => page.getByRole("button", { name: legacySmokeMatch(page, name), exact: false }).first();
 
 // ---- 假 AI 服务（只在 AI 模式下用） ----
 const calls = [];
@@ -90,15 +91,18 @@ check("手机宽度无横向溢出", await noOverflow());
 
 // ---- C05 整节课 ----
 await page.goto(`${BASE}/#/lesson/c05-prompt-structure`);
-const next = () => page.getByRole("button", { name: "下一步", exact: true });
-await soon("C05 打开，标题正确", async () => (await body()).includes("指令的六要素"));
+const next = () => page.getByRole("button", { name: legacySmokeUi(page, "下一步"), exact: true });
+await soon("C05 打开，标题正确", async () => legacySmokeContains(page, await body(), "指令的六要素"));
 for (let i = 0; i < 4 && (await next().count()); i++) await next().click(); // 钩子 + 3 段讲解
 await soon("到了自由检查互动，标“规则检查”而不是“模拟”", async () => (await body()).includes("规则检查") && !(await body()).includes("模拟"));
 await page.locator("#pc-text").fill("你是一位老师。请解释 DNS，不超过 100 字。");
 await soon("自由模式实时显示六项", async () => (await body()).includes("3 / 6 项"));
 await next().click();
 
-await soon("挑战：显示场景和必须写到的项", async () => (await body()).includes("摄影社") && (await body()).includes("任务、背景、格式、约束"));
+await soon("挑战：显示场景和必须写到的项", async () => {
+  const text = await body();
+  return legacySmokeContains(page, text, "你想请 AI 帮你给学校摄影社") && text.includes("任务、背景、格式、约束");
+});
 check("挑战通过前不能进入下一步", (await next().count()) === 0 || (await next().isDisabled()));
 await page.locator("#pc-text").fill("写个通知");
 await btn("检查指令").click();
@@ -109,7 +113,7 @@ await page.locator("#pc-text").fill("请帮我写一条发在班级群里的活�
 await btn("检查指令").click();
 await soon("写对后通过，可以继续", async () => (await body()).includes("都写到了") && (await next().count()) === 1);
 await next().click();
-await soon("进入选择题", async () => (await body()).includes("初中生"));
+await soon("进入选择题", async () => legacySmokeContains(page, await body(), "初中生"));
 check("C05 手机宽度无溢出", await noOverflow());
 
 // ---- 关闭 / 开启 两种模式分叉 ----
@@ -173,7 +177,7 @@ if (aiOff) {
 await page.goto(`${BASE}/#/settings`);
 await page.getByRole("heading", { name: "AI 服务", exact: true }).waitFor();
 // Latest brief removes diagnostics from Settings; actual disabled/failure semantics remain checked above on the AI feature pages.
-check("设置不展示工程诊断，保留实际快捷入口选项", !/配置状态|已配置服务地址|尚未检测连通性|尚未配置 AI 服务地址/.test(await page.locator("main").innerText()) && await page.getByRole("checkbox", { name: "显示AI快捷入口", exact: true }).count() === 1);
+check("设置不展示工程诊断，保留实际快捷入口选项", !/配置状态|已配置服务地址|尚未检测连通性|尚未配置 AI 服务地址/.test(await page.locator("main").innerText()) && await page.getByRole("checkbox", { name: "Show AI shortcuts", exact: true }).count() === 1);
 check("配置状态不冒充已连接服务", await page.getByText("已连接", { exact: true }).count() === 0);
 check("没有 JS 报错", errors.length === 0, errors.join(" | "));
 await browser.close();

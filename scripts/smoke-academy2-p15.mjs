@@ -1,3 +1,4 @@
+import { hasSmokeEdition, smokeCopy } from "./immersion-smoke-copy.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -9,7 +10,7 @@ mkdirSync(out, { recursive: true });
 const phaseSamples = [
   { name: "p1a", id: "fm-equations", title: "Intervals, absolute value, and equation types" },
   { name: "p1b", id: "fs-bayes", title: "贝叶斯更新：先验、似然、后验" },
-  { name: "p1c", id: "im-svd", title: "完整手算 SVD，以及与 PCA 的连接" },
+  { name: "p1c", id: "im-svd", title: "Compute an SVD by Hand and Connect It to PCA" },
   { name: "p1d", id: "is-ttest", title: "单样本、独立双样本、Welch 与配对 t" },
 ];
 const catalogue = JSON.parse(
@@ -97,7 +98,7 @@ try {
     for (const spec of phaseSamples) {
       await go(page, "/topics/" + spec.id);
       await page
-        .getByRole("heading", { name: spec.title, exact: true })
+        .getByRole("heading", { name: smokeCopy(spec.id, spec.title), exact: true })
         .waitFor();
       const panel = page.locator(".teaching-engine").first();
       await panel
@@ -107,7 +108,7 @@ try {
       assert.equal(await page.locator("[data-math-fallback]").count(), 0);
       const example = panel
         .locator("details")
-        .filter({ has: page.getByText(spec.name === "p1a" ? "Show worked solution" : "展开逐步解答", { exact: true }) })
+        .filter({ has: page.getByText((spec.name === "p1a" || hasSmokeEdition(spec.id)) ? "Show worked solution" : "展开逐步解答", { exact: true }) })
         .first();
       assert.equal(await example.evaluate((node) => node.open), false);
       await example.locator("summary").first().press("Enter");
@@ -137,13 +138,13 @@ try {
             node.scrollLeft = 0;
           });
         }
-        await panel.getByText("为什么截断误差无法比下一奇异值更小？").click();
+        await panel.getByText(smokeCopy(page, "为什么截断误差无法比下一奇异值更小？")).click();
         await panel
-          .getByRole("heading", { name: "最优谱范数误差的下界" })
+          .getByRole("heading", { name: smokeCopy(page, "最优谱范数误差的下界") })
           .waitFor();
       }
       if (spec.name === "p1b") {
-        await panel.getByText("打开交互式概率树", { exact: true }).click();
+        await panel.getByText(smokeCopy(page, "打开交互式概率树"), { exact: true }).click();
         const slider = panel.getByRole("slider", { name: /^良品报警率/ });
         await slider.press("Home");
         await panel.getByText(/不良率为 100%/).waitFor();
@@ -155,7 +156,7 @@ try {
       await fit(page);
       if (width !== 360) {
         await panel
-          .getByRole("heading", { name: spec.title, exact: true })
+          .getByRole("heading", { name: smokeCopy(spec.id, spec.title), exact: true })
           .evaluate((node) => node.scrollIntoView({ block: "start" }));
         await page.screenshot({
           path: out + "/" + spec.name + "-" + width + ".png",

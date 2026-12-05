@@ -1,3 +1,4 @@
+import { legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Run against the production preview: BASE_URL=http://localhost:4173 npm run smoke:d
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
@@ -11,7 +12,7 @@ const lessonIds = ["d01-game-loop", "d02-coordinates", "d03-vector-movement", "d
 const artFiles = ["lesson-d01-game-loop-centered.png", ...lessonIds.slice(1).map(id => `lesson-${id}.png`)];
 const answers = [[1, 2, 0], [3, 1, 0], [1, 2, 0], [1, 3, 0]];
 const transfer = ["2", "1", "2", "2"];
-const button = (p, name) => p.getByRole("button", { name, exact: true });
+const button = (p, name) => p.getByRole("button", { name: legacySmokeMatch(p, name), exact: true });
 const click = (p, name) => button(p, name).click();
 const next = p => button(p, "下一步");
 const choose = (p, label, value) => p.getByLabel(label, { exact: true }).selectOption(String(value));
@@ -182,7 +183,7 @@ try {
         await click(p, q < 2 ? "下一题" : "完成检查");
       }
       await next(p).click();
-      const answer = p.getByLabel("你的答案（一个整数）");
+      const answer = p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）"));
       await answer.fill("99");
       await click(p, "检查答案");
       assert.ok(await next(p).isDisabled());

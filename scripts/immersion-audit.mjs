@@ -10,6 +10,10 @@ try {
   if (process.argv.includes("--record")) snapshot(true);
   else snapshot(false);
   if (process.argv.includes("--coverage")) coverage();
+  if (process.argv.includes("--editorial")) {
+    const { auditEditorial } = await vite.ssrLoadModule("/scripts/immersion-editorial-audit.ts");
+    auditEditorial(process.argv.includes("--coverage"));
+  }
 } finally {
   await vite.close();
 }

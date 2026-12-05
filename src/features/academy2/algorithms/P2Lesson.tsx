@@ -1,3 +1,6 @@
+import { englishAlgorithmVariant } from "../../../content/immersion/seededQuestions";
+import { localizeCoreLesson, localizeExercise, localizeQuestion, localizeStructuredLesson } from "../../../content/immersion/topicCopy";
+import type { TopicEdition } from "../../immersion/useTopicEdition";
 import { usePreferences } from "../../../preferences/store";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "../../../app/router";
@@ -42,6 +45,7 @@ const Arena = lazy(() => import("./Arena"));
 const TeachingPython = lazy(() => import("../teaching/TeachingPython"));
 const TopicTutor = lazy(() => import("../study/TopicTutor"));
 const names = ["概念与计算", "应用", "分析", "独立迁移核验"] as const;
+const englishLevels = ["Concept and calculation", "Application", "Analysis", "Independent transfer check"] as const;
 const indexes = [0, 1, 2, 3] as const;
 
 function PythonPair({
@@ -107,7 +111,7 @@ function PythonPair({
   );
 }
 
-export default function P2Lesson({ id }: { id: string }) {
+export default function P2Lesson({ id, edition }: { id: string; edition: TopicEdition }) {
   const { showAiLinks } = usePreferences();
   const item = findAlgorithmLesson(id);
   const { data, warning } = useKnowledgeProgress();
@@ -130,6 +134,10 @@ export default function P2Lesson({ id }: { id: string }) {
         可从课程目录继续。
       </EmptyState>
     );
+  const { copy, text } = edition;
+  const english = Boolean(copy);
+  const caption = (en: string, zh: string) => english ? en : zh;
+  const document = english ? localizeStructuredLesson(item.lesson, text) : item.lesson;
   const course = getAcademyCourse(item.course)!;
   const module = course.modules.find((value) => value.id === item.module)!;
   const ids = algorithmIds(item.course),
@@ -142,7 +150,8 @@ export default function P2Lesson({ id }: { id: string }) {
   const model = modelById(item.material.model)!;
   const programming = algorithmCode(model.id);
   const canGenerate = Boolean(algorithmVariant(model.id, 1));
-  function save(question: Question, response: Response, verify = false) {
+  function save(source: Question, response: Response, verify = false) {
+    const question = english ? localizeQuestion(source, text) : source;
     updateKnowledge((state) => {
       const result = evaluate(question, response);
       if (result.status !== "correct" && result.status !== "incorrect")
@@ -171,7 +180,7 @@ export default function P2Lesson({ id }: { id: string }) {
     });
   }
   return (
-    <article
+    <article lang={english ? "en" : "zh-Hans"}
       className={
         "a2-page p1-page study-anchors p2-teaching" +
         (focus ? " study-focus" : "")
@@ -179,45 +188,47 @@ export default function P2Lesson({ id }: { id: string }) {
     >
       <div className="a2-crumbs">
         <Link to={courseLink(item.course, item.module, item.title)}>
-          {course.title}
+          {english ? course.english : course.title}
         </Link>
         <span>/</span>
         <span>{module.title}</span>
       </div>
       <PageHeading
-        title={item.title}
+        title={text(item.title)}
         english={item.material.term}
-        intro="概念、算法过程、证明与核验"
+        intro={caption("Concepts, algorithm traces, proofs, and checks", "概念、算法过程、证明与核验")}
       />
       <div className="row">
-        <LearningStatus status={knowledgeStatus(record, Date.now())} />
-        <span className="pill draft">草稿 · 尚未经真实试学</span>
+        <LearningStatus english={english} status={knowledgeStatus(record, Date.now())} />
+        <span className="pill draft">{caption("Draft · learner trial pending", "草稿 · 尚未经真实试学")}</span>
       </div>
       {warning && <p role="status">{warning}</p>}
       <ReadingTools
         id={id}
-        title={item.title}
+        title={text(item.title)}
         focus={focus}
         onFocus={() => setFocus(!focus)}
       />
       <div className="p1-teaching p2-reading" id="reading-theory">
         <BlockList
-          blocks={item.lesson.blocks.slice(0, 1)}
+          blocks={document.blocks.slice(0, 1)}
           topic={id}
+          english={english}
           sectionClass="a2-panel"
         />
       </div>
       <div className="p1-teaching p2-reading" id="reading-enhanced">
         <BlockList
-          blocks={item.lesson.blocks.slice(1)}
+          blocks={document.blocks.slice(1)}
           topic={id}
+          english={english}
           sectionClass="a2-panel"
           start={1}
         />
       </div>
       {dependenciesOf(id).length > 0 && (
         <section className="a2-panel">
-          <h2>先修与关联</h2>
+          <h2>{caption("Prerequisites and related topics", "先修与关联")}</h2>
           <Prerequisites targets={dependenciesOf(id)} />
         </section>
       )}
@@ -228,21 +239,21 @@ export default function P2Lesson({ id }: { id: string }) {
           if (event.currentTarget.open) setOpenLab(true);
         }}
       >
-        <summary>课内实验 · {model.title}</summary>
+        <summary>{caption("Lesson experiment", "课内实验")} · {model.title}</summary>
         <p>先预测结果，执行到关键状态并比较，再改动一项输入检验预测。</p>
         {openLab && (
           <Suspense fallback={<p role="status">加载课内实验…</p>}>
             <Arena initial={model.id} fixed compare topic={id} />
           </Suspense>
         )}
-        <Link to={arenaLink(model.id, id)}>在算法竞技场打开 ↗</Link>
+        <Link to={arenaLink(model.id, id)}>{caption("Open in Algorithm Arena ↗", "在算法竞技场打开 ↗")}</Link>
       </details>
       {programming && <PythonPair code={programming} />}
       <section
         className="a2-panel p1-exercises p2-exercises"
         id="reading-practice"
       >
-        <h2>练习与掌握核验</h2>
+        <h2>{caption("Practice and mastery verification", "练习与掌握核验")}</h2>
         <p>
           通过前三题记录完成。随后通过独立迁移题或独立参数核验，才会记录掌握。
         </p>
@@ -252,6 +263,7 @@ export default function P2Lesson({ id }: { id: string }) {
             id={id}
             index={index}
             item={item}
+            edition={edition}
             disabled={index === 3 && !complete}
             previous={
               (index === 3 ? record?.verification : record?.practice[index])
@@ -261,7 +273,7 @@ export default function P2Lesson({ id }: { id: string }) {
         ))}
         {canGenerate && (
           <section>
-            <h3>参数变式</h3>
+            <h3>{caption("Seeded variants", "参数变式")}</h3>
             <p>
               先做练习变式，再开启独立核验。两套数据使用不同种子，完成练习变式不会授予掌握状态。
             </p>
@@ -269,18 +281,20 @@ export default function P2Lesson({ id }: { id: string }) {
               type="button"
               className="btn secondary"
               onClick={() => {
-                setVariant(algorithmVariant(model.id, seed));
+                const next = algorithmVariant(model.id, seed);
+                setVariant(english ? englishAlgorithmVariant(next, model.label) : next);
                 setSeed(seed + 1);
                 setVerification(undefined);
               }}
             >
-              生成练习变式
+              {caption("Generate a practice variant", "生成练习变式")}
             </button>
             {variant && (
               <QuestionCard
                 topic={id}
                 key={variant.id}
-                question={variant}
+                english={english}
+                question={english ? localizeQuestion(variant, text) : variant}
                 last={attempts?.[variant.id]?.lastCorrect}
                 onAttempt={(response) => save(variant, response)}
               />
@@ -290,20 +304,20 @@ export default function P2Lesson({ id }: { id: string }) {
                 type="button"
                 className="btn"
                 onClick={() => {
-                  setVerification(
-                    algorithmVariant(model.id, seed + 2000, true),
-                  );
+                  const next = algorithmVariant(model.id, seed + 2000, true);
+                  setVerification(english ? englishAlgorithmVariant(next, model.label) : next);
                   setSeed(seed + 1);
                 }}
               >
-                开启独立参数核验
+                {caption("Start independent verification", "开启独立参数核验")}
               </button>
             )}
             {verification && (
               <QuestionCard
                 topic={id}
                 key={verification.id}
-                question={verification}
+                english={english}
+                question={english ? localizeQuestion(verification, text) : verification}
                 last={attempts?.[verification.id]?.lastCorrect}
                 onAttempt={(response) => save(verification, response, true)}
               />
@@ -312,10 +326,11 @@ export default function P2Lesson({ id }: { id: string }) {
         )}
         {programming && (
           <details>
-            <summary>打开 Python 编程任务</summary>
+            <summary>{caption("Open the Python programming task", "打开 Python 编程任务")}</summary>
             <QuestionCard
                 topic={id}
-              question={programming.question}
+              english={english}
+                question={english ? localizeQuestion(programming.question, text) : programming.question}
               last={attempts?.[programming.question.id]?.lastCorrect}
               onAttempt={(response) => save(programming.question, response)}
             />
@@ -336,7 +351,7 @@ export default function P2Lesson({ id }: { id: string }) {
                     )
                   }
                 >
-                  开启独立编程核验
+                  {caption("Start independent programming verification", "开启独立编程核验")}
                 </button>
               </div>
             )}
@@ -344,7 +359,8 @@ export default function P2Lesson({ id }: { id: string }) {
               <QuestionCard
                 topic={id}
                 key={programCheck.id}
-                question={programCheck}
+                english={english}
+                question={english ? localizeQuestion(programCheck, text) : programCheck}
                 last={attempts?.[programCheck.id]?.lastCorrect}
                 onAttempt={(response) => save(programCheck, response, true)}
               />
@@ -359,12 +375,13 @@ export default function P2Lesson({ id }: { id: string }) {
             if (event.currentTarget.open) setOpenTutor(true);
           }}
         >
-          <summary>AI 学习帮助</summary>
+          <summary>{caption("AI study help", "AI 学习帮助")}</summary>
           {openTutor && (
             <Suspense fallback={<p role="status">加载导师…</p>}>
               <TopicTutor
                 id={id}
-                lesson={item}
+                lesson={english ? { base: localizeCoreLesson(item.base, text), lesson: document } : item}
+                englishTitle={english ? text(item.title) : undefined}
                 experiment={{
                   title: model.title,
                   objective: item.material.procedure,
@@ -374,7 +391,7 @@ export default function P2Lesson({ id }: { id: string }) {
           )}
         </details>
       )}
-      <nav className="study-nav" aria-label="相邻课时">
+      <nav className="study-nav" aria-label={caption("Adjacent lessons", "相邻课时")}>
         {previous && (
           <Link className="btn secondary" to={knowledgeLink(previous)}>
             ← {findAlgorithmLesson(previous)?.title}
@@ -386,7 +403,7 @@ export default function P2Lesson({ id }: { id: string }) {
           </Link>
         ) : (
           <Link className="btn secondary p1-next" to={"/projects/" + course.id}>
-            打开实践项目 ↗
+            {caption("Open the practical project ↗", "打开实践项目 ↗")}
           </Link>
         )}
       </nav>
@@ -398,18 +415,22 @@ function CoreQuestion({
   id,
   index,
   item,
+  edition,
   disabled,
   previous,
 }: {
   id: string;
   index: (typeof indexes)[number];
   item: NonNullable<ReturnType<typeof findAlgorithmLesson>>;
+  edition: TopicEdition;
   disabled: boolean;
   previous?: boolean;
 }) {
   const [value, setValue] = useState(""),
     [submitted, setSubmitted] = useState<boolean>();
-  const exercise = item.base.exercises[index];
+  const english = Boolean(edition.copy);
+  const exercise = english ? localizeExercise(item.base.exercises[index], edition.text) : item.base.exercises[index];
+  const caption = (en: string, zh: string) => english ? en : zh;
   return (
     <form
       onSubmit={(event) => {
@@ -423,17 +444,17 @@ function CoreQuestion({
       }}
     >
       <h3>
-        {names[index]}
+        {english ? englishLevels[index] : names[index]}
         {previous !== undefined && (
           <small> · {previous ? "已答对" : "待复核"}</small>
         )}
       </h3>
-      <p>
+      <p data-immersion-block={"core-question-" + (index + 1)} tabIndex={-1}>
         <RichText text={exercise.prompt} />
       </p>
       <div className="row">
         <label className="sr-only" htmlFor={"p2-answer-" + index}>
-          {names[index]}答案
+          {english ? englishLevels[index] + " answer" : names[index] + "答案"}
         </label>
         <input
           id={"p2-answer-" + index}
@@ -444,7 +465,7 @@ function CoreQuestion({
           disabled={disabled}
         />
         <button className="btn secondary" type="submit" disabled={disabled}>
-          {index === 3 ? "核验掌握" : "检查答案"}
+          {index === 3 ? caption("Check mastery", "核验掌握") : caption("Check answer", "检查答案")}
         </button>
       </div>
       {submitted !== undefined && (

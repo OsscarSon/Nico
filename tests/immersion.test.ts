@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import originalSenseIds from "./fixtures/immersion-original-sense-ids.json";
 import { buildImmersionPrompt } from "../src/ai/prompts";
 import { parseReadingOutput, readingRequestSchema } from "../src/ai/immersionProtocol";
 import { findKnowledge } from "../src/content/academy2/knowledgeRegistry";
@@ -47,6 +48,7 @@ describe("Technical Vocabulary", () => {
   it("validates all stable senses, cross-references and topic IDs", () => {
     const ids = new Set(senses.map(sense => sense.id));
     expect(ids.size).toBe(senses.length);
+    for (const id of originalSenseIds) expect(ids.has(id), "Existing bookmark identity " + id).toBe(true);
     for (const sense of senses) {
       for (const related of sense.relatedSenseIds) expect(ids.has(related)).toBe(true);
       for (const topic of sense.topicIds) expect(findKnowledge(topic), topic).toBeDefined();
@@ -70,6 +72,11 @@ describe("Technical Vocabulary", () => {
     expect(vocabularySuggestions(index, "PC")).toEqual([]);
     expect(searchVocabulary(index, "rounded data", { domain: "applied" })).toEqual([]);
     expect(searchVocabulary(index, "极差")[0]?.sense.id).toBe("range-interval");
+  });
+  it("finds a shared meaning under either subject without duplicating the entry", () => {
+    expect(searchVocabulary(index, "Precondition", { domain: "programming" })[0]?.sense.id).toBe("algo-precondition");
+    expect(searchVocabulary(index, "Precondition", { domain: "algorithms" })[0]?.sense.id).toBe("algo-precondition");
+    expect(exactVocabulary(index, "Precondition").filter(sense => sense.meaningZh === "前置条件")).toHaveLength(1);
   });
   it("distinguishes kernel senses without hiding other disciplines", () => {
     const results = exactVocabulary(index, "KERNEL", "systems");

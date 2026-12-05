@@ -15,6 +15,8 @@ import { enhanceLesson } from "../src/content/academy2/teaching/p1";
 import { findAlgorithmLesson } from "../src/content/academy2/algorithms";
 import { findDataLesson } from "../src/content/academy2/data";
 import { findP4Lesson } from "../src/content/academy2/advanced";
+import { editorialSources } from "./immersion-translation-inventory";
+import { readEditorialPacks } from "./immersion-editorial-audit";
 import { p4LegacyLesson } from "../src/content/academy2/advanced/legacy";
 
 const output = "docs/academy-2-1/BASELINE.json";
@@ -56,23 +58,32 @@ export function coverage() {
     topics: [id: string, legacy: string | null, blocks: number, revision: string][];
     legacyLessons: [id: string, revision: string][];
   };
+  const inventory = editorialSources();
+  const packs = readEditorialPacks(inventory);
+  const index = Object.fromEntries([...packs.entries()].map(([id, pack]) => [
+    id, { title: pack.fields[inventory[id]!.title] ?? null },
+  ]));
+  writeFileSync("src/content/immersion/topic-edition-index.json", JSON.stringify(index, null, 2) + "\n");
   const sources = new Map(baseline.topics.map(([id, legacy, blocks, revision]) => [id, { legacy, blocks, revision }]));
   const quote = (value: string | number) => '"' + String(value).replaceAll('"', '""') + '"';
-  const header = ["topic_id", "course_id", "module_id", "legacy_lesson_id", "source_sha256", "source_blocks", "english_status", "english_revision", "english_reading_blocks", "english_core_questions", "academic_review", "pending"];
+  const header = ["topic_id", "course_id", "module_id", "legacy_lesson_id", "source_sha256", "source_blocks", "english_status", "english_revision", "english_reading_blocks", "english_core_questions", "academic_review", "pending", "authored_source_fields", "shared_source_fields", "translatable_source_fields"];
   const rows = knowledgeRegistry.map(({ id, course, module }) => {
     const source = sources.get(id);
     if (!source) throw new Error("Missing source revision for " + id);
     const edition = hasEnglishEdition(id) ? editions[id] : undefined;
     const legacyEdition = source.legacy ? hasLegacyEdition(source.legacy) : false;
+    const pack = packs.get(id) ?? (source.legacy ? packs.get(source.legacy) : undefined);
     return [
       id, course, module, source.legacy ?? "", source.revision, source.blocks,
-      edition || legacyEdition ? "partial" : "untranslated",
-      edition?.revision ?? (legacyEdition ? "legacy-en1" : ""),
+      edition || legacyEdition || pack ? "partial" : "untranslated",
+      edition?.revision ?? (legacyEdition ? "legacy-en1" : pack ? "topic-en1" : ""),
       edition?.blocks.length ?? (legacyEdition ? 4 : 0),
       hasEnglishEdition(id) ? englishPractice[id].length : legacyEdition ? 4 : 0,
-      edition ? "editorial review of English core and practice" : legacyEdition ? "editorial review of English legacy player" : "no English academic review",
+      edition ? "editorial review of English core and practice" : legacyEdition ? "editorial review of English legacy player" : pack ? "editorial translation, protected spans checked" : "no English academic review",
       edition ? (hasEnglishExtensions(id) ? "specialized labs, executable code comparisons, and associated UI" : "expanded exercises, lab, project, and associated UI")
-        : legacyEdition ? "catalogue and linked experience" : "English reading, questions, and linked experience",
+        : legacyEdition ? "catalogue and linked experience"
+          : pack ? "untranslated fields, linked experience and independent academic review" : "English reading, questions, and linked experience",
+      pack?.mapped ?? 0, pack?.shared ?? 0, inventory[source.legacy ?? id]?.source.length ?? 0,
     ];
   });
   writeFileSync("docs/academy-2-1/TOPIC_COVERAGE.csv", [header, ...rows].map(row => row.map(quote).join(",")).join("\n") + "\n");
@@ -83,10 +94,15 @@ export function coverage() {
     edition.blocks.map(block => [id, edition.revision, block.id, block.source].map(quote).join(","))
   )), ...legacyBlocks.map(id => [legacyKnowledge, "legacy-en1", id, "src/content/lessons/a01-binary.ts"].map(quote).join(","))];
   writeFileSync("docs/academy-2-1/BLOCK_ALIGNMENT.csv", blockRows.join("\n") + "\n");
+  const fieldRows = ["topic_or_legacy_id,domain,source_field_sha256,english_field_sha256", ...[...packs].flatMap(([id, pack]) =>
+    Object.entries(pack.fields).map(([source, english]) => [id, pack.domain, hash(source), hash(english)].map(quote).join(","))
+  )];
+  writeFileSync("docs/academy-2-1/FIELD_ALIGNMENT.csv", fieldRows.join("\n") + "\n");
   const surfaces = [
     ["type", "id", "route", "english_status", "notes"],
-    ...baseline.legacyLessons.map(([id]) => ["legacy_lesson", id, "/lesson/" + id, hasLegacyEdition(id) ? "partial" : "untranslated",
-      hasLegacyEdition(id) ? "English player, switch simulator and questions; linked catalogue pending" : "Original player, lab and assessment retained"]),
+    ...baseline.legacyLessons.map(([id]) => ["legacy_lesson", id, "/lesson/" + id, hasLegacyEdition(id) || packs.has(id) ? "partial" : "untranslated",
+      hasLegacyEdition(id) ? "English player, switch simulator and questions; linked catalogue pending"
+        : packs.has(id) ? "English display-text overlay; simulator controls and other sources still need review" : "Original player, lab and assessment retained"]),
     ...laboratories.map(({ id, english }) => ["laboratory", id, "/lab/" + id, "untranslated", english + " instructions, controls, and reports pending"]),
     ...academyCourses.map(({ id }) => ["project", id, "/projects/" + id, id === "foundation-mathematics" ? "english-ui" : "untranslated",
       id === "foundation-mathematics" ? "Brief, rubric, workbench, numeric checks, JSON labels and Markdown report in English" : "Brief, rubric, and report pending"]),
@@ -94,7 +110,7 @@ export function coverage() {
     ["assessment", "p1-core-practice", "/topics/fm-sets", "partial", "132 English core questions across 33 topics with matched original answer contracts"],
     ["assessment", "extended-question-bank", "/courses", "untranslated", "Structured items, variants, code tasks, hints, and feedback pending"],
     ["system", "navigation-shell", "/", "partial", "Desktop and mobile navigation, top bar, and loading states"],
-    ["system", "settings", "/settings", "partial", "Full-backup link translated; settings, import, and export messages pending"],
+    ["system", "settings", "/settings", "english-ui", "Appearance, preferences, local import, export, confirmation, and error messages in English"],
     ["system", "profile", "/me", "untranslated", "Profile, progress, and achievement copy pending"],
     ["system", "course-catalog", "/courses", "untranslated", "Catalog, module headings, filters, and empty states pending"],
     ["system", "path-guides", "/paths", "untranslated", "Paths and knowledge graph copy pending"],

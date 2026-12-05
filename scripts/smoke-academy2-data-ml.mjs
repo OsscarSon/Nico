@@ -1,3 +1,4 @@
+import { smokeAnswerLabel, smokeCopy, smokeUi } from "./immersion-smoke-copy.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync, existsSync, statSync } from "node:fs";
 import { Buffer } from "node:buffer";
@@ -113,21 +114,21 @@ try {
       ["迁移核验", "2"],
     ].entries()) {
       const form = page.locator("#reading-practice > form").nth(i);
-      await form.getByLabel(question + "答案").fill(value);
+      await form.getByLabel(smokeAnswerLabel(page, question)).fill(value);
       await form.getByRole("button").click();
       await form.locator(".feedback.ok").waitFor();
     }
-    await page.getByText("已掌握", { exact: true }).waitFor();
+    await page.getByText(smokeUi(page, "已掌握"), { exact: true }).waitFor();
     await button(page, "收藏知识点").click();
     await route(page, "/topics/k-092fc4770111");
     await page.locator(".p3-lesson .katex").first().waitFor();
     await fit(page);
     await capture(page, "intermediate-ai-lesson", width);
     await route(page, "/topics/k-80f569c6910d");
-    await page.getByRole("link", { name: /打开原版互动课/ }).waitFor();
+    await page.getByRole("link", { name: smokeUi(page, "打开原版互动课 ↗"), exact: true }).waitFor();
     await capture(page, "foundation-ai-lesson", width);
     await route(page, "/topics/k-2ba5eb019fed");
-    await headings(page, "窗口函数").waitFor();
+    await headings(page, smokeCopy(page, "窗口函数")).waitFor();
     await capture(page, "intermediate-data-lesson", width);
     await route(page, "/lab/data?experiment=missing");
     await button(page, "使用 Air Quality").waitFor();
@@ -314,7 +315,7 @@ try {
   ]);
   for (const [id, , , title] of ids.filter((row) => courses.has(row[1]))) {
     await route(page, "/topics/" + id);
-    await headings(page, title).waitFor();
+    await headings(page, smokeCopy(page, title)).waitFor();
     await page.locator(".p3-lesson #reading-theory").waitFor();
     await fit(page);
   }
@@ -405,9 +406,9 @@ try {
     .fill(
       "def predict_line(x,y,query):\n    center=sum(x)/len(x)\n    avg=sum(y)/len(y)\n    slope=sum((a-center)*(b-avg) for a,b in zip(x,y))/sum((a-center)**2 for a in x)\n    return avg+slope*(query[0]-center)",
     );
-  await button(program, "运行并检查代码").click();
+  await button(program, smokeUi(notebook, "运行并检查代码")).click();
   await program
-    .getByText("已通过 4 组运行核验。", { exact: true })
+    .getByText(smokeUi(notebook, "已通过 4 组运行核验。"), { exact: true })
     .waitFor({ timeout: 60000 });
   await py.close();
   console.log(

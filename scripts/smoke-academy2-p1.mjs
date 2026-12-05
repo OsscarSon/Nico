@@ -1,3 +1,4 @@
+import { hasSmokeEdition, smokeCopy } from "./immersion-smoke-copy.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "playwright";
@@ -9,7 +10,7 @@ const browser=await chromium.launch();
 const cases=[
  {phase:"p1a",course:"foundation-mathematics",id:"fm-equations",title:"Equations and inequalities",english:true,answers:["-2","-2","6","6"],count:15,project:["1","-4","3"],results:["2","-1","3"]},
  {phase:"p1b",course:"foundation-statistics",id:"fs-variance",title:"Variance",englishCore:true,answers:["0","4","4","12"],count:17,project:["1","3","setosa"],results:["50","1.462",".267176"]},
- {phase:"p1c",course:"intermediate-mathematics",id:"im-eigen",title:"特征值与特征向量",answers:["5","1","1","9"],count:27,project:["3","0","0","-2","2","1",".1","A-B,B-C,C-D,A-C","A","D"],results:["-6","3.28","2"]},
+ {phase:"p1c",course:"intermediate-mathematics",id:"im-eigen",title:"Eigenvalues and Eigenvectors",englishCore:true,answers:["5","1","1","9"],count:27,project:["3","0","0","-2","2","1",".1","A-B,B-C,C-D,A-C","A","D"],results:["-6","3.28","2"]},
  {phase:"p1d",course:"intermediate-statistics",id:"is-pvalue",title:"p-value",answers:[".06",".02","否","1"],count:23,project:["200","40","200","63","用户"],results:["11.5",".008537689","3.004342"]},
 ];
 const btn=(p,name)=>p.getByRole("button",{name,exact:true});
@@ -44,9 +45,9 @@ try {
      const banner=p.locator(".a2-course-banner");
      await banner.waitFor();assert.match(await banner.innerText(),new RegExp("0 / "+spec.count));
      await go("/topics/"+spec.id);
-     await p.getByRole("heading",{name:spec.title,exact:true}).waitFor();
+     await p.getByRole("heading",{name:smokeCopy(spec.id,spec.title),exact:true}).waitFor();
      const pageStatus=p.locator(".p1-page > .row .p1-state");
-     const englishCore=spec.english||spec.englishCore;
+     const englishCore=spec.english||spec.englishCore||hasSmokeEdition(spec.id);
      const state=(en,zh)=>englishCore?en:zh;
      const surface=(en,zh)=>spec.english?en:zh;
      const answerLabel=level=>englishCore?level+" answer":level+"答案";
@@ -80,7 +81,7 @@ try {
      assert.equal(await p.locator(".p1-code pre").count(),2);
      await fit(p);
      await p.getByRole("link",{name:spec.english ? /Return to lesson/ : /返回知识点学习/}).click();
-     await p.getByRole("heading",{name:spec.title,exact:true}).waitFor();
+     await p.getByRole("heading",{name:smokeCopy(spec.id,spec.title),exact:true}).waitFor();
      await go("/courses/"+spec.course);
      await p.locator(".a2-course-banner").waitFor();
      assert.match(await p.locator(".a2-course-banner").innerText(),new RegExp("1 / "+spec.count));

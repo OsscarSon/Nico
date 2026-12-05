@@ -2,6 +2,10 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { allCatalogLessons, getLesson, nextAvailableAfter } from "../../content";
 import { getTrack } from "../../content/catalog";
 import { englishLegacyLesson, hasLegacyEdition } from "../../content/immersion/legacyEdition";
+import { topicEditionTitle } from "../../content/immersion/topicEditions";
+import { readingScope } from "../../content/immersion/readingScope";
+import { localizeOriginalLesson } from "../../content/immersion/topicCopy";
+import type { TopicEdition } from "../immersion/useTopicEdition";
 import { legacyLabels } from "../../content/immersion/legacyLabels";
 import type { Block } from "../../content/schema";
 import { courseLink, lessonDependencies, primaryLocation } from "../../content/academy2/model";
@@ -36,7 +40,7 @@ const stepLabel = (b: Block, copy: typeof legacyLabels[keyof typeof legacyLabels
 const needsInteraction = (b: Block) =>
   b.type === "quiz" || b.type === "transfer" || (b.type === "sim" && b.mode === "challenge");
 
-export function LessonPlayer({ lessonId }: { lessonId: string }) {
+export function LessonPlayer({ lessonId, edition }: { lessonId: string; edition?: TopicEdition }) {
   const canonicalId = lessonId === "a21" ? "a21-http-status" : lessonId === "a22" ? "a22-error-logs" : lessonId;
   const lesson = getLesson(canonicalId);
   if (!lesson)
@@ -48,14 +52,18 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
         目录里有这个名字，但课程内容还在准备中。
       </EmptyState>
     );
-  return <Player key={lesson.id} lessonId={lesson.id} />;
+  return <Player key={lesson.id} lessonId={lesson.id} edition={edition} />;
 }
 
-function Player({ lessonId }: { lessonId: string }) {
-  const english = hasLegacyEdition(lessonId);
+function Player({ lessonId, edition }: { lessonId: string; edition?: TopicEdition }) {
+  const english = hasLegacyEdition(lessonId) || Boolean(edition?.copy);
   const language = english ? "en" : "zh";
   const copy = legacyLabels[language];
-  const lesson = useMemo(() => englishLegacyLesson(getLesson(lessonId)!), [lessonId]);
+  const lesson = useMemo(() => {
+    const source = getLesson(lessonId)!;
+    const existing = englishLegacyLesson(source);
+    return edition?.copy ? localizeOriginalLesson(existing, edition.text) : existing;
+  }, [lessonId, edition]);
   const progress = useProgress();
   const total = lesson.blocks.length;
   const track = getTrack(lesson.track);
@@ -109,7 +117,7 @@ function Player({ lessonId }: { lessonId: string }) {
   // 按顺序的下一课还没做时，推荐目录里之后第一个已开放的课，而不是让学习者卡住
   const fallback = declaredReady ? undefined : nextAvailableAfter(lessonId);
   const declaredTitle = declaredNext
-    ? allCatalogLessons().find((l) => l.id === declaredNext)?.title
+    ? (topicEditionTitle(declaredNext) ?? allCatalogLessons().find((l) => l.id === declaredNext)?.title)
     : undefined;
 
   const content = (() => {
@@ -148,14 +156,14 @@ function Player({ lessonId }: { lessonId: string }) {
 
   return (
     <div className="lesson-wrap" lang={english ? "en" : "zh-Hans"} {...(english && {
-      "data-immersion-reading": "legacy-en1",
+      "data-immersion-reading": edition?.revision ?? "legacy-en1",
       "data-immersion-topic": lessonId,
-      "data-immersion-domain": placement?.course.domain ?? "systems",
+      "data-immersion-domain": readingScope("legacy", lessonId)?.["data-immersion-domain"] ?? "systems",
     })}>
       <div>
         <header className="lesson-head">
           <Link to={routeHref} className="backlink">
-            ← {english ? copy.route : track?.title ?? copy.route}
+            ← {english ? track?.english ?? copy.route : track?.title ?? copy.route}
           </Link>
           {placement && <Link to={courseLink(placement.course.id, placement.module.id)} className="a2-lesson-link">{copy.outline} ↗</Link>}
           <h1>{lesson.title}</h1>

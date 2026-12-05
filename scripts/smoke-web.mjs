@@ -1,3 +1,4 @@
+import { legacySmokeContains, legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Real UI only: all protocol state and challenge evidence comes from user-operable controls.
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
@@ -10,7 +11,7 @@ const browser = await chromium.launch(); const failures = []; let checks = 0;
 const check = (label, ok) => { checks++; console.log(`${ok ? "PASS" : "FAIL"} ${label}`); if (!ok) failures.push(label); };
 // Inactive protocol panels are collapsed: inspect their disabled controls too.
 // Playwright click/tap still require visibility; no hidden controls are forced.
-const button = (p, text) => p.getByRole("button", { name: text, exact: true, includeHidden: true });
+const button = (p, text) => p.getByRole("button", { name: legacySmokeMatch(p, text), exact: true, includeHidden: true });
 const click = (p, text) => button(p, text).click();
 const next = p => button(p, "下一步");
 const overflow = p => p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
@@ -156,7 +157,7 @@ try {
       await page.locator(".option").nth(answers[course][q]).click(); await click(page, q < 2 ? "下一题" : "完成检查");
     }
     check(`${id}首次检查题记录2/3`, (await page.locator(".feedback").innerText()).includes("2 / 3")); await next(page).click();
-    const input = page.getByLabel("你的答案（一个整数）"); await input.fill("不确定"); await click(page, "检查答案"); check(`${id}迁移拒绝非法输入`, (await page.locator(".feedback").innerText()).includes("请输入一个整数"));
+    const input = page.getByLabel(legacySmokeUi(page, "你的答案（一个整数）")); await input.fill("不确定"); await click(page, "检查答案"); check(`${id}迁移拒绝非法输入`, legacySmokeContains(page, await page.locator(".feedback").innerText(), "请输入一个整数"));
     await input.fill(String(transfers[course] + 1)); await click(page, "检查答案"); check(`${id}迁移错答不放行`, await next(page).isDisabled()); await input.fill(String(transfers[course])); await click(page, "检查答案"); await next(page).click();
     check(`${id}总结三点且有权威来源`, await page.locator(".points li").count() === 3 && await page.locator(".foundation-sources a").count() >= 2);
     check(`${id}下一课与开放状态诚实`, await page.locator(".stepnav a").getAttribute("href") === (course < 2 ? `#/lesson/${ids[course + 1]}` : "#/lesson/a18-passwords"));

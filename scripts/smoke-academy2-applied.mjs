@@ -1,3 +1,4 @@
+import { smokeCopy } from "./immersion-smoke-copy.mjs";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -15,7 +16,7 @@ const heading = (page, name) =>
   page.getByRole("heading", { name, exact: true }).first();
 async function go(page, route, title) {
   await page.goto(base + "/#" + route);
-  if (title) await heading(page, title).waitFor();
+  if (title) await heading(page, smokeCopy(route, title)).waitFor();
   else await page.locator("main h1").first().waitFor();
 }
 async function fit(page) {
@@ -74,7 +75,7 @@ try {
     const page = await context.newPage();
     const errors = [];
     page.on("pageerror", (error) => errors.push(error.message));
-    await go(page, "/courses?phase=all", "课程目录");
+    await go(page, "/courses?phase=all", "Course catalogue");
     assert.equal(await page.locator("[data-course]").count(), 30);
     assert.match(
       await page.locator("[data-course='foundation-applied']").textContent(),
@@ -112,13 +113,13 @@ try {
     await fit(page);
     if (width !== 360) await capture(page, "transformer-" + width);
 
-    await go(page, "/settings", "设置");
-    await button(page, "亮色").click();
+    await go(page, "/settings", "Settings");
+    await button(page, "Light").click();
     assert.equal(
       await page.locator("html").getAttribute("data-theme"),
       "light",
     );
-    const ai = page.getByRole("checkbox", { name: "显示AI快捷入口" });
+    const ai = page.getByRole("checkbox", { name: "Show AI shortcuts" });
     if (await ai.isChecked()) await ai.uncheck();
     await go(page, "/topics/" + quantum, quantumTitle);
     assert.equal(

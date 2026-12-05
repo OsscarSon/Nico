@@ -45,14 +45,9 @@ export function indexVocabulary(senses: readonly VocabularySense[]): VocabularyI
   const cached = indices.get(senses);
   if (cached) return cached;
 
-  const engine = new MiniSearch<Document>({
-    fields: ["term", "aliases", "chinese", "definition", "example"],
-    tokenize: text => tokens(text, true),
-    processTerm: term => term,
-  });
   const byId = new Map(senses.map(sense => [sense.id, sense]));
   const byExact = new Map<string, Ranked[]>();
-  engine.addAll(senses.map(sense => {
+  const documents = senses.map(sense => {
     const aliases = [...new Set([...sense.aliases, sense.abbreviation ?? ""].map(normalizeVocabulary).filter(Boolean))];
     const term = normalizeVocabulary(sense.term);
     const chinese = normalizeVocabulary(sense.meaningZh);
@@ -66,9 +61,24 @@ export function indexVocabulary(senses: readonly VocabularySense[]): VocabularyI
       else byExact.set(key, [hit]);
     }
     return { id: sense.id, term, aliases: aliases.join(" "), chinese, definition: sense.definitionEn, example: sense.exampleEn };
-  }));
+  });
   const ordered = [...senses].sort(compareSenses);
-  const index = { engine, byId, byExact, ordered };
+  let engine: MiniSearch<Document> | undefined;
+  const index = {
+    get engine() {
+      // Reading assistance uses exact matches and can skip the full-text postings.
+      if (!engine) {
+        engine = new MiniSearch<Document>({
+          fields: ["term", "aliases", "chinese", "definition", "example"],
+          tokenize: text => tokens(text, true),
+          processTerm: term => term,
+        });
+        engine.addAll(documents);
+      }
+      return engine;
+    },
+    byId, byExact, ordered,
+  };
   indices.set(senses, index);
   return index;
 }
@@ -77,10 +87,15 @@ function compareSenses(a: VocabularySense, b: VocabularySense) {
   return a.term.localeCompare(b.term, "en") || a.id.localeCompare(b.id, "en");
 }
 
+function belongsTo(sense: VocabularySense, domain: VocabularyDomain) {
+  return sense.domain === domain || sense.alsoIn?.includes(domain);
+}
+
 function contextualize(results: readonly Ranked[], scope: SearchScope, query: string) {
   const contextWords = new Set(tokens(scope.context ?? "").filter(word => word.length >= 4 && word !== query));
-  return results.filter(({ sense }) => !scope.domain || sense.domain === scope.domain).map(({ sense, score }) => {
+  return results.filter(({ sense }) => !scope.domain || belongsTo(sense, scope.domain)).map(({ sense, score }) => {
     if (sense.domain === scope.contextDomain) score += 4;
+    else if (scope.contextDomain && sense.alsoIn?.includes(scope.contextDomain)) score += 2;
     if (scope.topic && sense.topicIds.includes(scope.topic)) score += 10;
     if (contextWords.size) {
       const cues = new Set(tokens([sense.definitionEn, sense.exampleEn, ...sense.aliases].join(" ")));
@@ -111,7 +126,7 @@ export function vocabularySuggestions(index: VocabularyIndex, query: string, sco
 
 export function searchVocabulary(index: VocabularyIndex, query: string, scope: SearchScope = {}) {
   const term = normalizeVocabulary(query.slice(0, 160));
-  if (!term) return index.ordered.filter(sense => !scope.domain || scope.domain === sense.domain).map(sense => ({ sense, score: 1 }));
+  if (!term) return index.ordered.filter(sense => !scope.domain || belongsTo(sense, scope.domain)).map(sense => ({ sense, score: 1 }));
 
   const exact = index.byExact.get(term) ?? [];
   const matched = new Map(exact.map(hit => [hit.sense.id, hit]));
@@ -153,7 +168,7 @@ export function glossaryInContext(index: VocabularyIndex, text: string, scope: S
       const choices = exactVocabulary(index, span, scope.contextDomain, scope.topic, scope.context ?? text);
       if (!choices.length) continue;
       const candidate = choices[0]!;
-      const domainMatch = candidate.domain === scope.contextDomain && choices.slice(1).every(other => other.domain !== candidate.domain);
+      const domainMatch = scope.contextDomain && belongsTo(candidate, scope.contextDomain) && choices.slice(1).every(other => !belongsTo(other, scope.contextDomain!));
       const topicMatch = scope.topic && candidate.topicIds.includes(scope.topic);
       if (choices.length === 1 || domainMatch || topicMatch) {
         matches.set(candidate.id, candidate);

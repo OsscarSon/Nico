@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Link, usePath } from "../../app/router";
 import { getAcademyCourse } from "../../content/academy2/model";
+import { topicEditionTitle } from "../../content/immersion/topicEditions";
 import { englishTitles, hasEnglishEdition } from "../../content/immersion/coverage";
 import { findKnowledge, knowledgeLink } from "../../content/academy2/knowledgeRegistry";
 import { indexVocabulary, normalizeVocabulary, searchVocabulary, vocabularySuggestions } from "../../content/immersion/search";
@@ -29,6 +30,7 @@ function SenseDetails({ sense, related, onSense }: {
       <header className="immersion-sense-head">
         <p className="immersion-domain">{vocabularyDomains[sense.domain]}{sense.partOfSpeech && " · " + sense.partOfSpeech}</p>
         <h2>{sense.term}</h2>
+        {Boolean(sense.alsoIn?.length) && <p className="immersion-course-name">Also used in {sense.alsoIn!.map(domain => vocabularyDomains[domain]).join(", ")}</p>}
         <p lang="zh-Hans" className="immersion-meaning">{sense.meaningZh}</p>
         {(sense.abbreviation || sense.aliases.length > 0) && <p className="immersion-aliases">
           {[...new Set([sense.abbreviation, ...sense.aliases].filter(Boolean))].map(alias => <span key={alias}>{alias}</span>)}
@@ -55,10 +57,11 @@ function SenseDetails({ sense, related, onSense }: {
         <ul className="a2-link-list">{sense.topicIds.map(id => {
           const lesson = findKnowledge(id);
           if (!lesson) return null;
-          const title = hasEnglishEdition(id) ? englishTitles[id] : lesson.title;
+          const englishTitle = hasEnglishEdition(id) ? englishTitles[id] : topicEditionTitle(id);
+          const title = englishTitle ?? lesson.title;
           const course = getAcademyCourse(lesson.course);
           return <li key={id}><Link to={knowledgeLink(id)}>
-            <span lang={hasEnglishEdition(id) ? "en" : "zh-Hans"}>{title}</span>
+            <span lang={englishTitle ? "en" : "zh-Hans"}>{title}</span>
             {course && <small className="immersion-course-name">{course.english}</small>}
           </Link></li>;
         })}</ul>

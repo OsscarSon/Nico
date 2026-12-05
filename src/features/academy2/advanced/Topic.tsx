@@ -1,3 +1,5 @@
+import { localizeCoreLesson, localizeExercise, localizeQuestion, localizeStructuredLesson } from "../../../content/immersion/topicCopy";
+import type { TopicEdition } from "../../immersion/useTopicEdition";
 import { usePreferences } from "../../../preferences/store";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "../../../app/router";
@@ -49,8 +51,9 @@ const Crypto = lazy(() => import("./Crypto"));
 const CodeComparison = lazy(() => import("../teaching/CodeComparison"));
 const Tutor = lazy(() => import("../study/TopicTutor"));
 const levels = ["知识核查", "计算练习", "分析练习", "独立迁移核验"] as const;
+const englishLevels = ["Concept check", "Calculation", "Analysis", "Independent transfer check"] as const;
 const indexes = [0, 1, 2, 3] as const;
-export default function AdvancedTopic({ id }: { id: string }) {
+export default function AdvancedTopic({ id, edition }: { id: string; edition: TopicEdition }) {
   const { showAiLinks } = usePreferences();
   const item = findP4Lesson(id);
   const { data, warning } = useKnowledgeProgress();
@@ -74,14 +77,19 @@ export default function AdvancedTopic({ id }: { id: string }) {
         请从课程内选择已开放的课时。
       </EmptyState>
     );
+  const { copy, text } = edition;
+  const english = Boolean(copy);
+  const caption = (en: string, zh: string) => english ? en : zh;
+  const document = english ? localizeStructuredLesson(item.lesson, text) : item.lesson;
   const course = getAcademyCourse(item.course)!;
   const seq = p4TopicsIn(item.course),
     position = seq.indexOf(id);
   const record = data.records[id],
     deps = dependenciesOf(id);
-  const program = advancedTopicProgram(id, item.spec.lab, seed)?.question;
+  const programSource = advancedTopicProgram(id, item.spec.lab, seed)?.question;
+  const program = programSource && (english ? localizeQuestion(programSource, text) : programSource);
   const training = microTrainingLinks[id];
-  const reasoning = reasoningQuestions(id, reasoningSeed);
+  const reasoning = reasoningQuestions(id, reasoningSeed).map(question => english ? localizeQuestion(question, text) : question);
   function recordQuestion(question: Question, response: Response) {
     const outcome = evaluate(question, response);
     if (outcome.status !== "correct" && outcome.status !== "incorrect") return;
@@ -99,44 +107,45 @@ export default function AdvancedTopic({ id }: { id: string }) {
     }));
   }
   return (
-    <article
+    <article lang={english ? "en" : "zh-Hans"}
       className={
         "a2-page study-anchors p4-topic" + (focus ? " study-focus" : "")
       }
     >
       <div className="a2-crumbs">
         <Link to={courseLink(course.id, item.module, item.title)}>
-          {course.title}
+          {english ? course.english : course.title}
         </Link>
       </div>
       <PageHeading
         english={course.english}
-        title={item.title}
-        intro={item.spec.hook}
+        title={text(item.title)}
+        intro={text(item.spec.hook)}
       />
       <div className="row">
-        <LearningStatus status={knowledgeStatus(record, Date.now())} />
+        <LearningStatus english={english} status={knowledgeStatus(record, Date.now())} />
         <span className="pill draft">草稿 · 待真实试学</span>
       </div>
       {warning && <p role="status">{warning}</p>}
       <ReadingTools
         id={id}
-        title={item.title}
+        title={text(item.title)}
         focus={focus}
         onFocus={() => setFocus((value) => !value)}
       />
       <div id="reading-theory">
         <BlockList
           topic={id}
-          blocks={item.lesson.blocks.slice(0, 2)}
+          blocks={document.blocks.slice(0, 2)}
           sectionClass="a2-panel"
         />
       </div>
       <div id="reading-enhanced">
         <BlockList
           topic={id}
+          english={english}
           start={2}
-          blocks={item.lesson.blocks.slice(2)}
+          blocks={document.blocks.slice(2)}
           sectionClass="a2-panel"
         />
       </div>
@@ -147,7 +156,7 @@ export default function AdvancedTopic({ id }: { id: string }) {
           if (event.currentTarget.open) setLabOpen(true);
         }}
       >
-        <summary>打开课程实验</summary>
+        <summary>{caption("Open the lesson experiment", "打开课程实验")}</summary>
         <p>
           <Link
             to={
@@ -156,7 +165,7 @@ export default function AdvancedTopic({ id }: { id: string }) {
                 : p4LabLink(item.lab.area, item.spec.lab, id)
             }
           >
-            在实验室打开 ↗
+            {caption("Open in the lab ↗", "在实验室打开 ↗")}
           </Link>
         </p>
         {training && (
@@ -179,9 +188,9 @@ export default function AdvancedTopic({ id }: { id: string }) {
         </Suspense>
       )}
       <section className="a2-panel p1-exercises" id="reading-practice">
-        <h2>练习与迁移</h2>
+        <h2>{caption("Practice and transfer", "练习与迁移")}</h2>
         {indexes.map((i) => {
-          const task = item.base.exercises[i];
+          const task = english ? localizeExercise(item.base.exercises[i], text) : item.base.exercises[i];
           const enabled = i !== 3 || practicePassed(record);
           return (
             <form
@@ -200,13 +209,13 @@ export default function AdvancedTopic({ id }: { id: string }) {
                 );
               }}
             >
-              <h3>{levels[i]}</h3>
-              <p>
+              <h3>{english ? englishLevels[i] : levels[i]}</h3>
+              <p data-immersion-block={"core-question-" + (i + 1)} tabIndex={-1}>
                 <RichText text={task.prompt} />
               </p>
               <div className="row">
                 <label className="sr-only" htmlFor={id + "-answer-" + i}>
-                  {levels[i]}答案
+                  {english ? englishLevels[i] + " answer" : levels[i] + "答案"}
                 </label>
                 <input
                   id={id + "-answer-" + i}
@@ -224,7 +233,7 @@ export default function AdvancedTopic({ id }: { id: string }) {
                   type="submit"
                   className="btn secondary"
                 >
-                  {i === 3 ? "核验掌握" : "检查答案"}
+                  {i === 3 ? caption("Check mastery", "核验掌握") : caption("Check answer", "检查答案")}
                 </button>
               </div>
               {outcomes[i] !== undefined && (
@@ -234,7 +243,7 @@ export default function AdvancedTopic({ id }: { id: string }) {
                 >
                   {outcomes[i]
                     ? task.explanation
-                    : "请用本课定义与分步案例核对你的假设和计算。"}
+                    : caption("Use the definition and example to check your assumptions and calculation.", "请用本课定义与分步案例核对你的假设和计算。")}
                 </p>
               )}
             </form>
@@ -242,7 +251,7 @@ export default function AdvancedTopic({ id }: { id: string }) {
         })}
         {reasoning.length > 0 && (
           <details>
-            <summary>结构化推理与独立变式</summary>
+            <summary>{caption("Structured reasoning and independent variants", "结构化推理与独立变式")}</summary>
             {seededReasoning.has(id) && (
               <button
                 className="btn secondary"
@@ -257,6 +266,7 @@ export default function AdvancedTopic({ id }: { id: string }) {
             {reasoning.map((question) => (
               <QuestionCard
                 topic={id}
+                english={english}
                 key={question.id}
                 question={question}
                 last={data.questionBank?.[id]?.[question.id]?.lastCorrect}
@@ -267,16 +277,17 @@ export default function AdvancedTopic({ id }: { id: string }) {
         )}
         {program && (
           <details>
-            <summary>Python 判题与种子变式</summary>
+            <summary>{caption("Python exercises and seeded variants", "Python 判题与种子变式")}</summary>
             <button
               type="button"
               className="btn secondary"
               onClick={() => setSeed(seed >= 10 ? 1 : seed + 1)}
             >
-              换一组核验数据
+              {caption("Try a new verification dataset", "换一组核验数据")}
             </button>
             <QuestionCard
                 topic={id}
+              english={english}
               key={program.id}
               question={program}
               last={data.questionBank?.[id]?.[program.id]?.lastCorrect}
@@ -287,7 +298,7 @@ export default function AdvancedTopic({ id }: { id: string }) {
       </section>
       {deps.length > 0 && (
         <section className="a2-panel">
-          <h2>先修与关联</h2>
+          <h2>{caption("Prerequisites and related topics", "先修与关联")}</h2>
           <Prerequisites targets={deps} />
         </section>
       )}
@@ -298,12 +309,13 @@ export default function AdvancedTopic({ id }: { id: string }) {
             if (event.currentTarget.open) setTutorOpen(true);
           }}
         >
-          <summary>AI 学习帮助</summary>
+          <summary>{caption("AI study help", "AI 学习帮助")}</summary>
           {tutorOpen && (
             <Suspense fallback={<p role="status">加载导师…</p>}>
               <Tutor
                 id={id}
-                lesson={item}
+                lesson={english ? { base: localizeCoreLesson(item.base, text), lesson: document } : item}
+                englishTitle={english ? text(item.title) : undefined}
                 experiment={{
                   title: item.lab.title,
                   objective: item.lab.objective,
@@ -314,7 +326,7 @@ export default function AdvancedTopic({ id }: { id: string }) {
           )}
         </details>
       )}
-      <nav className="study-nav" aria-label="相邻课时">
+      <nav className="study-nav" aria-label={caption("Adjacent lessons", "相邻课时")}>
         {[seq[position - 1], seq[position + 1]].map(
           (neighbor, i) =>
             neighbor && (

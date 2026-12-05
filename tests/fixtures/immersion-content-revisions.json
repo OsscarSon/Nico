@@ -1,3 +1,4 @@
 {
-  "src/sims/BitSwitches.tsx": "654b92e6ab365317a8eebddcfb597282b4ae679616528e20917021ba22ef58cb"
+  "src/sims/BitSwitches.tsx": "654b92e6ab365317a8eebddcfb597282b4ae679616528e20917021ba22ef58cb",
+  "src/features/settings/SettingsPage.tsx": "e3e1a47dc050f8b195ffc743a67895194e514d47c82b2c1e6370a1e72a59d981"
 }

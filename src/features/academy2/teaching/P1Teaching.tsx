@@ -1,6 +1,9 @@
+import { localizeCoreLesson, localizeQuestion, localizeStructuredLesson } from "../../../content/immersion/topicCopy";
+import type { TopicEdition } from "../../immersion/useTopicEdition";
 import { lazy,Suspense } from "react";
 import { extendedQuestions } from "../../../content/academy2/teaching/p1/variants";
 import VariantQuestions from "./VariantQuestions";
+import { findKnowledge } from "../../../content/academy2/knowledgeRegistry";
 import { findP1Lesson } from "../../../content/academy2/p1";
 import { Link } from "../../../app/router";
 import { topicExperiments } from "../../../content/academy2/experiments";
@@ -24,13 +27,14 @@ const CodeComparison=lazy(()=>import("./CodeComparison"));
 
 const widgets = { "probability-tree": () => <ProbabilityTree /> };
 
-export default function P1Teaching({ id }: { id: string }) {
-  const lesson = localizeFoundationExtensions(enhanceLesson(id));
-  const english = hasEnglishExtensions(id);
+export default function P1Teaching({ id, edition }: { id: string; edition: TopicEdition }) {
+  const source = localizeFoundationExtensions(enhanceLesson(id));
+  const lesson = edition.copy ? localizeStructuredLesson(source, edition.text) : source;
+  const english = hasEnglishExtensions(id) || Boolean(edition.copy);
   const { data } = useKnowledgeProgress();
   const record = data.questionBank?.[lesson.id];
   const linked=topicExperiments(id);
-  const questions=[...lesson.questions,...(extendedQuestions[id]??[]).map(question => localizeExtensionQuestion(id, question))];
+  const questions=[...lesson.questions,...(extendedQuestions[id]??[]).map(question => localizeExtensionQuestion(id, question)).map(question => edition.copy ? localizeQuestion(question, edition.text) : question)];
   const summary = summarizeBank(questions, record);
   const prior=data.records[id];
   const main=prior?.practice.filter(item=>item?.lastCorrect).length??0;
@@ -41,7 +45,9 @@ export default function P1Teaching({ id }: { id: string }) {
         <BlockList blocks={lesson.blocks} widgets={widgets} topic={id} english={english} />
       </div>
       {linked.length>0&&<div className="a2-quick-links">{linked.map(item=><Link to={item.path} key={item.path}>{item.title} ↗</Link>)}</div>}
-      <TopicTutor id={id} experiment={linked[0]}/>
+      <TopicTutor id={id} experiment={linked[0]}
+        lesson={english && legacy ? { base: localizeCoreLesson(legacy, edition.text), lesson } : undefined}
+        englishTitle={edition.copy ? edition.text(findKnowledge(id)?.title ?? id) : undefined} />
       <Suspense fallback={null}><CodeComparison id={id}/></Suspense>
       <VariantQuestions id={id}/>
       {questions.length > 0 && (

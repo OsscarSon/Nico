@@ -23,6 +23,7 @@ export const vocabularySenseSchema = z.object({
   id,
   term: label,
   domain: z.enum(domains),
+  alsoIn: z.array(z.enum(domains)).max(10).optional(),
   partOfSpeech: label.optional(),
   definitionEn: prose,
   meaningZh: label,

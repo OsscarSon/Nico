@@ -34,12 +34,12 @@ try {
     await page.locator(".a2-hero-secondary").click();
     await page.locator(".a2-course-card").first().waitFor();
     assert.equal(await page.locator(".a2-course-card").count(), 10);
-    const all = page.getByRole("link", { name: "全部阶段", exact: true });
+    const all = page.getByRole("link", { name: "All stages", exact: true });
     if (width === 1440) await all.press("Enter");
     else await all.tap();
     await page.locator('.a2-course-card[data-course="advanced-ai"]').waitFor();
     assert.equal(await page.locator(".a2-course-card").count(), 30);
-    const active = page.getByRole("combobox", { name: "知识领域" });
+    const active = page.getByRole("combobox", { name: "Subject area" });
     await active.selectOption("statistics");
     assert.equal(await page.locator(".a2-course-card").count(), 3);
     await active.selectOption("");
@@ -91,8 +91,8 @@ try {
     assert.equal(await page.locator(".a2-guide-steps li").count(), 7);
     if (width === 1440) await screenshot("paths");
     await go("/");
-    assert.match(await page.locator(".today").innerText(), /我的主线 · 数据科学/);
-    assert.equal(await page.getByRole("link", { name: "开始这一课", exact: true }).getAttribute("href"), "#/lesson/b01-variables");
+    assert.match(await page.locator(".today").innerText(), /My learning path · Data Science/);
+    assert.equal(await page.getByRole("link", { name: "Start this lesson", exact: true }).getAttribute("href"), "#/lesson/b01-variables");
     assert.equal(await getProgress(page), null);
     console.log("PASS " + width + "px · 选择专业主线、持久化和真实推荐");
     passed++;
@@ -141,7 +141,7 @@ try {
     await page.evaluate(value => localStorage.setItem("nico-progress", value), fixture);
     await page.reload();
     await go("/");
-    const resume = page.getByRole("link", { name: "继续这一课", exact: true });
+    const resume = page.getByRole("link", { name: "Continue this lesson", exact: true });
     assert.equal(await resume.getAttribute("href"), "#/lesson/a22-error-logs");
     assert.equal(await getProgress(page), fixture);
     await resume.click();

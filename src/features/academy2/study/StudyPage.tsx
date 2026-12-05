@@ -6,6 +6,7 @@ import {
   terminology,
   topicTitle,
 } from "../../../content/academy2/teaching/library";
+import { englishStudySearch } from "../../../content/immersion/englishStudySearch";
 import { changeStudy, useStudy } from "../../../progress/study";
 import { dataLessons } from "../../../content/academy2/data";
 import { algorithmLessons } from "../../../content/academy2/algorithms";
@@ -20,12 +21,12 @@ import "./study.css";
 
 const BackupPanel = lazy(() => import("./BackupPanel"));
 const panels = [
-  ["search", "全文搜索"],
-  ["terms", "术语词典"],
-  ["formulas", "公式手册"],
-  ["summaries", "知识总结"],
-  ["saved", "我的资料"],
-  ["backup", "完整备份"],
+  ["search", "Full-text search"],
+  ["terms", "Course glossary"],
+  ["formulas", "Formula handbook"],
+  ["summaries", "Topic summaries"],
+  ["saved", "Saved materials"],
+  ["backup", "Full backup"],
 ] as const;
 
 export default function StudyPage() {
@@ -34,6 +35,14 @@ export default function StudyPage() {
   const [query, setQuery] = useState(""),
     [limit, setLimit] = useState(25);
   const [notice, setNotice] = useState<string | null>(null);
+  const [englishEntries, setEnglishEntries] = useState<Awaited<ReturnType<typeof englishStudySearch>>>();
+  const wantsEnglish = tab === "search" && /[a-z]/i.test(query);
+  useEffect(() => {
+    if (!wantsEnglish || englishEntries) return;
+    let active = true;
+    void englishStudySearch().then(entries => { if (active) setEnglishEntries(entries); }).catch(() => undefined);
+    return () => { active = false; };
+  }, [wantsEnglish, englishEntries]);
   useEffect(() => {
     try {
       const value = sessionStorage.getItem("nico-imported");
@@ -45,10 +54,16 @@ export default function StudyPage() {
       /* status is independent of restored data */
     }
   }, []);
-  const results = useMemo(
-    () => (tab === "search" && query.trim() ? searchStudy(studyCatalogue().search, query) : []),
-    [tab, query],
-  );
+  const results = useMemo(() => {
+    if (tab !== "search" || !query.trim()) return [];
+    const source = searchStudy(studyCatalogue().search, query);
+    if (!englishEntries?.length) return source;
+    const translated = searchStudy(englishEntries, query);
+    const ids = new Set(translated.map(entry => entry.id));
+    return [...translated, ...source.filter(entry => !ids.has(entry.id))]
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 40);
+  }, [tab, query, englishEntries]);
   const filter = query.toLowerCase().trim();
   const shown =
     tab === "formulas"
@@ -57,13 +72,13 @@ export default function StudyPage() {
         )
       : [];
   return (
-    <div className="a2-page study-library">
+    <div className="a2-page study-library" lang="en">
       <PageHeading
-        title="学习资料"
-        english="STUDY LIBRARY"
-        intro="找回上次读到的位置、公式与个人资料。"
+        title="Study library"
+        english="LEARNING TOOLS"
+        intro="Find a lesson, look up a formula, or return to saved material."
       />
-      <nav className="a2-quick-links" aria-label="学习资料分类">
+      <nav className="a2-quick-links" aria-label="Study library sections">
         <Link to="/vocabulary" lang="en">Technical Vocabulary</Link>
         {panels.map(([id, name]) => (
           <Link
@@ -82,14 +97,14 @@ export default function StudyPage() {
       {notice && <p role="status">{notice}</p>}
       {warning && <p role="status">{warning}</p>}
       {tab === "backup" ? (
-        <Suspense fallback={<p role="status">正在加载备份工具…</p>}>
+        <Suspense fallback={<p role="status">Loading the backup tools…</p>}>
           <BackupPanel />
         </Suspense>
       ) : tab === "saved" ? (
         <>
           <BookmarkList data={data} />
           <section className="a2-panel">
-            <h2>最近学习</h2>
+            <h2>Recently studied</h2>
             <ul className="a2-link-list">
               {chooseRecent(data).map((visit) => (
                 <li key={visit.id}>
@@ -98,10 +113,10 @@ export default function StudyPage() {
                 </li>
               ))}
             </ul>
-            {!Object.keys(data.visits).length && <p>打开一节新课后会显示阅读记录。</p>}
+            {!Object.keys(data.visits).length && <p>Open a lesson to start a reading history.</p>}
           </section>
           <section className="a2-panel">
-            <h2>个人笔记</h2>
+            <h2>Notes</h2>
             <ul className="a2-link-list">
               {Object.entries(data.notes)
                 .filter(([, note]) => note.body.trim())
@@ -125,7 +140,7 @@ export default function StudyPage() {
                 ))}
             </ul>
             {!Object.values(data.notes).some((note) => note.body.trim()) && (
-              <p>在知识点页写下要点，可在这里回看。</p>
+              <p>Notes you write in lessons appear here.</p>
             )}
           </section>
         </>
@@ -134,22 +149,22 @@ export default function StudyPage() {
           <section className="a2-panel">
             <h2>
               {tab === "terms"
-                ? "中英文术语词典"
+                ? "Bilingual course glossary"
                 : tab === "formulas"
                   ? "Formula Handbook"
                   : tab === "summaries"
-                    ? "知识点总结"
-                    : "全文搜索"}
+                    ? "Topic summaries"
+                    : "Full-text search"}
             </h2>
             <label>
-              搜索
+              {"Search "}
               {tab === "terms"
-                ? "术语"
+                ? "terms"
                 : tab === "formulas"
-                  ? "公式"
+                  ? "formulas"
                   : tab === "summaries"
-                    ? "知识点"
-                    : "课程与课文"}
+                    ? "topics"
+                    : "lessons and course content"}
               <input
                 type="search"
                 maxLength={130}
@@ -161,8 +176,8 @@ export default function StudyPage() {
               <>
                 <p role="status">
                   {query.trim()
-                    ? results.length + " 条匹配结果（最多显示 40 条）"
-                    : "可搜索课程、讲解、公式和练习题面，例如 Welch 或 Gram–Schmidt。"}
+                    ? results.length + " matches shown (up to 40)"
+                    : "Search lesson text, formulas, and question prompts. Try Welch or Gram–Schmidt."}
                 </p>
                 <ul className="study-search">
                   {results.map((item) => (
@@ -184,7 +199,7 @@ export default function StudyPage() {
                         <strong>{cn}</strong> · {en}
                       </dt>
                       <dd>
-                        {body} <Link to={readingLink(id)}>学习 ↗</Link>
+                        {body} <Link to={readingLink(id)}>Open lesson ↗</Link>
                       </dd>
                     </div>
                   ))}
@@ -192,7 +207,7 @@ export default function StudyPage() {
             )}
             {tab === "formulas" && (
               <>
-                <p role="status">{shown.length} 条独立公式</p>
+                <p role="status">{shown.length} formulas</p>
                 <ul className="study-search">
                   {shown.slice(0, limit).map((item) => (
                     <li key={item.topic + item.anchor}>
@@ -234,7 +249,7 @@ export default function StudyPage() {
                         <RichText text={lesson.concept} />
                       </p>
                       <details>
-                        <summary>常见误区</summary>
+                        <summary>Common mistake</summary>
                         <p>
                           <RichText text={lesson.mistake} />
                         </p>
