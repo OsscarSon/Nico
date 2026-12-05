@@ -1,3 +1,4 @@
+import { hasSmokeEdition, smokeCopy } from "./immersion-smoke-copy.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -7,9 +8,9 @@ const base = process.env.BASE_URL ?? "http://localhost:4173";
 const out = process.env.SCREENSHOT_DIR ?? "test-results/academy2-p15";
 mkdirSync(out, { recursive: true });
 const phaseSamples = [
-  { name: "p1a", id: "fm-equations", title: "区间、绝对值与方程分类" },
+  { name: "p1a", id: "fm-equations", title: "Intervals, absolute value, and equation types" },
   { name: "p1b", id: "fs-bayes", title: "贝叶斯更新：先验、似然、后验" },
-  { name: "p1c", id: "im-svd", title: "完整手算 SVD，以及与 PCA 的连接" },
+  { name: "p1c", id: "im-svd", title: "Compute an SVD by Hand and Connect It to PCA" },
   { name: "p1d", id: "is-ttest", title: "单样本、独立双样本、Welch 与配对 t" },
 ];
 const catalogue = JSON.parse(
@@ -97,7 +98,7 @@ try {
     for (const spec of phaseSamples) {
       await go(page, "/topics/" + spec.id);
       await page
-        .getByRole("heading", { name: spec.title, exact: true })
+        .getByRole("heading", { name: smokeCopy(spec.id, spec.title), exact: true })
         .waitFor();
       const panel = page.locator(".teaching-engine").first();
       await panel
@@ -107,7 +108,7 @@ try {
       assert.equal(await page.locator("[data-math-fallback]").count(), 0);
       const example = panel
         .locator("details")
-        .filter({ has: page.getByText("展开逐步解答", { exact: true }) })
+        .filter({ has: page.getByText((spec.name === "p1a" || hasSmokeEdition(spec.id)) ? "Show worked solution" : "展开逐步解答", { exact: true }) })
         .first();
       assert.equal(await example.evaluate((node) => node.open), false);
       await example.locator("summary").first().press("Enter");
@@ -137,13 +138,13 @@ try {
             node.scrollLeft = 0;
           });
         }
-        await panel.getByText("为什么截断误差无法比下一奇异值更小？").click();
+        await panel.getByText(smokeCopy(page, "为什么截断误差无法比下一奇异值更小？")).click();
         await panel
-          .getByRole("heading", { name: "最优谱范数误差的下界" })
+          .getByRole("heading", { name: smokeCopy(page, "最优谱范数误差的下界") })
           .waitFor();
       }
       if (spec.name === "p1b") {
-        await panel.getByText("打开交互式概率树", { exact: true }).click();
+        await panel.getByText(smokeCopy(page, "打开交互式概率树"), { exact: true }).click();
         const slider = panel.getByRole("slider", { name: /^良品报警率/ });
         await slider.press("Home");
         await panel.getByText(/不良率为 100%/).waitFor();
@@ -155,7 +156,7 @@ try {
       await fit(page);
       if (width !== 360) {
         await panel
-          .getByRole("heading", { name: spec.title, exact: true })
+          .getByRole("heading", { name: smokeCopy(spec.id, spec.title), exact: true })
           .evaluate((node) => node.scrollIntoView({ block: "start" }));
         await page.screenshot({
           path: out + "/" + spec.name + "-" + width + ".png",
@@ -173,20 +174,20 @@ try {
     await go(page, "/topics/fm-equations");
     const bank = page.locator(".teaching-bank");
     await bank.locator("summary").press("Enter");
-    const vector = bank.getByRole("textbox", { name: /向量答案/ });
+    const vector = bank.getByRole("textbox", { name: /Vector answer/ });
     const vectorForm = vector.locator("xpath=ancestor::form");
     await vector.fill("5,1");
-    await vectorForm.getByRole("button", { name: "提交答案" }).click();
-    assert.match(await vectorForm.getByRole("status").innerText(), /不等式/);
+    await vectorForm.getByRole("button", { name: "Submit answer" }).click();
+    assert.match(await vectorForm.getByRole("status").innerText(), /inequality/);
     await vector.fill("（1/1，5）");
-    await vectorForm.getByRole("button", { name: "提交答案" }).click();
-    await vectorForm.getByText("已答对", { exact: false }).first().waitFor();
+    await vectorForm.getByRole("button", { name: "Submit answer" }).click();
+    await vectorForm.getByText("Correct", { exact: false }).first().waitFor();
     const inside=bank.getByRole("radio",{name:/14/}).first();
     await inside.check();
-    await inside.locator("xpath=ancestor::form").getByRole("button",{name:"提交答案"}).click();
+    await inside.locator("xpath=ancestor::form").getByRole("button",{name:"Submit answer"}).click();
     await page.reload();
     await bank.locator("summary").press("Enter");
-    await vectorForm.getByText("已答对", { exact: false }).first().waitFor();
+    await vectorForm.getByText("Correct", { exact: false }).first().waitFor();
     const progress = await page.evaluate(() =>
       JSON.parse(localStorage.getItem("nico-knowledge-progress")),
     );

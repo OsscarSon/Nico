@@ -1,3 +1,4 @@
+import { smokeAnswerLabel, smokeCopy, smokeUi } from "./immersion-smoke-copy.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -86,10 +87,10 @@ try {
       await page.locator(".p2-teaching .katex").first().waitFor();
       assert.equal(
         await page.getByRole("heading", { level: 1 }).textContent(),
-        title,
+        smokeCopy(page, title),
       );
       await capture(page, slug + "-lesson", width);
-      await opening(page, /课内实验/);
+      await opening(page, smokeUi(page, "课内实验"));
       const arena = page.locator(".p2-arena");
       await button(arena, "运行算法").click();
       await arena.locator(".p2-transport").waitFor();
@@ -142,27 +143,27 @@ try {
     );
 
     await go(page, lesson("基础排序"));
-    assert.equal(await button(page, "核验掌握").isDisabled(), true);
+    assert.equal(await button(page, smokeUi(page, "核验掌握")).isDisabled(), true);
     for (const [i, [label, answer]] of [
       ["概念与计算", "10"],
       ["应用", "是"],
       ["分析", "线性"],
     ].entries()) {
       const card = page.locator(".p2-exercises > form").nth(i);
-      await card.getByLabel(label + "答案").fill(answer);
-      await button(card, "检查答案").click();
+      await card.getByLabel(smokeAnswerLabel(page, label)).fill(answer);
+      await button(card, smokeUi(page, "检查答案")).click();
       await card.locator(".feedback.ok").waitFor();
     }
-    await page.getByText("已完成", { exact: true }).first().waitFor();
-    await page.getByLabel("独立迁移核验答案").fill("6");
-    await button(page, "核验掌握").click();
-    await page.getByText("已掌握", { exact: true }).first().waitFor();
+    await page.getByText(smokeUi(page, "已完成"), { exact: true }).first().waitFor();
+    await page.getByLabel(smokeAnswerLabel(page, "独立迁移核验")).fill("6");
+    await button(page, smokeUi(page, "核验掌握")).click();
+    await page.getByText(smokeUi(page, "已掌握"), { exact: true }).first().waitFor();
     await button(page, "收藏知识点").click();
-    await button(page, "生成练习变式").click();
+    await button(page, smokeUi(page, "生成练习变式")).click();
     const variant = page.locator(".p2-exercises section form").first();
     const solve = async (form) => {
       const text = await form.locator("p").first().textContent();
-      const input = /待排序列表为「([^」]+)」/.exec(text)?.[1];
+      const input = /待排序列表为「([^」]+)」/.exec(text)?.[1] ?? /Input: ([-,0-9]+)/.exec(text)?.[1];
       assert.ok(input, text);
       await form.getByRole("textbox").fill(
         input
@@ -171,11 +172,11 @@ try {
           .sort((a, b) => a - b)
           .join(","),
       );
-      await button(form, "提交答案").click();
+      await button(form, smokeUi(page, "提交答案")).click();
       await form.locator(".feedback.ok").waitFor();
     };
     await solve(variant);
-    await button(page, "开启独立参数核验").click();
+    await button(page, smokeUi(page, "开启独立参数核验")).click();
     const verification = page.locator(".p2-exercises section form").nth(1);
     assert.notEqual(
       await verification.locator("p").first().textContent(),
@@ -313,7 +314,7 @@ try {
         .filter({ hasText: "已合并恢复" })
         .waitFor();
       await go(restored, lesson("基础排序"));
-      await restored.getByText("已掌握", { exact: true }).first().waitFor();
+      await restored.getByText(smokeUi(restored, "已掌握"), { exact: true }).first().waitFor();
       await opening(restored, /个人笔记/);
       assert.match(
         await restored.getByLabel("此知识点的笔记").inputValue(),
@@ -336,7 +337,7 @@ try {
     await page.locator(".p2-teaching .katex").first().waitFor();
     assert.equal(
       await page.getByRole("heading", { level: 1 }).textContent(),
-      title,
+      smokeCopy(page, title),
     );
     await bound(page);
   }

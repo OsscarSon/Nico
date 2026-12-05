@@ -1,3 +1,4 @@
+import { legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Actual learner operations only: no state injection, no API token, no real deploy.
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
@@ -8,7 +9,7 @@ const ids = ["b13-fetch-json", "b16-github", "b17-pages"];
 const transfers = [1, 2, 2];
 const target = '<h1>编程社</h1>\n<p>联系：club@example.invalid</p>';
 const html = '<h1>编程社</h1>\n<link rel="stylesheet" href="./style.css">\n<p id="message">等待脚本</p>\n<script src="./app.js"></script>';
-const button = (p, name) => p.getByRole("button", { name, exact: true });
+const button = (p, name) => p.getByRole("button", { name: legacySmokeMatch(p, name), exact: true });
 const click = (p, name) => button(p, name).click();
 const next = p => button(p, "下一步");
 const text = p => p.locator(".p3-lab").innerText();
@@ -107,7 +108,7 @@ try {
     p.on("request", r => { if (/pages\.example\.invalid|api\.example\.invalid|api\.github\.com/.test(r.url())) external.push(r.url()); });
     for (let i = 0; i < ids.length; i++) {
       await p.goto(`${BASE}/#/lesson/${ids[i]}`); await p.locator(".lesson-body").waitFor();
-      check(`${width}/${ids[i]}: draft, no art placeholder, preserved dark`, (await p.locator(".lesson-head").innerText()).includes("草稿") && await p.locator(".foundation-art-pending").count() === 0 && await p.locator("html").getAttribute("data-theme") === "dark");
+      check(`${width}/${ids[i]}: draft, no art placeholder, preserved dark`, (await p.locator(".lesson-head .pill.draft").count()) === 1 && await p.locator(".foundation-art-pending").count() === 0 && await p.locator("html").getAttribute("data-theme") === "dark");
       const art = p.locator(".lesson-body img.lesson-art");
       await art.waitFor();
       check(`${width}/${ids[i]}: PNG loads, centered and uncropped`, await art.evaluate(async (image, file) => {
@@ -134,8 +135,8 @@ try {
       check(`${width}/${ids[i]}: operations unlock next`, await next(p).isEnabled()); await next(p).click();
       // Each check question includes a real misconception diagnosis before the correct choice.
       for (let q = 0; q < 3; q++) { await p.locator(".option").nth(1).click(); check(`${width}/${ids[i]}/quiz${q}: targeted wrong feedback`, (await p.locator(".feedback.bad").innerText()).length > 15); await p.locator(".option").nth(0).click(); await click(p, q < 2 ? "下一题" : "完成检查"); }
-      await next(p).click(); await p.getByLabel("你的答案（一个整数）").fill("99"); await click(p, "检查答案"); check(`${width}/${ids[i]}: transfer wrong remains locked`, await next(p).isDisabled());
-      await p.getByLabel("你的答案（一个整数）").fill(String(transfers[i])); await click(p, "检查答案"); await next(p).click();
+      await next(p).click(); await p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）")).fill("99"); await click(p, "检查答案"); check(`${width}/${ids[i]}: transfer wrong remains locked`, await next(p).isDisabled());
+      await p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）")).fill(String(transfers[i])); await click(p, "检查答案"); await next(p).click();
       const record = await p.evaluate(id => JSON.parse(localStorage.getItem("nico-progress")).lessons[id], ids[i]);
       check(`${width}/${ids[i]}: original v1 records actual completion and four assessments`, record.quizTotal === 4 && record.firstTryCorrect === 0 && await p.locator(".foundation-sources a").count() >= 3);
       await p.reload(); check(`${width}/${ids[i]}: completion persists after reload`, (await p.locator(".lesson-head").innerText()).includes("已完成"));

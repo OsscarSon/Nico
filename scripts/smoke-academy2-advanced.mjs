@@ -1,3 +1,4 @@
+import { hasSmokeEdition, smokeCopy, smokeTextContaining, smokeUi } from "./immersion-smoke-copy.mjs";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -12,7 +13,7 @@ const button = (page, name) => page.getByRole("button", { name, exact: true });
 async function go(page, route, title) {
   await page.goto(base + "/#" + route);
   await page
-    .getByRole("heading", { name: title, exact: true })
+    .getByRole("heading", { name: smokeCopy(route, title), exact: true })
     .first()
     .waitFor();
 }
@@ -38,7 +39,7 @@ try {
     page.on("pageerror", (error) => errors.push(error.message));
     await go(page, "/topics/k-ec0de2c9e5b0", "数值积分");
     await page.locator(".katex").first().waitFor();
-    await page.getByText("打开课程实验", { exact: true }).click();
+    await page.getByText(smokeUi(page, "打开课程实验"), { exact: true }).click();
     await button(page, "执行实验").click();
     await page.getByText("Simpson 误差", { exact: true }).waitFor();
     await fit(page);
@@ -126,7 +127,7 @@ try {
     if (width !== 360)
       await page.screenshot({ path: `${path}/multiclass-final-${width}.png` });
 
-    await go(page, "/topics/k-07387eec8e2c", "二进制：电脑只认 0 和 1");
+    await go(page, "/topics/k-07387eec8e2c", "Binary: how computers represent numbers");
     await fit(page);
     assert.deepEqual(errors, []);
     console.log(
@@ -162,28 +163,28 @@ try {
   }
   await go(page, "/topics/k-ec0de2c9e5b0", "数值积分");
   await page
-    .getByRole("heading", { name: /Simpson 对非光滑函数的行为/ })
+    .getByRole("heading", { name: smokeTextContaining(page, "Simpson 对非光滑函数的行为") })
     .waitFor();
   const practice = page.locator("#reading-practice form");
-  const mastery = button(page, "核验掌握");
+  const mastery = button(page, smokeUi(page, "核验掌握"));
   assert.ok(await mastery.isDisabled());
   await practice.nth(0).getByRole("textbox").fill("奇数");
-  await button(practice.nth(0), "检查答案").click();
-  await practice.nth(0).getByText(/核对你的假设和计算/).waitFor();
+  await button(practice.nth(0), smokeUi(page, "检查答案")).click();
+  await practice.nth(0).getByText(hasSmokeEdition(page) ? /check your assumptions and calculation/ : /核对你的假设和计算/).waitFor();
   for (const [index, answer] of ["偶数", "4", "8/3"].entries()) {
     const question = practice.nth(index);
     await question.getByRole("textbox").fill(answer);
-    await button(question, "检查答案").click();
+    await button(question, smokeUi(page, "检查答案")).click();
   }
   assert.ok(await mastery.isEnabled());
   await practice.nth(3).getByRole("textbox").fill("24");
   await mastery.click();
-  await page.getByText("已掌握", { exact: true }).first().waitFor();
+  await page.getByText(smokeUi(page, "已掌握"), { exact: true }).first().waitFor();
   await page.reload();
-  await page.getByText("已掌握", { exact: true }).first().waitFor();
+  await page.getByText(smokeUi(page, "已掌握"), { exact: true }).first().waitFor();
   console.log("PASS 390px · 由练习和独立迁移判分，刷新后保留掌握记录");
-  await page.getByText("Python 判题与种子变式", { exact: true }).click();
-  await button(page, "换一组核验数据").click();
+  await page.getByText(smokeUi(page, "Python 判题与种子变式"), { exact: true }).click();
+  await button(page, smokeUi(page, "换一组核验数据")).click();
   await page.locator(".study-program .cm-content")
     .fill(`def simpson_square(bounds, controls):
     a, b = bounds
@@ -191,9 +192,9 @@ try {
     h = (b-a)/n
     internal = sum((4 if i%2 else 2)*(a+i*h)**2 for i in range(1, n))
     return h*(a*a+b*b+internal)/3`);
-  await button(page, "运行并检查代码").click();
+  await button(page, smokeUi(page, "运行并检查代码")).click();
   await page
-    .getByText("已通过 6 组运行核验。", { exact: true })
+    .getByText(smokeUi(page, "已通过 6 组运行核验。"), { exact: true })
     .waitFor({ timeout: 90_000 });
   console.log("PASS 390px · Pyodide 运行 Simpson 判题与种子变式");
   await go(page, "/projects/advanced-systems", "节点隔离演练");

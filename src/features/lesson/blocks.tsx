@@ -23,6 +23,7 @@ import { ReassemblyLab } from "../../sims/ReassemblyLab";
 import { TcpLab } from "../../sims/TcpLab";
 import { MemorySim, OsSim, TerminalSim } from "../../sims/FoundationSims";
 import { useState } from "react";
+import { legacyLabels, type LegacyLanguage } from "../../content/immersion/legacyLabels";
 import type { Block, QuizItem } from "../../content/schema";
 import { Callout, Device, Feedback, RichText } from "../../components/ui";
 import { BitSwitches } from "../../sims/BitSwitches";
@@ -44,19 +45,20 @@ export type QuizStats = { firstTryCorrect: number; total: number };
 type Common = { onDone: () => void };
 
 export function HookBlock({ text }: { text: string }) {
-  return <p className="hook">{text}</p>;
+  return <p className="hook" data-immersion-block="opening" tabIndex={-1}>{text}</p>;
 }
 
 export function ExplainBlock({
-  block,
+  block, step,
 }: {
+  step: number;
   block: Extract<Block, { type: "explain" }>;
 }) {
   return (
     <div className="explain">
       <h2>{block.title}</h2>
       {block.body.map((p, i) => (
-        <p key={i}>
+        <p key={i} data-immersion-block={`explain-${step}-${i + 1}`} tabIndex={-1}>
           <RichText text={p} />
         </p>
       ))}
@@ -72,11 +74,13 @@ const simLabel = (sim: Extract<Block, { type: "sim" }>["sim"]) =>
 export function SimBlock({
   block,
   onDone,
-}: { block: Extract<Block, { type: "sim" }> } & Common) {
+  language = "zh",
+}: { block: Extract<Block, { type: "sim" }>; language?: LegacyLanguage } & Common) {
+  const copy = legacyLabels[language];
   return (
     <div>
       <p>{block.intro}</p>
-      <Device title={block.title} label={simLabel(block.sim)}>
+      <Device title={block.title} label={language === "en" && block.sim === "bit-switches" ? copy.simulator : simLabel(block.sim)}>
         {block.sim === "evidence-contract" ? <EvidenceContractLab mode={block.mode} onSolved={onDone} />
           : block.sim === "retrieval-pilot" ? <RetrievalLab mode={block.mode} onSolved={onDone} />
           : block.sim === "ab-course-lab" && block.abLab ? <AbCourseLab id={block.abLab} mode={block.mode} onSolved={onDone} />
@@ -127,11 +131,11 @@ export function SimBlock({
         ) : block.sim === "dns" ? (
           <DnsSim mode={block.mode} onSolved={onDone} />
         ) : (
-          <BitSwitches mode={block.mode} targets={block.targets} onSolved={onDone} />
+          <BitSwitches language={language} mode={block.mode} targets={block.targets} onSolved={onDone} />
         )}
       </Device>
       {block.mode === "free" && (
-        <p className="muted">这是自由练习，准备好了就进入下一步。</p>
+        <p className="muted">{copy.free}</p>
       )}
     </div>
   );
@@ -142,7 +146,9 @@ export function QuizBlock({
   items,
   onDone,
   onStats,
-}: { items: QuizItem[]; onStats: (s: QuizStats) => void } & Common) {
+  language = "zh",
+}: { items: QuizItem[]; onStats: (s: QuizStats) => void; language?: LegacyLanguage } & Common) {
+  const copy = legacyLabels[language];
   const [idx, setIdx] = useState(0);
   const [wrong, setWrong] = useState<number[]>([]);
   const [right, setRight] = useState<number | null>(null);
@@ -184,17 +190,17 @@ export function QuizBlock({
   if (finished)
     return (
       <Feedback ok>
-        检查完成：第一次就答对 {firstTry} / {items.length} 题。可以进入下一步。
+        {copy.score(firstTry, items.length)}
       </Feedback>
     );
 
   return (
     <div>
       <p className="qmeta">
-        第 {idx + 1} / {items.length} 题
+        {copy.question(idx + 1, items.length)}
       </p>
       <h2 style={{ fontSize: "1.25rem" }}>{item.q}</h2>
-      <div className="options" role="group" aria-label="选项">
+      <div className="options" role="group" aria-label={copy.options}>
         {item.options.map((o, i) => {
           const state = right === i ? "right" : wrong.includes(i) ? "wrong" : "idle";
           return (
@@ -204,7 +210,7 @@ export function QuizBlock({
               className="option"
               data-state={state}
               disabled={solved || wrong.includes(i)}
-              aria-label={`${o}${state === "wrong" ? "（已排除）" : state === "right" ? "（正确答案）" : ""}`}
+              aria-label={`${o}${state === "wrong" ? copy.wrong : state === "right" ? copy.correct : ""}`}
               onClick={() => choose(i)}
             >
               {o}
@@ -216,12 +222,12 @@ export function QuizBlock({
       <div className="row" style={{ marginTop: "var(--s4)" }}>
         {canReveal && (
           <button type="button" className="btn ghost" onClick={reveal}>
-            看答案
+            {copy.reveal}
           </button>
         )}
         {solved && (
           <button type="button" className="btn" onClick={advance}>
-            {idx + 1 < items.length ? "下一题" : "完成检查"}
+            {idx + 1 < items.length ? copy.nextQuestion : copy.finishQuiz}
           </button>
         )}
       </div>
@@ -233,7 +239,9 @@ export function TransferBlock({
   block,
   onDone,
   onStats,
-}: { block: Extract<Block, { type: "transfer" }>; onStats: (s: QuizStats) => void } & Common) {
+  language = "zh",
+}: { block: Extract<Block, { type: "transfer" }>; onStats: (s: QuizStats) => void; language?: LegacyLanguage } & Common) {
+  const copy = legacyLabels[language];
   const [value, setValue] = useState("");
   const [wrongCount, setWrongCount] = useState(0);
   const [status, setStatus] = useState<"idle" | "invalid" | "wrong" | "right">("idle");
@@ -264,13 +272,13 @@ export function TransferBlock({
 
   return (
     <div>
-      <h2>换个场景试试</h2>
+      <h2>{copy.transferTitle}</h2>
       <p>{block.prompt}</p>
       <div className="numfield">
         <input
           type="text"
           inputMode="numeric"
-          aria-label="你的答案（一个整数）"
+          aria-label={copy.answerLabel}
           value={value}
           disabled={done}
           onChange={(e) => {
@@ -280,25 +288,25 @@ export function TransferBlock({
           onKeyDown={(e) => e.key === "Enter" && submit()}
         />
         <button type="button" className="btn" onClick={submit} disabled={done}>
-          检查答案
+          {copy.checkAnswer}
         </button>
       </div>
-      {status === "invalid" && <Feedback ok={false}>请输入一个整数，只写数字。</Feedback>}
+      {status === "invalid" && <Feedback ok={false}>{copy.invalid}</Feedback>}
       {status === "wrong" && (
         <Feedback ok={false}>
-          还不对。{block.hint ?? "再想一想。"}
+          {copy.wrongAnswer} {block.hint ?? copy.retry}
         </Feedback>
       )}
       {done && (
         <Feedback ok>
-          {revealed ? `答案是 ${block.answer}。` : "答对了。"}
+          {revealed ? copy.revealed(block.answer) : copy.right}{" "}
           {block.why}
         </Feedback>
       )}
       {!done && wrongCount >= REVEAL_AFTER_WRONG && (
         <div className="row" style={{ marginTop: "var(--s3)" }}>
           <button type="button" className="btn ghost" onClick={reveal}>
-            看答案
+            {copy.reveal}
           </button>
         </div>
       )}
@@ -307,16 +315,18 @@ export function TransferBlock({
 }
 
 export function SummaryBlock({
-  block,
+  block, language = "zh",
 }: {
   block: Extract<Block, { type: "summary" }>;
+  language?: LegacyLanguage;
 }) {
+  const copy = legacyLabels[language];
   return (
     <div>
-      <h2>这节课你带走了三件事</h2>
+      <h2>{copy.summaryTitle}</h2>
       <ul className="points">
         {block.points.map((p, i) => (
-          <li key={i}>
+          <li key={i} data-immersion-block={`summary-${i + 1}`} tabIndex={-1}>
             <RichText text={p} />
           </li>
         ))}

@@ -1,3 +1,4 @@
+import { legacySmokeContains, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // P1：三个完整学习流程、真实状态挑战、诊断、成绩持久化与响应式。
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
@@ -13,7 +14,7 @@ const nextIds = ["a07-os", "a08-command-line", "a09-network-layers"];
 const answers = [[1, 0, 2], [1, 0, 2], [2, 0, 1]];
 const transfers = [1, 4, 2];
 const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
-const next = page => page.getByRole("button", { name: "下一步", exact: true });
+const next = page => page.getByRole("button", { name: legacySmokeUi(page, "下一步"), exact: true });
 const click = (page, name) => page.getByRole("button", { name, exact: true }).click();
 async function command(page, line) { await page.getByRole("textbox", { name: "输入命令", exact: true }).fill(line); await click(page, "运行命令"); }
 async function solve(page, index) {
@@ -80,15 +81,15 @@ try {
     }
     check(`${id} 检查题成绩真实`, (await page.locator(".feedback").innerText()).includes("2 / 3"));
     await next(page).click();
-    const input = page.getByRole("textbox", { name: "你的答案（一个整数）" });
+    const input = page.getByRole("textbox", { name: legacySmokeUi(page, "你的答案（一个整数）") });
     await input.fill("不确定"); await click(page, "检查答案");
-    check(`${id} 迁移题拒绝无效输入`, (await page.locator(".feedback").innerText()).includes("请输入一个整数"));
+    check(`${id} 迁移题拒绝无效输入`, legacySmokeContains(page, await page.locator(".feedback").innerText(), "请输入一个整数"));
     await input.fill(String(transfers[index] + 1)); await click(page, "检查答案");
     check(`${id} 迁移题答错仍有门控`, await next(page).isDisabled());
     await input.fill(String(transfers[index])); await click(page, "检查答案");
     await next(page).click();
     check(`${id} 三点小结与真实来源`, await page.locator(".points li").count() === 3 && await page.locator(".foundation-sources a").count() >= 2);
-    check(`${id} 下一课正确`, await page.getByRole("link", { name: "下一课", exact: true }).getAttribute("href") === `#/lesson/${nextIds[index]}`);
+    check(`${id} 下一课正确`, await page.getByRole("link", { name: legacySmokeUi(page, "下一课"), exact: true }).getAttribute("href") === `#/lesson/${nextIds[index]}`);
     const progress = await page.evaluate(() => JSON.parse(localStorage.getItem("nico-progress")));
     check(`${id} 完成与首次成绩保存`, progress.lessons[id]?.firstTryCorrect === 2 && progress.lessons[id]?.quizTotal === 4);
     check(`${id} 旧成绩和 schema 不变`, progress.schemaVersion === 1 && JSON.stringify(progress.lessons["a01-binary"]) === JSON.stringify(saved.lessons["a01-binary"]));

@@ -1,0 +1,6 @@
+{
+  "server/core.ts": "c4780983dbc970d27b01088192001c1d869eabb898d0d9de6e88ae886167b4ec",
+  "src/ai/client.ts": "e626ad6759effaf5060b4542c7b75a5dbeb79858ca59b593a1b58a23e1a4a797",
+  "src/ai/prompts.ts": "736cefc4a10aaca13c9fd48eeb02cf23c35f6c377fade9d66ccf1c7ea013a9ea",
+  "src/ai/protocol.ts": "fd7a485b45ee98f01e68d4907aad30228637e6c2b065534906e76598fcd42af0"
+}

@@ -15,17 +15,18 @@ import { findKnowledge, knowledgeRegistry } from "../../content/academy2/knowled
 import { useProgress } from "../../progress/useProgress";
 import { LearningStatus,PageHeading, Prerequisites } from "./Curriculum";
 import { setAcademyPath, useAcademyPath } from "./learningPreference";
+import { phaseIntroductions } from "../../content/immersion/catalogue";
 
 export function AcademyDashboard() {
   const spotlight = [
-    ["mathematics", "数学", "理解函数、向量与证明", "lime"],
-    ["statistics", "统计学", "从描述数据到判断不确定性", "mint"],
-    ["algorithms", "算法", "从搜索排序到设计策略", "violet"],
-    ["data-science", "数据科学", "从原始数据到可靠结论", "sky"],
+    ["mathematics", "Mathematics", "Understand functions, vectors, and proofs", "lime"],
+    ["statistics", "Statistics", "Describe data and reason about uncertainty", "mint"],
+    ["algorithms", "Algorithms", "Start with search and sorting, then design algorithms", "violet"],
+    ["data-science", "Data Science", "Draw reliable conclusions from raw data", "sky"],
   ] as const;
   return <>
     <section className="a2-dashboard-section a2-foundations">
-      <div className="a2-section-heading"><div><h2>先把根基打稳</h2><p>从第一天就接触数学、统计、算法和数据。</p></div><Link to="/courses?phase=all">全部 30 个入口 ↗</Link></div>
+      <div className="a2-section-heading"><div><h2>Start with the foundations</h2><p>Explore core ideas in mathematics, statistics, algorithms, and data.</p></div><Link to="/courses?phase=all">All 30 courses ↗</Link></div>
       <div className="a2-spotlights">{spotlight.map(([id, title, desc, tone]) =>
         <Link to={courseLink("foundation-" + id)} className={tone} key={id}>
           <span className="a2-spot-art"><img src={artUrl(getDomain(id).art)} alt="" width={140} height={100} /></span>
@@ -34,13 +35,13 @@ export function AcademyDashboard() {
       )}</div>
     </section>
     <section className="a2-dashboard-section">
-      <div className="a2-section-heading"><div><h2>选择一个阶段</h2><p>按当前能力进入，也可以跨阶段复习。</p></div></div>
+      <div className="a2-section-heading"><div><h2>Choose a stage</h2><p>Start at your current level and revisit topics from any stage.</p></div></div>
       <div className="a2-stage-grid">{phases.map(phase => <Link key={phase.id} to={"/courses?phase=" + phase.id} className="a2-panel">
-        <small>{phase.english}</small><h3>{phase.title}阶段 <span aria-hidden="true">↗</span></h3><p>{phase.intro}</p>
+        <h3>{phase.english} <span aria-hidden="true">↗</span></h3><p>{phaseIntroductions[phase.id]}</p>
       </Link>)}</div>
     </section>
     <div className="a2-quick-links">
-      <Link to="/graph">知识关联图 ↗</Link><Link to="/paths">选择专业主线 ↗</Link><Link to="/lab">7 个实验室 ↗</Link><Link to="/resources">公开教材与建设计划 ↗</Link><Link to="/study">搜索课文与学习资料 ↗</Link>
+      <Link to="/graph">Knowledge graph ↗</Link><Link to="/paths">Learning paths ↗</Link><Link to="/lab">7 laboratories ↗</Link><Link to="/resources">Open textbooks and roadmap ↗</Link><Link to="/study">Search lessons and study materials ↗</Link>
     </div>
   </>;
 }
@@ -132,7 +133,7 @@ export function KnowledgeGraphPage() {
 }
 
 export function ResourcesPage() {
-  return <div className="a2-page">
+  return <div className="a2-page"><p lang="en"><Link className="btn secondary" to="/vocabulary">Technical Vocabulary ↗</Link></p>
     <PageHeading title="教材、教学标准与建设计划" english="ACADEMIC RESOURCES" intro="用公开课程、教材及大学框架核对内容范围。每个领域的正式课时持续建设。" />
     <div className="a2-quick-links"><Link to="/study?view=terms">中英文术语词典 ↗</Link><Link to="/study?view=formulas">公式手册 ↗</Link><Link to="/study?view=summaries">知识总结 ↗</Link></div>
     <section className="a2-resource-section"><h2>大学公开资源</h2><div className="a2-resource-grid">{universityResources.map(([title, area, url]) => <a className="a2-panel" key={title} href={url} target="_blank" rel="noreferrer"><strong>{title} <span aria-hidden="true">↗</span></strong><p>{area}</p></a>)}</div></section>

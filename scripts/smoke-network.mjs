@@ -1,3 +1,4 @@
+import { legacySmokeContains, legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Real UI interactions only: no React state injection. Network models never send real packets.
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
@@ -7,7 +8,7 @@ mkdirSync(OUT, { recursive: true });
 const browser = await chromium.launch();
 const failures = []; let checks = 0;
 const check = (name, ok) => { checks++; console.log(`${ok ? "PASS" : "FAIL"} ${name}`); if (!ok) failures.push(name); };
-const button = (p, name) => p.getByRole("button", { name, exact: true });
+const button = (p, name) => p.getByRole("button", { name: legacySmokeMatch(p, name), exact: true });
 const click = (p, name) => button(p, name).click();
 const next = p => button(p, "下一步");
 const overflow = p => p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
@@ -103,6 +104,9 @@ try {
   for (let course = 0; course < ids.length; course++) {
     const id = ids[course]; await p.goto(`${BASE}/#/lesson/${id}`); await p.locator(".hook").waitFor();
     check(`${id} 默认深色且为草稿`, await p.locator("html").getAttribute("data-theme") === "dark" && await p.locator(".pill.draft").count() === 1);
+    const openingArt = p.locator(".lesson-art");
+    await openingArt.scrollIntoViewIfNeeded();
+    await openingArt.evaluate(img => img.decode());
     check(`${id} 居中新插画加载且没有待补占位`, await p.locator(".lesson-art").evaluate((el, file) => el.complete && el.naturalWidth === 1672 && el.naturalHeight === 941 && new URL(el.src).pathname.endsWith(`/art/${file}`), id === "a12-packets" ? "lesson-a12-packets-centered-batch02.png" : `lesson-${id}.png`) && await p.locator(".foundation-art-pending").count() === 0);
     await toFree(p); check(`${id} 自由实验标模拟`, await p.locator(".device header .pill").innerText() === "模拟");
     if (course === 0) {
@@ -135,7 +139,7 @@ try {
       await p.locator(".option").nth(quiz[course][q]).click(); await click(p, q < 2 ? "下一题" : "完成检查");
     }
     check(`${id} 真实首次答对2/3`, (await p.locator(".feedback").innerText()).includes("2 / 3")); await next(p).click();
-    const input = p.getByLabel("你的答案（一个整数）"); await input.fill("不确定"); await click(p, "检查答案"); check(`${id} 迁移题拒绝非法输入`, (await p.locator(".feedback").innerText()).includes("请输入一个整数"));
+    const input = p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）")); await input.fill("不确定"); await click(p, "检查答案"); check(`${id} 迁移题拒绝非法输入`, legacySmokeContains(p, await p.locator(".feedback").innerText(), "请输入一个整数"));
     await input.fill(String(transfer[course] + 1)); await click(p, "检查答案"); check(`${id} 迁移题错答门控`, await next(p).isDisabled());
     await input.fill(String(transfer[course])); await click(p, "检查答案"); await next(p).click();
     check(`${id} 三点小结和权威来源`, await p.locator(".points li").count() === 3 && await p.locator(".foundation-sources a").count() >= 2);

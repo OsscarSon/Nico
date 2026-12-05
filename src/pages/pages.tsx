@@ -18,6 +18,8 @@ import { ContinueTopic } from "../features/academy2/study/reading";
 import { projectsP3 } from "../content/academy2/data/projects";
 import { projectsP2 } from "../content/academy2/algorithms/projects";
 import { projectsP1 } from "../content/academy2/p1/projects";
+import { topicEditionTitle } from "../content/immersion/topicEditions";
+import { legacyEditionTitle } from "../content/immersion/legacyEdition";
 
 export function HomePage() {
   const progress = useProgress();
@@ -33,13 +35,13 @@ export function HomePage() {
     <div className="a2-page a2-home">
       <div className="home-grid"><section className="academy-hero final-hero">
         <div className="hero-artwork" aria-hidden="true" style={{ backgroundImage: `url(${artUrl("home-hero-left-final.png")})` }} />
-        <div className="hero-copy"><span className="academy-eyebrow">NICO ACADEMY 2.0</span>
-          <h1>构建你的知识世界</h1>
-          <p>从函数与第一行代码，到独立理解数据、算法和人工智能。</p>
-          <div className="a2-hero-actions"><button className="btn" onClick={() => navigate("/paths")}>探索学习路线 ↗</button><Link to="/courses" className="a2-hero-secondary">浏览课程</Link></div>
+        <div className="hero-copy"><span className="academy-eyebrow">NICO ACADEMY 2.1</span>
+          <h1>Build your computing skills</h1>
+          <p>Start with functions and your first lines of code. Build up to data, algorithms, and artificial intelligence.</p>
+          <div className="a2-hero-actions"><button className="btn" onClick={() => navigate("/paths")}>Explore learning paths ↗</button><Link to="/courses" className="a2-hero-secondary">Browse courses</Link></div>
         </div>
         <figure className="home-preview">
-          <img src={artUrl("hero-home-1600x900.png")} alt="Nico 原版 Byte 与电路学习路线插画" width={1600} height={900} />
+          <img src={artUrl("hero-home-1600x900.png")} alt="Nico’s Byte beside a circuit-board learning path" width={1600} height={900} />
         </figure>
       </section>
 
@@ -48,42 +50,42 @@ export function HomePage() {
         {targetLesson ? (
           <>
             <span className="pill available" style={{ justifySelf: "start" }}>
-              {resume ? "继续上次的位置" : completedCount ? "下一课" : "从这里开始"}
+              {resume ? "Pick up where you left off" : completedCount ? "Next lesson" : "Start here"}
             </span>
-            {selected && <Link className="a2-pinned" to="/paths">我的主线 · {getPersonalPath(selected)?.title}</Link>}
-            <h2 id="today-title">{targetLesson.title}</h2>
+            {selected && <Link className="a2-pinned" to="/paths">My learning path · {getPersonalPath(selected)?.english}</Link>}
+            <h2 id="today-title">{topicEditionTitle(targetLesson.id) ?? legacyEditionTitle(targetLesson.id) ?? targetLesson.title}</h2>
             <p className="muted" style={{ margin: 0 }}>
-              约 {targetLesson.estimatedMinutes} 分钟 · 有互动、检查题和一道迁移题
+              About {targetLesson.estimatedMinutes} minutes · Interactive practice, a quiz, and a transfer question
             </p>
             <div>
               <Link to={`/lesson/${targetLesson.id}`} className="btn">
-                {resume ? "继续这一课" : "开始这一课"}
+                {resume ? "Continue this lesson" : "Start this lesson"}
               </Link>
               {preferences.resumeHome&&<ContinueTopic/>}
             </div>
           </>
         ) : (
           <>
-            <h2 id="today-title">目前可学的课都学完了</h2>
+            <h2 id="today-title">You’ve finished all available lessons</h2>
             <p className="muted" style={{ margin: 0 }}>
-              新的课还在制作中。可以回到实验台继续练习，或看看后面的课程规划。
+              Keep practicing in the labs, or browse the planned lessons in each learning path.
             </p>
             <div className="row">
-              <Link to="/lab" className="btn">去实验台</Link>
-              <Link to="/paths" className="btn secondary">看路线</Link>
+              <Link to="/lab" className="btn">Open the labs</Link>
+              <Link to="/paths" className="btn secondary">View learning paths</Link>
             </div>
           </>
         )}
         {(completedCount > 0 || days > 0) && (
           <div className="stats">
-            <div className="stat"><strong>{completedCount}</strong><span>已完成课时</span></div>
-            <div className="stat"><strong>{days}</strong><span>连续学习天数</span></div>
+            <div className="stat"><strong>{completedCount}</strong><span>Lessons completed</span></div>
+            <div className="stat"><strong>{days}</strong><span>Consecutive study days</span></div>
           </div>
         )}
       </section>
 
       </div>
-      <div className="a2-home-summary"><strong>10</strong> 个知识领域 <i /> <strong>30</strong> 个课程入口 <i /> <strong>{uniqueLiveCount}</strong> 节可学课时 <Link to="/lab">打开实验室 ↗</Link></div>
+      <div className="a2-home-summary"><strong>10</strong> subject areas <i /> <strong>30</strong> courses <i /> <strong>{uniqueLiveCount}</strong> original interactive lessons <Link to="/lab">Open the labs ↗</Link></div>
       <AcademyDashboard />
     </div>
   );
@@ -132,8 +134,8 @@ export function MePage() { return <ProfilePage />; }
 
 export function NotFoundPage() {
   return (
-    <EmptyState title="找不到这个页面" art="error-404.png" wide action={<Link to="/" className="btn">回到首页</Link>}>
-      地址可能输错了，或者这一课还没有开放。
+    <EmptyState title="Page not found" art="error-404.png" wide action={<Link to="/" className="btn">Return home</Link>}>
+      Check the address. If you’re looking for a planned lesson, check its availability in the course catalogue.
     </EmptyState>
   );
 }

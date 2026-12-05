@@ -13,3 +13,7 @@ Nico Academy 2.0 延续 PR #21 的 10 个领域、30 个入口和 120 个模块�
 - P5 补齐 50 个跨领域草稿课时、3 个项目、结构化练习及 39 个新增实验。P4 七项配套代码已在本机复跑。[全课程覆盖](academy-2-p5/COVERAGE.md) · [学术核验与余项](academy-2-p5/QUALITY.md) · [实现和兼容](academy-2-p5/IMPLEMENTATION.md) · [实际结果](academy-2-p5/RESULTS.md)
 - Final QA 为全部 604 个知识点记录了具体学术核验，并追加推导、推理题与编程题。每项的核验范围及仍需遍历的材料见报告。[逐课复核](academy-2-final-qa/ACADEMIC_REVIEW.md) · [审核与修订](academy-2-final-qa/README.md) · [回归与实测](qa/academy-2-final-qa/README.md)
 - 后续收集真实试学和开放题反馈。[覆盖表](academy-2-p1/COVERAGE.md) · [教学质量与边界](academy-2-p1/QUALITY.md) · [测试与截图](qa/academy-2-p1/README.md)
+
+## 2.1 English Immersion 开发分支
+
+PR #26 已有 245 个专业词义。基础数学、基础统计和 CLT 提供 33 个知识点的英文核心阅读与 132 道原题译稿，另有 A01 英文课时。台账记录 34 项部分完成、570 项待转换。全站英文发布验收仍待完成。[本轮阶段验收](academy-2-1/CONTINUATION.md) · [604 项台账](academy-2-1/TOPIC_COVERAGE.csv)

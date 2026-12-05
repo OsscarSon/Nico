@@ -1,6 +1,7 @@
+import { feedbackOutputSchema, parseReadingOutput, readingPromptRevision } from "../src/ai/immersionProtocol";
 import { ERROR_TEXT, HTTP_STATUS } from "../src/ai/messages";
 import { cleanText, leaksCanary, parseJsonLoose, randomHex } from "../src/ai/guard";
-import { buildCritiquePrompt, buildRunPrompt, buildTutorPrompt, PROMPT_VERSION, type BuiltPrompt } from "../src/ai/prompts";
+import { buildCritiquePrompt, buildImmersionPrompt, buildRunPrompt, buildTutorPrompt, PROMPT_VERSION, TUTOR_PROMPT_VERSION, type BuiltPrompt } from "../src/ai/prompts";
 import { aiRequestSchema, critiqueOutputSchema, LIMITS, type AiErrorCode, type AiRequest } from "../src/ai/protocol";
 import { callModel, UpstreamError, type ProviderConfig } from "./providers";
 import { checkQuota, limitsFromEnv, type QuotaStore } from "./quota";
@@ -98,6 +99,9 @@ async function visitorId(request: Request, env: Env): Promise<string> {
 
 function build(req: AiRequest, nonce: string, canary: string): BuiltPrompt {
   switch (req.kind) {
+    case "reading":
+    case "english-feedback":
+      return buildImmersionPrompt(req, nonce, canary);
     case "tutor":
       return buildTutorPrompt(
         { ...req, context: cleanText(req.context, LIMITS.context), question: cleanText(req.question, LIMITS.question) },
@@ -155,7 +159,16 @@ export async function handleAiRequest(request: Request, env: Env, deps: Deps): P
       if (!data.success) return fail("bad_output", cors);
       return ok({ ok: true, kind: "critique", data: data.data, model: cfg.model, promptVersion: PROMPT_VERSION }, cors);
     }
-    return ok({ ok: true, kind: req.kind, text: reply.text.slice(0, 4000), model: cfg.model, promptVersion: PROMPT_VERSION }, cors);
+    if (req.kind === "reading" || req.kind === "english-feedback") {
+      const raw = parseJsonLoose(reply.text);
+      const feedback = req.kind === "english-feedback" ? feedbackOutputSchema.safeParse(raw) : null;
+      const output = req.kind === "reading" ? parseReadingOutput(raw, req.mode, req.selected) : feedback?.data;
+      if (!output) return fail("bad_output", cors);
+      const text = JSON.stringify(output);
+      if (text.length > 5800) return fail("bad_output", cors);
+      return ok({ ok: true, kind: req.kind, text, model: cfg.model, promptVersion: readingPromptRevision }, cors);
+    }
+    return ok({ ok: true, kind: req.kind, text: reply.text.slice(0, 4000), model: cfg.model, promptVersion: req.kind === "tutor" ? TUTOR_PROMPT_VERSION : PROMPT_VERSION }, cors);
   } catch (e) {
     if (e instanceof UpstreamError) {
       console.error(`[ai] ${e.code}: ${e.message}`); // 只记错误类别，不记学习者写了什么

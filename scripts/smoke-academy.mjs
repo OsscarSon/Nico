@@ -1,3 +1,4 @@
+import { smokeCopy } from "./immersion-smoke-copy.mjs";
 // Academy P0：真实浏览器、主题与旧进度兼容；不改写课程或判分逻辑。
 import { chromium } from "playwright";
 import { mkdirSync } from "node:fs";
@@ -33,7 +34,7 @@ try {
     await page.screenshot({ path: `${OUT}/after-home-${width}.png` });
     await page.screenshot({ path: `${OUT}/after-home-full-${width}.png`, fullPage: true });
     check(`${width}: 首页分开展示三个阶段与专业路线`, await page.locator(".academy-track").count() === 0 && await page.locator(".a2-stage-grid a").count() === 3);
-    await page.getByRole("button", { name: "探索学习路线 ↗" }).click();
+    await page.getByRole("button", { name: "Explore learning paths ↗" }).click();
     await page.waitForFunction(() => window.location.hash === "#/paths");
     await page.locator(".a2-guide-nav").waitFor();
     check(`${width}: Hero 按钮进入路线页`, new URL(page.url()).hash === "#/paths");
@@ -84,11 +85,11 @@ try {
     check(`${width}: C05 保留旧课程地址`, await page.locator(".academy-course a").getAttribute("href") === "#/lesson/c05-prompt-structure");
     await page.goto(`${BASE}/#/settings`); await ready(page);
     check(`${width}: 右上角不再有主题按钮`, await page.locator(".academy-topbar button").count() === 0);
-    await page.getByRole("button", { name: "亮色", exact: true }).click();
+    await page.getByRole("button", { name: "Light", exact: true }).click();
     await page.reload(); await ready(page);
     check(`${width}: 亮色主动选择刷新后保留`, await page.locator("html").getAttribute("data-theme") === "light");
     check(`${width}: 亮色无横向溢出`, await noOverflow(page));
-    await page.getByRole("button", { name: "暗色", exact: true }).click();
+    await page.getByRole("button", { name: "Dark", exact: true }).click();
     await page.reload(); await ready(page);
     check(`${width}: 暗色选择刷新后保留`, await page.locator("html").getAttribute("data-theme") === "dark");
     await page.goto(`${BASE}/#/paths?view=legacy`); await ready(page);
@@ -109,9 +110,9 @@ try {
       check(`${width}: 旧入口 ${path} 无溢出且非空`, await noOverflow(page) && (await page.locator("main").innerText()).length > 30);
     }
     if (width < 900) {
-      const bottom = page.getByRole("navigation", { name: "主导航（手机）" });
+      const bottom = page.getByRole("navigation", { name: "Mobile navigation" });
       check(`${width}: 手机底栏有五个可见入口`, await bottom.locator("a:visible").count() === 5);
-      for (const [label, hash] of [["首页", "#/"], ["路线", "#/paths"], ["课程", "#/courses"], ["设置", "#/settings"], ["我的", "#/me"]]) {
+      for (const [label, hash] of [["Home", "#/"], ["Paths", "#/paths"], ["Courses", "#/courses"], ["Settings", "#/settings"], ["Profile", "#/me"]]) {
         await bottom.getByRole("link", { name: label, exact: true }).click();
         await page.waitForURL(url => url.hash === hash);
         check(`${width}: 底栏 ${label} 可用`, new URL(page.url()).hash === hash);
@@ -172,15 +173,15 @@ try {
   const page = await context.newPage();
   await page.goto(`${BASE}/#/`); await ready(page);
   check("原进度：首页显示真实已完成1课", await page.locator(".stats .stat strong").first().innerText() === "1");
-  check("原进度：首页继续上次 B01", await page.locator(".today").innerText().then(t => t.includes("继续上次的位置") && t.includes("变量")));
+  check("原进度：首页继续上次 B01", await page.locator(".today").innerText().then(t => t.includes("Pick up where you left off") && t.includes(smokeCopy("b01-variables", "变量：给数据起名字"))));
   await page.goto(`${BASE}/#/paths?view=legacy`); await ready(page);
   await page.getByRole("button", { name: /PHASE 03/ }).click();
   await page.getByRole("button", { name: /PHASE 03/ }).and(page.locator('[aria-pressed="true"]')).waitFor();
   await page.goto(`${BASE}/#/settings`); await ready(page);
-  await page.getByRole("button", { name: "亮色", exact: true }).click();
+  await page.getByRole("button", { name: "Light", exact: true }).click();
   check("浏览目录/切换主题不写入或迁移学习进度", await page.evaluate(() => localStorage.getItem("nico-progress")) === JSON.stringify(saved));
   await page.goto(`${BASE}/#/`); await ready(page);
-  await page.getByRole("link", { name: "继续这一课", exact: true }).click();
+  await page.getByRole("link", { name: "Continue this lesson", exact: true }).click();
   await page.locator('.steps li[aria-current="step"]').waitFor({ state: "attached" });
   check("原进度：B01 从旧步骤续学", await page.evaluate(() => JSON.parse(localStorage.getItem("nico-progress")).resume.step) === 2);
   check("原进度：已完成成绩和版本不变", await page.evaluate(() => { const p = JSON.parse(localStorage.getItem("nico-progress")); return p.schemaVersion === 1 && p.lessons["a01-binary"].firstTryCorrect === 3; }));

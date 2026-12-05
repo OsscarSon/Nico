@@ -1,6 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { allCatalogLessons, getLesson, nextAvailableAfter } from "../../content";
 import { getTrack } from "../../content/catalog";
+import { englishLegacyLesson, hasLegacyEdition } from "../../content/immersion/legacyEdition";
+import { topicEditionTitle } from "../../content/immersion/topicEditions";
+import { readingScope } from "../../content/immersion/readingScope";
+import { localizeOriginalLesson } from "../../content/immersion/topicCopy";
+import type { TopicEdition } from "../immersion/useTopicEdition";
+import { legacyLabels } from "../../content/immersion/legacyLabels";
 import type { Block } from "../../content/schema";
 import { courseLink, lessonDependencies, primaryLocation } from "../../content/academy2/model";
 import { Link } from "../../app/router";
@@ -19,14 +25,14 @@ import {
   type QuizStats,
 } from "./blocks";
 
-const stepLabel = (b: Block): string => {
+const stepLabel = (b: Block, copy: typeof legacyLabels[keyof typeof legacyLabels]): string => {
   switch (b.type) {
-    case "hook": return "开场";
+    case "hook": return copy.opening;
     case "explain": return b.title;
     case "sim": return b.title;
-    case "quiz": return "检查";
-    case "transfer": return "换个场景";
-    case "summary": return "小结";
+    case "quiz": return copy.quiz;
+    case "transfer": return copy.transfer;
+    case "summary": return copy.summary;
   }
 };
 
@@ -34,7 +40,7 @@ const stepLabel = (b: Block): string => {
 const needsInteraction = (b: Block) =>
   b.type === "quiz" || b.type === "transfer" || (b.type === "sim" && b.mode === "challenge");
 
-export function LessonPlayer({ lessonId }: { lessonId: string }) {
+export function LessonPlayer({ lessonId, edition }: { lessonId: string; edition?: TopicEdition }) {
   const canonicalId = lessonId === "a21" ? "a21-http-status" : lessonId === "a22" ? "a22-error-logs" : lessonId;
   const lesson = getLesson(canonicalId);
   if (!lesson)
@@ -46,11 +52,18 @@ export function LessonPlayer({ lessonId }: { lessonId: string }) {
         目录里有这个名字，但课程内容还在准备中。
       </EmptyState>
     );
-  return <Player key={lesson.id} lessonId={lesson.id} />;
+  return <Player key={lesson.id} lessonId={lesson.id} edition={edition} />;
 }
 
-function Player({ lessonId }: { lessonId: string }) {
-  const lesson = getLesson(lessonId)!;
+function Player({ lessonId, edition }: { lessonId: string; edition?: TopicEdition }) {
+  const english = hasLegacyEdition(lessonId) || Boolean(edition?.copy);
+  const language = english ? "en" : "zh";
+  const copy = legacyLabels[language];
+  const lesson = useMemo(() => {
+    const source = getLesson(lessonId)!;
+    const existing = englishLegacyLesson(source);
+    return edition?.copy ? localizeOriginalLesson(existing, edition.text) : existing;
+  }, [lessonId, edition]);
   const progress = useProgress();
   const total = lesson.blocks.length;
   const track = getTrack(lesson.track);
@@ -104,7 +117,7 @@ function Player({ lessonId }: { lessonId: string }) {
   // 按顺序的下一课还没做时，推荐目录里之后第一个已开放的课，而不是让学习者卡住
   const fallback = declaredReady ? undefined : nextAvailableAfter(lessonId);
   const declaredTitle = declaredNext
-    ? allCatalogLessons().find((l) => l.id === declaredNext)?.title
+    ? (topicEditionTitle(declaredNext) ?? allCatalogLessons().find((l) => l.id === declaredNext)?.title)
     : undefined;
 
   const content = (() => {
@@ -115,22 +128,22 @@ function Player({ lessonId }: { lessonId: string }) {
             {lesson.art && (
               <img className="lesson-art" src={artUrl(lesson.art)} alt="" width={1600} height={900} />
             )}
-            {lesson.artPending && <div className="foundation-art-pending">课程插画待提供</div>}
+            {lesson.artPending && <div className="foundation-art-pending">{copy.artPending}</div>}
             <HookBlock text={block.text} />
           </>
         );
-      case "explain": return <ExplainBlock block={block} />;
-      case "sim": return <SimBlock block={block} onDone={() => markDone(step)} />;
+      case "explain": return <ExplainBlock block={block} step={step} />;
+      case "sim": return <SimBlock language={language} block={block} onDone={() => markDone(step)} />;
       case "quiz":
-        return <QuizBlock items={block.items} onStats={setStats(step)} onDone={() => markDone(step)} />;
+        return <QuizBlock language={language} items={block.items} onStats={setStats(step)} onDone={() => markDone(step)} />;
       case "transfer":
-        return <TransferBlock block={block} onStats={setStats(step)} onDone={() => markDone(step)} />;
+        return <TransferBlock language={language} block={block} onStats={setStats(step)} onDone={() => markDone(step)} />;
       case "summary": return (
         <>
-          <SummaryBlock block={block} />
+          <SummaryBlock language={language} block={block} />
           {lesson.sources.length > 0 && (
             <aside className="foundation-sources">
-              <h3>想再深入</h3>
+              <h3>{copy.source}</h3>
               <ul>{lesson.sources.map(source => (
                 <li key={source.url}><a href={source.url} target="_blank" rel="noopener noreferrer">{source.title}</a></li>
               ))}</ul>
@@ -142,42 +155,48 @@ function Player({ lessonId }: { lessonId: string }) {
   })();
 
   return (
-    <div className="lesson-wrap">
+    <div className="lesson-wrap" lang={english ? "en" : "zh-Hans"} {...(english && {
+      "data-immersion-reading": edition?.revision ?? "legacy-en1",
+      "data-immersion-topic": lessonId,
+      "data-immersion-domain": readingScope("legacy", lessonId)?.["data-immersion-domain"] ?? "systems",
+    })}>
       <div>
         <header className="lesson-head">
           <Link to={routeHref} className="backlink">
-            ← {track?.title ?? "路线"}
+            ← {english ? track?.english ?? copy.route : track?.title ?? copy.route}
           </Link>
-          {placement && <Link to={courseLink(placement.course.id, placement.module.id)} className="a2-lesson-link">课程大纲 ↗</Link>}
+          {placement && <Link to={courseLink(placement.course.id, placement.module.id)} className="a2-lesson-link">{copy.outline} ↗</Link>}
           <h1>{lesson.title}</h1>
           <div className="row">
-            <span className="muted">约 {lesson.estimatedMinutes} 分钟</span>
-            <QualityPill state={lesson.quality.state} />
-            {completed && <span className="pill done">已完成</span>}
-            {aiEnabled() && <Link to={`/lab/tutor/${lessonId}`} className="pill available ai-shortcut">问 AI 导师</Link>}
+            <span className="muted">{copy.minutes(lesson.estimatedMinutes)}</span>
+            {english ? <span className={`pill ${lesson.quality.state === "draft" ? "draft" : "available"}`}>
+              {{ draft: "Draft · learner trial pending", pilot: "In learner trial", published: "Published" }[lesson.quality.state]}
+            </span> : <QualityPill state={lesson.quality.state} />}
+            {completed && <span className="pill done">{copy.completed}</span>}
+            {aiEnabled() && <Link to={`/lab/tutor/${lessonId}`} className="pill available ai-shortcut">{copy.ask}</Link>}
           </div>
-          {block.type === "hook" && prerequisites.length > 0 && <details className="a2-lesson-prereq"><summary>复习建议先修</summary><ul>
+          {block.type === "hook" && prerequisites.length > 0 && <details className="a2-lesson-prereq"><summary>{copy.prerequisites}</summary><ul>
             {prerequisites.map(({ lesson: prior, position }) => prior
-              ? <li key={prior.id}><Link to={"/lesson/" + prior.id}>{prior.title}</Link>{progress.lessons[prior.id] && " · 已完成"}</li>
+              ? <li key={prior.id}><Link to={"/lesson/" + prior.id}>{prior.title}</Link>{progress.lessons[prior.id] && (" · " + copy.completed)}</li>
               : position && <li key={position.module.id}><Link to={courseLink(position.course.id, position.module.id)}>{position.module.title}</Link></li>)}
           </ul></details>}
-          <ProgressBar value={step + 1} max={total} label={`课程进度，第 ${step + 1} 步，共 ${total} 步`} />
+          <ProgressBar value={step + 1} max={total} label={copy.progress(step + 1, total)} />
         </header>
         <div className={`lesson-body lesson-${block.type}`} ref={bodyRef} tabIndex={-1} aria-live="off">
           {/* key={step}：每一步都重新挂载，避免相邻的同类互动块互相沿用状态 */}
           <div key={step}>{content}</div>
         </div>
-        <nav className="stepnav" aria-label="课时导航">
+        <nav className="stepnav" aria-label={copy.nav}>
           <button type="button" className="btn ghost" disabled={step === 0} onClick={() => setStep(step - 1)}>
-            上一步
+            {copy.previous}
           </button>
           {isLast ? (
             declaredReady ? (
-              <Link to={`/lesson/${declaredNext}`} className="btn">下一课</Link>
+              <Link to={`/lesson/${declaredNext}`} className="btn">{copy.nextLesson}</Link>
             ) : fallback ? (
-              <Link to={`/lesson/${fallback.id}`} className="btn">继续：{fallback.title}</Link>
+              <Link to={`/lesson/${fallback.id}`} className="btn">{english ? "Continue" : `继续：${fallback.title}`}</Link>
             ) : (
-              <Link to={routeHref} className="btn">回到路线</Link>
+              <Link to={routeHref} className="btn">{copy.back}</Link>
             )
           ) : (
             <button
@@ -187,18 +206,18 @@ function Player({ lessonId }: { lessonId: string }) {
               aria-describedby={canNext ? undefined : "gate-hint"}
               onClick={() => setStep(step + 1)}
             >
-              下一步
+              {copy.next}
             </button>
           )}
         </nav>
         {!canNext && !isLast && (
           <p id="gate-hint" className="muted" style={{ maxWidth: "68ch" }}>
-            完成这一步的练习后，才能继续。
+            {copy.gate}
           </p>
         )}
         {isLast && !declaredReady && (
           <p className="muted" style={{ maxWidth: "68ch" }}>
-            {fallback
+            {english ? "The next lesson in this sequence is still in development." : fallback
               ? declaredTitle
                 ? `按顺序的下一课「${declaredTitle}」还在制作中，你可以先学这一课。`
                 : "按顺序的下一课还在制作中，你可以先学这一课。"
@@ -206,7 +225,7 @@ function Player({ lessonId }: { lessonId: string }) {
           </p>
         )}
       </div>
-      <ol className="steps" aria-label="本课目录">
+      <ol className="steps" aria-label={copy.contents}>
         {lesson.blocks.map((b, i) => (
           <li
             key={i}
@@ -214,7 +233,7 @@ function Player({ lessonId }: { lessonId: string }) {
             aria-current={i === step ? "step" : undefined}
           >
             <span className="dot" aria-hidden="true" />
-            {stepLabel(b)}
+            {stepLabel(b, copy)}
           </li>
         ))}
       </ol>

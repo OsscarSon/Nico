@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { feedbackRequestSchema, readingRequestSchema } from "./immersionProtocol";
 import { ELEMENT_IDS } from "./elements";
 
 /**
@@ -50,6 +51,8 @@ export const aiRequestSchema = z.discriminatedUnion("kind", [
   tutorRequestSchema,
   critiqueRequestSchema,
   runRequestSchema,
+  readingRequestSchema,
+  feedbackRequestSchema,
 ]);
 
 export type AiRequest = z.infer<typeof aiRequestSchema>;
@@ -81,6 +84,6 @@ export type AiErrorCode =
   | "network"; // 浏览器连不上
 
 export type AiFail = { ok: false; code: AiErrorCode; message: string; retryAfterSec?: number };
-export type AiTextOk = { ok: true; kind: "tutor" | "run"; text: string; model: string };
+export type AiTextOk = { ok: true; kind: "tutor" | "run" | "reading" | "english-feedback"; text: string; model: string };
 export type AiCritiqueOk = { ok: true; kind: "critique"; data: CritiqueOutput; model: string };
 export type AiResult = AiTextOk | AiCritiqueOk | AiFail;

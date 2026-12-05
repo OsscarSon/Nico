@@ -31,7 +31,7 @@ const independent = (form) =>
     .first()
     .innerText()
     .then((text) => {
-      const match = /3x \+ (\d+) = (\d+)/.exec(text);
+      const match = /3x\+(\d+)=(\d+)/.exec(text.replace(/\s/g, ""));
       assert.ok(match, text);
       return String((Number(match[2]) - Number(match[1])) / 3);
     });
@@ -74,32 +74,32 @@ try {
       .first()
       .waitFor();
     for (const [label, value] of [
-      ["基础题", "-2"],
-      ["应用题", "-2"],
-      ["挑战题", "6"],
+      ["Concept", "-2"],
+      ["Application", "-2"],
+      ["Challenge", "6"],
     ]) {
-      await page.getByLabel(label + "答案", { exact: true }).fill(value);
-      await button(page, "检查" + label).click();
+      await page.getByLabel(label + " answer", { exact: true }).fill(value);
+      await button(page, "Check " + label.toLowerCase()).click();
     }
-    await opening(page, /参数变式与独立核验/);
+    await opening(page, /Parameter variants and independent verification/);
     const variants = page
       .locator("details")
-      .filter({ has: page.getByText("参数变式与独立核验", { exact: true }) });
+      .filter({ has: page.getByText("Parameter variants and independent verification", { exact: true }) });
     const prior = variants.locator("form").first();
     const original = await prior.locator("p").first().innerText();
-    await button(variants, "换一组参数").click();
+    await button(variants, "Change parameters").click();
     assert.notEqual(await prior.locator("p").first().innerText(), original);
     const first = await independent(prior);
     await prior.getByRole("textbox").fill(first);
-    await button(prior, "提交答案").click();
+    await button(prior, "Submit answer").click();
     const verify = variants.locator("form").nth(1);
     await verify.waitFor();
     await verify.getByRole("textbox").fill(first);
-    await button(verify, "提交答案").click();
-    assert.match(await page.locator(".p1-page > .row .p1-state").innerText(), /需要复习/);
+    await button(verify, "Submit answer").click();
+    assert.match(await page.locator(".p1-page > .row .p1-state").innerText(), /Review needed/);
     await verify.getByRole("textbox").fill(await independent(verify));
-    await button(verify, "提交答案").click();
-    assert.match(await page.locator(".p1-page > .row .p1-state").innerText(), /已掌握/);
+    await button(verify, "Submit answer").click();
+    assert.match(await page.locator(".p1-page > .row .p1-state").innerText(), /Mastered/);
     await opening(page, /本节目录/);
     await button(page, "练习与评估").click();
     await page.waitForFunction(
@@ -145,8 +145,8 @@ try {
     await shot(page, "formula-library", width);
     await fit(page);
     await go(page, "/settings");
-    await button(page, "亮色").click();
-    await page.getByRole("link", { name: /打开完整备份/ }).click();
+    await button(page, "Light").click();
+    await page.getByRole("link", { name: /Open full backup/ }).click();
     const downloading = page.waitForEvent("download");
     await button(page, "导出完整备份").click();
     const file = await downloading,

@@ -1,3 +1,5 @@
+import { topicEditionTitle } from "../../content/immersion/topicEditions";
+import { phaseIntroductions } from "../../content/immersion/catalogue";
 import { Favorite } from "./study/reading";
 import { useEffect, useRef, useState } from "react";
 import { Link, navigate, usePath } from "../../app/router";
@@ -43,9 +45,9 @@ export function CourseCard({ course, focusModule }: { course: AcademyCourse; foc
   const count = isP1Course(course.id) ? p1Courses[course.id].length : isAlgorithmCourse(course.id) ? algorithmIds(course.id).length : isDataCourse(course.id) ? dataIds(course.id).length : p4TopicsIn(course.id).length || liveLessons(course).length;
   return <Link className={"a2-course-card " + domain.accent} to={courseLink(course.id, focusModule)} data-course={course.id}>
     <div className="a2-course-top"><DomainMark domain={domain} /><span className="a2-arrow" aria-hidden="true">↗</span></div>
-    <div className="a2-course-name"><span>{domain.title} · {domain.english}</span><h3>{course.title}</h3></div>
-    <div className="a2-card-meta"><span>{course.modules.length} 个模块</span>
-      <span className={count ? "a2-live" : "a2-planned"}>{count ? count + (hasKnowledgeLessons(course.id) ? " 个知识点可学" : " 节可学") : "查看大纲"}</span>
+    <div className="a2-course-name"><span>{domain.english}</span><h3>{course.english}</h3></div>
+    <div className="a2-card-meta"><span>{course.modules.length} modules</span>
+      <span className={count ? "a2-live" : "a2-planned"}>{count ? count + (hasKnowledgeLessons(course.id) ? " topics available" : " lessons available") : "View syllabus"}</span>
     </div>
   </Link>;
 }
@@ -65,34 +67,39 @@ export function CurriculumPage() {
     if (!preferences.showPlanned && !hasKnowledgeLessons(course.id) && liveLessons(course).length === 0) return false;
     const domain = getDomain(course.domain);
     return !needle || [course.title, course.english, domain.title, domain.english, ...course.modules.flatMap(module => [
-      module.title, ...module.chapters.flat(), ...module.entries.flatMap(entry => [entry.course.id, entry.lesson?.title ?? entry.course.title]),
+      module.title,
+      ...module.chapters.flatMap(chapter => chapter.flatMap(title => {
+        const topic = knowledgeAt(course.id, module.id, title);
+        return [title, (topic && topicEditionTitle(topic.id)) ?? ""];
+      })),
+      ...module.entries.flatMap(entry => [entry.course.id, entry.lesson?.title ?? entry.course.title, (entry.lesson && topicEditionTitle(entry.lesson.id)) ?? ""]),
     ])].some(text => text.toLocaleLowerCase().includes(needle));
   });
   return <div className="a2-page">
-    <PageHeading title="课程目录" english="CURRICULUM" intro="按阶段探索十个知识领域。从课程入口进入模块、章节、实验与实践项目。" />
+    <PageHeading title="Course catalogue" english="CURRICULUM" intro="Explore ten subject areas by stage. Open a course to see its modules, chapters, labs, and projects." />
     <div className="a2-bar">
-      <div className="a2-tabs" aria-label="课程阶段">
-        <Link to="/courses?phase=all" aria-current={selected === "all" ? "page" : undefined}>全部阶段</Link>
-        {phases.map(phase => <Link key={phase.id} to={"/courses?phase=" + phase.id} aria-current={selected === phase.id ? "page" : undefined}>{phase.title}</Link>)}
+      <div className="a2-tabs" aria-label="Course stages">
+        <Link to="/courses?phase=all" aria-current={selected === "all" ? "page" : undefined}>All stages</Link>
+        {phases.map(phase => <Link key={phase.id} to={"/courses?phase=" + phase.id} aria-current={selected === phase.id ? "page" : undefined}>{phase.english}</Link>)}
       </div>
       <div className="a2-filters">
-        <input type="search" aria-label="搜索课程、知识点或旧编号" placeholder="搜索课程、知识点或旧编号" value={query} onChange={event => setQuery(event.target.value)} />
-        <select aria-label="知识领域" value={domainId} onChange={event => setDomain(event.target.value)}>
-          <option value="">所有领域</option>{domains.map(domain => <option key={domain.id} value={domain.id}>{domain.title}</option>)}
+        <input type="search" aria-label="Search courses, topics, or original lesson IDs" placeholder="Search courses or topics" value={query} onChange={event => setQuery(event.target.value)} />
+        <select aria-label="Subject area" value={domainId} onChange={event => setDomain(event.target.value)}>
+          <option value="">All subject areas</option>{domains.map(domain => <option key={domain.id} value={domain.id}>{domain.english}</option>)}
         </select>
       </div>
     </div>
-    <div className="a2-catalog-meta"><p role="status">显示 {visible.length} / {academyCourses.length} 个课程入口 · {uniqueLiveCount} 节既有课时 · {Object.values(p1Courses).flat().length} 个数学与统计知识点 · {algorithmTopics.length} 个算法知识点 · {dataTopics.length} 个数据与 AI 知识点</p>
-      <Link to="/courses?view=legacy">按旧编号查找 ↗</Link>
+    <div className="a2-catalog-meta"><p role="status">Showing {visible.length} of {academyCourses.length} courses · {uniqueLiveCount} original interactive lessons · {Object.values(p1Courses).flat().length} math and statistics topics · {algorithmTopics.length} algorithms topics · {dataTopics.length} data and AI topics</p>
+      <Link to="/courses?view=legacy">Browse by original lesson ID ↗</Link>
     </div>
     {phases.map(phase => {
       const list = visible.filter(course => course.stage === phase.id);
       return list.length > 0 && <section key={phase.id} className="a2-phase-section">
-        <div className="a2-section-heading"><div><h2>{phase.title}阶段</h2><p>{phase.intro}</p></div><span>{phase.english}</span></div>
+        <div className="a2-section-heading"><div><h2>{phase.english}</h2><p>{phaseIntroductions[phase.id]}</p></div></div>
         <div className="a2-catalog-grid">{list.map(course => <CourseCard key={course.id} course={course} focusModule={precise?.course.id === course.id ? precise.module.id : undefined} />)}</div>
       </section>;
     })}
-    {visible.length === 0 && <EmptyState title="没有符合条件的课程入口" action={<button className="btn" type="button" onClick={() => { setQuery(""); setDomain(""); navigate("/courses?phase=all"); }}>清除筛选</button>}>试试课程编号、知识点或另一个阶段。</EmptyState>}
+    {visible.length === 0 && <EmptyState title="No courses match your filters" action={<button className="btn" type="button" onClick={() => { setQuery(""); setDomain(""); navigate("/courses?phase=all"); }}>Clear filters</button>}>Try a lesson ID, a topic, or another stage.</EmptyState>}
   </div>;
 }
 
@@ -125,15 +132,16 @@ export function Prerequisites({ targets, label = "建议先修" }: { targets: De
   </div>;
 }
 
-export function LearningStatus({ status }: {status: KnowledgeStatus}) {
-  return <span className={"p1-state p1-"+status}>{statusLabel[status]}</span>;
+const englishStatus = { new: "Not started", learning: "In progress", complete: "Complete", mastered: "Mastered", review: "Review needed" } as const;
+export function LearningStatus({ status, english = false }: {status: KnowledgeStatus; english?: boolean}) {
+  return <span className={"p1-state p1-" + status}>{(english ? englishStatus : statusLabel)[status]}</span>;
 }
 
 function EntryList({ items }: { items: LegacyEntry[] }) {
   const progress = useProgress();
   if (!items.length) return null;
   return <ul className="a2-entries">{items.map(({ course, lesson }) => {
-    const name = lesson?.title ?? course.title;
+    const name = (lesson && topicEditionTitle(lesson.id)) ?? lesson?.title ?? course.title;
     return <li key={course.id}>
       {lesson ? <Link to={"/lesson/" + lesson.id}><span>{course.id}</span><strong>{name}</strong><small>{progress.lessons[lesson.id] ? "已完成 · 复习" : progress.resume?.lessonId===lesson.id ? "学习中 · 继续 ↗" : "学习 ↗"}</small></Link>
         : <div><span>{course.id}</span><strong>{name}</strong><small>规划中</small></div>}
@@ -185,7 +193,7 @@ function ModuleOutline({ course, module, index, targetModule, targetTopic }: { c
             const previous=identity&&p4LegacyLesson(identity.id);
             if (!preferences.showPlanned&&!lesson&&!previous) return null;
             return <li key={topic}>
-              <Link ref={active ? topicRef : undefined} to={lesson ? knowledgeLink(lesson.id) : previous ? "/lesson/"+previous : courseLink(course.id, module.id, topic)} aria-current={active ? "location" : undefined}>{topic}</Link>
+              <Link ref={active ? topicRef : undefined} to={lesson ? knowledgeLink(lesson.id) : previous ? "/lesson/"+previous : courseLink(course.id, module.id, topic)} aria-current={active ? "location" : undefined}>{(identity && topicEditionTitle(identity.id)) ?? (previous && topicEditionTitle(previous)) ?? topic}</Link>
               {lesson ? <LearningStatus status={knowledgeStatus(data.records[lesson.id],now)} /> : previous&&<LearningStatus status={progress.lessons[previous]?"complete":progress.resume?.lessonId===previous?"learning":"new"}/>}
               {active && <Prerequisites key={topic} targets={topicPrerequisites(course, module, topic)} label="知识点先修" />}
             </li>;

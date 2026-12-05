@@ -19,3 +19,31 @@ jobs:
       - run: npm test
       - run: python3 -B projects/p4/verify.py
       - run: npm run build
+
+  immersion-browser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/immersion-audit.mjs --editorial
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - name: Exercise English reading and vocabulary
+        run: |
+          npm run preview -- --port 4173 --strictPort > /tmp/nico-immersion-preview.log 2>&1 &
+          VITE_AI_ENDPOINT=/test-reading-proxy npm run dev -- --port 4174 --strictPort > /tmp/nico-immersion-dev.log 2>&1 &
+          curl --silent --show-error --retry 25 --retry-connrefused --retry-delay 1 http://localhost:4173/ -o /dev/null
+          curl --silent --show-error --retry 25 --retry-connrefused --retry-delay 1 http://localhost:4174/ -o /dev/null
+          IMMERSION_AI_BASE=http://localhost:4174 npm run smoke:immersion
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: english-immersion-browser-evidence
+          path: |
+            test-results/immersion/
+            /tmp/nico-immersion-preview.log
+            /tmp/nico-immersion-dev.log

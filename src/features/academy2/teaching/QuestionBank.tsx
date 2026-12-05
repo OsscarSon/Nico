@@ -6,6 +6,7 @@ import {
 } from "../../../grading/academy2/teaching/questions";
 import { RichText } from "./math";
 
+const EnglishFeedback = lazy(() => import("../../immersion/EnglishFeedback"));
 const ProgramQuestion=lazy(()=>import("./ProgramQuestion"));
 
 const captions = {
@@ -17,13 +18,19 @@ const captions = {
 };
 export function QuestionCard({
   question,
+  topic,
+  english = false,
   last,
   onAttempt,
 }: {
   question: Question;
+  topic?: string;
+  english?: boolean;
   last?: boolean;
   onAttempt?: (response: Response) => void;
 }) {
+  const caption = (en: string, zh: string) => english ? en : zh;
+  const englishLevel = { concept: "Concept", calculation: "Calculation", application: "Application", analysis: "Analysis", transfer: "Transfer" };
   const [submitted, setSubmitted] = useState<ReturnType<typeof evaluate>>();
   const [response, setResponse] = useState<Response>("");
   const name = useId();
@@ -31,7 +38,7 @@ export function QuestionCard({
   const [stepFeedback,setStepFeedback]=useState("");
   const values=Array.isArray(response)?response:[];
   const change=(i:number,v:string)=>setResponse(previous=>{ const next=Array.isArray(previous)?[...previous]:[]; next[i]=v;return next; });
-  if(question.type==="program")return <Suspense fallback={<p role="status">加载编程题…</p>}><ProgramQuestion question={question} last={last} onAttempt={onAttempt}/></Suspense>;
+  if(question.type==="program")return <Suspense fallback={<p role="status">{caption("Loading the programming task…", "加载编程题…")}</p>}><ProgramQuestion question={question} english={english} last={last} onAttempt={onAttempt}/></Suspense>;
   function handle(event: FormEvent) {
     event.preventDefault();
     const result = evaluate(question, response);
@@ -40,27 +47,27 @@ export function QuestionCard({
       onAttempt?.(response);
   }
   return (
-    <form onSubmit={handle}>
+    <form onSubmit={handle} lang={english ? "en" : "zh-Hans"}>
       <fieldset>
         <legend>
-          {captions[question.level]}
-          {last !== undefined && <small> · {last ? "已答对" : "待复核"}</small>}
+          {english ? englishLevel[question.level] : captions[question.level]}
+          {last !== undefined && <small> · {last ? caption("Correct", "已答对") : caption("Review needed", "待复核")}</small>}
         </legend>
-        <p id={name + "-prompt"}>
+        <p id={name + "-prompt"} data-immersion-block={"practice-" + question.id} tabIndex={-1}>
           <RichText text={question.prompt} />
         </p>
         {question.type === "number" && (
           <p>
             <small>
-              可输入小数{question.allowFraction ? "或分数" : ""}
-              {question.allowPercent ? "，也可输入百分比" : ""}。
+              {english ? `Use a decimal${question.allowFraction ? ", a fraction" : ""}${question.allowPercent ? ", or a percentage" : ""}.`
+                : `可输入小数${question.allowFraction ? "或分数" : ""}${question.allowPercent ? "，也可输入百分比" : ""}。`}
             </small>
           </p>
         )}
-        {question.type==="matrix"? <label>矩阵答案（逗号分隔元素，分号或回车分行）<textarea required rows={3} maxLength={600} onChange={e=>setResponse(e.target.value)} /></label> :
+        {question.type==="matrix"? <label>{caption("Matrix answer (commas between entries, semicolons or newlines between rows)", "矩阵答案（逗号分隔元素，分号或回车分行）")}<textarea required rows={3} maxLength={600} onChange={e=>setResponse(e.target.value)} /></label> :
           question.type==="order"||question.type==="match" ? <div className="study-answer-fields">
-            {(question.type==="order"?question.options.map((_,i)=>"第 "+(i+1)+" 步"):question.rows.map(row=>row.label)).map((label,i)=><label key={i}>{label}
-              <select required value={values[i]??""} onChange={e=>change(i,e.target.value)}><option value="">请选择</option>
+            {(question.type==="order"?question.options.map((_,i)=>english ? "Step " + (i + 1) : "第 " + (i + 1) + " 步"):question.rows.map(row=>row.label)).map((label,i)=><label key={i}>{label}
+              <select required value={values[i]??""} onChange={e=>change(i,e.target.value)}><option value="">{caption("Select an option", "请选择")}</option>
                 {question.options.map(option=><option value={option.id} key={option.id}>{option.label}</option>)}
               </select></label>)}
           </div> :
@@ -70,7 +77,7 @@ export function QuestionCard({
               const value=readNumber(values[step]??"",{fraction:true,percent:true}),field=question.fields[step]!;
               if(value===null||Math.abs(value-field.answer)>field.tolerance)setStepFeedback(field.hint);
               else {setStep(step+1);setStepFeedback("");}
-            }}>核对本步</button>}
+            }}>{caption("Check step", "核对本步")}</button>}
             {stepFeedback&&<p role="status">{stepFeedback}</p>}
           </div> :
           question.type === "multi" ? (
@@ -113,7 +120,7 @@ export function QuestionCard({
                 name={name}
                 onChange={() => setResponse(value)}
               />
-              {value ? "正确" : "错误"}
+              {value ? caption("True", "正确") : caption("False", "错误")}
             </label>
           ))
         ) : question.type === "open" ? (
@@ -121,7 +128,7 @@ export function QuestionCard({
             required
             rows={4}
             maxLength={4000}
-            aria-label="写下你的论证"
+            aria-label={caption("Your argument", "写下你的论证")}
             aria-describedby={name + "-prompt"}
             onChange={(event) => setResponse(event.target.value)}
           />
@@ -130,7 +137,7 @@ export function QuestionCard({
             required
             maxLength={350}
             aria-label={
-              question.type === "vector" ? "向量答案，用逗号分隔" : "答案"
+              question.type === "vector" ? caption("Vector answer, separated by commas", "向量答案，用逗号分隔") : caption("Answer", "答案")
             }
             aria-describedby={name + "-prompt"}
             onChange={(event) => setResponse(event.target.value)}
@@ -138,7 +145,7 @@ export function QuestionCard({
         )}
       </fieldset>
       <button className="btn secondary" type="submit" disabled={question.type==="steps"&&step<question.fields.length-1}>
-        {question.type === "open" ? "按检查点自行复核" : "提交答案"}
+        {question.type === "open" ? caption("Review with the checklist", "按检查点自行复核") : caption("Submit answer", "提交答案")}
       </button>
       {submitted && (
         <div
@@ -152,7 +159,7 @@ export function QuestionCard({
           }
           role="status"
         >
-          <RichText text={submitted.message} />
+          <RichText text={english && submitted.status === "invalid" ? "Check the input format and try again." : submitted.message} />
           {submitted.status === "review" && question.type === "open" && (
             <ul>
               {question.checkpoints.map((point) => (
@@ -163,6 +170,11 @@ export function QuestionCard({
             </ul>
           )}
         </div>
+      )}
+      {question.type === "open" && topic && typeof response === "string" && response.trim() && /[A-Za-z]{2}/.test(response) && (
+        <Suspense fallback={null}>
+          <EnglishFeedback topic={topic} task={question.prompt} answer={response} />
+        </Suspense>
       )}
     </form>
   );

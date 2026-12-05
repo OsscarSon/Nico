@@ -1,3 +1,5 @@
+import { localizeCoreLesson, localizeExercise } from "../../content/immersion/topicCopy";
+import type { TopicEdition } from "../immersion/useTopicEdition";
 import { changeStudy } from "../../progress/study";
 import { downloadText } from "./study/files";
 import { projectMarkdown,rubrics,type ReportData } from "../../content/academy2/p1/reporting";
@@ -23,11 +25,16 @@ import { RichText } from "./teaching/math";
 import { ReadingTools } from "./study/reading";
 import { BlockList } from "./teaching/TeachingBlocks";
 
+import { englishFoundationWorkbench, englishFunctionProject, englishProjectMarkdown, functionProjectRubric } from "../../content/immersion/foundationWorkbench";
+import { englishTitles, hasEnglishEdition } from "../../content/immersion/coverage";
+import { englishPractice } from "../../content/immersion/practice";
+
+const EnglishReading = lazy(() => import("../immersion/EnglishReading"));
 const P1Teaching = lazy(() => import("./teaching/P1Teaching"));
 
 export const benches = {...mathBenches,...statBenches};
 
-function Plot({ plot }: {plot: NonNullable<Output["plot"]>}) {
+function Plot({ plot, english }: {plot: NonNullable<Output["plot"]>; english: boolean}) {
   const element = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const canvas = element.current,ctx = canvas?.getContext("2d");
@@ -63,15 +70,16 @@ function Plot({ plot }: {plot: NonNullable<Output["plot"]>}) {
     }
   },[plot]);
   return <details className="p1-figure" open>
-    <summary>{plot.kind==="points"?"散点图":plot.kind==="bars"?"柱形图":"函数图像"}与数值</summary>
-    <canvas ref={element} width={660} height={300} role="img" aria-label="实验结果图，坐标也可用下方文本查看" />
-    <details><summary>查看绘图坐标</summary>
+    <summary>{english ? (plot.kind==="points" ? "Scatter plot and data" : plot.kind==="bars" ? "Bar chart and data" : "Graph and data") : (plot.kind==="points"?"散点图":plot.kind==="bars"?"柱形图":"函数图像")+"与数值"}</summary>
+    <canvas ref={element} width={660} height={300} role="img" aria-label={english ? "Plot of the experimental results. Coordinates are listed below." : "实验结果图，坐标也可用下方文本查看"} />
+    <details><summary>{english ? "View coordinates" : "查看绘图坐标"}</summary>
       <p className="p1-coordinates">{plot.points.map(([x,y])=>"("+Number(x.toPrecision(5))+", "+Number(y.toPrecision(5))+")").join(" · ")}</p>
     </details>
   </details>;
 }
 
-export function Workbench({ bench, onResult }: {bench:Bench; onResult?:(result:{values:string[];output:Output}|null)=>void}) {
+export function Workbench({ bench, onResult, english = false }: {bench:Bench; english?: boolean; onResult?:(result:{values:string[];output:Output}|null)=>void}) {
+  const caption = (en: string, zh: string) => english ? en : zh;
   const [values,setValues]=useState(()=>bench.fields.map(field=>field.initial));
   const [result,setResult]=useState<Output|null>(null),[error,setError]=useState("");
   function change(index:number,next:string) {
@@ -87,32 +95,32 @@ export function Workbench({ bench, onResult }: {bench:Bench; onResult?:(result:{
   }
   return <>
     <section className="a2-panel a2-workbench p1-bench">
-      <div><h2>{bench.title}</h2><p>{bench.intro}</p></div>
+      <div><h2>{bench.title}</h2><p data-immersion-block={english ? "workbench-introduction" : undefined} tabIndex={english ? -1 : undefined}>{bench.intro}</p></div>
       <form onSubmit={run}>
         <div className="p1-fields">{bench.fields.map((field,i)=><label key={field.name}>{field.name}
           <input value={values[i]} maxLength={560} onChange={event=>change(i,event.target.value)} required />
           {field.hint&&<small>{field.hint}</small>}
         </label>)}</div>
-        <button className="btn" type="submit">运行计算</button>
+        <button className="btn" type="submit">{caption("Run calculation", "运行计算")}</button>
       </form>
       {error&&<p role="alert">{error}</p>}
       {result&&<div className="p1-result" aria-live="polite">
         <dl>{result.values.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
-        {result.source&&<p><a href={result.source} target="_blank" rel="noreferrer">原始测量资料 ↗</a></p>}
-        {result.plot&&<Plot plot={result.plot} />}
+        {result.source&&<p><a href={result.source} target="_blank" rel="noreferrer">{caption("Original measurements", "原始测量资料")} ↗</a></p>}
+        {result.plot&&<Plot plot={result.plot} english={english} />}
       </div>}
     </section>
     <section className="a2-panel p1-code">
-      <h2>从零实现与专业库对照</h2><p>从零实现栏摘出页面算法的关键步骤，先按默认输入逐行复算，再改变参数。专业库栏的完整示例可在安装相应库的 Python 环境运行。</p>
+      <h2>{caption("From scratch and with a library", "从零实现与专业库对照")}</h2><p>{caption("Trace the algorithm with the default inputs, then change the parameters. Run the library example in a Python environment with the named package installed.", "从零实现栏摘出页面算法的关键步骤，先按默认输入逐行复算，再改变参数。专业库栏的完整示例可在安装相应库的 Python 环境运行。")}</p>
       <div className="a2-two-col"><div><h3>From Scratch</h3><pre>{bench.scratch}</pre></div><div><h3>Real-world Library</h3><pre>{bench.library}</pre></div></div>
     </section>
-    <section className="a2-panel"><h2>教材与参考</h2><ul className="a2-link-list">{bench.sources.map(([title,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{title} ↗</a></li>)}</ul></section>
+    <section className="a2-panel"><h2>{caption("Sources and further reading", "教材与参考")}</h2><ul className="a2-link-list">{bench.sources.map(([title,url])=><li key={url}><a href={url} target="_blank" rel="noreferrer">{title} ↗</a></li>)}</ul></section>
   </>;
 }
 const scales=["基础题","应用题","挑战题","迁移核验"] as const;
 const indexes=[0,1,2,3] as const;
 
-export function KnowledgeLessonPage({ id }:{id:string}) {
+export function KnowledgeLessonPage({ id, edition }:{id:string; edition: TopicEdition}) {
   const location=findKnowledge(id), lesson=findP1Lesson(id);
   const {data,warning}=useKnowledgeProgress();
   const [focus,setFocus]=useState(false);
@@ -124,68 +132,102 @@ export function KnowledgeLessonPage({ id }:{id:string}) {
   if (!location||!lesson) return <EmptyState title="这个知识点尚未开课" action={<Link className="btn" to={location?courseLink(location.course,location.module,location.title):"/courses"}>回到课程大纲</Link>}>可查看相关学习路径。</EmptyState>;
   const course=getAcademyCourse(location.course)!;
   const module=course.modules.find(m=>m.id===location.module)!;
-  const bench=benches[location.course+"/"+location.module]!;
+  const benchKey = location.course + "/" + location.module;
+  const englishBench = location.course === "foundation-mathematics";
+  const bench = englishFoundationWorkbench(benchKey, benches[benchKey]!);
   const sequence=course.modules.flatMap(m=>m.chapters.flat().flatMap(title=>knowledgeAt(course.id,m.id,title)??[]));
   const current=sequence.findIndex(entry=>entry.id===id);
   const nextTopic=sequence[current+1],previousTopic=sequence[current-1];
   const record=data.records[id];
   const completed=practicePassed(record);
   const reasoning=proofPractice[id];
+  const englishId = hasEnglishEdition(id) ? id : undefined;
+  const { copy, text } = edition;
+  const english = Boolean(englishId || copy);
+  const core = copy ? localizeCoreLesson(lesson, text) : lesson;
+  const englishModule = ({
+    algebra: "Algebra", functions: "Functions and sequences", vectors: "Geometry and vectors",
+    proof: "Logic and proof", sampling: "Sampling and limit theorems",
+    data: "Samples and descriptive statistics", distribution: "Quantiles and outliers",
+    probability: "Counting and probability", visualization: "Correlation and statistical charts",
+  } as Record<string, string>)[module.id];
+  const topicTitle = (topic: typeof previousTopic) => topic && hasEnglishEdition(topic.id) ? englishTitles[topic.id] : topic?.title;
+  const status = knowledgeStatus(record, Date.now());
   return <div className={"a2-page p1-page study-anchors"+(focus?" study-focus":"")}>
-    <div className="a2-crumbs"><Link to={courseLink(course.id,location.module,location.title)}>{course.title}</Link><span>/</span><span>{module.title}</span></div>
-    <PageHeading title={location.title} english={id.toUpperCase()} intro="概念、推导、例题与练习" />
-    <div className="row"><LearningStatus status={knowledgeStatus(record,Date.now())}/><span className="pill draft">草稿 · 尚未经真实试学</span></div>
+    <div className="a2-crumbs"><Link to={courseLink(course.id,location.module,location.title)}>{english ? course.english : course.title}</Link><span>/</span><span lang={english ? "en" : "zh-Hans"}>{english ? (englishModule ?? text(module.title)) : module.title}</span></div>
+    <div lang={english ? "en" : "zh-Hans"}><PageHeading title={englishId ? englishTitles[englishId] : text(location.title)} english={id.toUpperCase()} intro={english ? "Concepts, worked examples, and practice" : "概念、推导、例题与练习"} /></div>
+    <div className="row" lang={english ? "en" : "zh-Hans"}>
+      <LearningStatus status={status} english={english} />
+      <span className="pill draft">{english ? "Draft · learner trial pending" : "草稿 · 尚未经真实试学"}</span>
+    </div>
     {warning&&<p role="status">{warning}</p>}
+    {englishId && <Suspense fallback={<p role="status">Loading the English reading…</p>}><EnglishReading id={englishId} /></Suspense>}
     <ReadingTools id={id} title={location.title} focus={focus} onFocus={()=>setFocus(value=>!value)}/>
-    <div className="p1-teaching" id="reading-theory"><BlockList blocks={legacyBlocks(lesson)} sectionClass="a2-panel"/></div>
-    <div id="reading-enhanced"><Suspense fallback={<p role="status">正在加载专题例题与进阶练习…</p>}><P1Teaching id={id}/></Suspense></div>
+    {englishId
+      ? <details id="reading-theory" lang="en"><summary>Original Chinese reading</summary><div className="p1-teaching" lang="zh-Hans"><BlockList blocks={legacyBlocks(lesson)} prefix="p1-source" sectionClass="a2-panel" /></div></details>
+      : <div className="p1-teaching" id="reading-theory"><BlockList blocks={legacyBlocks(core).map(block => block.type === "section" ? {...block, title: text(block.title)} : block)} topic={copy ? id : undefined} english={english} prefix="p1-source" sectionClass="a2-panel"/></div>}
+    <div id="reading-enhanced"><Suspense fallback={<p role="status">正在加载专题例题与进阶练习…</p>}><P1Teaching id={id} edition={edition}/></Suspense></div>
     {dependenciesOf(id).length>0&&<section className="a2-panel"><h2>先修与关联</h2><Prerequisites targets={dependenciesOf(id)} /></section>}
-    {reasoning&&<section className="a2-panel p1-inside"><h2>开放推理练习</h2><p>{reasoning[0]}</p>
-      <details><summary>查看论证检查点（自行核对）</summary><p>{reasoning[1]}</p></details>
+    {reasoning&&<section className="a2-panel p1-inside"><h2>开放推理练习</h2><p>{text(reasoning[0])}</p>
+      <details><summary>查看论证检查点（自行核对）</summary><p>{text(reasoning[1])}</p></details>
     </section>}
-    <details className="a2-panel p1-inside" id="reading-lab"><summary>打开本模块实验、代码与参考资料</summary>
-      <Workbench bench={bench} />
+    <details className="a2-panel p1-inside" id="reading-lab"><summary>{englishBench ? "Open this module’s lab, code, and references" : "打开本模块实验、代码与参考资料"}</summary>
+      <Workbench bench={bench} english={englishBench} />
     </details>
-    <div className="a2-quick-links"><Link to={benchLink(location.course+"/"+location.module,id)}>在实验室中打开 ↗</Link><Link to={"/projects/"+course.id}>打开本课程实践项目 ↗</Link></div>
+    <div className="a2-quick-links"><Link to={benchLink(location.course+"/"+location.module,id)}>{englishBench ? "Open in the lab" : "在实验室中打开"} ↗</Link><Link to={"/projects/"+course.id}>{englishBench ? "Open the course project" : "打开本课程实践项目"} ↗</Link></div>
     <section className="a2-panel p1-exercises" id="reading-practice">
-      <h2>练习与迁移核验</h2>
-      <p>三道分层练习答对后记录完成。再通过独立迁移题记录掌握。数字可写分数或小数（近似题保留至少三位小数）。</p>
+      <h2>{english ? "Practice and transfer" : "练习与迁移核验"}</h2>
+      <p>{english ? "Complete the three practice questions to unlock the transfer question. Use fractions or decimals. Round approximations to at least three decimal places." : "三道分层练习答对后记录完成。再通过独立迁移题记录掌握。数字可写分数或小数（近似题保留至少三位小数）。"}</p>
       {indexes.map(index=>{
-        const exercise=lesson.exercises[index], attempted=index===3?record?.verification:record?.practice[index];
-        return <form key={index} onSubmit={event=>{
+        const original = lesson.exercises[index];
+        const translation = englishId && englishPractice[englishId][index];
+        const exercise = translation ? {
+          prompt: translation[0], explanation: translation[1],
+          answer: typeof original.answer === "number" || !translation[2] ? original.answer : [...original.answer, ...translation[2]],
+        } : copy ? localizeExercise(original, text) : original;
+        const translated = exercise.prompt !== original.prompt;
+        const attempted=index===3?record?.verification:record?.practice[index];
+        const scale = english ? (["Concept", "Application", "Challenge", "Transfer"] as const)[index] : scales[index];
+        return <form key={index} lang={english ? "en" : "zh-Hans"} onSubmit={event=>{
           event.preventDefault();
           if (!answers[index]!.trim()||index===3&&!completed) return;
           const submitted=answers[index]!;
           updateKnowledge(state=>gradeTopic(state,id,index,exercise,submitted,Date.now()));
           setFeedback(old=>{const next=[...old];next[index]=gradeExercise(exercise,submitted);return next;});
         }}>
-          <h3>{scales[index]} {attempted&&<small>· {attempted.lastCorrect?"已答对":"请复习后重试"}</small>}</h3><p><RichText text={exercise.prompt}/></p>
-          <div className="row"><label className="sr-only" htmlFor={"p1-answer-"+index}>{scales[index]}答案</label><input id={"p1-answer-"+index} value={answers[index]} maxLength={80}
+          <h3>{scale} {attempted&&<small>· {attempted.lastCorrect ? (english ? "Correct" : "已答对") : (english ? "Review and retry" : "请复习后重试")}</small>}</h3><p lang={translated ? "en" : "zh-Hans"} data-immersion-block={translated ? "core-question-" + (index + 1) : undefined} tabIndex={translated ? -1 : undefined}><RichText text={exercise.prompt}/></p>
+          {translated && <details lang="en"><summary>Original Chinese question</summary><div lang="zh-Hans"><RichText text={original.prompt} /></div></details>}
+          <div className="row"><label className="sr-only" htmlFor={"p1-answer-"+index}>{english ? scale + " answer" : scale + "答案"}</label><input id={"p1-answer-"+index} value={answers[index]} maxLength={80}
             onChange={event=>setAnswers(old=>old.map((value,i)=>i===index?event.target.value:value))} disabled={index===3&&!completed} required />
-            <button className="btn secondary" disabled={index===3&&!completed}>{index===3?"核验掌握":"检查"+scales[index]}</button></div>
-          {feedback[index]!==undefined&&<p role="status" className={"feedback "+(feedback[index]?"ok":"bad")}>{feedback[index]?<RichText text={exercise.explanation}/>:"答案和计算结果不同。请回看定义、单位和例题后再试。"}</p>}
+            <button className="btn secondary" disabled={index===3&&!completed}>{english ? (index===3 ? "Check transfer" : "Check " + scale.toLowerCase()) : (index===3 ? "核验掌握" : "检查"+scale)}</button></div>
+          {feedback[index]!==undefined&&<p role="status" className={"feedback "+(feedback[index]?"ok":"bad")}>{feedback[index]?<RichText text={exercise.explanation}/>:(english ? "Review the definition, units, and worked example before trying again." : "答案和计算结果不同。请回看定义、单位和例题后再试。")}</p>}
         </form>;
       })}
     </section>
-    <nav className="study-nav" aria-label="相邻课时">{previousTopic&&<Link className="btn secondary" to={knowledgeLink(previousTopic.id)}>← {previousTopic.title}</Link>}{nextTopic&&<Link className="btn secondary p1-next" to={knowledgeLink(nextTopic.id)}>继续：{nextTopic.title} ↗</Link>}</nav>
+    <nav className="study-nav" aria-label={english ? "Adjacent lessons" : "相邻课时"}>{previousTopic&&<Link className="btn secondary" to={knowledgeLink(previousTopic.id)}>← {english ? topicTitle(previousTopic) : previousTopic.title}</Link>}{nextTopic&&<Link className="btn secondary p1-next" to={knowledgeLink(nextTopic.id)}>{english ? "Continue to " + topicTitle(nextTopic) : "继续：" + nextTopic.title} ↗</Link>}</nav>
   </div>;
 }
 
 export function AcademyProjectPage({ courseId }: {courseId:string}) {
-  const course=getAcademyCourse(courseId), project=projectsP1[courseId];
+  const course=getAcademyCourse(courseId), source=projectsP1[courseId];
+  const english = courseId === "foundation-mathematics";
+  const project = english && source ? englishFunctionProject(source) : source;
+  const caption = (en: string, zh: string) => english ? en : zh;
   if (!course||!project) return <EmptyState title="项目正在规划" action={<Link to="/courses" className="btn">查看课程</Link>}>可从课程大纲查看实践目标。</EmptyState>;
-  return <div className="a2-page p1-page">
-    <div className="a2-crumbs"><Link to={courseLink(course.id)}>{course.title}</Link><span>/</span><span>实践项目</span></div>
-    <PageHeading title={project.bench.title} english="PRACTICAL PROJECT" intro="运行实验、提交数值证据并导出自己的报告。" />
-    <section className="a2-panel"><h2>项目任务</h2><ol className="p1-task">{project.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
-    <section className="a2-panel"><h2>报告评分标准</h2>
-      <ol>{rubrics[courseId]?.map(rule=><li key={rule}>{rule}</li>)}</ol>
-      <p>自动核验前三项计算证据。对照结果、研究解释和局限按评分标准自评或交给教师复核。</p>
+  return <div className="a2-page p1-page" lang={english ? "en" : "zh-Hans"}>
+    <div className="a2-crumbs"><Link to={courseLink(course.id)}>{english ? course.english : course.title}</Link><span>/</span><span>{caption("Practical project", "实践项目")}</span></div>
+    <PageHeading title={project.bench.title} english="PRACTICAL PROJECT" intro={caption("Run the experiment, submit numerical evidence, and export your report.", "运行实验、提交数值证据并导出自己的报告。")} />
+    <section className="a2-panel"><h2>{caption("Project tasks", "项目任务")}</h2><ol className="p1-task">{project.steps.map((step, i)=><li key={step} data-immersion-block={english ? "project-task-" + (i + 1) : undefined} tabIndex={english ? -1 : undefined}>{step}</li>)}</ol></section>
+    <section className="a2-panel"><h2>{caption("Report rubric", "报告评分标准")}</h2>
+      <ol>{(english ? functionProjectRubric : rubrics[courseId])?.map(rule=><li key={rule}>{rule}</li>)}</ol>
+      <p>{caption("The three numerical results are checked automatically. Use the rubric to review your comparison, interpretation, and limitations.", "自动核验前三项计算证据。对照结果、研究解释和局限按评分标准自评或交给教师复核。")}</p>
     </section>
-    <ProjectSession project={project} id={courseId} />
+    <ProjectSession project={project} id={courseId} english={english} />
   </div>;
 }
-function ProjectSession({project,id}: {project:Project;id:string}) {
+function ProjectSession({project,id,english}: {project:Project;id:string;english:boolean}) {
+  const caption = (en: string, zh: string) => english ? en : zh;
+  const markdown = english ? englishProjectMarkdown : projectMarkdown;
   const {data,warning}=useKnowledgeProgress();
   const [result,setResult]=useState<{values:string[];output:Output}|null>(null);
   const [answers,setAnswers]=useState(["","",""]),[notes,setNotes]=useState(""),[message,setMessage]=useState("");
@@ -204,12 +246,12 @@ function ProjectSession({project,id}: {project:Project;id:string}) {
     const questions=items;
     const response=answers.map((answer,i)=>gradeExercise(questions[i]!,answer));
     if (!response.every(Boolean)) {
-      setMessage("以下证据需要复核："+response.flatMap((ok,i)=>ok?[]:[String(i+1)]).join("、"));
+      setMessage(caption("Recheck results ", "以下证据需要复核：") + response.flatMap((ok,i)=>ok?[]:[String(i+1)]).join(english ? ", " : "、"));
       setReport(null);
       return;
     }
     updateKnowledge(state=>([0,1,2] as const).reduce((p,i)=>gradeTopic(p,projectKey(id),i,questions[i],answers[i]!,Date.now()),state));
-    setMessage("配置与三项数值证据通过。文字解释由学习者核对。");
+    setMessage(caption("The configuration and all three numerical results passed. Review the interpretation separately.", "配置与三项数值证据通过。文字解释由学习者核对。"));
     setReport({title:project.bench.title,settings:settingsFor(result.values),measures:result.output.values,reference:result.output.source,
       note:notes,limits,comparison:baseline,readings:project.bench.sources,measuredEvidence:questions.map((question,i)=>({prompt:question.prompt,answer:answers[i]!}))});
   }
@@ -217,37 +259,37 @@ function ProjectSession({project,id}: {project:Project;id:string}) {
     if(report)downloadText("nico-"+id+"-report.json",JSON.stringify(report,null,2),"application/json");
   }
   return <>
-    <Workbench bench={project.bench} onResult={next=>{setResult(next);setAnswers(["","",""]);setMessage("");setSaved("");setReport(null);}} />
+    <Workbench bench={project.bench} english={english} onResult={next=>{setResult(next);setAnswers(["","",""]);setMessage("");setSaved("");setReport(null);}} />
     {result&&<section className="a2-panel">
-      <h2>对照运行</h2>
-      <p>保存当前结果后修改参数，再完成最终验证。报告将同时保留两个案例的输入与输出。</p>
-      <button className="btn secondary" onClick={()=>{setBaseline({settings:settingsFor(result.values),measures:result.output.values});setReport(null);}}>以当前结果作对照</button>
-      {baseline&&<p>{baseline.measures.length} 项对照结果已准备好。</p>}
+      <h2>{caption("Comparison run", "对照运行")}</h2>
+      <p>{caption("Save these results, change the parameters, and verify the final run. Your report will include the inputs and outputs from both runs.", "保存当前结果后修改参数，再完成最终验证。报告将同时保留两个案例的输入与输出。")}</p>
+      <button className="btn secondary" onClick={()=>{setBaseline({settings:settingsFor(result.values),measures:result.output.values});setReport(null);}}>{caption("Use this run for comparison", "以当前结果作对照")}</button>
+      {baseline&&<p>{baseline.measures.length} {caption("comparison results saved.", "项对照结果已准备好。")}</p>}
     </section>}
     <section className="a2-panel p1-exercises">
-      <h2>验证与导出</h2>
-      {practicePassed(data.records[projectKey(id)])&&<LearningStatus status="complete" />}
+      <h2>{caption("Verify and export", "验证与导出")}</h2>
+      {practicePassed(data.records[projectKey(id)])&&(english ? <span className="p1-state p1-complete">Complete</span> : <LearningStatus status="complete" />)}
       {warning&&<p role="status">{warning}</p>}
       <p>{project.review}</p>
-      {(!result||problem)&&<p role="status">{problem||"运行符合任务要求的案例后，将出现数值验证。"}</p>}
+      {(!result||problem)&&<p role="status">{problem || caption("Run a case that satisfies the task to open numerical verification.", "运行符合任务要求的案例后，将出现数值验证。")}</p>}
       {items&&<form onSubmit={assess}>
         <div className="p1-fields">{items.map((item,i)=><label key={item.prompt}>{i+1}. {item.prompt}<input maxLength={80} value={answers[i]} onChange={event=>{ const latest=event.target.value;setAnswers(old=>old.map((a,j)=>i===j?latest:a));setReport(null);}} required /></label>)}</div>
-        <label className="p1-notes">分析记录（可选，随报告导出）<textarea value={notes} onChange={event=>{setNotes(event.target.value);setReport(null);}} maxLength={3000} rows={4} /></label>
-        <label className="p1-notes">适用条件或数据局限（可选）<textarea value={limits} maxLength={3000} rows={3} onChange={event=>{setLimits(event.target.value);setReport(null);}}/></label>
-        <button className="btn" type="submit">验证项目结果</button>
+        <label className="p1-notes">{caption("Analysis notes (optional, included in the report)", "分析记录（可选，随报告导出）")}<textarea value={notes} onChange={event=>{setNotes(event.target.value);setReport(null);}} maxLength={3000} rows={4} /></label>
+        <label className="p1-notes">{caption("Assumptions or limitations (optional)", "适用条件或数据局限（可选）")}<textarea value={limits} maxLength={3000} rows={3} onChange={event=>{setLimits(event.target.value);setReport(null);}}/></label>
+        <button className="btn" type="submit">{caption("Verify results", "验证项目结果")}</button>
       </form>}
       {message&&<p role="status">{message}</p>}
       {report&&<>
         <div className="row">
-          <button className="btn secondary" type="button" onClick={download}>导出项目报告</button>
-          <button className="btn secondary" type="button" onClick={()=>downloadText("nico-"+id+"-report.md",projectMarkdown(report))}>下载可读报告</button>
+          <button className="btn secondary" type="button" onClick={download}>{caption("Export project report", "导出项目报告")}</button>
+          <button className="btn secondary" type="button" onClick={()=>downloadText("nico-"+id+"-report.md",markdown(report))}>{caption("Download Markdown report", "下载可读报告")}</button>
           <button className="btn secondary" type="button" onClick={()=>{
             const at=Date.now(),key=crypto.randomUUID();
-            const ok=changeStudy(old=>({...old,reports:{...old.reports,[key]:{kind:"project",title:report.title,topic:id,at,markdown:projectMarkdown(report),active:true}}}));
-            setSaved(ok?"项目报告已保存。":"浏览器未保存本次报告，仍可下载文件。");
-          }}>保存项目到学习资料</button>
+            const ok=changeStudy(old=>({...old,reports:{...old.reports,[key]:{kind:"project",title:report.title,topic:id,at,markdown:markdown(report),active:true}}}));
+            setSaved(ok ? caption("Project report saved.", "项目报告已保存。") : caption("Your browser could not save this report. You can still download it.", "浏览器未保存本次报告，仍可下载文件。"));
+          }}>{caption("Save report to Study", "保存项目到学习资料")}</button>
         </div>
-        <details><summary>预览完整报告</summary><pre className="study-report">{projectMarkdown(report)}</pre></details>
+        <details><summary>{caption("Preview full report", "预览完整报告")}</summary><pre className="study-report">{markdown(report)}</pre></details>
       </>}
       {saved&&<p role="status">{saved}</p>}
     </section>

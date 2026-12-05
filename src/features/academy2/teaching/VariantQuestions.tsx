@@ -1,4 +1,6 @@
 import { useState } from "react";
+import { englishFoundationVariant } from "../../../content/immersion/foundationVariants";
+import { hasEnglishEdition } from "../../../content/immersion/coverage";
 import { createVariant } from "../../../content/academy2/teaching/p1/variants";
 import { practicePassed, recordIndependentVerification } from "../../../grading/academy2/p1/progress";
 import { evaluate, recordAnswer } from "../../../grading/academy2/teaching/questions";
@@ -10,13 +12,15 @@ export default function VariantQuestions({ id }: { id: string }) {
   const [seed, setSeed] = useState(random),
     [passed, setPassed] = useState(false);
   const { data } = useKnowledgeProgress();
-  const first = createVariant(id, seed),
-    verify = createVariant(id, (seed + 3) % 7, true);
+  const english = id.startsWith("fm-") && hasEnglishEdition(id);
+  const verificationSeed = (seed + 3) % 7;
+  const first = englishFoundationVariant(createVariant(id, seed), id, seed);
+  const verify = englishFoundationVariant(createVariant(id, verificationSeed, true), id, verificationSeed, true);
   if (!first || !verify) return null;
   return (
     <details className="a2-panel p1-inside p1-exercises">
-      <summary>参数变式与独立核验</summary>
-      <p>先解一道随机参数题。完成三个主练习后，用不同参数独立核验掌握。</p>
+      <summary>{english ? "Parameter variants and independent verification" : "参数变式与独立核验"}</summary>
+      <p>{english ? "Solve a question with randomly chosen values. After finishing core practice, use different values to check mastery." : "先解一道随机参数题。完成三个主练习后，用不同参数独立核验掌握。"}</p>
       <button
         className="btn secondary"
         type="button"
@@ -25,9 +29,11 @@ export default function VariantQuestions({ id }: { id: string }) {
           setPassed(false);
         }}
       >
-        换一组参数
+        {english ? "Change parameters" : "换一组参数"}
       </button>
       <QuestionCard
+        topic={id}
+        english={english}
         key={seed}
         question={first}
         onAttempt={(response) => {
@@ -40,6 +46,8 @@ export default function VariantQuestions({ id }: { id: string }) {
       />
       {passed && practicePassed(data.records[id]) && (
         <QuestionCard
+          topic={id}
+          english={english}
           key={"verify-" + seed}
           question={verify}
           onAttempt={(response) => {

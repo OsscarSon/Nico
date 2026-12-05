@@ -1,3 +1,4 @@
+import { legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Production-browser coverage for all fifteen new lessons.
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -24,7 +25,7 @@ const cases = [
   ["B-I08", "b-i08", [1, 1, 1, 1], [1, 2, 0], 2, "200 / 201 / 200"],
 ];
 const picture = new Set(["a21-http-status", "a22-error-logs", "a-i04", "b-i05", "b-i08"]);
-const btn = (p, name) => p.getByRole("button", { name, exact: true });
+const btn = (p, name) => p.getByRole("button", { name: legacySmokeMatch(p, name), exact: true });
 const click = (p, name) => btn(p, name).click();
 const next = "下一步";
 const report = (p) => p.getByRole("list", { name: "实验记录" });
@@ -127,7 +128,7 @@ try {
         await click(p, index < 2 ? "下一题" : "完成检查");
       }
       await click(p, next);
-      const input = p.getByLabel("你的答案（一个整数）");
+      const input = p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）"));
       await input.fill("9999");
       await click(p, "检查答案");
       assert.ok(await btn(p, next).isDisabled());

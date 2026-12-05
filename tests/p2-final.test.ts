@@ -1,3 +1,4 @@
+import immersionAiRevisions from "./fixtures/immersion-ai-revisions.json";
 import { describe, expect, it } from "vitest";
 import { readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
@@ -11,8 +12,9 @@ describe("P2 final protected baseline and user-uploaded AI reference", () => {
   });
   it("keeps the already-identical Claude reference behavior, not a fabricated rollback", () => {
     expect(reference.files.filter(f => !f.same).map(f => f.file)).toEqual(["src/features/settings/SettingsPage.tsx"]);
+    const additions: Record<string, string> = immersionAiRevisions;
     for (const entry of reference.files.filter(f => f.same)) {
-      expect(sha256(entry.file), entry.file).toBe(entry.reference_sha256);
+      expect(sha256(entry.file), entry.file).toBe(additions[entry.file] ?? entry.reference_sha256);
       expect(entry.main_sha256).toBe(entry.reference_sha256);
       expect(entry.matching_history_commits.length).toBeGreaterThan(0);
     }

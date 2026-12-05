@@ -1,0 +1,11 @@
+retired_candidate_id,canonical_sense_id,editorial_rationale
+acad-contrapositive,contrapositive,The same reversal and negation of an implication
+prog-csv-dialect,ds-csv-dialect,The same CSV record and quoting conventions
+ds-data-type,prog-data-type,The same classification that determines valid operations
+prog-function-composition,math-function-composition,The same operation of applying a function to another function's output
+prog-loop-invariant,invariant,The same property preserved across loop iterations
+ds-not-a-number,sys-nan,The same IEEE 754 value with a data-library use
+ds-observational-unit,stat-observational-unit,The same entity described by a set of observations
+prog-postcondition,algo-postcondition,The same condition guaranteed by an operation on completion
+prog-precondition,algo-precondition,The same condition required for an operation's contract to apply
+algo-recurrence-relation,math-recurrence-relation,The same recurrence relationship between indexed values

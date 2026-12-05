@@ -18,15 +18,23 @@ const templates: Record<TutorMode, string> = {
   解释推导: "说明应从哪一定义开始，以及每一步的重要依据。",
   答题提示: "请只给第一步的提示与自检方向，保留解答机会。",
 };
+const englishTemplates: Record<TutorMode, [label: string, prompt: string]> = {
+  解释知识: ["Explain a concept", "Use a fresh example to explain the concept and state when it applies."],
+  解释推导: ["Explain a derivation", "Identify the starting definition and justify each important step."],
+  答题提示: ["Get a hint", "Give only the first step and a way to check it."],
+};
+
 export default function TopicTutor({
   id,
   experiment,
   lesson,
   initialOpen,
+  englishTitle,
 }: {
   id: string;
   lesson?: { base:LegacyTopicLesson; lesson:TopicLesson };
   initialOpen?: boolean;
+  englishTitle?: string;
   experiment?: { title: string; objective: string };
 }) {
   const [mode, setMode] = useState<TutorMode>("解释知识");
@@ -37,9 +45,10 @@ export default function TopicTutor({
   const legacy = lesson?.base ?? findP1Lesson(id),
     location = findKnowledge(id);
   if (!legacy || !location || !prefs.showAiLinks) return null;
+  const caption = (en: string, zh: string) => englishTitle ? en : zh;
   return (
     <details className="a2-panel study-tutor" open={initialOpen}>
-      <summary>课内 AI 导师</summary>
+      <summary>{caption("Lesson AI tutor", "课内 AI 导师")}</summary>
       {aiEnabled() ? (
         <form
           onSubmit={async (event) => {
@@ -51,9 +60,9 @@ export default function TopicTutor({
               setResult(
                 await askAi({
                   kind: "tutor",
-                  lessonTitle: location.title,
+                  lessonTitle: englishTitle ?? location.title,
                   context: buildTopicContext(legacy, lesson?.lesson ?? enhanceLesson(id), mode, experiment),
-                  question: (templates[mode] + " " + question.trim()).slice(0, LIMITS.question),
+                  question: (caption(englishTemplates[mode][1], templates[mode]) + " " + question.trim()).slice(0, LIMITS.question),
                 }),
               );
             } finally {
@@ -62,15 +71,15 @@ export default function TopicTutor({
           }}
         >
           <label>
-            帮助方式
+            {caption("Help mode", "帮助方式")}
             <select value={mode} onChange={(e) => setMode(e.target.value as TutorMode)}>
               {Object.keys(templates).map((name) => (
-                <option key={name}>{name}</option>
+                <option key={name} value={name}>{caption(englishTemplates[name as TutorMode][0], name)}</option>
               ))}
             </select>
           </label>
           <label>
-            补充问题
+            {caption("Your question", "补充问题")}
             <textarea
               rows={3}
               maxLength={LIMITS.question - 70}
@@ -78,16 +87,16 @@ export default function TopicTutor({
               onChange={(e) => setQuestion(e.target.value)}
             />
           </label>
-          <p>只发送你填写的问题和公开教学上下文。笔记、提交答案和成绩保留在本机。</p>
+          <p>{caption("The tutor receives your question and public teaching context. Notes, submitted answers, and grades stay on this device.", "只发送你填写的问题和公开教学上下文。笔记、提交答案和成绩保留在本机。")}</p>
           <button className="btn secondary" disabled={busy} type="submit">
-            {busy ? "正在请求…" : "向 AI 导师提问"}
+            {busy ? caption("Requesting…", "正在请求…") : caption("Ask the AI tutor", "向 AI 导师提问")}
           </button>
         </form>
       ) : (
-        <p>当前环境未配置 AI。仍可查看推导、练习反馈和实验。</p>
+        <p>{caption("AI is unavailable here. Derivations, exercise feedback, and labs are still available.", "当前环境未配置 AI。仍可查看推导、练习反馈和实验。")}</p>
       )}
       {result?.ok && result.kind === "tutor" && (
-        <AiBox title="AI 生成" model={result.model}>
+        <AiBox title={caption("AI-generated", "AI 生成")} model={result.model}>
           <Markdown text={result.text} />
         </AiBox>
       )}

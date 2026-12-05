@@ -1,3 +1,4 @@
+import { legacySmokeContains, legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // 路线 B 的浏览器冒烟测试（手机宽度 390px）：把 B01、B02、B03、B08 从头点到尾，
 // 并检查：Python 真的运行、检查答案能判对判错、死循环会被停止、没网时的诚实提示、
 // HTML 预览不执行脚本。
@@ -46,8 +47,8 @@ page.on("console", (m) => {
   if (m.type() === "error" && !/Failed to load resource|net::ERR|Blocked script execution in 'about:srcdoc'/.test(m.text())) errors.push(`console: ${m.text()}`);
 });
 
-const btn = (name) => page.getByRole("button", { name, exact: true }).first();
-const next = () => page.getByRole("button", { name: "下一步", exact: true });
+const btn = (name) => page.getByRole("button", { name: legacySmokeMatch(page, name), exact: true }).first();
+const next = () => page.getByRole("button", { name: legacySmokeUi(page, "下一步"), exact: true });
 const noOverflow = () => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
 const outputText = () => page.locator(".code-output").first().innerText();
 
@@ -64,12 +65,12 @@ async function setCode(code) {
 
 async function quiz(correct) {
   for (let i = 0; i < correct.length; i++) {
-    await page.getByRole("button", { name: correct[i], exact: false }).first().click();
+    await page.getByRole("button", { name: legacySmokeMatch(page, correct[i]), exact: false }).first().click();
     await btn(i + 1 < correct.length ? "下一题" : "完成检查").click();
   }
 }
 async function transfer(n) {
-  await page.getByLabel("你的答案（一个整数）").fill(String(n));
+  await page.getByLabel(legacySmokeUi(page, "你的答案（一个整数）")).fill(String(n));
   await btn("检查答案").click();
 }
 
@@ -86,7 +87,7 @@ check("手机宽度无横向溢出：路线 B", await noOverflow());
 
 // ---- B01 ----
 await openLesson("b01-variables");
-check("B01 带「草稿」标记", (await page.locator(".lesson-head").innerText()).includes("草稿"));
+check("B01 带「草稿」标记", (await page.locator(".lesson-head .pill.draft").count()) === 1);
 await next().click(); await next().click(); await next().click();
 check("Python 互动不标「模拟」，标「真实 Python」", (await page.locator(".device header .pill").first().innerText()) === "真实 Python");
 check("互动里有代码编辑器", (await page.locator(".code-editor").count()) === 1);
@@ -111,7 +112,7 @@ await btn("检查答案").click();
 await soon("挑战：没写答案时，指出期望输出 60（而不是先说写法）", async () => (await page.locator(".checklist").innerText()).includes("期望输出「60」"));
 await setCode("price = 15\ncount = 4\nprint(60)");
 await btn("检查答案").click();
-await soon("挑战：输出对但把答案写死，被拦下", async () => (await page.locator(".code-checks").innerText()).includes("请用变量 price 和 count"));
+await soon("挑战：输出对但把答案写死，被拦下", async () => legacySmokeContains(page, await page.locator(".code-checks").innerText(), "请用变量 price 和 count"));
 check("被拦下时不算通过（下一步仍禁用）", await next().isDisabled());
 await setCode("price = 15\ncount = 4\nprint(price * count)");
 await btn("检查答案").click();
@@ -121,11 +122,11 @@ await next().click();
 await quiz(["6", "my_price", "34"]);
 await next().click();
 await transfer(14);
-await soon("B01 迁移题通过", async () => (await page.locator("main").innerText()).includes("答对了"));
+await soon("B01 迁移题通过", async () => legacySmokeContains(page, await page.locator("main").innerText(), "答对了"));
 await next().click();
 check("B01 小结有 3 条", (await page.locator(".points li").count()) === 3);
 check("B01 完成后记录了进度", await page.evaluate(() => Boolean(JSON.parse(localStorage.getItem("nico-progress") ?? "{}").lessons?.["b01-variables"])));
-check("B01 的下一课「条件」可进入", (await page.getByRole("link", { name: "下一课" }).getAttribute("href")) === "#/lesson/b02-conditions");
+check("B01 的下一课「条件」可进入", (await page.getByRole("link", { name: legacySmokeUi(page, "下一课") }).getAttribute("href")) === "#/lesson/b02-conditions");
 
 // ---- B02：input() ----
 await openLesson("b02-conditions");
@@ -147,7 +148,7 @@ else:
 await btn("检查答案").click();
 await soon("B02 挑战：边界写成 > 时，指出 90 和 60 两个边界没过", async () => {
   const t = await page.locator(".checklist").innerText();
-  return t.includes("输入 90") && t.includes("输入 60") && t.includes("想想用 > 还是 >=");
+  return ["输入 90", "输入 60", "想想用 > 还是 >="].every(fragment => legacySmokeContains(page, t, fragment));
 });
 await setCode(`score = int(input())
 if score >= 90:
@@ -191,14 +192,14 @@ await quiz(["0、1、2", "4", "条件永远是 True"]);
 await next().click();
 await transfer(10);
 await next().click();
-check("B03 的下一课是 B04", (await page.getByRole("link", { name: "下一课" }).getAttribute("href")) === "#/lesson/b04-functions");
+check("B03 的下一课是 B04", (await page.getByRole("link", { name: legacySmokeUi(page, "下一课") }).getAttribute("href")) === "#/lesson/b04-functions");
 
 // ---- B04–B07：Python 基础的其余四课（每课：错误写法 → 正确写法 → 选择题 → 迁移题）----
 const python4 = [
   { id: "b04-functions", wrong: "def area(w, h):\n    print(w * h)", right: "def area(w, h):\n    return w * h", failSees: "area(2, 3) + area(1, 1)", quiz: ["3", "None", "不会执行：函数在 return 处结束"], transfer: 11, next: "b05-lists" },
   { id: "b05-lists", wrong: "nums = list(map(int, input().split()))\nbest = 0\nfor n in nums:\n    if n > best:\n        best = n\nprint(best)", right: "nums = list(map(int, input().split()))\nbest = nums[0]\nfor n in nums:\n    if n > best:\n        best = n\nprint(best)", failSees: "全是负数", quiz: ["20", "[1, 2, 9]", "3"], transfer: 12, next: "b06-dicts" },
   { id: "b06-dicts", wrong: "words = input().split()\ncounts = {}\nfor w in words:\n    counts[w] = 1\nfor w in counts:\n    print(w, counts[w])", right: "words = input().split()\ncounts = {}\nfor w in words:\n    if w in counts:\n        counts[w] = counts[w] + 1\n    else:\n        counts[w] = 1\nfor w in counts:\n    print(w, counts[w])", failSees: "输入 a b a c b a", quiz: ["2", "报错（KeyError）", "1"], transfer: 12, next: "b07-debugging" },
-  { id: "b07-debugging", wrong: "total = 0\nfor i in range(1, 5):\n    total = total + i\nprint(total)", right: "total = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)", failSees: "15", quiz: ["最后一行（错误类型和说明）", "totl 还没定义", "逻辑错误"], transfer: 10, next: "b08-html" },
+  { id: "b07-debugging", wrong: "total = 0\nfor i in range(1, 5):\n    total = total + i\nprint(total)", right: "total = 0\nfor i in range(1, 6):\n    total = total + i\nprint(total)", failSees: "15", quiz: ["最后一行（错误类型和说明）", "totl 还没定义，或者把 total 拼错了", "逻辑错误"], transfer: 10, next: "b08-html" },
 ];
 for (const L of python4) {
   await openLesson(L.id);
@@ -212,7 +213,7 @@ for (const L of python4) {
   }
   await setCode(L.wrong);
   await btn("检查答案").click();
-  await soon(`${L.id} 常见错误写法被指出`, async () => (await page.locator(".checklist li[data-ok='false']").count()) >= 1 && (await page.locator(".checklist").innerText()).includes(L.failSees), 40000);
+  await soon(`${L.id} 常见错误写法被指出`, async () => (await page.locator(".checklist li[data-ok='false']").count()) >= 1 && legacySmokeContains(page, await page.locator(".checklist").innerText(), L.failSees), 40000);
   await setCode(L.right);
   await btn("检查答案").click();
   await soon(`${L.id} 正确答案全部通过`, async () => (await page.locator("main").innerText()).includes("全部检查通过"), 40000);
@@ -221,7 +222,7 @@ for (const L of python4) {
   await next().click();
   await transfer(L.transfer);
   await next().click();
-  check(`${L.id} 完成后记录了进度，下一课指向 ${L.next}`, (await page.evaluate((id) => Boolean(JSON.parse(localStorage.getItem("nico-progress") ?? "{}").lessons?.[id]), L.id)) && (await page.getByRole("link", { name: "下一课" }).getAttribute("href")) === `#/lesson/${L.next}`);
+  check(`${L.id} 完成后记录了进度，下一课指向 ${L.next}`, (await page.evaluate((id) => Boolean(JSON.parse(localStorage.getItem("nico-progress") ?? "{}").lessons?.[id]), L.id)) && (await page.getByRole("link", { name: legacySmokeUi(page, "下一课") }).getAttribute("href")) === `#/lesson/${L.next}`);
 }
 
 // ---- B08：HTML 预览 ----
@@ -313,14 +314,14 @@ for (const L of css2) {
   await next().click();
   await transfer(L.transfer);
   await next().click();
-  check(`${L.id} 完成后下一课指向 ${L.next}`, (await page.getByRole("link", { name: "下一课" }).count()) === 0 ? L.next === "b11-js-dom" : (await page.getByRole("link", { name: "下一课" }).getAttribute("href")) === `#/lesson/${L.next}`);
+  check(`${L.id} 完成后下一课指向 ${L.next}`, (await page.getByRole("link", { name: legacySmokeUi(page, "下一课") }).count()) === 0 ? L.next === "b11-js-dom" : (await page.getByRole("link", { name: legacySmokeUi(page, "下一课") }).getAttribute("href")) === `#/lesson/${L.next}`);
 }
 // B08 的真浏览器判分：起始代码不过、参考答案通过
 
 // ---- B11、B12：真实 JavaScript（沙盒 iframe）----
 async function toChallenge() {
   for (let i = 0; i < 8; i++) {
-    const b = page.getByRole("button", { name: "检查答案", exact: true });
+    const b = page.getByRole("button", { name: legacySmokeUi(page, "检查答案"), exact: true });
     if ((await b.count()) > 0 && (await b.last().isEnabled())) return;
     await next().click();
   }
@@ -364,7 +365,7 @@ await next().click();
 await next().click();
 await soon("b11 页面：运行后标题变成「你好，JS」", async () => { await btn("运行").click(); return (await page.frameLocator("iframe").first().locator("#title").innerText()) === "你好，JS"; });
 await toChallenge();
-await page.getByRole("button", { name: "检查答案", exact: true }).last().click();
+await page.getByRole("button", { name: legacySmokeUi(page, "检查答案"), exact: true }).last().click();
 await soon("b11 DOM 起始代码：3 项都没过", async () => (await page.locator(".checklist li[data-ok='false']").count()) === 3);
 await passJs({ id: "b11 DOM", right: `document.querySelector("#title").textContent = "你好，JS";
 const list = document.querySelector("#list");
@@ -429,8 +430,8 @@ for (const c of ["git switch -c feature", "new style.css", "git add style.css", 
 await soon("b15 切回 main 后 style.css 不见了", async () => { const t = await termText(); return t.trimEnd().endsWith("index.html"); });
 await term("git merge feature"); await term("ls");
 await soon("b15 快进合并后 style.css 回来了", async () => (await termText()).includes("Fast-forward") && (await termText()).trimEnd().endsWith("index.html  style.css"));
-await page.getByRole("button", { name: "下一步", exact: true }).click();
-await page.getByRole("button", { name: "下一步", exact: true }).click().catch(() => {});
+await page.getByRole("button", { name: legacySmokeUi(page, "下一步"), exact: true }).click();
+await page.getByRole("button", { name: legacySmokeUi(page, "下一步"), exact: true }).click().catch(() => {});
 for (let i = 0; i < 4 && (await page.locator(".checklist").count()) === 0; i++) await next().click();
 for (const c of ["git switch -c feature", "new style.css", "git add style.css", 'git commit -m "add css"', "git switch main", "edit index.html"]) await term(c);
 await term("git switch feature");

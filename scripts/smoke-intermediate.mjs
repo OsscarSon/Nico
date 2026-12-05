@@ -1,3 +1,4 @@
+import { legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Run against the production preview with the same Pyodide runtime used by learners.
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
@@ -15,7 +16,7 @@ const lessons = [
   { id: "c-i04", track: "c", quiz: [0, 1, 2], transfer: "3" },
   { id: "c-i05", track: "c", quiz: [1, 2, 0], transfer: "1" },
 ];
-const btn = (p, name) => p.getByRole("button", { name, exact: true });
+const btn = (p, name) => p.getByRole("button", { name: legacySmokeMatch(p, name), exact: true });
 const click = (p, name) => btn(p, name).click();
 const next = p => btn(p, "下一步");
 const choose = (p, label, value) => p.getByLabel(label, { exact: true }).selectOption(value);
@@ -187,7 +188,7 @@ try {
         await click(p, j === 2 ? "完成检查" : "下一题");
       }
       await next(p).click();
-      const input = p.getByLabel("你的答案（一个整数）");
+      const input = p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）"));
       await input.fill("999");
       await click(p, "检查答案");
       assert.ok(await next(p).isDisabled());
@@ -196,7 +197,7 @@ try {
       await next(p).click();
       assert.equal(await p.locator(".foundation-sources a").count(), 3);
       if (lesson.id === "c-i04") {
-        assert.equal(await p.getByRole("link", { name: "下一课", exact: true }).getAttribute("href"), "#/lesson/c-i05");
+        assert.equal(await p.getByRole("link", { name: legacySmokeUi(p, "下一课"), exact: true }).getAttribute("href"), "#/lesson/c-i05");
       }
       const record = await p.evaluate(id => JSON.parse(localStorage.getItem("nico-progress")).lessons[id], lesson.id);
       assert.equal(record.quizTotal, 4);

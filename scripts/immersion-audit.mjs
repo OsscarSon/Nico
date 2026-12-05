@@ -1,0 +1,19 @@
+import { createServer } from "vite";
+
+const vite = await createServer({
+  configFile: false,
+  optimizeDeps: { noDiscovery: true, include: [] },
+  server: { middlewareMode: true, watch: null, ws: false },
+});
+try {
+  const { coverage, snapshot } = await vite.ssrLoadModule("/scripts/immersion-baseline.ts");
+  if (process.argv.includes("--record")) snapshot(true);
+  else snapshot(false);
+  if (process.argv.includes("--coverage")) coverage();
+  if (process.argv.includes("--editorial")) {
+    const { auditEditorial } = await vite.ssrLoadModule("/scripts/immersion-editorial-audit.ts");
+    auditEditorial(process.argv.includes("--coverage"));
+  }
+} finally {
+  await vite.close();
+}

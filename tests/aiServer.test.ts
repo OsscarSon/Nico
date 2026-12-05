@@ -325,3 +325,32 @@ describe("quota internals", () => {
     expect(limitsFromEnv({ LIMIT_PER_MINUTE: "10" }).perMinute).toBe(10);
   });
 });
+
+describe("English immersion requests", () => {
+  const reading = { kind: "reading", mode: "Translate", selected: "a set «MATH_1»", domain: "mathematics", topic: "fm-sets", blocks: ["concept"], glossary: "set: 集合" };
+
+  it("uses the existing provider and returns verified formula-preserving translation", async () => {
+    const output = { mode: "Translate", text: "集合 «MATH_1»" };
+    const s = setup(() => Response.json(geminiReply(JSON.stringify(output))));
+    const response = await run(post(reading), baseEnv, s);
+    const result = await response.json();
+    expect(result).toMatchObject({ ok: true, kind: "reading", promptVersion: "reading-1" });
+    expect(JSON.parse(result.text)).toEqual(output);
+    expect(s.calls[0]!.body.generationConfig.responseMimeType).toBe("application/json");
+    expect(s.calls[0]!.body.contents[0].parts[0].text).toContain('<passage id="fixed">\na set «MATH_1»\n</passage>');
+  });
+
+  it("rejects missing formulas, canary leakage and incomplete English feedback", async () => {
+    const missing = setup(() => Response.json(geminiReply('{"mode":"Translate","text":"集合"}')));
+    const canary = setup(() => Response.json(geminiReply('{"mode":"Translate","text":"nico-canary-fixed «MATH_1»"}')));
+    const feedback = { kind: "english-feedback", topic: "fm-sets", task: "Explain a union.", answer: "It combines members." };
+    const incomplete = setup(() => Response.json(geminiReply('{"technical":"Good."}')));
+    for (const [request, configuration] of [[reading, missing], [reading, canary], [feedback, incomplete]] as const) {
+      expect(await (await run(post(request), baseEnv, configuration)).json()).toMatchObject({ ok: false, code: "bad_output" });
+    }
+    const good = { technical: "Identify that at least one membership is sufficient.", expression: "Use ‘elements’ in this context." };
+    const valid = setup(() => Response.json(geminiReply(JSON.stringify(good))));
+    const response = await run(post(feedback), baseEnv, valid);
+    expect(JSON.parse((await response.json()).text)).toEqual(good);
+  });
+});
