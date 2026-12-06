@@ -43,11 +43,11 @@ async function webChallenge(page) {
   assert.equal(await preview.locator("#projects li").count(), 2);
   assert.equal(await preview.locator("header nav a").getAttribute("href"), "#projects");
   await click(page, "检查答案");
-  await contains(page, "全部检查通过");
+  await contains(page, "All checks passed");
 }
 
 async function tryCalculator(page) {
-  await click(page, "运行");
+  await click(page, "Run");
   const preview = page.frameLocator('iframe[title="页面预览"]').first();
   await preview.locator("#pages").fill("37");
   await preview.locator("#speed").fill("4");
@@ -65,7 +65,7 @@ async function jsChallenge(page) {
   await fillCode(page, calculator);
   await tryCalculator(page);
   await click(page, "检查答案");
-  await contains(page, "全部检查通过");
+  await contains(page, "All checks passed");
 }
 
 async function releaseChallenge(page) {

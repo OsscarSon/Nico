@@ -1,4 +1,5 @@
 import MiniSearch from "minisearch";
+import { equivalentSenses, mergeEquivalentSenses } from "./equivalentSenses";
 import type { VocabularyDomain, VocabularySense } from "./vocabulary";
 
 export function normalizeVocabulary(text: string): string {
@@ -45,9 +46,14 @@ export function indexVocabulary(senses: readonly VocabularySense[]): VocabularyI
   const cached = indices.get(senses);
   if (cached) return cached;
 
-  const byId = new Map(senses.map(sense => [sense.id, sense]));
+  const merged = mergeEquivalentSenses(senses);
+  const byId = new Map(merged.map(sense => [sense.id, sense]));
+  for (const [alias, canonical] of Object.entries(equivalentSenses)) {
+    const sense = byId.get(canonical);
+    if (sense) byId.set(alias, sense);
+  }
   const byExact = new Map<string, Ranked[]>();
-  const documents = senses.map(sense => {
+  const documents = merged.map(sense => {
     const aliases = [...new Set([...sense.aliases, sense.abbreviation ?? ""].map(normalizeVocabulary).filter(Boolean))];
     const term = normalizeVocabulary(sense.term);
     const chinese = normalizeVocabulary(sense.meaningZh);
@@ -62,7 +68,7 @@ export function indexVocabulary(senses: readonly VocabularySense[]): VocabularyI
     }
     return { id: sense.id, term, aliases: aliases.join(" "), chinese, definition: sense.definitionEn, example: sense.exampleEn };
   });
-  const ordered = [...senses].sort(compareSenses);
+  const ordered = [...merged].sort(compareSenses);
   let engine: MiniSearch<Document> | undefined;
   const index = {
     get engine() {

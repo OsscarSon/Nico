@@ -97,16 +97,16 @@ try {
     await go(page, "/topics/" + quantum, quantumTitle);
     await page.locator(".katex").first().waitFor();
     await page.getByText("打开课程实验", { exact: true }).click();
-    await button(page, "执行实验").click();
+    await button(page, "Run experiment").click();
     assert.equal(await metric(page, "概率总和"), "1");
     await page.getByRole("slider", { name: "相位（度）" }).press("Home");
-    await button(page, "执行实验").click();
+    await button(page, "Run experiment").click();
     assert.equal(await metric(page, "测得 0 的概率"), "1");
     await fit(page);
     if (width !== 360) await capture(page, "quantum-" + width);
 
     await go(page, "/lab/ml?advanced=train-transformer", "因果注意力层训练");
-    await button(page, "执行实验").click();
+    await button(page, "Run experiment").click();
     const before = Number(await metric(page, "留出集基线损失")),
       after = Number(await metric(page, "留出集训练后损失"));
     assert.ok(after < before);
@@ -148,12 +148,12 @@ try {
   const title = topics.find(([id]) => id === collision)[3];
   await go(page, "/topics/" + collision, title);
   await page.getByText("打开课程实验", { exact: true }).click();
-  await button(page, "执行实验").click();
+  await button(page, "Run experiment").click();
   assert.equal(await metric(page, "交集面积"), "2");
   await button(page, "以本次为对照").click();
   await page.getByLabel("预计变化").selectOption("down");
   await page.getByRole("slider", { name: "移动盒横坐标" }).press("Home");
-  await button(page, "执行实验").click();
+  await button(page, "Run experiment").click();
   await page
     .getByRole("status")
     .filter({ hasText: /预测吻合/ })
@@ -190,8 +190,8 @@ try {
     .getByText("已通过 6 组运行核验。", { exact: true })
     .waitFor({ timeout: 90_000 });
 
-  await go(page, "/projects/advanced-applied", "定位、感知和路径规划综合研究");
-  assert.ok(await button(page, "保存并下载项目报告").isDisabled());
+  await go(page, "/projects/advanced-applied", "Study localization, perception, and path planning");
+  assert.ok(await button(page, "Save and download the report").isDisabled());
   await fit(page);
   await capture(page, "applied-project-390");
   await go(page, "/projects/advanced-security");
@@ -205,7 +205,7 @@ try {
     "/lab/research?advanced=research-permutation",
     "穷举随机分配检验",
   );
-  await button(page, "执行实验").click();
+  await button(page, "Run experiment").click();
   assert.equal(await metric(page, "精确双侧 p 值"), "0.1");
   const standalone = page.waitForEvent("download");
   await button(page, "保存并下载实验报告").click();

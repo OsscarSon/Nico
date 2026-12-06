@@ -1,5 +1,8 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { equivalentSenses } from "../src/content/immersion/equivalentSenses";
+import { senseIsSaved } from "../src/features/immersion/saved";
+import { a01AlignedFields } from "../scripts/immersion-a01-parity";
 import originalSenseIds from "./fixtures/immersion-original-sense-ids.json";
 import { buildImmersionPrompt } from "../src/ai/prompts";
 import { parseReadingOutput, readingRequestSchema } from "../src/ai/immersionProtocol";
@@ -45,6 +48,19 @@ const freshBackup = (): Backup => ({
 });
 
 describe("Technical Vocabulary", () => {
+  it("indexes equivalent senses once and retains older routes and bookmarks", () => {
+    expect(senses).toHaveLength(4519);
+    expect(index.ordered).toHaveLength(4515);
+    for (const [alias, canonical] of Object.entries(equivalentSenses)) {
+      const sense = index.byId.get(alias)!;
+      expect(sense.id).toBe(canonical);
+      expect(index.ordered.some(item => item.id === alias)).toBe(false);
+      expect(searchVocabulary(index, sense.term, { domain: "ai" })[0]?.sense.id).toBe(canonical);
+      const imported = studySchema.parse({ ...emptyStudy(), vocabulary: { [alias]: { active: true, at: 10 } } }).vocabulary;
+      expect(senseIsSaved(imported, canonical)).toBe(true);
+      expect(senseIsSaved({ ...imported, [canonical]: { active: false, at: 11 } }, alias)).toBe(false);
+    }
+  });
   it("validates all stable senses, cross-references and topic IDs", () => {
     const ids = new Set(senses.map(sense => sense.id));
     expect(ids.size).toBe(senses.length);
@@ -174,6 +190,7 @@ describe("English legacy player copy", () => {
       return [block.type];
     });
     expect(topology(english.blocks)).toEqual(topology(original.blocks));
+    expect(a01AlignedFields().size).toBe(43);
     expect(english.blocks[0]).toMatchObject({ type: "hook", text: expect.stringContaining("eight switches") });
     expect(original.blocks[0]).toMatchObject({ text: expect.stringContaining("你手机") });
   });

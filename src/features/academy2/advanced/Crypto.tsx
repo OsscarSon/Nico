@@ -11,9 +11,9 @@ export default function Crypto() {
     [rows, setRows] = useState<[string, string][]>([]);
   return (
     <section className="a2-panel p3-card p3-lab">
-      <h2>密码学完整性实验</h2>
+      <h2>Cryptographic Integrity Lab</h2>
       <p>
-        真实浏览器 Web Crypto。使用固定的合成消息和临时密钥。实验在本机执行。
+        Run the browser’s Web Crypto API locally with fixed synthetic messages and temporary keys.
       </p>
       <form
         onSubmit={async (event) => {
@@ -24,27 +24,27 @@ export default function Crypto() {
           setRows([]);
           try {
             if (!globalThis.crypto?.subtle)
-              throw Error("此环境未提供 Web Crypto。需要安全上下文。");
+              throw Error("Web Crypto is unavailable here. A secure context is required.");
             if (mode === "signature") {
               const out = await verifySignature();
               setRows([
-                ["原消息核验", out.original ? "通过" : "失败"],
-                ["替代消息核验", out.changed ? "通过" : "拒绝"],
-                ["签名字节数", String(out.byteCount)],
+                ["Original message verification", out.original ? "Passed" : "Failed"],
+                ["Modified message verification", out.changed ? "Passed" : "Rejected"],
+                ["Signature size in bytes", String(out.byteCount)],
               ]);
             } else {
               const out = await authenticatedPair();
               setRows([
-                ["合法密文还原", out.match ? "通过" : "失败"],
-                ["不匹配的附加数据", out.rejectsModified ? "拒绝" : "通过"],
-                ["随机 nonce 字节数", String(out.nonceSize)],
+                ["Valid ciphertext decryption", out.match ? "Passed" : "Failed"],
+                ["Mismatched associated data", out.rejectsModified ? "Rejected" : "Passed"],
+                ["Random nonce size in bytes", String(out.nonceSize)],
               ]);
             }
           } catch (error) {
             setError(
               error instanceof Error
                 ? error.message
-                : "密码学 API 未完成运行。",
+                : "The cryptographic operation did not complete.",
             );
           } finally {
             setBusy(false);
@@ -52,7 +52,7 @@ export default function Crypto() {
         }}
       >
         <label>
-          密码学操作
+          Cryptographic operation
           <select
             value={mode}
             disabled={busy}
@@ -63,12 +63,12 @@ export default function Crypto() {
               setRows([]);
             }}
           >
-            <option value="signature">ECDSA 签名与验证</option>
-            <option value="encryption">AES-GCM 带认证加密</option>
+            <option value="signature">ECDSA signing and verification</option>
+            <option value="encryption">AES-GCM authenticated encryption</option>
           </select>
         </label>
         <button className="btn" type="submit" disabled={busy}>
-          运行 Web Crypto 核验
+          Run Web Crypto check
         </button>
       </form>
       {error && (

@@ -69,7 +69,7 @@ if (ENDPOINT) {
 
 // ---- Prompt 训练场（两种模式都做） ----
 await page.goto(`${BASE}/#/lab`);
-await soon("实验台有 Prompt 训练场和 AI 导师入口", async () => (await body()).includes("Prompt 训练场") && (await body()).includes("AI 导师"));
+await soon("实验台有 Prompt 训练场和 AI 导师入口", async () => (await body()).includes("Prompt Lab") && (await body()).includes("AI Tutor"));
 await page.goto(`${BASE}/#/lab/prompt`);
 await soon("训练场打开，有输入框和插图", async () => (await page.locator("#pl-text").count()) === 1 && (await imagesOk()));
 check("没写内容时提示先写点什么", (await body()).includes("写点什么"));

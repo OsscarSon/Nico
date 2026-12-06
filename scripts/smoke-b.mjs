@@ -71,7 +71,7 @@ async function quiz(correct) {
 }
 async function transfer(n) {
   await page.getByLabel(legacySmokeUi(page, "你的答案（一个整数）")).fill(String(n));
-  await btn("检查答案").click();
+  await btn("Check answer").click();
 }
 
 async function openLesson(id) {
@@ -91,16 +91,16 @@ check("B01 带「草稿」标记", (await page.locator(".lesson-head .pill.draft
 await next().click(); await next().click(); await next().click();
 check("Python 互动不标「模拟」，标「真实 Python」", (await page.locator(".device header .pill").first().innerText()) === "真实 Python");
 check("互动里有代码编辑器", (await page.locator(".code-editor").count()) === 1);
-await btn("运行").click();
+await btn("Run").click();
 await soon("B01 自由练习：Python 运行并显示输出", async () => {
   const t = await outputText();
   return t.includes("你好，Nico") && t.split("\n").includes("36");
 });
 await setCode('print("第二次")');
-await btn("运行").click();
+await btn("Run").click();
 await soon("改了代码再运行，输出跟着变", async () => (await outputText()).trim() === "第二次");
 await setCode("print(1 +");
-await btn("运行").click();
+await btn("Run").click();
 await soon("语法错误：显示行号与中文提示", async () => {
   const t = await page.locator(".code-out .feedback").first().innerText();
   return t.includes("SyntaxError") && t.includes("第 1 行");
@@ -108,15 +108,15 @@ await soon("语法错误：显示行号与中文提示", async () => {
 check("手机宽度无横向溢出：Python 互动", await noOverflow());
 await next().click();
 check("挑战没完成时「下一步」是禁用的", await next().isDisabled());
-await btn("检查答案").click();
+await btn("Check answer").click();
 await soon("挑战：没写答案时，指出期望输出 60（而不是先说写法）", async () => (await page.locator(".checklist").innerText()).includes("期望输出「60」"));
 await setCode("price = 15\ncount = 4\nprint(60)");
-await btn("检查答案").click();
+await btn("Check answer").click();
 await soon("挑战：输出对但把答案写死，被拦下", async () => legacySmokeContains(page, await page.locator(".code-checks").innerText(), "请用变量 price 和 count"));
 check("被拦下时不算通过（下一步仍禁用）", await next().isDisabled());
 await setCode("price = 15\ncount = 4\nprint(price * count)");
-await btn("检查答案").click();
-await soon("挑战：正确答案通过", async () => (await page.locator("main").innerText()).includes("全部检查通过"));
+await btn("Check answer").click();
+await soon("挑战：正确答案通过", async () => (await page.locator("main").innerText()).includes("All checks passed"));
 check("通过后「下一步」可用", await next().isEnabled());
 await next().click();
 await quiz(["6", "my_price", "34"]);
@@ -131,11 +131,11 @@ check("B01 的下一课「条件」可进入", (await page.getByRole("link", { n
 // ---- B02：input() ----
 await openLesson("b02-conditions");
 await next().click(); await next().click(); await next().click();
-await page.getByLabel(/程序输入/).fill("59");
-await btn("运行").click();
+await page.getByLabel(/Program input/).fill("59");
+await btn("Run").click();
 await soon("B02 自由练习：输入 59 显示 不及格", async () => (await outputText()).includes("不及格"));
-await page.getByLabel(/程序输入/).fill("60");
-await btn("运行").click();
+await page.getByLabel(/Program input/).fill("60");
+await btn("Run").click();
 await soon("B02 自由练习：输入 60 显示 及格", async () => (await outputText()).trim().endsWith("及格") && !(await outputText()).includes("不及格"));
 await next().click();
 await setCode(`score = int(input())
@@ -145,7 +145,7 @@ elif score > 60:
     print("及格")
 else:
     print("不及格")`);
-await btn("检查答案").click();
+await btn("Check answer").click();
 await soon("B02 挑战：边界写成 > 时，指出 90 和 60 两个边界没过", async () => {
   const t = await page.locator(".checklist").innerText();
   return ["输入 90", "输入 60", "想想用 > 还是 >="].every(fragment => legacySmokeContains(page, t, fragment));
@@ -157,7 +157,7 @@ elif score >= 60:
     print("及格")
 else:
     print("不及格")`);
-await btn("检查答案").click();
+await btn("Check answer").click();
 await soon("B02 挑战：5 项检查全部通过", async () => (await page.locator(".checklist li[data-ok='true']").count()) === 5);
 await next().click();
 await quiz(["True", "a == b", "A 然后 B"]);
@@ -171,21 +171,21 @@ await openLesson("b03-loops");
 await next().click(); await next().click(); await next().click();
 await setCode("while True:\n    pass");
 const t0 = Date.now();
-await btn("运行").click();
-await soon("B03 死循环：约 5 秒后被自动停止并提示", async () => (await page.locator("main").innerText()).includes("运行超过 5 秒"), 30000);
+await btn("Run").click();
+await soon("B03 死循环：约 5 秒后被自动停止并提示", async () => (await page.locator("main").innerText()).includes("Execution stopped after 5 seconds"), 30000);
 check("停止发生在合理时间内（不是卡死）", Date.now() - t0 < 30000);
-check("停止后「运行」按钮回来了", await btn("运行").isVisible());
+check("停止后「运行」按钮回来了", await btn("Run").isVisible());
 await setCode("print('还能再跑')");
-await btn("运行").click();
+await btn("Run").click();
 await soon("停止后可以继续运行新代码", async () => (await outputText()).includes("还能再跑"), 60000);
 // 学习者手动停止
 await setCode("while True:\n    pass");
-await btn("运行").click();
-await btn("停止").click();
-await soon("点「停止」能终止运行", async () => (await page.locator("main").innerText()).includes("已停止"));
+await btn("Run").click();
+await btn("Stop").click();
+await soon("点「停止」能终止运行", async () => (await page.locator("main").innerText()).includes("Stopped."));
 await next().click();
 await setCode("n = int(input())\ntotal = 0\nfor i in range(1, n + 1):\n    total = total + i\nprint(total)");
-await btn("检查答案").click();
+await btn("Check answer").click();
 await soon("B03 挑战：4 项检查全部通过", async () => (await page.locator(".checklist li[data-ok='true']").count()) === 4, 40000);
 await next().click();
 await quiz(["0、1、2", "4", "条件永远是 True"]);
@@ -204,19 +204,19 @@ const python4 = [
 for (const L of python4) {
   await openLesson(L.id);
   for (let i = 0; i < 3; i++) await next().click();
-  await btn("运行").click();
+  await btn("Run").click();
   await soon(`${L.id} 自由练习能运行`, async () => (await page.locator(".code-output").count()) === 1 && !(await page.locator(".code-out .feedback").count()));
   await next().click();
   if (L.id === "b07-debugging") {
-    await btn("运行").click();
+    await btn("Run").click();
     await soon("B07 起始代码：读到语法错误和行号", async () => { const t = await page.locator(".code-out .feedback").first().innerText(); return t.includes("SyntaxError") && t.includes("第 2 行"); });
   }
   await setCode(L.wrong);
-  await btn("检查答案").click();
+  await btn("Check answer").click();
   await soon(`${L.id} 常见错误写法被指出`, async () => (await page.locator(".checklist li[data-ok='false']").count()) >= 1 && legacySmokeContains(page, await page.locator(".checklist").innerText(), L.failSees), 40000);
   await setCode(L.right);
-  await btn("检查答案").click();
-  await soon(`${L.id} 正确答案全部通过`, async () => (await page.locator("main").innerText()).includes("全部检查通过"), 40000);
+  await btn("Check answer").click();
+  await soon(`${L.id} 正确答案全部通过`, async () => (await page.locator("main").innerText()).includes("All checks passed"), 40000);
   await next().click();
   await quiz(L.quiz);
   await next().click();
@@ -239,21 +239,21 @@ check("预览里的脚本不会执行、改不了外层页面", (await page.titl
 check("预览文档带内容安全策略", (await frame().getAttribute("srcdoc")).startsWith('<meta http-equiv="Content-Security-Policy"'));
 check("手机宽度无横向溢出：HTML 互动", await noOverflow());
 await next().click();
-await btn("检查答案").click();
+await btn("Check answer").click();
 await soon("B08 挑战：空页面四项都没过", async () => (await page.locator(".checklist li[data-ok='false']").count()) === 4);
 await setCode(`<h1>关于我</h1>
 <p>我叫 Nico。</p>
 <p>三个爱好：</p>
 <ul><li>画画</li><li>游戏</li></ul>
 <a href="https://developer.mozilla.org/">MDN</a>`);
-await btn("检查答案").click();
+await btn("Check answer").click();
 await soon("B08 挑战：只有 2 项列表时指出还差一项", async () => (await page.locator(".checklist").innerText()).includes("需要至少 3 个，现在只有 2 个"));
 await setCode(`<h1>关于我</h1>
 <p>我叫 Nico。</p>
 <p>三个爱好：</p>
 <ul><li>画画</li><li>游戏</li><li>编程</li></ul>
 <a href="https://developer.mozilla.org/">MDN</a>`);
-await btn("检查答案").click();
+await btn("Check answer").click();
 await soon("B08 挑战：四项全部通过", async () => (await page.locator(".checklist li[data-ok='true']").count()) === 4);
 await next().click();
 await quiz(["h1", "li", "href"]);
@@ -295,20 +295,20 @@ for (const L of css2) {
   for (let i = 0; i < 3; i++) await next().click();
   await soon(`${L.id} 自由练习：预览里有内容`, async () => (await page.locator("iframe.web-preview").getAttribute("srcdoc")).includes("<style>"));
   await next().click();
-  await btn("检查答案").click();
+  await btn("Check answer").click();
   await soon(`${L.id} 起始代码：${L.failN} 项都没过`, async () => (await page.locator(".checklist li[data-ok='false']").count()) === L.failN);
   await setCode(L.partial);
-  await btn("检查答案").click();
+  await btn("Check answer").click();
   await soon(`${L.id} 写错一项：指出浏览器算出的实际值`, async () => (await page.locator(".checklist").innerText()).includes(L.partialSees));
   if (L.inline) {
     await setCode(L.inline);
-    await btn("检查答案").click();
+    await btn("Check answer").click();
     await soon(`${L.id} 用行内 style 绕过：被要求写进 <style>`, async () => (await page.locator("main").innerText()).includes("请把 CSS 写在 <style> 标签里"));
     check(`${L.id} 绕过时不算通过`, await next().isDisabled());
   }
   await setCode(L.right);
-  await btn("检查答案").click();
-  await soon(`${L.id} 正确答案全部通过`, async () => (await page.locator("main").innerText()).includes("全部检查通过"));
+  await btn("Check answer").click();
+  await soon(`${L.id} 正确答案全部通过`, async () => (await page.locator("main").innerText()).includes("All checks passed"));
   await next().click();
   await quiz(L.quiz);
   await next().click();
@@ -328,30 +328,30 @@ async function toChallenge() {
 }
 async function passJs(L) {
   await setCode(L.right);
-  await btn("检查答案").click();
-  await soon(`${L.id} 正确答案全部通过`, async () => (await page.locator("main").innerText()).includes("全部检查通过"));
+  await btn("Check answer").click();
+  await soon(`${L.id} 正确答案全部通过`, async () => (await page.locator("main").innerText()).includes("All checks passed"));
 }
 // B11
 await page.evaluate(() => localStorage.clear());
 await openLesson("b11-js-dom");
 for (let i = 0; i < 2; i++) await next().click();
-await btn("运行").click();
+await btn("Run").click();
 await soon("b11 自由练习：console 输出 36 和 你好，Nico", async () => { const t = await outputText(); return t.includes("36") && t.includes("你好，Nico") && t.includes("3"); });
 await toChallenge();
-await btn("检查答案").click();
+await btn("Check answer").click();
 await soon("b11 sumTo 起始代码：5 项都没过", async () => (await page.locator(".checklist li[data-ok='false']").count()) === 5);
 await setCode("function sumTo(n) { return 15; }");
-await btn("检查答案").click();
+await btn("Check answer").click();
 await soon("b11 写死答案：被指出", async () => (await page.locator(".checklist").innerText()).includes("期望输出"));
 await setCode("function sumTo(n) { let t = 0; for (let i = 1; i <= n; i++) { t += i; } return t; }");
-await btn("检查答案").click();
-await soon("b11 sumTo 通过", async () => (await page.locator("main").innerText()).includes("全部检查通过"));
+await btn("Check answer").click();
+await soon("b11 sumTo 通过", async () => (await page.locator("main").innerText()).includes("All checks passed"));
 // 死循环：被停止，页面仍可操作
 await setCode("function sumTo(n) { while (true) {} }");
 await page.getByRole("button", { name: "重置", exact: true }).click();
 await setCode("while (true) {}");
 const tLoop = Date.now();
-await btn("运行").click();
+await btn("Run").click();
 await soon("b11 死循环被停止并给出提示", async () => (await page.locator("main").innerText()).includes("太久") || (await page.locator("main").innerText()).includes("停不下来"), 15000);
 check("b11 死循环之后页面仍然可以操作", (await btn("重置").isEnabled()) && Date.now() - tLoop < 14000);
 
@@ -363,7 +363,7 @@ await toChallenge();
 await passJs({ id: "b11 sumTo", right: "function sumTo(n){let t=0;for(let i=1;i<=n;i++){t+=i;}return t;}" });
 await next().click();
 await next().click();
-await soon("b11 页面：运行后标题变成「你好，JS」", async () => { await btn("运行").click(); return (await page.frameLocator("iframe").first().locator("#title").innerText()) === "你好，JS"; });
+await soon("b11 页面：运行后标题变成「你好，JS」", async () => { await btn("Run").click(); return (await page.frameLocator("iframe").first().locator("#title").innerText()) === "你好，JS"; });
 await toChallenge();
 await page.getByRole("button", { name: legacySmokeUi(page, "检查答案"), exact: true }).last().click();
 await soon("b11 DOM 起始代码：3 项都没过", async () => (await page.locator(".checklist li[data-ok='false']").count()) === 3);
@@ -375,20 +375,20 @@ await page.evaluate(() => localStorage.clear());
 await page.goto("about:blank");
 await openLesson("b12-events");
 for (let i = 0; i < 3; i++) await next().click();
-await btn("运行").click();
+await btn("Run").click();
 await soon("b12 计数器：真的点击按钮，页面数字变 2", async () => {
   const f = page.frameLocator("iframe").first();
   await f.locator("#btn").click(); await f.locator("#btn").click();
   return (await f.locator("#out").innerText()) === "2";
 });
 await toChallenge();
-await btn("检查答案").click();
+await btn("Check answer").click();
 await soon("b12 起始代码：3 项没过（「还没点击时为空」本来就成立）", async () => (await page.locator(".checklist li[data-ok='false']").count()) === 3);
 await setCode(`const go = document.querySelector("#go");
 const msg = document.querySelector("#msg");
 go.addEventListener("click", greet());
 function greet() { msg.textContent = "你好，" + document.querySelector("#name").value; }`);
-await btn("检查答案").click();
+await btn("Check answer").click();
 await soon("b12 多写括号 greet()：被检查出来", async () => (await page.locator(".checklist li[data-ok='false']").count()) >= 1);
 await passJs({ id: "b12", right: `const nameInput = document.querySelector("#name");
 const go = document.querySelector("#go");
@@ -444,10 +444,10 @@ check("b15 手机宽度没有横向溢出", await noOverflow());
 await page.evaluate(() => localStorage.clear());
 await openLesson("b01-variables");
 await next().click(); await next().click(); await next().click(); await next().click();
-await btn("检查答案").click();
-await btn("检查答案").click();
-await soon("答错 2 次后出现「看参考答案」", async () => (await btn("看参考答案").count()) === 1);
-await btn("看参考答案").click();
+await btn("Check answer").click();
+await btn("Check answer").click();
+await soon("答错 2 次后出现「看参考答案」", async () => (await btn("Show reference solution").count()) === 1);
+await btn("Show reference solution").click();
 await soon("参考答案显示出来，并且可以继续", async () => (await page.locator(".code-solution").innerText()).includes("print(price * count)") && (await next().isEnabled()));
 
 // ---- 没网：诚实的提示，而且之后可以重试 ----
@@ -460,9 +460,9 @@ await page.goto("about:blank");
 await openLesson("b01-variables");
 await page.waitForSelector(".lesson-body");
 await next().click(); await next().click(); await next().click();
-await btn("运行").click();
-await soon("Pyodide 下载失败：说明是没网，不假装运行成功", async () => (await page.locator("main").innerText()).includes("Python 没能加载"));
-check("失败后「运行」按钮还在，可重试", await btn("运行").isVisible());
+await btn("Run").click();
+await soon("Pyodide 下载失败：说明是没网，不假装运行成功", async () => (await page.locator("main").innerText()).includes("Python could not load"));
+check("失败后「运行」按钮还在，可重试", await btn("Run").isVisible());
 
 check("整个过程没有 JS 报错", errors.length === 0, errors.join(" | "));
 await browser.close();

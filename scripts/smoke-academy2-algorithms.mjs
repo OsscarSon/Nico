@@ -92,9 +92,9 @@ try {
       await capture(page, slug + "-lesson", width);
       await opening(page, smokeUi(page, "课内实验"));
       const arena = page.locator(".p2-arena");
-      await button(arena, "运行算法").click();
+      await button(arena, "Run algorithm").click();
       await arena.locator(".p2-transport").waitFor();
-      const cursor = arena.getByRole("slider", { name: "执行步骤" });
+      const cursor = arena.getByRole("slider", { name: "Execution step" });
       await cursor.focus();
       await cursor.press("End");
       assert.equal(
@@ -102,14 +102,14 @@ try {
         1,
       );
       if (title === "基础排序")
-        await button(arena, "比较同一输入的排序").click();
+        await button(arena, "Compare sorting on the same input").click();
       await bound(page);
     }
 
     await go(page, "/lab/algorithms?model=dijkstra");
     const arena = page.locator(".p2-arena");
     await arena.getByLabel("加权有向边，格式 A>B:2").fill("A>B:-2,B>D:1");
-    await button(arena, "运行算法").click();
+    await button(arena, "Run algorithm").click();
     await arena
       .getByRole("alert")
       .getByText(/非负边/)
@@ -117,18 +117,18 @@ try {
     await arena
       .getByLabel("加权有向边，格式 A>B:2")
       .fill("A>B:10,A>C:2,C>B:1,B>D:4");
-    await button(arena, "运行算法").click();
-    const range = arena.getByRole("slider", { name: "执行步骤" });
-    await button(arena, "下一步").click();
+    await button(arena, "Run algorithm").click();
+    const range = arena.getByRole("slider", { name: "Execution step" });
+    await button(arena, "Next step").click();
     assert.equal(await range.inputValue(), "1");
-    await button(arena, "上一步").click();
+    await button(arena, "Previous step").click();
     assert.equal(await range.inputValue(), "0");
-    await arena.getByRole("combobox", { name: "速度" }).selectOption("4");
-    await button(arena, "播放").press("Enter");
-    await button(arena, "暂停").click();
+    await arena.getByRole("combobox", { name: "Speed" }).selectOption("4");
+    await button(arena, "Play").press("Enter");
+    await button(arena, "Pause").click();
     await range.focus();
     await range.press("End");
-    await arena.getByText("本步记录 A → C → B → D", { exact: true }).waitFor();
+    await arena.getByText("Step trace: A → C → B → D", { exact: true }).waitFor();
     assert.match(await arena.textContent(), /结果7/);
     await arena
       .locator(".p2-trace-frame")
@@ -136,10 +136,10 @@ try {
     await capture(page, "arena", width);
     await bound(page);
     const download = page.waitForEvent("download");
-    await button(arena, "保存实验报告").click();
+    await button(arena, "Save experiment report").click();
     assert.match(
       readFileSync(await (await download).path(), "utf8"),
-      /结果：7/,
+      /Result: 7/,
     );
 
     await go(page, lesson("基础排序"));
@@ -187,27 +187,27 @@ try {
 
     for (const [stage, expected] of [
       ["foundation", "两组"],
-      ["intermediate", "负环回归"],
-      ["advanced", "字符串重叠核验"],
+      ["intermediate", "Negative-cycle regression check"],
+      ["advanced", "Overlapping match verification"],
     ]) {
       await go(page, "/projects/" + stage + "-algorithms");
-      const save = button(page, "保存并下载 Markdown 报告");
+      const save = button(page, "Save and download the Markdown report");
       assert.equal(await save.isDisabled(), true);
       if (stage === "foundation") {
-        const input = page.getByLabel("第二组整数");
+        const input = page.getByLabel("Second set of integers");
         await input.fill("1,2,3,4");
-        await button(page, "执行并核对项目").click();
+        await button(page, "Run and verify project").click();
         await page
           .getByRole("alert")
-          .getByText(/重复键/)
+          .getByText(/duplicate keys/)
           .waitFor();
         await input.fill("4,3,3,0");
       }
-      await button(page, "执行并核对项目").click();
-      await page.getByRole("heading", { name: "独立核验结果" }).waitFor();
+      await button(page, "Run and verify project").click();
+      await page.getByRole("heading", { name: "Independent verification results" }).waitFor();
       if (stage === "foundation") {
         const pending = page.waitForEvent("download");
-        await button(page, "导出第 1 组轨迹播放器").click();
+        await button(page, "Export trace player 1").click();
         const file = await pending;
         const folder = mkdtempSync(join(tmpdir(), "nico-project-"));
         const asset = join(folder, file.suggestedFilename());
@@ -215,7 +215,7 @@ try {
         try {
           await file.saveAs(asset);
           await replay.goto(pathToFileURL(asset).href);
-          await button(replay, "下一步").click();
+          await button(replay, "Next").click();
           assert.match(
             await replay.locator("#frame").textContent(),
             /2 \/ \d+/,
@@ -230,22 +230,22 @@ try {
           .waitFor();
       if (stage === "advanced") {
         assert.equal(await save.isDisabled(), true);
-        await button(page, "运行两组基准").click();
-        await page.getByLabel("真实计时结果").waitFor();
+        await button(page, "Run both benchmarks").click();
+        await page.getByLabel("Measured benchmark results").waitFor();
         if (width === 1440 || width === 390)
           await capture(page, "advanced-project", width);
       }
       await page
-        .getByLabel("我的分析")
+        .getByLabel("My analysis")
         .fill(
           "两组输入使用相同的索引约定。只有可比较的单位才能对照，实测受到浏览器预热影响。",
         );
       const pending = page.waitForEvent("download");
       await save.click();
       const report = readFileSync(await (await pending).path(), "utf8");
-      assert.match(report, /## 学员分析/);
-      assert.match(report, /人工/);
-      await page.getByText("已提交可核验的项目证据", { exact: true }).waitFor();
+      assert.match(report, /## Learner analysis/);
+      assert.match(report, /Manual review rubric/);
+      await page.getByText("Verifiable project evidence submitted", { exact: true }).waitFor();
       await bound(page);
     }
     await go(page, "/study?view=saved");

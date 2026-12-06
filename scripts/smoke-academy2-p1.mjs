@@ -101,11 +101,11 @@ try {
      await got.first().waitFor();
      for (const [index,value] of spec.results.entries()) await got.nth(index).fill(index===0?"0":value);
      await btn(p,surface("Verify results","验证项目结果")).click();
-     assert.match(await p.locator(".p1-exercises [role=status]").innerText(),spec.english ? /Recheck results/ : /需要复核/);
+     assert.match(await p.locator(".p1-exercises [role=status]").innerText(),/Recheck results/);
      await got.first().fill(spec.results[0]);
      await p.getByLabel(surface("Analysis notes (optional, included in the report)","分析记录（可选，随报告导出）"),{exact:true}).fill("用专业库独立核对数值，记录样本和模型适用条件。");
      await btn(p,surface("Verify results","验证项目结果")).click();
-     assert.match(await p.locator(".p1-exercises [role=status]").innerText(),spec.english ? /all three numerical results passed/ : /三项数值证据通过/);
+     assert.match(await p.locator(".p1-exercises [role=status]").innerText(),/all three numerical results passed/);
      const pending=p.waitForEvent("download");
      await btn(p,surface("Export project report","导出项目报告")).click();
      const download=await pending;
@@ -116,9 +116,9 @@ try {
      const readable=p.waitForEvent("download");
      await btn(p,surface("Download Markdown report","下载可读报告")).click();
      const markdown=readFileSync(await (await readable).path(),"utf8");
-     assert.match(markdown,spec.english ? /Numerical evidence/ : /独立数值证据/);
-     assert.match(markdown,spec.english ? /Comparison run/ : /对照运行/);
-     assert.match(markdown,spec.english ? /Interpretation/ : /研究解释/);
+     assert.match(markdown,/Numerical evidence/);
+     assert.match(markdown,/Comparison run/);
+     assert.match(markdown,/Interpretation/);
      await btn(p,surface("Save report to Study","保存项目到学习资料")).click();
      const saved=await p.evaluate(()=>Object.values(JSON.parse(localStorage.getItem("nico-study-library")).reports));
      assert.ok(saved.some(item=>item.kind==="project"&&item.markdown.includes(markdown.split("\n")[0])));

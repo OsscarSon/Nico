@@ -17,6 +17,8 @@ try {
   if (process.argv.includes("--backlog")) {
     const { writeBacklog } = await vite.ssrLoadModule("/scripts/immersion-backlog.ts");
     writeBacklog();
+    const { writeA01Parity } = await vite.ssrLoadModule("/scripts/immersion-a01-parity.ts");
+    writeA01Parity();
   }
 } finally {
   await vite.close();

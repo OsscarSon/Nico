@@ -74,17 +74,17 @@ async function localPython(context) {
 async function runSQL(page, code, cell = 0) {
   const node = page.locator(".p3-notebook-cell").nth(cell);
   await node.getByRole("textbox").fill(code);
-  await button(node, "执行 SQL").click();
+  await button(node, "Run SQL").click();
   return node;
 }
 async function saveProject(page) {
-  const save = button(page, "保存并下载项目报告");
-  await page.getByLabel("研究说明与局限").fill(analysis);
+  const save = button(page, "Save and download the project report");
+  await page.getByLabel("Research interpretation and limitations").fill(analysis);
   const pending = page.waitForEvent("download");
   await save.click();
   const output = readFileSync(await (await pending).path(), "utf8");
-  assert.match(output, /分析与限制/);
-  await page.getByText("已提交可核验的项目证据", { exact: true }).waitFor();
+  assert.match(output, /Analysis and limitations/);
+  await page.getByText("Verifiable project evidence submitted", { exact: true }).waitFor();
 }
 
 try {
@@ -131,26 +131,26 @@ try {
     await headings(page, smokeCopy(page, "窗口函数")).waitFor();
     await capture(page, "intermediate-data-lesson", width);
     await route(page, "/lab/data?experiment=missing");
-    await button(page, "使用 Air Quality").waitFor();
-    await details(page, "缺失值和描述统计").click();
-    const missing = page.getByRole("table", { name: "列统计摘要" });
+    await button(page, "Use Air Quality").waitFor();
+    await details(page, "Missing values and summary statistics").click();
+    const missing = page.getByRole("table", { name: "Column summaries" });
     assert.match(
       await missing.getByRole("row").nth(1).textContent(),
       /ozone.*37/,
     );
-    await page.getByLabel("操作列").selectOption("ozone");
-    await page.getByLabel("清洗操作").selectOption("median");
-    await button(page, "应用清洗").click();
+    await page.getByLabel("Column to edit").selectOption("ozone");
+    await page.getByLabel("Cleaning operation").selectOption("median");
+    await button(page, "Apply cleaning operation").click();
     assert.match(
       await page
-        .getByRole("table", { name: "数据预览" })
+        .getByRole("table", { name: "Data preview" })
         .locator("caption")
         .textContent(),
-      /153 行/,
+      /153 rows/,
     );
-    await button(page, "撤销上一步").click();
-    await page.getByLabel("图表类型").selectOption("heatmap");
-    await page.getByRole("img", { name: "Pearson 相关矩阵" }).waitFor();
+    await button(page, "Undo last operation").click();
+    await page.getByLabel("Chart type").selectOption("heatmap");
+    await page.getByRole("img", { name: "Pearson correlation matrix" }).waitFor();
     await focusShot(
       page,
       width < 600 ? ".p3-grid .p3-card:nth-child(2)" : ".p3-grid",
@@ -160,7 +160,7 @@ try {
     await fit(page);
     if (width < 600) {
       const region = page.getByRole("region", {
-        name: "列统计摘要，可横向滚动",
+        name: "Column summaries, scrollable horizontally",
       });
       await region.focus();
       await page.keyboard.press("ArrowRight");
@@ -176,35 +176,35 @@ try {
       page,
       "SELECT COUNT(*) AS days, COUNT(ozone) AS observed FROM dataset",
     );
-    const sql = cell.getByRole("table", { name: "SQL 结果 1" });
+    const sql = cell.getByRole("table", { name: "SQL result 1" });
     await sql.locator("tbody td").last().waitFor();
     assert.deepEqual(await sql.locator("tbody td").allTextContents(), [
       "153",
       "116",
     ]);
     const dbEvent = page.waitForEvent("download");
-    await button(cell, "导出 SQLite 数据库").click();
+    await button(cell, "Export SQLite database").click();
     assert.equal(
       readFileSync(await (await dbEvent).path())
         .subarray(0, 15)
         .toString(),
       "SQLite format 3",
     );
-    await details(page, "比较全表扫描与索引").click();
-    await button(page, "测量查询性能").click();
+    await details(page, "Compare full scan and index").click();
+    await button(page, "Measure query performance").click();
     await page.getByText(/USING COVERING INDEX/).waitFor();
     if (width === 390) {
-      await details(page, "导入 CSV 或 JSON").click();
-      await page.getByLabel("选择数据文件").setInputFiles({
+      await details(page, "Import CSV or JSON").click();
+      await page.getByLabel("Choose data file").setInputFiles({
         name: "sample.csv",
         mimeType: "text/csv",
         buffer: Buffer.from("id,value\n001,4\n002,\n"),
       });
       await page
-        .getByRole("table", { name: "数据预览" })
+        .getByRole("table", { name: "Data preview" })
         .getByText("001", { exact: true })
         .waitFor();
-      await page.getByLabel("选择数据文件").setInputFiles({
+      await page.getByLabel("Choose data file").setInputFiles({
         name: "sample.json",
         mimeType: "application/json",
         buffer: Buffer.from(
@@ -212,34 +212,34 @@ try {
         ),
       });
       await page
-        .getByRole("table", { name: "数据预览" })
+        .getByRole("table", { name: "Data preview" })
         .getByText("009", { exact: true })
         .waitFor();
-      await details(page, "保存和恢复工作区").click();
-      await page.getByLabel("工作区名称").fill("跨设备数据示例");
-      await button(page, "保存工作区").click();
+      await details(page, "Save and restore workspace").click();
+      await page.getByLabel("Workspace name").fill("跨设备数据示例");
+      await button(page, "Save workspace").click();
       await page
-        .getByText("工作区已保存到统一学习备份。", { exact: true })
+        .getByText("Workspace saved to your learning backup.", { exact: true })
         .waitFor();
     }
     await route(page, "/lab/ml");
-    await page.getByLabel(/自定义预测/).fill("5,1.7");
-    await button(page, "训练与预测").click();
-    await headings(page, "验证集指标").waitFor();
-    await page.getByText(/自定义输入预测/).waitFor();
-    await button(page, "训练对比模型").click();
-    await headings(page, "CART 决策树 · 同一验证集").waitFor();
-    await button(page, "显示留出测试集").click();
-    await page.getByRole("table", { name: "混淆矩阵" }).waitFor();
+    await page.getByLabel(/Custom prediction input/).fill("5,1.7");
+    await button(page, "Train and predict").click();
+    await headings(page, "Validation metrics").waitFor();
+    await page.getByText(/Prediction for custom input/).waitFor();
+    await button(page, "Train comparison model").click();
+    await headings(page, "CART decision tree · Same validation set").waitFor();
+    await button(page, "Show holdout test results").click();
+    await page.getByRole("table", { name: "Confusion matrix" }).waitFor();
     const counts = await page
-      .getByRole("table", { name: "混淆矩阵" })
+      .getByRole("table", { name: "Confusion matrix" })
       .locator("td")
       .allTextContents();
     assert.equal(
       counts.map(Number).reduce((a, b) => a + b, 0),
       30,
     );
-    await page.getByRole("img", { name: "模型决策边界与测试观测" }).waitFor();
+    await page.getByRole("img", { name: "Decision boundary and test observations" }).waitFor();
     await focusShot(
       page,
       width < 600 ? ".p3-ml-grid .p3-card:nth-child(2)" : ".p3-ml-grid",
@@ -248,11 +248,11 @@ try {
     );
     await fit(page);
     if (width === 390) {
-      await details(page, "保存和恢复工作区").click();
-      await page.getByLabel("工作区名称").fill("跨设备 Iris 配置");
-      await button(page, "保存工作区").click();
+      await details(page, "Save and restore workspace").click();
+      await page.getByLabel("Workspace name").fill("跨设备 Iris 配置");
+      await button(page, "Save workspace").click();
       await page
-        .getByText("工作区已保存到统一学习备份。", { exact: true })
+        .getByText("Workspace saved to your learning backup.", { exact: true })
         .waitFor();
       await route(page, "/study?view=backup");
       const exported = page.waitForEvent("download");
@@ -277,20 +277,20 @@ try {
       await button(device, "确认恢复完整备份").click();
       await device.getByText(/已合并恢复/).waitFor();
       await route(device, "/lab/data");
-      await details(device, "保存和恢复工作区").click();
-      const saved = device.getByLabel("已保存版本");
+      await details(device, "Save and restore workspace").click();
+      const saved = device.getByLabel("Saved version");
       await saved.selectOption({ index: 1 });
-      await button(device, "恢复工作区").click();
+      await button(device, "Restore workspace").click();
       await device
-        .getByRole("table", { name: "数据预览" })
+        .getByRole("table", { name: "Data preview" })
         .getByText("009", { exact: true })
         .waitFor();
       await route(device, "/lab/ml");
-      await details(device, "保存和恢复工作区").click();
-      await device.getByLabel("已保存版本").selectOption({ index: 1 });
-      await button(device, "恢复工作区").click();
-      await button(device, "训练与预测").click();
-      await headings(device, "验证集指标").waitFor();
+      await details(device, "Save and restore workspace").click();
+      await device.getByLabel("Saved version").selectOption({ index: 1 });
+      await button(device, "Restore workspace").click();
+      await button(device, "Train and predict").click();
+      await headings(device, "Validation metrics").waitFor();
       await restored.close();
     }
     assert.deepEqual(errors, []);
@@ -321,47 +321,47 @@ try {
   }
   console.log("PASS 390px · 87 个知识点逐页打开并检查布局");
   await route(page, "/projects/foundation-data-science");
-  assert.equal(await button(page, "保存并下载项目报告").isDisabled(), true);
-  await page.getByLabel("操作列").selectOption("ozone");
-  await page.getByLabel("清洗操作").selectOption("median");
-  await button(page, "应用清洗").click();
-  await button(page, "记录本次图表").click();
-  await page.getByLabel("图表类型").selectOption("histogram");
-  await button(page, "记录本次图表").click();
-  await details(page, "分组和透视汇总").click();
-  await button(page, "生成透视汇总").click();
+  assert.equal(await button(page, "Save and download the project report").isDisabled(), true);
+  await page.getByLabel("Column to edit").selectOption("ozone");
+  await page.getByLabel("Cleaning operation").selectOption("median");
+  await button(page, "Apply cleaning operation").click();
+  await button(page, "Record this chart").click();
+  await page.getByLabel("Chart type").selectOption("histogram");
+  await button(page, "Record this chart").click();
+  await details(page, "Group and pivot summaries").click();
+  await button(page, "Summarize by group").click();
   await saveProject(page);
   await route(page, "/projects/intermediate-data-science");
-  await button(page, "执行 SQL").click();
-  await page.getByRole("table", { name: "SQL 结果 1" }).waitFor();
+  await button(page, "Run SQL").click();
+  await page.getByRole("table", { name: "SQL result 1" }).waitFor();
   await saveProject(page);
   await route(page, "/projects/foundation-ai");
-  await button(page, "训练与预测").click();
-  await headings(page, "验证集指标").waitFor();
-  await button(page, "验证资料助手").click();
-  await headings(page, "固定任务通过 4/4").waitFor();
+  await button(page, "Train and predict").click();
+  await headings(page, "Validation metrics").waitFor();
+  await button(page, "Evaluate document assistant").click();
+  await headings(page, "Fixed test cases passed 4/4").waitFor();
   await saveProject(page);
   await route(page, "/projects/intermediate-ai");
-  await button(page, "训练与预测").click();
-  await headings(page, "验证集指标").waitFor();
-  await button(page, "训练对比模型").click();
-  await headings(page, "CART 决策树 · 同一验证集").waitFor();
+  await button(page, "Train and predict").click();
+  await headings(page, "Validation metrics").waitFor();
+  await button(page, "Train comparison model").click();
+  await headings(page, "CART decision tree · Same validation set").waitFor();
   await saveProject(page);
   await fit(page);
   console.log("PASS 四个实践项目均由真实输出解锁，报告下载和学习记录成功");
 
   await route(page, "/lab/ml?experiment=kmeans");
-  await button(page, "训练与预测").click();
-  await page.getByRole("img", { name: "聚类与噪声分布" }).waitFor();
+  await button(page, "Train and predict").click();
+  await page.getByRole("img", { name: "Clusters and noise" }).waitFor();
   await fit(page);
   await route(page, "/lab/ml?experiment=linear");
-  await button(page, "训练与预测").click();
+  await button(page, "Train and predict").click();
   await page.getByText("RMSE", { exact: true }).first().waitFor();
-  await button(page, "显示留出测试集").click();
-  await page.getByRole("img", { name: "实际值与模型预测" }).waitFor();
+  await button(page, "Show holdout test results").click();
+  await page.getByRole("img", { name: "Actual values and model predictions" }).waitFor();
   await route(page, "/lab/ml?experiment=astar");
-  await button(page, "运行智能系统实验").click();
-  await page.getByText(/最短路 10 步/).waitFor();
+  await button(page, "Run experiment").click();
+  await page.getByText(/Shortest path: 10 steps/).waitFor();
   await ctx.close();
   console.log("PASS 聚类、线性回归和 A* 网格搜索");
   const py = await browser.newContext({
@@ -378,7 +378,7 @@ try {
   ]) {
     await route(notebook, "/lab/data?experiment=" + scenario);
     const cell = notebook.locator(".p3-notebook-cell").nth(1);
-    await details(cell, "打开 Python 编辑器").click();
+    await details(cell, "Open Python editor").click();
     await button(cell, "运行 Python").click();
     const output = cell.locator("pre[role=status]");
     await output.waitFor({ timeout: 110000 });

@@ -60,8 +60,8 @@ try {
     passed++;
 
     await go("/graph");
-    await page.getByLabel("选择课程").selectOption("advanced-ai");
-    const example = page.getByRole("link", { name: /Attention 的五项先修/ });
+    await page.getByLabel("Course").selectOption("advanced-ai");
+    const example = page.getByRole("link", { name: /five prerequisites for attention/ });
     await example.click();
     const topics = page.locator(".a2-chapter .a2-prereq");
     await topics.waitFor();
@@ -100,14 +100,14 @@ try {
     await go("/lab");
     assert.equal(await page.locator(".a2-labs > a").count(), 7);
     await go("/lab/math");
-    await page.getByRole("slider", { name: /常数 c/ }).press("End");
+    await page.getByRole("slider", { name: /Constant c/ }).press("End");
     assert.match(await page.locator(".a2-series").innerText(), /f\(0\) = 5/);
     assert.equal(await page.locator("canvas").evaluate(el => el.getContext("2d").getImageData(0,0,1,1).data[3]), 255);
     await go("/lab/statistics");
     const stat = page.locator(".a2-series");
-    assert.match(await stat.innerText(), /理论标准差 0.112/);
-    await page.getByRole("slider", { name: /每组样本量/ }).press("End");
-    assert.match(await stat.innerText(), /理论标准差 0.046/);
+    assert.match(await stat.innerText(), /Theoretical standard deviation 0.112/);
+    await page.getByRole("slider", { name: /Sample size/ }).press("End");
+    assert.match(await stat.innerText(), /Theoretical standard deviation 0.046/);
     await button(page, "重新抽样").click();
     assert.match(await stat.innerText(), /随机种子 2028/);
     if (width === 390) await screenshot("statistics");

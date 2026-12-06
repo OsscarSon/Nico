@@ -102,7 +102,7 @@ try {
       .getByLabel("输入读数，前 n 个属于 A")
       .fill("1e-12 2e-12 9e-12 10e-12");
     await page.getByRole("slider", { name: "A 组人数" }).press("Home");
-    await button(page, "执行实验").click();
+    await button(page, "Run experiment").click();
     assert.equal(
       await page
         .getByText("精确双侧 p 值", { exact: true })

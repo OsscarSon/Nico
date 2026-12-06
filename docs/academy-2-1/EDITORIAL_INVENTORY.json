@@ -1,5 +1,6 @@
 {
   "senses": 4519,
+  "searchableSenses": 4515,
   "totalPacks": 719,
   "domains": [
     {
@@ -115,28 +116,32 @@
       "ids": [
         "stat-regression-coefficient",
         "ai-regression-coefficient"
-      ]
+      ],
+      "canonical": "stat-regression-coefficient"
     },
     {
       "label": "ordinary least squares / 普通最小二乘法",
       "ids": [
         "stat-least-squares",
         "ai-ordinary-least-squares"
-      ]
+      ],
+      "canonical": "stat-least-squares"
     },
     {
       "label": "weighted least squares / 加权最小二乘法",
       "ids": [
         "stat-weighted-least-squares",
         "ai-weighted-least-squares"
-      ]
+      ],
+      "canonical": "stat-weighted-least-squares"
     },
     {
       "label": "coefficient of determination / 决定系数",
       "ids": [
         "stat-coefficient-determination",
         "ai-coefficient-of-determination"
-      ]
+      ],
+      "canonical": "stat-coefficient-determination"
     }
   ]
 }

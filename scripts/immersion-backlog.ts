@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { editorialSources } from "./immersion-translation-inventory";
 import { readEditorialPacks } from "./immersion-editorial-audit";
 import { sharedTopicText } from "../src/content/immersion/commonTopicCopy";
-import { hasLegacyEdition } from "../src/content/immersion/legacyEdition";
+import { a01AlignedFields } from "./immersion-a01-parity";
 
 export function writeBacklog() {
   const inventory = editorialSources();
@@ -17,17 +17,18 @@ export function writeBacklog() {
         const text = readFileSync(path, "utf8");
         return { path, text };
       }));
+  const a01 = a01AlignedFields();
   const rows: string[][] = [];
   for (const [id, item] of Object.entries(inventory)) {
     const pack = packs.get(id);
     for (const source of item.source) {
-      if ((pack && Object.hasOwn(pack.fields, source)) || sharedTopicText(source)) continue;
+      if ((pack && Object.hasOwn(pack.fields, source)) || sharedTopicText(source) || (id === "a01-binary" && a01.has(source))) continue;
       const literal = JSON.stringify(source).slice(1, -1);
       const fileMatches = files.filter(file => file.text.includes(source) || file.text.includes(literal));
       rows.push([
-        item.domain, hasLegacyEdition(id) ? "src/content/immersion/legacyEdition.ts" : `src/content/immersion/topic-editions/${item.domain}.json`, id, item.course,
+        item.domain, `src/content/immersion/topic-editions/${item.domain}.json`, id, item.course,
         item.title, item.legacy ?? "", item.kinds[source]!.join(" | "),
-        hasLegacyEdition(id) ? "A01 display mapped by dedicated edition; review source parity" : "check active fallback before authoring",
+        "check active fallback before authoring",
         fileMatches.map(file => file.path).join(" | "),
         createHash("sha256").update(source).digest("hex"), source,
       ]);

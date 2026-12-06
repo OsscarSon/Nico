@@ -13,7 +13,6 @@ import {
 import { XYChart } from "../data/Plots";
 import { saveReport } from "../data/workspaces";
 import {
-  directionLabel,
   evaluateComparison,
   type Direction,
 } from "../../../grading/academy2/advanced/labEvidence";
@@ -21,7 +20,9 @@ import "../data/data.css";
 import "./advanced.css";
 
 import type { LabRecord } from "../../../grading/academy2/advanced/projectEvidence";
-export function Lab({
+export const directionLabel: Record<Direction, string> = { up: "Increases", down: "Decreases", same: "Approximately unchanged" };
+
+function Lab({
   active,
   onResult,
   topic,
@@ -40,7 +41,7 @@ export function Lab({
       topic={topic}
     />
   ) : (
-    <p role="status">从实验目录选择一个可运行的场景。</p>
+    <p role="status">Choose an experiment from the catalogue.</p>
   );
 }
 
@@ -75,7 +76,7 @@ function Experiment({
       <h2>{definition.title}</h2>
       <p>
         <span className="pill">
-          {definition.kind === "计算" ? "真实浏览器计算" : "教学模拟"}
+          {definition.kind === "计算" ? "Browser computation" : "Teaching simulation"}
         </span>{" "}
         {definition.objective}
       </p>
@@ -97,7 +98,7 @@ function Experiment({
             setRecord(undefined);
             setComparison(undefined);
             setError(
-              error instanceof Error ? error.message : "此组合无法执行。",
+              error instanceof Error ? error.message : "This combination could not run.",
             );
           }
         }}
@@ -123,13 +124,13 @@ function Experiment({
         </div>
         {baseline && (
           <fieldset className="a2-panel">
-            <legend>对照预测</legend>
+            <legend>Predict a change</legend>
             <p>
-              对照已保留。改一个参数或一份输入，先写预测，再执行。每个指标以原始计算精度比较。
+              Baseline saved. Change a parameter or input, record a prediction, then run the experiment. Metrics are compared at full precision.
             </p>
             <div className="p3-fields">
               <label>
-                要预测的指标
+                Metric to predict
                 <select
                   value={metric}
                   onChange={(event) => {
@@ -145,7 +146,7 @@ function Experiment({
                 </select>
               </label>
               <label>
-                预计变化
+                Expected direction
                 <select
                   value={prediction}
                   onChange={(event) => {
@@ -178,7 +179,7 @@ function Experiment({
           </label>
         )}
         <button type="submit" className="btn">
-          执行实验
+          Run experiment
         </button>
       </form>
       {error && (
@@ -197,7 +198,7 @@ function Experiment({
             >
               {comparison.status === "invalid"
                 ? comparison.message
-                : `${comparison.status === "correct" ? "预测吻合" : "预测与结果不同"}。${metric}由 ${Number(comparison.before.toPrecision(7))} 变为 ${Number(comparison.after.toPrecision(7))}，${directionLabel[comparison.actual]}。`}
+                : `${comparison.status === "correct" ? "Prediction matched" : "Prediction differed from the result"}. ${metric} moved from ${Number(comparison.before.toPrecision(7))} to ${Number(comparison.after.toPrecision(7))} (${directionLabel[comparison.actual]}).`}
             </p>
           )}
           <dl className="p3-values" aria-live="polite">
@@ -206,7 +207,7 @@ function Experiment({
                 <dt>{label}</dt>
                 <dd>
                   {value === null
-                    ? "未定义"
+                    ? "Undefined"
                     : typeof value === "number"
                       ? Number(value.toPrecision(7))
                       : value}
@@ -216,15 +217,15 @@ function Experiment({
           </dl>
           {result.points && (
             <XYChart
-              title={definition.title + " · 实际数据"}
+              title={definition.title + " · Observed data"}
               points={result.points}
-              xLabel="输入或迭代步"
-              yLabel="实验值"
+              xLabel="Input or iteration"
+              yLabel="Observed value"
               line={!result.points.some((p) => p.group !== undefined)}
             />
           )}
           <details>
-            <summary>查看执行数据</summary>
+            <summary>View run data</summary>
             <pre tabIndex={0} className="p4-trace">
               {JSON.stringify(result.trace, null, 2)}
             </pre>
@@ -245,7 +246,7 @@ function Experiment({
                     setComparison(undefined);
                   }}
                 >
-                  以本次为对照
+                  Use this run as baseline
                 </button>
               )}
             {record && (
@@ -265,9 +266,9 @@ function Experiment({
                   };
                   const markdown = [
                     "# " + definition.title,
-                    definition.kind === "计算" ? "真实浏览器计算" : "教学模拟",
+                    definition.kind === "计算" ? "Browser computation" : "Teaching simulation",
                     definition.objective,
-                    "## 输入、计算结果与对照",
+                    "## Inputs, results, and baseline comparison",
                     "```json",
                     JSON.stringify(details, null, 2),
                     "```",
@@ -280,12 +281,12 @@ function Experiment({
                   );
                   setReportStatus(
                     saved
-                      ? "已下载并保存实验报告。"
-                      : "已下载报告。浏览器存储暂不可用。",
+                      ? "Experiment report downloaded and saved."
+                      : "Report downloaded. Browser storage is unavailable.",
                   );
                 }}
               >
-                保存并下载实验报告
+                Save and download report
               </button>
             )}
           </div>
@@ -307,12 +308,12 @@ export default function AdvancedLabList({
 }) {
   return (
     <>
-      {from && <Link to={knowledgeLink(from)}>← 返回知识点</Link>}
+      {from && <Link to={knowledgeLink(from)}>← Return to lesson</Link>}
       {active && labs[active]?.area === area && (
         <Lab active={active} topic={from} />
       )}
       <section className="a2-panel">
-        <h2>进阶实验</h2>
+        <h2>Advanced experiments</h2>
         <ul className="a2-link-list">
           {Object.entries(labs)
             .filter(([, definition]) => definition.area === area)

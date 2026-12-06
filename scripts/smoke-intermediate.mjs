@@ -55,7 +55,7 @@ const pythonSolution = [
 
 async function python(p, challenge) {
   if (!challenge) {
-    await click(p, "运行");
+    await click(p, "Run");
     await p.locator(".code-out, .feedback.bad").first().waitFor({ timeout: 100000 });
     const loadError = p.locator(".feedback.bad");
     if (await loadError.count()) throw Error(await loadError.first().innerText());
@@ -71,7 +71,7 @@ async function python(p, challenge) {
   const results = p.locator(".code-checks");
   await results.waitFor({ timeout: 100000 });
   assert.equal(await p.locator(".checklist li[data-ok=true]").count(), 5, await results.innerText());
-  assert.match(await p.locator(".codesim .feedback.ok").innerText(), /全部检查通过。/);
+  assert.match(await p.locator(".codesim .feedback.ok").innerText(), /All checks passed\./);
 }
 
 async function checkLocked(p) {

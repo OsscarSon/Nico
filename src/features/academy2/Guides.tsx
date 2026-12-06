@@ -1,3 +1,5 @@
+import { topicEditionTitle } from "../../content/immersion/topicEditions";
+import { labCopy } from "../../content/immersion/labCopy";
 import { useKnowledgeProgress } from "../../progress/knowledge";
 import { knowledgeStatus, practicePassed } from "../../grading/academy2/p1/progress";
 import { p4Topic } from "../../content/academy2/advanced/registry";
@@ -7,7 +9,7 @@ import { algorithmTopic } from "../../content/academy2/algorithms/registry";
 import { findP1Lesson } from "../../content/academy2/p1";
 import { Link, navigate, usePath } from "../../app/router";
 import { artUrl } from "../../art";
-import { academyCourses, courseDependencies, courseLink, getAcademyCourse, getDomain, getPhase, labelTarget, moduleLessons, phases, uniqueLiveCount } from "../../content/academy2/model";
+import { academyCourses, courseDependencies, courseLink, getAcademyCourse, getDomain, getPhase, moduleLessons, phases, uniqueLiveCount } from "../../content/academy2/model";
 import { getPersonalPath, personalPaths, studyAllocation, studyTimeline } from "../../content/academy2/paths";
 import { laboratories, roadmap, teachingStandard, universityResources } from "../../content/academy2/resources";
 import { dependenciesOf, knowledgeEdges } from "../../content/academy2/knowledgeGraph";
@@ -86,10 +88,10 @@ export function LearningPathsPage() {
 }
 
 const chain = [
-  ["打基础", ["foundation-mathematics", "foundation-programming"]],
-  ["补工具", ["intermediate-mathematics", "intermediate-algorithms"]],
-  ["建模型", ["intermediate-statistics", "intermediate-ai", "advanced-data-science"]],
-  ["做系统", ["advanced-ai", "advanced-systems"]],
+  ["Foundations", ["foundation-mathematics", "foundation-programming"]],
+  ["Tools", ["intermediate-mathematics", "intermediate-algorithms"]],
+  ["Modeling", ["intermediate-statistics", "intermediate-ai", "advanced-data-science"]],
+  ["Systems", ["advanced-ai", "advanced-systems"]],
 ] as const;
 
 export function KnowledgeGraphPage() {
@@ -104,31 +106,31 @@ export function KnowledgeGraphPage() {
   const nextTopics=selected ? knowledgeEdges.filter(edge=>edge.to===selected.id&&edge.kind!=="related").map(edge=>findKnowledge(edge.from)).filter(topic=>topic!==undefined) : [];
   const dependents = academyCourses.filter(item => courseDependencies(item).some(target => target.course === course.id));
   return <div className="a2-page">
-    <PageHeading title="知识关联图" english="KNOWLEDGE GRAPH" intro="从学习目标往前看所需知识，或从已会的内容找到下一步。先修可自评，也可直接开始。" />
+    <PageHeading title="Knowledge graph" english="KNOWLEDGE GRAPH" intro="Find prerequisites for a learning goal or see what to study next. You can review prerequisites or start directly." />
     <section className="a2-panel a2-graph-overview">
-      <div className="a2-section-heading"><div><h2>数据科学与 AI 主线</h2><p>点击任一节点，查看它的先修与后续课程。</p></div></div>
+      <div className="a2-section-heading"><div><h2>Data Science and AI pathway</h2><p>Choose a node to see its prerequisites and follow-on courses.</p></div></div>
       <div className="a2-graph-grid">{chain.map(([title, ids]) => <section key={title}><h3>{title}</h3>
-        {ids.map(id => <Link key={id} aria-current={course.id === id ? "page" : undefined} to={"/graph?course=" + id}>{getAcademyCourse(id)?.title}</Link>)}
+        {ids.map(id => <Link key={id} aria-current={course.id === id ? "page" : undefined} to={"/graph?course=" + id}>{getAcademyCourse(id)?.english}</Link>)}
       </section>)}</div>
-      <div className="a2-quick-links"><Link to="/paths?path=data-science">查看数据科学主线 ↗</Link><Link to={courseLink("advanced-ai", "mlops")}>Data Science &amp; AI 综合项目 · 规划 ↗</Link></div>
+      <div className="a2-quick-links"><Link to="/paths?path=data-science">View the Data Science path ↗</Link><Link to={courseLink("advanced-ai", "mlops")}>Data Science &amp; AI capstone · Planned ↗</Link></div>
     </section>
     <div className="a2-graph-controls">
-      <label>选择课程<select value={course.id} onChange={event => navigate("/graph?course=" + event.target.value)}>
-        {phases.map(phase => <optgroup key={phase.id} label={phase.title + "阶段"}>{academyCourses.filter(item => item.stage === phase.id).map(item => <option key={item.id} value={item.id}>{item.title}</option>)}</optgroup>)}
+      <label>Course<select value={course.id} onChange={event => navigate("/graph?course=" + event.target.value)}>
+        {phases.map(phase => <optgroup key={phase.id} label={phase.english}>{academyCourses.filter(item => item.stage === phase.id).map(item => <option key={item.id} value={item.id}>{item.english}</option>)}</optgroup>)}
       </select></label>
-      <label>选择知识点<select value={selected?.id??""} onChange={event=>navigate("/graph?course="+course.id+(event.target.value?"&topic="+event.target.value:""))}>
-        <option value="">整个课程</option>{options.map(topic=><option key={topic.id} value={topic.id}>{topic.title}</option>)}
+      <label>Topic<select value={selected?.id??""} onChange={event=>navigate("/graph?course="+course.id+(event.target.value?"&topic="+event.target.value:""))}>
+        <option value="">Entire course</option>{options.map(topic=><option key={topic.id} value={topic.id}>{topicEditionTitle(topic.id) ?? topic.title}</option>)}
       </select></label>
-      <Link className="btn secondary" to={courseLink(course.id)}>打开课程入口 ↗</Link>
+      <Link className="btn secondary" to={courseLink(course.id)}>Open course ↗</Link>
     </div>
     <div className="a2-two-col">
-      <section className="a2-panel"><h2>{selected?.title??course.title} · 知识关系</h2>{selected&&(findP1Lesson(selected.id)||algorithmTopic(selected.id)||dataTopic(selected.id)||p4Topic(selected.id)||linkedLegacy)&&<div className="row"><LearningStatus status={linkedLegacy?(lessons[linkedLegacy]?"complete":resume?.lessonId===linkedLegacy?"learning":"new"):knowledgeStatus(data.records[selected.id],Date.now())}/><Link to={"/topics/"+selected.id}>打开课时 ↗</Link></div>}<Prerequisites key={selected?.id??course.id} targets={selected?dependenciesOf(selected.id):courseDependencies(course)} /></section>
-      <section className="a2-panel"><h2>{selected?"接续知识点":"接续课程"}</h2>
-        <ul className="a2-link-list">{selected?nextTopics.map(topic=><li key={topic.id}><Link to={"/graph?course="+topic.course+"&topic="+topic.id}>{topic.title} ↗</Link></li>):dependents.map(item => <li key={item.id}><Link to={"/graph?course=" + item.id}>{labelTarget({ course: item.id })} ↗</Link></li>)}</ul>
-        {!(selected?nextTopics:dependents).length && <p className="muted">当前没有已声明的后续，可转向实践项目。</p>}
+      <section className="a2-panel"><h2>{(selected && (topicEditionTitle(selected.id) ?? selected.title)) ?? course.english} · Dependencies</h2>{selected&&(findP1Lesson(selected.id)||algorithmTopic(selected.id)||dataTopic(selected.id)||p4Topic(selected.id)||linkedLegacy)&&<div className="row"><LearningStatus status={linkedLegacy?(lessons[linkedLegacy]?"complete":resume?.lessonId===linkedLegacy?"learning":"new"):knowledgeStatus(data.records[selected.id],Date.now())}/><Link to={"/topics/"+selected.id}>Open lesson ↗</Link></div>}<Prerequisites key={selected?.id??course.id} targets={selected?dependenciesOf(selected.id):courseDependencies(course)} /></section>
+      <section className="a2-panel"><h2>{selected?"Topics to study next":"Courses to study next"}</h2>
+        <ul className="a2-link-list">{selected?nextTopics.map(topic=><li key={topic.id}><Link to={"/graph?course="+topic.course+"&topic="+topic.id}>{topicEditionTitle(topic.id) ?? topic.title} ↗</Link></li>):dependents.map(item => <li key={item.id}><Link to={"/graph?course=" + item.id}>{item.english} ↗</Link></li>)}</ul>
+        {!(selected?nextTopics:dependents).length && <p className="muted">There are no listed follow-ons. You can try the project next.</p>}
       </section>
     </div>
-    <p><Link to={courseLink("advanced-ai", "attention", "Attention")}>查看示例：Attention 的五项先修 ↗</Link></p>
+    <p><Link to={courseLink("advanced-ai", "attention", "Attention")}>Example: five prerequisites for attention ↗</Link></p>
   </div>;
 }
 
@@ -149,12 +151,12 @@ export function ResourcesPage() {
 
 export function LabsHomePage() {
   return <div className="a2-page">
-    <PageHeading title="专业实验室" english="LABORATORIES" intro="用可操作的工具观察函数、抽样、排序和计算机系统。七个实验空间持续扩展。" />
+    <PageHeading title="Learning labs" english="LABORATORIES" intro="Use interactive experiments to explore mathematics, data, algorithms, and computer systems." />
     <div className="a2-resource-grid a2-labs">{laboratories.map((item, index) => <Link to={"/lab/" + item.id} className="a2-panel" key={item.id}>
       <p className="a2-kicker">{String(index + 1).padStart(2, "0")} · {item.english}</p>
-      <h2>{item.title} <span aria-hidden="true">↗</span></h2><p>{item.intro}</p>
-      <small className={item.available ? "a2-live" : "a2-planned"}>{item.available ? item.primary : "已有学习资源 · 工具规划中"}</small>
+      <h2>{item.english} <span aria-hidden="true">↗</span></h2><p>{labCopy[item.id]?.intro ?? item.intro}</p>
+      <small className={item.available ? "a2-live" : "a2-planned"}>{item.available ? labCopy[item.id]?.primary ?? item.primary : "Learning resources available · Tools planned"}</small>
     </Link>)}</div>
-    <div className="a2-quick-links"><Link to="/lab/prompt">Prompt 训练场 ↗</Link><Link to="/lab/tutor" className="ai-shortcut">AI 导师 ↗</Link><Link to="/resources">公开教材 ↗</Link></div>
+    <div className="a2-quick-links"><Link to="/lab/prompt">Prompt Lab ↗</Link><Link to="/lab/tutor" className="ai-shortcut">AI Tutor ↗</Link><Link to="/resources">Open textbooks ↗</Link></div>
   </div>;
 }

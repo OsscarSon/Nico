@@ -9,7 +9,7 @@ import { loadVocabulary, resetVocabularyCache, vocabularyDomains, type Vocabular
 import { useStudy } from "../../progress/study";
 import "./immersion.css";
 
-import { saveSense } from "./saved";
+import { saveSense, senseIsSaved } from "./saved";
 import { keepVocabularyPageOffline } from "./offline";
 
 function Bookmark({ saved = false }: { saved?: boolean }) {
@@ -24,7 +24,7 @@ function SenseDetails({ sense, related, onSense }: {
   onSense: (id: string) => void;
 }) {
   const { data } = useStudy();
-  const saved = data.vocabulary?.[sense.id]?.active ?? false;
+  const saved = senseIsSaved(data.vocabulary, sense.id);
   return (
     <>
       <header className="immersion-sense-head">
@@ -107,7 +107,7 @@ export default function VocabularyPage() {
   const index = useMemo(() => indexVocabulary(entries), [entries]);
   const results = useMemo(() =>
     searchVocabulary(index, query, { domain: domain || undefined })
-      .filter(({ sense }) => !savedOnly || data.vocabulary?.[sense.id]?.active),
+      .filter(({ sense }) => !savedOnly || senseIsSaved(data.vocabulary, sense.id)),
     [index, query, domain, savedOnly, data.vocabulary]);
   const active = index.byId.get(selected) ?? results[0]?.sense;
   const suggestions = useMemo(() => {
@@ -185,7 +185,7 @@ export default function VocabularyPage() {
             </section>
             {active && <section className="a2-panel immersion-sense" ref={detail} tabIndex={-1} aria-label="Sense details">
               <button className="btn ghost immersion-back" type="button" onClick={back}>Back to results</button>
-              <SenseDetails sense={active} related={active.relatedSenseIds.flatMap(id => index.byId.get(id) ?? [])} onSense={select} />
+              <SenseDetails sense={active} related={active.relatedSenseIds.flatMap(id => index.byId.get(id) ?? []).filter((item, index, all) => item.id !== active.id && all.indexOf(item) === index)} onSense={select} />
             </section>}
           </div>
           {savedOnly && !domain && personal.length > 0 && <section className="a2-panel">

@@ -16,4 +16,4 @@ Nico Academy 2.0 延续 PR #21 的 10 个领域、30 个入口和 120 个模块�
 
 ## 2.1 English Immersion 开发分支
 
-PR #26 有 4,519 个词义及 604 项关联英文稿。通用源字段对照覆盖 603 项，A01 使用独立英文版。七个独立实验室、项目报告及全平台独立学术审核仍待验收。[E0–E4 验收与开发断点](academy-2-1/CONTINUATION.md) · [604 项台账](academy-2-1/TOPIC_COVERAGE.csv) · [43 个待核对字段](academy-2-1/UNMAPPED_FIELDS.csv)
+PR #26 有 4,519 个词义及 604 项关联英文稿。603 项由通用映射覆盖，A01 独立版 43 项逐条对照。实验室和项目英文界面进一步接入，动态结果和独立学术审核仍待验收。[E0–E4 验收与开发断点](academy-2-1/CONTINUATION.md) · [604 项台账](academy-2-1/TOPIC_COVERAGE.csv) · [A01 逐字段对照](academy-2-1/A01_FIELD_PARITY.csv)

@@ -27,16 +27,16 @@ export default function Research() {
     entries.length;
   return (
     <section className="a2-panel p3-card p3-lab">
-      <h2>研究复现记录</h2>
+      <h2>Replication record</h2>
       <p>
-        保存原始问题、可复现条件和实际观察。书目至少收录一项来源，区分文献主张与本次观察。
+        Record the original question, conditions for replication, and observations. Cite at least one source and distinguish its claims from your findings.
       </p>
       <ul className="a2-link-list">
-        <li><Link to="/lab/research?advanced=research-permutation">运行随机化检验并保留结果 ↗</Link></li>
-        <li><Link to="/projects/advanced-security">复现 Dijkstra 的两项算法 ↗</Link></li>
+        <li><Link to="/lab/research?advanced=research-permutation">Run a randomization test and save the results ↗</Link></li>
+        <li><Link to="/projects/advanced-security">Replicate two of Dijkstra’s algorithms ↗</Link></li>
       </ul>
       <label>
-        研究名称
+        Study title
         <input
           maxLength={120}
           value={title}
@@ -44,7 +44,7 @@ export default function Research() {
         />
       </label>
       <label>
-        研究问题和待验证主张
+        Research question and claim to test
         <textarea
           maxLength={1500}
           value={question}
@@ -52,7 +52,7 @@ export default function Research() {
         />
       </label>
       <label>
-        数据版本、环境、种子与步骤
+        Data version, environment, seed, and procedure
         <textarea
           maxLength={4000}
           value={procedure}
@@ -60,7 +60,7 @@ export default function Research() {
         />
       </label>
       <label>
-        实际输出、差异与局限
+        Observed results, discrepancies, and limitations
         <textarea
           maxLength={4000}
           value={findings}
@@ -82,7 +82,7 @@ export default function Research() {
         }}
       >
         <label>
-          书目标题
+          Source title
           <input
             maxLength={180}
             value={label}
@@ -90,7 +90,7 @@ export default function Research() {
           />
         </label>
         <label>
-          书目 HTTPS 地址
+          Source HTTPS URL
           <input
             type="url"
             maxLength={500}
@@ -105,7 +105,7 @@ export default function Research() {
             !label.trim() || !permitted(url.trim()) || entries.length >= 20
           }
         >
-          添加书目
+          Add reference
         </button>
       </form>
       {entries.length > 0 && (
@@ -122,7 +122,7 @@ export default function Research() {
                   setEntries(entries.filter((x) => x.url !== c.url))
                 }
               >
-                移除书目
+                Remove reference
               </button>
             </li>
           ))}
@@ -135,29 +135,29 @@ export default function Research() {
         onClick={() => {
           const output = [
             "# " + title.trim(),
-            "## 问题与主张",
+            "## Question and claim",
             question.trim(),
-            "## 复现条件与步骤",
+            "## Replication conditions and procedure",
             procedure.trim(),
-            "## 实际观察与局限",
+            "## Observations and limitations",
             findings.trim(),
-            "## 书目",
+            "## References",
             ...entries.map(
               (c, i) => i + 1 + ". " + c.label + " · <" + c.url + ">",
             ),
           ].join("\n\n");
           setNotice(
             saveReport("experiment", "research", title.trim(), output)
-              ? "已保存并下载研究记录。"
-              : "已下载研究记录。浏览器储存暂不可用。",
+              ? "Replication record saved and downloaded."
+              : "Replication record downloaded. Browser storage is unavailable.",
           );
         }}
       >
-        保存并下载研究记录
+        Save and download replication record
       </button>
       {notice && <p role="status">{notice}</p>}
       <p>
-        <Link to="/study?view=saved">浏览已保存的研究报告 ↗</Link>
+        <Link to="/study?view=saved">Browse saved reports ↗</Link>
       </p>
     </section>
   );

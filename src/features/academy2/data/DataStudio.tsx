@@ -96,20 +96,20 @@ export type DataEvidence = {
   queries?: string[];
 };
 const typeLabels: { [key in Cleaning]: string } = {
-  trim: "清理字符串前后空格",
-  "drop-missing": "删除本列缺失行",
-  median: "用本列中位数填补",
-  dedupe: "移除整行重复",
-  "as-number": "显式转换为数值",
-  scale: "进行样本标准化",
-  "drop-outliers": "删除 Tukey 围栏之外的数值行",
+  trim: "Trim leading and trailing spaces",
+  "drop-missing": "Drop rows missing a value in this column",
+  median: "Fill missing values with the column median",
+  dedupe: "Remove duplicate rows",
+  "as-number": "Convert to numbers",
+  scale: "Standardize using sample statistics",
+  "drop-outliers": "Drop rows with values outside the Tukey fences",
 };
 const chartChoices: Record<PlotKind, string> = {
-  scatter: "散点图",
-  line: "折线图",
-  histogram: "直方图",
-  box: "箱线图",
-  heatmap: "相关热力图",
+  scatter: "Scatter plot",
+  line: "Line plot",
+  histogram: "Histogram",
+  box: "Box plot",
+  heatmap: "Correlation heat map",
 };
 const packagesByExample: Record<string, TeachingPackage[]> = {
   numpy: ["numpy"],
@@ -124,8 +124,8 @@ const identify = (source: "iris" | "air" | "local") =>
   source === "iris"
     ? "UCI Iris"
     : source === "air"
-      ? "纽约 Air Quality（1973）"
-      : "本地导入";
+      ? "New York Air Quality (1973)"
+      : "Local import";
 let nextCell = 20;
 
 function ScrollTable({
@@ -146,12 +146,12 @@ function ScrollTable({
         className="p3-table-scroll"
         tabIndex={0}
         role="region"
-        aria-label={label + "，可横向滚动"}
+        aria-label={label + ", scrollable horizontally"}
       >
         <table aria-label={label}>
           <caption>
             {caption ??
-              table.rows.length + " 行 · " + table.columns.length + " 列"}
+              table.rows.length + " rows · " + table.columns.length + " columns"}
           </caption>
           <thead>
             <tr>
@@ -189,7 +189,7 @@ function ScrollTable({
             disabled={!current}
             onClick={() => setPage(current - 1)}
           >
-            上一页
+            Previous page
           </button>
           <small>
             {current + 1} / {total}
@@ -200,7 +200,7 @@ function ScrollTable({
             disabled={current + 1 >= total}
             onClick={() => setPage(current + 1)}
           >
-            下一页
+            Next page
           </button>
         </div>
       )}
@@ -330,7 +330,7 @@ export default function DataStudio({
     setShownCharts([]);
     setPivot(false);
     setResult(undefined);
-    setMessage("已载入 " + repaired.rows.length + " 行。");
+    setMessage("Loaded " + repaired.rows.length + " rows.");
     evidence({
       table: repaired,
       source: origin,
@@ -369,31 +369,31 @@ export default function DataStudio({
       setResult(next);
       evidence({ result: next.tables.at(-1), queries });
     } catch (exc) {
-      setError(exc instanceof Error ? exc.message : "SQL 执行失败。");
+      setError(exc instanceof Error ? exc.message : "SQL execution failed.");
     } finally {
       setBusy(false);
     }
   }
   function report() {
     const text = [
-      "# " + identify(source) + " · 数据分析记录",
-      "## 数据质量",
+      "# " + identify(source) + " · Data analysis record",
+      "## Data quality",
       ...summaries.map(
         (item) =>
           "- " +
           item.name +
-          " · 缺失 " +
+          " · Missing: " +
           item.missing +
-          " · 均值 " +
+          " · Mean: " +
           pretty(item.summary?.mean),
       ),
-      "## 操作",
+      "## Operations",
       ...steps.map((step) => "- " + step),
       "## SQL",
       ...(result?.queries ?? []).map((query) => "\n```sql\n" + query + "\n```"),
       ...(result?.tables.at(-1)
         ? [
-            "## 查询结果预览",
+            "## Query result preview",
             "\n```csv\n" +
               tableCSV({
                 ...result.tables.at(-1)!,
@@ -410,8 +410,8 @@ export default function DataStudio({
         identify(source) + " · Data Studio",
         text,
       )
-        ? "已保存并下载分析报告。"
-        : "已下载报告。浏览器存储不可用。",
+        ? "Analysis report saved and downloaded."
+        : "Report downloaded. Browser storage is unavailable.",
     );
   }
   return (
@@ -419,9 +419,9 @@ export default function DataStudio({
       <LabReturn topic={topic} />
       <section className="a2-panel p3-card p3-import">
         <div>
-          <h2>数据来源</h2>
+          <h2>Data source</h2>
           <p>
-            {identify(source)} · {table.rows.length} 条记录
+            {identify(source)} · {table.rows.length} records
             {source !== "local" && (
               <>
                 {" "}
@@ -431,7 +431,7 @@ export default function DataStudio({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  原始数据说明 ↗
+                  Data documentation ↗
                 </a>
               </>
             )}
@@ -447,7 +447,7 @@ export default function DataStudio({
               load(irisTable, "iris");
             }}
           >
-            使用 Iris
+            Use Iris
           </button>
           <button
             className="btn secondary"
@@ -458,14 +458,14 @@ export default function DataStudio({
               load(airTable, "air");
             }}
           >
-            使用 Air Quality
+            Use Air Quality
           </button>
         </div>
         <details>
-          <summary>导入 CSV 或 JSON</summary>
+          <summary>Import CSV or JSON</summary>
           <div className="p3-fields">
             <label>
-              数据格式
+              Data format
               <select
                 value={importFormat}
                 onChange={(e) =>
@@ -482,11 +482,11 @@ export default function DataStudio({
                 checked={infer}
                 onChange={(e) => setInfer(e.target.checked)}
               />
-              CSV 推断数字并保留前导零 ID
+              Infer numbers in CSV and preserve IDs with leading zeros
             </label>
           </div>
           <label>
-            粘贴数据
+            Paste data
             <textarea
               rows={4}
               maxLength={maxImport}
@@ -509,14 +509,14 @@ export default function DataStudio({
                     "local",
                   );
                 } catch (e) {
-                  setError(e instanceof Error ? e.message : "导入失败。");
+                  setError(e instanceof Error ? e.message : "Import failed.");
                 }
               }}
             >
-              导入文本
+              Import text
             </button>
             <label>
-              选择数据文件
+              Choose data file
               <input
                 type="file"
                 accept=".csv,.json,text/csv,application/json"
@@ -527,7 +527,7 @@ export default function DataStudio({
                   reset();
                   try {
                     if (file.size > maxImport * 4)
-                      throw Error("导入文件太大。");
+                      throw Error("The import file is too large.");
                     const input = await file.text();
                     load(
                       file.name.toLowerCase().endsWith(".json")
@@ -537,7 +537,7 @@ export default function DataStudio({
                     );
                   } catch (error) {
                     setError(
-                      error instanceof Error ? error.message : "导入失败。",
+                      error instanceof Error ? error.message : "Import failed.",
                     );
                   }
                 }}
@@ -554,37 +554,37 @@ export default function DataStudio({
       </section>
       <div className="p3-grid">
         <section className="a2-panel p3-card">
-          <h2>预览、筛选和清洗</h2>
+          <h2>Preview, filter, and clean</h2>
           <div className="p3-fields">
             <ColumnPicker
               columns={table.columns}
-              label="操作列"
+              label="Column to edit"
               value={key}
               change={setColumn}
             />
             <label>
-              包含文本
+              Contains text
               <input
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
             </label>
             <label>
-              排序
+              Sort order
               <select
                 value={order}
                 onChange={(e) => setOrder(e.target.value as typeof order)}
               >
-                <option value="none">原顺序</option>
-                <option value="asc">升序</option>
-                <option value="desc">降序</option>
+                <option value="none">Original order</option>
+                <option value="asc">Ascending</option>
+                <option value="desc">Descending</option>
               </select>
             </label>
           </div>
-          <ScrollTable table={visible} label="数据预览" />
+          <ScrollTable table={visible} label="Data preview" />
           <div className="p3-fields">
             <label>
-              清洗操作
+              Cleaning operation
               <select
                 value={operation}
                 onChange={(e) => setOperation(e.target.value as Cleaning)}
@@ -607,7 +607,7 @@ export default function DataStudio({
                   if (
                     JSON.stringify(next.rows) === JSON.stringify(table.rows)
                   ) {
-                    setMessage("这项操作没有改变数据。");
+                    setMessage("This operation did not change the data.");
                     return;
                   }
                   const label =
@@ -633,11 +633,11 @@ export default function DataStudio({
                     queries: undefined,
                   });
                 } catch (e) {
-                  setError(e instanceof Error ? e.message : "操作失败。");
+                  setError(e instanceof Error ? e.message : "The operation failed.");
                 }
               }}
             >
-              应用清洗
+              Apply cleaning operation
             </button>
             <button
               type="button"
@@ -650,7 +650,7 @@ export default function DataStudio({
                 setSteps(rest);
                 setSavedTables((previous) => previous.slice(0, -1));
                 setResult(undefined);
-                setMessage("已撤销 " + latest.step);
+                setMessage("Undid " + latest.step);
                 evidence({
                   table: latest.table,
                   steps: rest,
@@ -659,7 +659,7 @@ export default function DataStudio({
                 });
               }}
             >
-              撤销上一步
+              Undo last operation
             </button>
           </div>
           <div className="row">
@@ -674,7 +674,7 @@ export default function DataStudio({
                 )
               }
             >
-              导出 CSV
+              Export CSV
             </button>
             <button
               className="btn secondary"
@@ -687,12 +687,12 @@ export default function DataStudio({
                 )
               }
             >
-              导出 JSON
+              Export JSON
             </button>
           </div>
           {!!steps.length && (
             <details>
-              <summary>查看清洗步骤</summary>
+              <summary>View cleaning steps</summary>
               <ol>
                 {steps.map((step, i) => (
                   <li key={i}>{step}</li>
@@ -702,10 +702,10 @@ export default function DataStudio({
           )}
         </section>
         <section className="a2-panel p3-card">
-          <h2>探索性分析</h2>
+          <h2>Exploratory analysis</h2>
           <div className="p3-fields">
             <label>
-              图表类型
+              Chart type
               <select
                 value={chart}
                 onChange={(e) => setChart(e.target.value as PlotKind)}
@@ -719,13 +719,13 @@ export default function DataStudio({
             </label>
             <ColumnPicker
               columns={table.columns}
-              label="横轴或分析列"
+              label="Horizontal axis or analysis column"
               value={x}
               change={setAxisX}
             />
             <ColumnPicker
               columns={table.columns}
-              label="纵轴或聚合列"
+              label="Vertical axis or aggregate column"
               value={y}
               change={setAxisY}
             />
@@ -744,30 +744,30 @@ export default function DataStudio({
                 (["scatter", "line"].includes(chart) &&
                   !pairsFor(visible, x, y).length)
               ) {
-                setError("图表需要有效数值列。");
+                setError("This chart needs a valid numeric column.");
                 return;
               }
               const next = [...shownCharts, chart];
               setShownCharts(next);
               evidence({ charts: next });
-              setMessage("已记录 " + chartChoices[chart]);
+              setMessage("Recorded " + chartChoices[chart]);
             }}
           >
-            记录本次图表
+            Record this chart
           </button>
           <details>
-            <summary>缺失值和描述统计</summary>
+            <summary>Missing values and summary statistics</summary>
             <ScrollTable
-              label="列统计摘要"
+              label="Column summaries"
               table={{
                 columns: [
-                  "列",
-                  "类型",
-                  "缺失",
-                  "不同值",
-                  "均值",
-                  "中位数",
-                  "样本标准差",
+                  "Column",
+                  "Type",
+                  "Missing",
+                  "Distinct values",
+                  "Mean",
+                  "Median",
+                  "Sample standard deviation",
                   "IQR",
                 ],
                 rows: summaries.map((item) => [
@@ -786,10 +786,10 @@ export default function DataStudio({
             />
           </details>
           <details>
-            <summary>分组和透视汇总</summary>
+            <summary>Group and pivot summaries</summary>
             <ColumnPicker
               columns={table.columns}
-              label="分组列"
+              label="Grouping column"
               value={group}
               change={setPivotKey}
             />
@@ -801,13 +801,13 @@ export default function DataStudio({
                 evidence({ pivot: true });
               }}
             >
-              生成透视汇总
+              Summarize by group
             </button>
             {pivot && (
               <ScrollTable
-                label="透视汇总"
+                label="Group summary"
                 table={{
-                  columns: [group, "总记录", "有效数值", "均值"],
+                  columns: [group, "Total records", "Valid numeric values", "Mean"],
                   rows: grouped(visible, group, y).map((row) => [
                     row.group,
                     row.rows,
@@ -822,16 +822,16 @@ export default function DataStudio({
       </div>
       {kind !== "dashboard" && (
         <section className="a2-panel p3-card">
-          <h2>SQLite 与 Python Notebook</h2>
+          <h2>SQLite and Python Notebook</h2>
           <p>
-            SQL 单元读取清洗后全表 <code>dataset</code>，运行时依序重放此前 SQL
-            单元。Python 单元使用同一表的 <code>columns</code> 与{" "}
-            <code>rows</code>，重放此前 Python 单元。
+            SQL cells read the full cleaned table <code>dataset</code> and replay earlier SQL
+            cells in order. Python cells use the same table’s <code>columns</code> and{" "}
+            <code>rows</code>, replaying earlier Python cells.
           </p>
           {scenario === "polars" && (
             <p>
-              首次运行会下载 Polars 与
-              Pandas。比较同一批记录的实际查询耗时，数据构造在计时前完成。
+              The first run downloads Polars and
+              Pandas. The timing compares queries on the same records and excludes data construction.
             </p>
           )}
           <div className="row">
@@ -850,7 +850,7 @@ export default function DataStudio({
                 ])
               }
             >
-              添加 SQL 单元
+              Add SQL cell
             </button>
             <button
               className="btn secondary"
@@ -864,7 +864,7 @@ export default function DataStudio({
                 ]);
               }}
             >
-              添加 Python 单元
+              Add Python cell
             </button>
           </div>
           {cells.map((cell, index) => (
@@ -885,13 +885,13 @@ export default function DataStudio({
                     evidence({ result: undefined, queries: undefined });
                   }}
                 >
-                  移除单元 {index + 1}
+                  Remove cell {index + 1}
                 </button>
               </div>
               {cell.type === "sql" ? (
                 <>
                   <label>
-                    SQL 单元 {index + 1}
+                    SQL cell {index + 1}
                     <textarea
                       rows={5}
                       spellCheck={false}
@@ -907,21 +907,21 @@ export default function DataStudio({
                     disabled={busy || !cell.code.trim()}
                     onClick={() => void execute(cell.id)}
                   >
-                    执行 SQL
+                    Run SQL
                   </button>
                   {result?.id === cell.id && (
                     <div role="status">
-                      <p>SQLite 本次执行 {result.elapsed.toFixed(1)} ms</p>
+                      <p>SQLite execution time: {result.elapsed.toFixed(1)} ms</p>
                       {result.tables.length ? (
                         result.tables.map((table, i) => (
                           <ScrollTable
                             key={i}
                             table={table}
-                            label={"SQL 结果 " + (i + 1)}
+                            label={"SQL result " + (i + 1)}
                           />
                         ))
                       ) : (
-                        <p>语句已执行，未返回数据表。</p>
+                        <p>The statement ran without returning a table.</p>
                       )}
                       <button
                         className="btn secondary"
@@ -950,14 +950,14 @@ export default function DataStudio({
                             setError(
                               e instanceof Error
                                 ? e.message
-                                : "导出数据库失败。",
+                                : "Could not export the database.",
                             );
                           } finally {
                             setBusy(false);
                           }
                         }}
                       >
-                        导出 SQLite 数据库
+                        Export SQLite database
                       </button>
                     </div>
                   )}
@@ -969,7 +969,7 @@ export default function DataStudio({
                     if (e.currentTarget.open) setOpenPython(true);
                   }}
                 >
-                  <summary>打开 Python 编辑器</summary>
+                  <summary>Open Python editor</summary>
                   <label className="p3-check">
                     <input
                       type="checkbox"
@@ -982,7 +982,7 @@ export default function DataStudio({
                         )
                       }
                     />
-                    加载 NumPy
+                    Load NumPy
                   </label>
                   <label className="p3-check">
                     <input
@@ -996,11 +996,11 @@ export default function DataStudio({
                         )
                       }
                     />
-                    加载 Pandas
+                    Load Pandas
                   </label>
                   {openPython && (
                     <Suspense
-                      fallback={<p role="status">正在加载 Python 编辑器…</p>}
+                      fallback={<p role="status">Loading Python editor…</p>}
                     >
                       <Python
                         initial={cell.code}
@@ -1036,10 +1036,10 @@ export default function DataStudio({
       )}
       {kind !== "dashboard" && (
         <details className="a2-panel p3-card">
-          <summary>比较全表扫描与索引</summary>
+          <summary>Compare full scan and index</summary>
           <p>
-            用当前操作列的首个非空值重复 200 次等值计数。检查 SQL
-            查询计划、结果行数、索引构建与查询耗时。
+            Count equality matches for the first nonempty value in the selected column, repeating 200 times. Inspect the SQL
+            query plans, matching row counts, index build time, and query times.
           </p>
           <button
             type="button"
@@ -1052,33 +1052,33 @@ export default function DataStudio({
                 setTiming(await benchmarkSQL(table, key));
               } catch (error) {
                 setError(
-                  error instanceof Error ? error.message : "性能比较失败。",
+                  error instanceof Error ? error.message : "Performance comparison failed.",
                 );
               } finally {
                 setBusy(false);
               }
             }}
           >
-            测量查询性能
+            Measure query performance
           </button>
           {timing && (
             <dl className="p3-values">
               <div>
-                <dt>相同行数</dt>
+                <dt>Matching row count</dt>
                 <dd>{timing.scan.result}</dd>
               </div>
               <div>
-                <dt>全表扫描</dt>
+                <dt>Full table scan</dt>
                 <dd>{timing.scan.elapsed.toFixed(2)} ms</dd>
                 <small>{timing.scan.plan}</small>
               </div>
               <div>
-                <dt>使用索引</dt>
+                <dt>Indexed query</dt>
                 <dd>{timing.index.elapsed.toFixed(2)} ms</dd>
                 <small>{timing.index.plan}</small>
               </div>
               <div>
-                <dt>建索引</dt>
+                <dt>Index build</dt>
                 <dd>{timing.build.toFixed(2)} ms</dd>
               </div>
             </dl>
@@ -1143,7 +1143,7 @@ export default function DataStudio({
       />
       <div className="row">
         <button className="btn secondary" type="button" onClick={report}>
-          保存和下载分析报告
+          Save and download analysis report
         </button>
       </div>
     </div>

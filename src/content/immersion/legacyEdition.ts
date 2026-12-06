@@ -58,7 +58,7 @@ const explanations = [
 ] as const;
 const summary = [
   "A bit has two states, 0 and 1. Eight bits make one byte.",
-  "Starting from the right, binary place values are 1, 2, 4, 8, and so on. Add the values at positions with a 1 to get the decimal number.",
+  "Starting from the right, binary place values are 1, 2, 4, 8, and so on. Each place to the left is worth twice as much. Add the values at positions with a 1 to get the decimal number.",
   "A sequence of n bits has 2 to the power n distinct patterns. Adding one bit doubles the number.",
 ];
 
@@ -78,7 +78,7 @@ export function englishLegacyLesson(source: Lesson): Lesson {
       return { ...block, ...text, body: [...text.body] };
     }
     if (block.type === "sim") return block.mode === "challenge"
-      ? { ...block, title: "Challenge: set the target number", intro: "Set the switches for each target, then check your result. Start by considering the largest available place value." }
+      ? { ...block, title: "Challenge: set the target number", intro: "Set the switches for each of the three targets, then select Check. Start by considering the largest available place value." }
       : { ...block, title: "Explore the switches", intro: "Toggle the leftmost and rightmost switches. How much does each change the total?" };
     if (block.type === "quiz") return { ...block, items: block.items.map((item, pos) => ({ ...item, ...binaryQuiz[pos]! })) };
     if (block.type === "transfer") return {
@@ -94,7 +94,7 @@ export function englishLegacyLesson(source: Lesson): Lesson {
     title: legacyEditionTitle(source.id)!,
     objectives: [
       "Explain what a bit is.",
-      "Convert unsigned eight-bit binary values to decimal.",
+      "Convert unsigned eight-bit binary values (0–255) to decimal.",
       "Calculate how many distinct values n bits can represent.",
     ],
   };

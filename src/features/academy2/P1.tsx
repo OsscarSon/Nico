@@ -2,7 +2,7 @@ import { localizeCoreLesson, localizeExercise } from "../../content/immersion/to
 import type { TopicEdition } from "../immersion/useTopicEdition";
 import { changeStudy } from "../../progress/study";
 import { downloadText } from "./study/files";
-import { projectMarkdown,rubrics,type ReportData } from "../../content/academy2/p1/reporting";
+import type { ReportData } from "../../content/academy2/p1/reporting";
 import { lazy, Suspense, useEffect, useRef, useState, type FormEvent } from "react";
 import { Link } from "../../app/router";
 import { EmptyState } from "../../components/ui";
@@ -25,6 +25,7 @@ import { RichText } from "./teaching/math";
 import { ReadingTools } from "./study/reading";
 import { BlockList } from "./teaching/TeachingBlocks";
 
+import { p1ProjectResultText, p1ProjectText } from "../../content/immersion/projectCopy";
 import { englishFoundationWorkbench, englishFunctionProject, englishProjectMarkdown, functionProjectRubric } from "../../content/immersion/foundationWorkbench";
 import { englishTitles, hasEnglishEdition } from "../../content/immersion/coverage";
 import { englishPractice } from "../../content/immersion/practice";
@@ -210,24 +211,43 @@ export function KnowledgeLessonPage({ id, edition }:{id:string; edition: TopicEd
 
 export function AcademyProjectPage({ courseId }: {courseId:string}) {
   const course=getAcademyCourse(courseId), source=projectsP1[courseId];
-  const english = courseId === "foundation-mathematics";
-  const project = english && source ? englishFunctionProject(source) : source;
-  const caption = (en: string, zh: string) => english ? en : zh;
-  if (!course||!project) return <EmptyState title="项目正在规划" action={<Link to="/courses" className="btn">查看课程</Link>}>可从课程大纲查看实践目标。</EmptyState>;
-  return <div className="a2-page p1-page" lang={english ? "en" : "zh-Hans"}>
-    <div className="a2-crumbs"><Link to={courseLink(course.id)}>{english ? course.english : course.title}</Link><span>/</span><span>{caption("Practical project", "实践项目")}</span></div>
-    <PageHeading title={project.bench.title} english="PRACTICAL PROJECT" intro={caption("Run the experiment, submit numerical evidence, and export your report.", "运行实验、提交数值证据并导出自己的报告。")} />
-    <section className="a2-panel"><h2>{caption("Project tasks", "项目任务")}</h2><ol className="p1-task">{project.steps.map((step, i)=><li key={step} data-immersion-block={english ? "project-task-" + (i + 1) : undefined} tabIndex={english ? -1 : undefined}>{step}</li>)}</ol></section>
-    <section className="a2-panel"><h2>{caption("Report rubric", "报告评分标准")}</h2>
-      <ol>{(english ? functionProjectRubric : rubrics[courseId])?.map(rule=><li key={rule}>{rule}</li>)}</ol>
-      <p>{caption("The three numerical results are checked automatically. Use the rubric to review your comparison, interpretation, and limitations.", "自动核验前三项计算证据。对照结果、研究解释和局限按评分标准自评或交给教师复核。")}</p>
+  const copy = p1ProjectText(courseId);
+  const project = source && (copy ? {
+    ...source,
+    steps: copy.steps,
+    review: copy.review,
+    bench: {
+      ...source.bench,
+      title: copy.title,
+      intro: copy.intro,
+      run: values => {
+        const output = source.bench.run(values);
+        return { ...output, values: output.values.map(([label, value]) => [
+          p1ProjectResultText(label), typeof value === "string" ? p1ProjectResultText(value) : value,
+        ]) };
+      },
+      fields: source.bench.fields.map((field, i) => ({
+        ...field,
+        name: copy.fields[i] ?? field.name,
+        hint: courseId === "intermediate-statistics" && i === 4 ? "Enter 用户 (user) or 访问 (visit)." : field.hint,
+      })),
+    },
+  } : englishFunctionProject(source));
+  if (!course || !project) return <EmptyState title="Project planned" action={<Link to="/courses" className="btn">Browse courses</Link>}>See the course syllabus for the practical goals.</EmptyState>;
+  return <div className="a2-page p1-page" lang="en">
+    <div className="a2-crumbs"><Link to={courseLink(course.id)}>{course.english}</Link><span>/</span><span>Practical project</span></div>
+    <PageHeading title={project.bench.title} english="PRACTICAL PROJECT" intro="Run the experiment, submit numerical evidence, and export your report." />
+    <section className="a2-panel"><h2>Project tasks</h2><ol className="p1-task">{project.steps.map((step, i)=><li key={step} data-immersion-block={courseId === "foundation-mathematics" ? "project-task-" + (i + 1) : undefined} tabIndex={courseId === "foundation-mathematics" ? -1 : undefined}>{step}</li>)}</ol></section>
+    <section className="a2-panel"><h2>Report rubric</h2>
+      <ol>{(copy?.rubric ?? functionProjectRubric).map(rule=><li key={rule}>{rule}</li>)}</ol>
+      <p>The three numerical results are checked automatically. Use the rubric to review your comparison, interpretation, and limitations.</p>
     </section>
-    <ProjectSession project={project} id={courseId} english={english} />
+    <ProjectSession project={project} id={courseId} />
   </div>;
 }
-function ProjectSession({project,id,english}: {project:Project;id:string;english:boolean}) {
-  const caption = (en: string, zh: string) => english ? en : zh;
-  const markdown = english ? englishProjectMarkdown : projectMarkdown;
+function ProjectSession({project,id}: {project:Project;id:string}) {
+  const copy = p1ProjectText(id);
+  const markdown = englishProjectMarkdown;
   const {data,warning}=useKnowledgeProgress();
   const [result,setResult]=useState<{values:string[];output:Output}|null>(null);
   const [answers,setAnswers]=useState(["","",""]),[notes,setNotes]=useState(""),[message,setMessage]=useState("");
@@ -238,7 +258,7 @@ function ProjectSession({project,id,english}: {project:Project;id:string;english
   let items:ReturnType<Project["evidence"]>|undefined,problem="";
   if (result) {
     try { items=project.evidence(result.values); }
-    catch (issue) { problem=issue instanceof Error ? issue.message : "请检查实验配置。"; }
+    catch (issue) { problem=copy?.configurationError ?? (issue instanceof Error ? issue.message : "Check the experiment configuration."); }
   }
   function assess(event:FormEvent) {
     event.preventDefault();
@@ -246,50 +266,50 @@ function ProjectSession({project,id,english}: {project:Project;id:string;english
     const questions=items;
     const response=answers.map((answer,i)=>gradeExercise(questions[i]!,answer));
     if (!response.every(Boolean)) {
-      setMessage(caption("Recheck results ", "以下证据需要复核：") + response.flatMap((ok,i)=>ok?[]:[String(i+1)]).join(english ? ", " : "、"));
+      setMessage("Recheck results " + response.flatMap((ok,i)=>ok?[]:[String(i+1)]).join(", "));
       setReport(null);
       return;
     }
     updateKnowledge(state=>([0,1,2] as const).reduce((p,i)=>gradeTopic(p,projectKey(id),i,questions[i],answers[i]!,Date.now()),state));
-    setMessage(caption("The configuration and all three numerical results passed. Review the interpretation separately.", "配置与三项数值证据通过。文字解释由学习者核对。"));
+    setMessage("The configuration and all three numerical results passed. Review the interpretation separately.");
     setReport({title:project.bench.title,settings:settingsFor(result.values),measures:result.output.values,reference:result.output.source,
-      note:notes,limits,comparison:baseline,readings:project.bench.sources,measuredEvidence:questions.map((question,i)=>({prompt:question.prompt,answer:answers[i]!}))});
+      note:notes,limits,comparison:baseline,readings:project.bench.sources,measuredEvidence:questions.map((question,i)=>({prompt:copy?.prompts[i] ?? question.prompt,answer:answers[i]!}))});
   }
   function download() {
     if(report)downloadText("nico-"+id+"-report.json",JSON.stringify(report,null,2),"application/json");
   }
   return <>
-    <Workbench bench={project.bench} english={english} onResult={next=>{setResult(next);setAnswers(["","",""]);setMessage("");setSaved("");setReport(null);}} />
+    <Workbench bench={project.bench} english onResult={next=>{setResult(next);setAnswers(["","",""]);setMessage("");setSaved("");setReport(null);}} />
     {result&&<section className="a2-panel">
-      <h2>{caption("Comparison run", "对照运行")}</h2>
-      <p>{caption("Save these results, change the parameters, and verify the final run. Your report will include the inputs and outputs from both runs.", "保存当前结果后修改参数，再完成最终验证。报告将同时保留两个案例的输入与输出。")}</p>
-      <button className="btn secondary" onClick={()=>{setBaseline({settings:settingsFor(result.values),measures:result.output.values});setReport(null);}}>{caption("Use this run for comparison", "以当前结果作对照")}</button>
-      {baseline&&<p>{baseline.measures.length} {caption("comparison results saved.", "项对照结果已准备好。")}</p>}
+      <h2>Comparison run</h2>
+      <p>Save these results, change the parameters, and verify the final run. Your report will include the inputs and outputs from both runs.</p>
+      <button className="btn secondary" onClick={()=>{setBaseline({settings:settingsFor(result.values),measures:result.output.values});setReport(null);}}>Use this run for comparison</button>
+      {baseline&&<p>{baseline.measures.length} comparison results saved.</p>}
     </section>}
     <section className="a2-panel p1-exercises">
-      <h2>{caption("Verify and export", "验证与导出")}</h2>
-      {practicePassed(data.records[projectKey(id)])&&(english ? <span className="p1-state p1-complete">Complete</span> : <LearningStatus status="complete" />)}
+      <h2>Verify and export</h2>
+      {practicePassed(data.records[projectKey(id)])&&<span className="p1-state p1-complete">Complete</span>}
       {warning&&<p role="status">{warning}</p>}
       <p>{project.review}</p>
-      {(!result||problem)&&<p role="status">{problem || caption("Run a case that satisfies the task to open numerical verification.", "运行符合任务要求的案例后，将出现数值验证。")}</p>}
+      {(!result||problem)&&<p role="status">{problem || "Run a case that satisfies the task to open numerical verification."}</p>}
       {items&&<form onSubmit={assess}>
-        <div className="p1-fields">{items.map((item,i)=><label key={item.prompt}>{i+1}. {item.prompt}<input maxLength={80} value={answers[i]} onChange={event=>{ const latest=event.target.value;setAnswers(old=>old.map((a,j)=>i===j?latest:a));setReport(null);}} required /></label>)}</div>
-        <label className="p1-notes">{caption("Analysis notes (optional, included in the report)", "分析记录（可选，随报告导出）")}<textarea value={notes} onChange={event=>{setNotes(event.target.value);setReport(null);}} maxLength={3000} rows={4} /></label>
-        <label className="p1-notes">{caption("Assumptions or limitations (optional)", "适用条件或数据局限（可选）")}<textarea value={limits} maxLength={3000} rows={3} onChange={event=>{setLimits(event.target.value);setReport(null);}}/></label>
-        <button className="btn" type="submit">{caption("Verify results", "验证项目结果")}</button>
+        <div className="p1-fields">{items.map((item,i)=><label key={item.prompt}>{i+1}. {copy?.prompts[i] ?? item.prompt}<input maxLength={80} value={answers[i]} onChange={event=>{ const latest=event.target.value;setAnswers(old=>old.map((a,j)=>i===j?latest:a));setReport(null);}} required /></label>)}</div>
+        <label className="p1-notes">Analysis notes (optional, included in the report)<textarea value={notes} onChange={event=>{setNotes(event.target.value);setReport(null);}} maxLength={3000} rows={4} /></label>
+        <label className="p1-notes">Assumptions or limitations (optional)<textarea value={limits} maxLength={3000} rows={3} onChange={event=>{setLimits(event.target.value);setReport(null);}}/></label>
+        <button className="btn" type="submit">Verify results</button>
       </form>}
       {message&&<p role="status">{message}</p>}
       {report&&<>
         <div className="row">
-          <button className="btn secondary" type="button" onClick={download}>{caption("Export project report", "导出项目报告")}</button>
-          <button className="btn secondary" type="button" onClick={()=>downloadText("nico-"+id+"-report.md",markdown(report))}>{caption("Download Markdown report", "下载可读报告")}</button>
+          <button className="btn secondary" type="button" onClick={download}>Export project report</button>
+          <button className="btn secondary" type="button" onClick={()=>downloadText("nico-"+id+"-report.md",markdown(report))}>Download Markdown report</button>
           <button className="btn secondary" type="button" onClick={()=>{
             const at=Date.now(),key=crypto.randomUUID();
             const ok=changeStudy(old=>({...old,reports:{...old.reports,[key]:{kind:"project",title:report.title,topic:id,at,markdown:markdown(report),active:true}}}));
-            setSaved(ok ? caption("Project report saved.", "项目报告已保存。") : caption("Your browser could not save this report. You can still download it.", "浏览器未保存本次报告，仍可下载文件。"));
-          }}>{caption("Save report to Study", "保存项目到学习资料")}</button>
+            setSaved(ok ? "Project report saved." : "Your browser could not save this report. You can still download it.");
+          }}>Save report to Study</button>
         </div>
-        <details><summary>{caption("Preview full report", "预览完整报告")}</summary><pre className="study-report">{markdown(report)}</pre></details>
+        <details><summary>Preview full report</summary><pre className="study-report">{markdown(report)}</pre></details>
       </>}
       {saved&&<p role="status">{saved}</p>}
     </section>

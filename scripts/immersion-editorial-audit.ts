@@ -4,6 +4,7 @@ import { sharedTopicText } from "../src/content/immersion/commonTopicCopy";
 import { findKnowledge } from "../src/content/academy2/knowledgeRegistry";
 import { normalizeVocabulary } from "../src/content/immersion/search";
 import { vocabularyDomains, vocabularyRevision, vocabularySenseSchema } from "../src/content/immersion/vocabulary";
+import { canonicalSenseId, mergeEquivalentSenses } from "../src/content/immersion/equivalentSenses";
 import type { TopicCopy } from "../src/content/immersion/topicCopy";
 
 const editorialPath = "src/content/immersion/topic-editions";
@@ -83,8 +84,11 @@ export function auditEditorial(write: boolean) {
       authoredFields: lessons.reduce((sum, [, pack]) => sum + pack.mapped, 0),
     };
   });
-  const duplicateKeys = [...surface.entries()].filter(([, group]) => group.length > 1).map(([label, ids]) => ({ label, ids }));
-  const report = { senses: senses.length, totalPacks: packs.size, domains: counts, duplicateKeys };
+  const duplicateKeys = [...surface.entries()].filter(([, group]) => group.length > 1).map(([label, ids]) => {
+    const canonical = [...new Set(ids.map(canonicalSenseId))];
+    return { label, ids, ...(canonical.length === 1 ? { canonical: canonical[0] } : {}) };
+  });
+  const report = { senses: senses.length, searchableSenses: mergeEquivalentSenses(senses).length, totalPacks: packs.size, domains: counts, duplicateKeys };
   if (write) writeFileSync("docs/academy-2-1/EDITORIAL_INVENTORY.json", JSON.stringify(report, null, 2) + "\n");
   console.log(JSON.stringify(report));
 }
