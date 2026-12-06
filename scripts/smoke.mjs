@@ -435,10 +435,10 @@ await soon("首页推荐下一门还没学的课（A06）", async () => {
 
 // ---- 完成后徽章按真实条件点亮 ----
 await page.goto(`${BASE}/#/me`);
-await soon("完成 A01、A03、A04 后获得『第一个比特』和『守门人』", async () => (await page.locator(".badge.earned").count()) === 2 && (await page.locator(".badge.earned", { hasText: "第一个比特" }).count()) === 1 && (await page.locator(".badge.earned", { hasText: "守门人" }).count()) === 1);
-check("全部徽章对应的课程已开放", (await page.getByText("对应课程尚未开放").count()) === 0);
-check("游戏制作人仍要求完成 D16", await page.locator(".badge").filter({ hasText: "游戏制作人" }).getByText("未获得", { exact: true }).isVisible());
-check("连续七天徽章未获得但可获得", (await page.locator(".badge", { hasText: "连续七天" }).getByText("未获得").count()) === 1);
+await soon("完成 A01、A03、A04 后获得『第一个比特』和『守门人』", async () => (await page.locator(".badge.earned").count()) === 2 && (await page.locator(".badge.earned", { hasText: "First Bit" }).count()) === 1 && (await page.locator(".badge.earned", { hasText: "Gatekeeper" }).count()) === 1);
+check("全部徽章对应的课程已开放", (await page.getByText("Required lessons are unavailable").count()) === 0);
+check("游戏制作人仍要求完成 D16", await page.locator(".badge").filter({ hasText: "Game Maker" }).getByText("Not earned", { exact: true }).isVisible());
+check("连续七天徽章未获得但可获得", (await page.locator(".badge", { hasText: "Seven-Day Streak" }).getByText("Not earned").count()) === 1);
 
 await page.goto(`${BASE}/#/projects`);
 await soon("作品页空状态插图加载成功", async () => (await page.locator(".empty-art").count()) === 1 && (await imagesOk()));

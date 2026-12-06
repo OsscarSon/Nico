@@ -14,6 +14,10 @@ try {
     const { auditEditorial } = await vite.ssrLoadModule("/scripts/immersion-editorial-audit.ts");
     auditEditorial(process.argv.includes("--coverage"));
   }
+  if (process.argv.includes("--backlog")) {
+    const { writeBacklog } = await vite.ssrLoadModule("/scripts/immersion-backlog.ts");
+    writeBacklog();
+  }
 } finally {
   await vite.close();
 }

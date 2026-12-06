@@ -1,21 +1,21 @@
 {
-  "senses": 4147,
-  "totalPacks": 701,
+  "senses": 4519,
+  "totalPacks": 719,
   "domains": [
     {
       "domain": "mathematics",
-      "senses": 350,
-      "topicLinks": 42,
-      "sourceURLs": 63,
+      "senses": 418,
+      "topicLinks": 51,
+      "sourceURLs": 75,
       "topicEditions": 62,
       "legacyEditions": 0,
       "authoredFields": 2047
     },
     {
       "domain": "statistics",
-      "senses": 240,
+      "senses": 286,
       "topicLinks": 60,
-      "sourceURLs": 23,
+      "sourceURLs": 42,
       "topicEditions": 64,
       "legacyEditions": 0,
       "authoredFields": 2121
@@ -31,27 +31,27 @@
     },
     {
       "domain": "algorithms",
-      "senses": 307,
-      "topicLinks": 49,
-      "sourceURLs": 19,
+      "senses": 375,
+      "topicLinks": 62,
+      "sourceURLs": 22,
       "topicEditions": 60,
       "legacyEditions": 1,
       "authoredFields": 1826
     },
     {
       "domain": "systems",
-      "senses": 423,
-      "topicLinks": 53,
-      "sourceURLs": 82,
+      "senses": 525,
+      "topicLinks": 66,
+      "sourceURLs": 118,
       "topicEditions": 65,
       "legacyEditions": 23,
       "authoredFields": 1952
     },
     {
       "domain": "data-science",
-      "senses": 363,
-      "topicLinks": 47,
-      "sourceURLs": 89,
+      "senses": 451,
+      "topicLinks": 58,
+      "sourceURLs": 118,
       "topicEditions": 63,
       "legacyEditions": 13,
       "authoredFields": 2033
@@ -89,8 +89,8 @@
       "topicLinks": 50,
       "sourceURLs": 65,
       "topicEditions": 50,
-      "legacyEditions": 10,
-      "authoredFields": 1737
+      "legacyEditions": 28,
+      "authoredFields": 2485
     },
     {
       "domain": "academic",
@@ -108,6 +108,34 @@
       "ids": [
         "math-function",
         "prog-function"
+      ]
+    },
+    {
+      "label": "regression coefficient / 回归系数",
+      "ids": [
+        "stat-regression-coefficient",
+        "ai-regression-coefficient"
+      ]
+    },
+    {
+      "label": "ordinary least squares / 普通最小二乘法",
+      "ids": [
+        "stat-least-squares",
+        "ai-ordinary-least-squares"
+      ]
+    },
+    {
+      "label": "weighted least squares / 加权最小二乘法",
+      "ids": [
+        "stat-weighted-least-squares",
+        "ai-weighted-least-squares"
+      ]
+    },
+    {
+      "label": "coefficient of determination / 决定系数",
+      "ids": [
+        "stat-coefficient-determination",
+        "ai-coefficient-of-determination"
       ]
     }
   ]

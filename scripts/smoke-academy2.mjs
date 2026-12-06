@@ -84,10 +84,10 @@ try {
     await go("/paths?path=statistics");
     assert.equal(await page.locator(".a2-guide-nav a").count(), 6);
     await page.locator(".a2-guide-nav a", { hasText: "Data Science" }).click();
-    await button(page, "设为我的主线").click();
+    await button(page, "Pin learning path").click();
     assert.equal(await page.evaluate(() => localStorage.getItem("nico-academy2-path")), "data-science");
     await page.reload();
-    await button(page, "取消设为我的主线").waitFor();
+    await button(page, "Unpin learning path").waitFor();
     assert.equal(await page.locator(".a2-guide-steps li").count(), 7);
     if (width === 1440) await screenshot("paths");
     await go("/");

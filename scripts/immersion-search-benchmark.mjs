@@ -34,7 +34,7 @@ function loadFixture(size) {
 const vite = await createServer({ configFile: false, optimizeDeps: { noDiscovery: true, include: [] }, server: { middlewareMode: true, watch: null, ws: false } });
 try {
   const { indexVocabulary, normalizeVocabulary, searchVocabulary } = await vite.ssrLoadModule("/src/content/immersion/search.ts");
-  for (const size of [corpus.length, 3800, 5600]) {
+  for (const size of [...new Set([corpus.length, Math.max(corpus.length, 3800), Math.max(corpus.length, 5600)])]) {
     const entries = loadFixture(size);
     const start = performance.now();
     const index = indexVocabulary(entries);

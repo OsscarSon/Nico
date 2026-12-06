@@ -179,7 +179,7 @@ function ModuleOutline({ course, module, index, targetModule, targetTopic }: { c
   }, [selected, targetTopic]);
 
   return <details ref={detailRef} className="a2-module" data-module={module.id} open={index === 0 || selected}>
-    <summary><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{module.title}</h3><small>{module.chapters.length} 个章节 · {summary.total ? summary.finished + "/" + summary.total + " 个知识点完成" : legacyIds.length ? legacyDone+"/"+legacyIds.length+" 节已完成" : "课时规划中"}</small>{summary.total>0 ? <LearningStatus status={summary.status} /> : legacyIds.length>0&&<LearningStatus status={legacyStatus} />}</div><span aria-hidden="true" className="a2-plus">＋</span></summary>
+    <summary><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{module.title}</h3><small>{module.chapters.length} 个章节 · {summary.total ? summary.finished + "/" + summary.total + " 个知识点完成" : legacyIds.length ? legacyDone+"/"+legacyIds.length+" lessons completed" : "课时规划中"}</small>{summary.total>0 ? <LearningStatus status={summary.status} /> : legacyIds.length>0&&<LearningStatus status={legacyStatus} />}</div><span aria-hidden="true" className="a2-plus">＋</span></summary>
     <div className="a2-module-body">
       {shown.length > 0 && <div><h4>迁入课时</h4><EntryList items={shown} /></div>}
       {(preferences.showPlanned||summary.total>0||module.chapters.flat().some(title=>p4LegacyLesson(knowledgeAt(course.id,module.id,title)?.id??""))) && <div><h4>章节与知识点</h4>
@@ -216,7 +216,7 @@ export function CoursePage({ courseId }: { courseId: string }) {
   const preferences = usePreferences();
   const {data}=useKnowledgeProgress();
   const course = getAcademyCourse(courseId);
-  if (!course) return <div className="a2-page"><EmptyState title="找不到这个课程入口" action={<Link className="btn" to="/courses">回到目录</Link>}>请从新目录选择一个课程。</EmptyState></div>;
+  if (!course) return <div className="a2-page"><EmptyState title="Course not found" action={<Link className="btn" to="/courses">Back to catalogue</Link>}>Choose a course from the catalogue.</EmptyState></div>;
   const domain = getDomain(course.domain);
   const phase = getPhase(course.stage);
   const live = liveLessons(course);
@@ -240,25 +240,25 @@ export function CoursePage({ courseId }: { courseId: string }) {
   const shown = preferences.showPlanned || structured ? course.modules : course.modules.filter(module => [...module.entries, ...module.related].some(entry => entry.lesson));
   const lab = laboratories.find(item => item.course.endsWith("-" + course.domain));
   return <div className="a2-page">
-    <div className="a2-crumbs"><Link to={"/courses?phase=" + course.stage}>课程目录</Link><span>/</span><span>{phase.title} · {domain.title}</span></div>
+    <div className="a2-crumbs"><Link to={"/courses?phase=" + course.stage}>Course catalogue</Link><span>/</span><span>{phase.english} · {domain.english}</span></div>
     <header className={"a2-course-banner " + domain.accent}>
       <DomainMark domain={domain} />
-      <div><p className="a2-kicker">{course.english}</p><h1>{course.title}</h1><Favorite item={{kind:"course",topic:course.id,title:course.title}}/><p>{course.modules.length} 个模块 · {structured ? summary.finished+" / "+summary.total+" 个知识点已完成" : live.length ? done + " / " + live.length + " 节已完成" : "大纲已提供 · 课时规划中"}</p>{structured ? <><LearningStatus status={status}/><small>已掌握 {summary.counts.mastered} · 需要复习 {summary.counts.review}</small></> : live.length>0&&<LearningStatus status={legacyStatus}/>}
-        {remaining>0&&structured&&<p className="muted">另有 {remaining} 个知识点在规划中。</p>}
+      <div><h1>{course.english}</h1><Favorite item={{kind:"course",topic:course.id,title:course.english}}/><p>{course.modules.length} modules · {structured ? summary.finished+" / "+summary.total+" topics completed" : live.length ? done + " / " + live.length + " lessons completed" : "Syllabus available · Lessons planned"}</p>{structured ? <><LearningStatus status={status}/><small>已掌握 {summary.counts.mastered} · 需要复习 {summary.counts.review}</small></> : live.length>0&&<LearningStatus status={legacyStatus}/>}
+        {remaining>0&&structured&&<p className="muted">{remaining} more topics are planned.</p>}
       </div>
-      {nextTopic ? <Link className="btn" to={knowledgeLink(nextTopic)}>{summary.finished===summary.total?"复习知识点":status==="new"?"开始学习":"继续学习"} ↗</Link> : next && <Link className="btn" to={"/lesson/" + next.id}>{done === live.length ? "复习课时" : done ? "继续学习" : "开始学习"} ↗</Link>}
+      {nextTopic ? <Link className="btn" to={knowledgeLink(nextTopic)}>{summary.finished===summary.total?"Review topics":status==="new"?"Start learning":"Continue learning"} ↗</Link> : next && <Link className="btn" to={"/lesson/" + next.id}>{done === live.length ? "Review lessons" : done ? "Continue learning" : "Start learning"} ↗</Link>}
     </header>
     <div className="a2-course-layout">
       <section>
-        <div className="a2-section-heading"><div><h2>课程大纲</h2><p>展开模块，查看可学课时、章节和知识点。</p></div></div>
+        <div className="a2-section-heading"><div><h2>Course syllabus</h2><p>Expand a module to see its chapters, lessons, and topics.</p></div></div>
         {shown.map(module => <ModuleOutline key={course.id + module.id} course={course} module={module} index={course.modules.indexOf(module)} targetModule={params.get("module")} targetTopic={params.get("topic")} />)}
         {!shown.length && <p className="a2-panel">课程大纲已按设置隐藏。可在 <Link to="/settings">设置</Link> 中显示规划课程。</p>}
       </section>
       <aside className="a2-course-aside">
         <section className="a2-panel"><p className="a2-kicker">PROJECT</p><h2>实践项目</h2><p>{projectLabs[course.id]?.task??course.project}</p>{(isP1Course(course.id)||isAlgorithmCourse(course.id)||isDataCourse(course.id)||projectLabs[course.id]) ? <Link to={"/projects/"+course.id}>{capstone?"复习与重新导出":"开始项目"} ↗</Link> : legacyProject(course.id) ? <Link to={"/lesson/"+legacyProject(course.id)}>打开既有项目 ↗</Link> : <small className="muted">蓝图中的实践目标</small>}</section>
-        {lab && <section className="a2-panel"><h2>相关实验室</h2><p>{lab.primary}</p><Link to={"/lab/" + lab.id}>打开{lab.title} ↗</Link></section>}
+        {lab && <section className="a2-panel"><h2>Related lab</h2><p>{lab.primary}</p><Link to={"/lab/" + lab.id}>打开{lab.title} ↗</Link></section>}
         <section className="a2-panel"><h2>开始前</h2><Prerequisites key={course.id} targets={courseDependencies(course)} /><Link to="/graph">查看知识关联 ↗</Link></section>
-        <section className="a2-panel"><h2>同领域课程</h2><ul className="a2-link-list">{phases.filter(p => p.id !== course.stage).map(p => <li key={p.id}><Link to={courseLink(p.id + "-" + course.domain)}>{p.title} · {getAcademyCourse(p.id + "-" + course.domain)?.title} ↗</Link></li>)}</ul></section>
+        <section className="a2-panel"><h2>Other courses in this area</h2><ul className="a2-link-list">{phases.filter(p => p.id !== course.stage).map(p => <li key={p.id}><Link to={courseLink(p.id + "-" + course.domain)}>{p.english} · {getAcademyCourse(p.id + "-" + course.domain)?.english} ↗</Link></li>)}</ul></section>
       </aside>
     </div>
   </div>;

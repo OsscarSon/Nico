@@ -53,10 +53,10 @@ try {
     // The old persistence assertions remain in smoke:p2. Here confirm the new exclusive entry,
     // including an existing record surviving Settings navigation without a progress write.
     const original = await p.evaluate(() => localStorage.getItem("nico-progress"));
-    await go(p, "/me"); await p.getByText("编辑个人资料", { exact: true }).click();
-    await p.getByLabel("昵称", { exact: true }).fill("认真学习的 Nico"); await click(p, "保存个人资料");
-    await p.reload(); await p.getByText("编辑个人资料", { exact: true }).click();
-    check(`${width}: My retains actual entered profile and zero real completions`, await p.getByLabel("昵称", { exact: true }).inputValue() === "认真学习的 Nico" && await p.locator(".identity-card .stat strong").first().innerText() === "0" && !await overflow(p));
+    await go(p, "/me"); await p.getByText("Edit profile", { exact: true }).click();
+    await p.getByLabel("Nickname", { exact: true }).fill("认真学习的 Nico"); await click(p, "Save profile");
+    await p.reload(); await p.getByText("Edit profile", { exact: true }).click();
+    check(`${width}: My retains actual entered profile and zero real completions`, await p.getByLabel("Nickname", { exact: true }).inputValue() === "认真学习的 Nico" && await p.locator(".identity-card .stat strong").first().innerText() === "0" && !await overflow(p));
     if (width === 390) await p.locator(".identity-card").screenshot({ path: `${OUT}/my-profile-390.png` });
     await go(p, "/settings"); await p.reload();
     check(`${width}: cleanup preserves saved preferences and byte-identical progress`, await p.evaluate(() => JSON.parse(localStorage.getItem("nico-preferences")).nickname) === "认真学习的 Nico" && await p.evaluate(() => localStorage.getItem("nico-progress")) === original);

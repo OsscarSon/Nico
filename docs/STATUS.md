@@ -16,4 +16,4 @@ Nico Academy 2.0 延续 PR #21 的 10 个领域、30 个入口和 120 个模块�
 
 ## 2.1 English Immersion 开发分支
 
-PR #26 已有 245 个专业词义。基础数学、基础统计和 CLT 提供 33 个知识点的英文核心阅读与 132 道原题译稿，另有 A01 英文课时。台账记录 34 项部分完成、570 项待转换。全站英文发布验收仍待完成。[本轮阶段验收](academy-2-1/CONTINUATION.md) · [604 项台账](academy-2-1/TOPIC_COVERAGE.csv)
+PR #26 有 4,519 个词义及 604 项关联英文稿。通用源字段对照覆盖 603 项，A01 使用独立英文版。七个独立实验室、项目报告及全平台独立学术审核仍待验收。[E0–E4 验收与开发断点](academy-2-1/CONTINUATION.md) · [604 项台账](academy-2-1/TOPIC_COVERAGE.csv) · [43 个待核对字段](academy-2-1/UNMAPPED_FIELDS.csv)

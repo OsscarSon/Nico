@@ -1,6 +1,6 @@
-# Nico Academy 2.1 阶段验收
+# Nico Academy 2.1 首轮验收存档
 
-此文记录 PR #26 的第一轮验收。[查看后续提交及最新覆盖](CONTINUATION.md)
+此文保存 PR #26 第一轮的历史结果与抽查依据。下文统计及性能仅适用于当时的版本。[查看当前 E0–E4 验收与开发断点](CONTINUATION.md)
 
 **当前是供审查的开发版本。E3 和最终 E4 发布门槛尚未通过。** 基线为合并 PR #25 后的 Main `eea1b9b63e75c5d43afc90abe891a16481d9668f`。核对时 GitHub Pages 成功部署了同一提交。
 

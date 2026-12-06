@@ -15,7 +15,7 @@ import { findKnowledge, knowledgeRegistry } from "../../content/academy2/knowled
 import { useProgress } from "../../progress/useProgress";
 import { LearningStatus,PageHeading, Prerequisites } from "./Curriculum";
 import { setAcademyPath, useAcademyPath } from "./learningPreference";
-import { phaseIntroductions } from "../../content/immersion/catalogue";
+import { pathIntroductions, pathTopicNames, phaseIntroductions } from "../../content/immersion/catalogue";
 
 export function AcademyDashboard() {
   const spotlight = [
@@ -55,33 +55,33 @@ export function LearningPathsPage() {
   const selected = getPersonalPath(id) ?? personalPaths[0];
   const pinned = preference.id === selected.id;
   return <div className="a2-page">
-    <PageHeading title="专业学习路线" english="LEARNING PATHS" intro="六条主线共用同一课程体系。按目标选课，根据自己的节奏调整顺序。" />
+    <PageHeading title="Learning paths" english="LEARNING PATHS" intro="Choose from six paths through the curriculum and study at your own pace." />
     <div className="a2-guide-layout">
-      <nav aria-label="选择专业路线" className="a2-guide-nav">
-        {personalPaths.map(item => <Link key={item.id} to={"/paths?path=" + item.id} aria-current={item.id === selected.id ? "page" : undefined}><strong>{item.title}</strong><small>{item.english}</small></Link>)}
+      <nav aria-label="Choose a learning path" className="a2-guide-nav">
+        {personalPaths.map(item => <Link key={item.id} to={"/paths?path=" + item.id} aria-current={item.id === selected.id ? "page" : undefined}><strong>{item.english}</strong></Link>)}
       </nav>
       <section className="a2-panel a2-guide-detail">
-        <p className="a2-kicker">{selected.english}</p><h2>{selected.title}</h2><p>{selected.intro}</p>
-        <button className={"btn " + (pinned ? "secondary" : "")} type="button" aria-pressed={pinned} onClick={() => setAcademyPath(pinned ? "" : selected.id)}>{pinned ? "取消设为我的主线" : "设为我的主线"}</button>
-        {!preference.persistent && <p role="status">浏览器暂时无法保存，此次选择仅在当前窗口生效。</p>}
+        <h2>{selected.english}</h2><p>{pathIntroductions[selected.id]}</p>
+        <button className={"btn " + (pinned ? "secondary" : "")} type="button" aria-pressed={pinned} onClick={() => setAcademyPath(pinned ? "" : selected.id)}>{pinned ? "Unpin learning path" : "Pin learning path"}</button>
+        {!preference.persistent && <p role="status">This browser couldn’t save your choice. It applies to this window only.</p>}
         <ol className="a2-guide-steps">{selected.steps.map(([name, id, module]) => {
           const course = getAcademyCourse(id)!;
           const available = moduleLessons(course, module);
           const completed = available.filter(lesson => lessons[lesson.id]).length;
           const topics = knowledgeRegistry.filter(topic => topic.course === id && topic.module === module && (findP1Lesson(topic.id)||algorithmTopic(topic.id)||dataTopic(topic.id)||p4Topic(topic.id)));
           const learned = topics.filter(topic => practicePassed(knowledge.records[topic.id])).length;
-          const status = [topics.length ? `${learned}/${topics.length} 知识点` : "", available.length ? `${completed}/${available.length} 节已完成` : ""].filter(Boolean).join(" · ") || "查看大纲";
-          return <li key={name}><Link to={courseLink(id, module)}><div><strong>{name}</strong><small>{getPhase(course.stage).title} · {course.title}</small></div><span>{status} ↗</span></Link></li>;
+          const status = [topics.length ? `${learned}/${topics.length} topics` : "", available.length ? `${completed}/${available.length} lessons completed` : ""].filter(Boolean).join(" · ") || "View syllabus";
+          return <li key={name}><Link to={courseLink(id, module)}><div><strong>{pathTopicNames[name] ?? name}</strong><small>{getPhase(course.stage).english} · {course.english}</small></div><span>{status} ↗</span></Link></li>;
         })}</ol>
       </section>
     </div>
     <section className="a2-panel a2-study" aria-labelledby="a2-study-title">
-      <div><p className="a2-kicker">STUDY PLAN</p><h2 id="a2-study-title">数据科学与 AI 学习建议</h2><p>高中阶段可结合现有数学复习安排起步，逐步进入大学核心与选修内容。</p>
-        <ul className="a2-alloc">{studyAllocation.map(([name, share]) => <li key={name}><span>{name}</span><progress max="100" value={share} aria-label={name + "建议投入"} /><strong>{share}%</strong></li>)}</ul>
+      <div><p className="a2-kicker">STUDY PLAN</p><h2 id="a2-study-title">Study plan for Data Science and AI</h2><p>Start by reviewing secondary-school mathematics, then move on to core university topics and electives.</p>
+        <ul className="a2-alloc">{studyAllocation.map(([name, share]) => <li key={name}><span>{pathTopicNames[name] ?? name}</span><progress max="100" value={share} aria-label={(pathTopicNames[name] ?? name) + " suggested study time"} /><strong>{share}%</strong></li>)}</ul>
       </div>
       <dl className="a2-timeline">{studyTimeline.map(([period, text]) => <div key={period}><dt>{period}</dt><dd>{text}</dd></div>)}</dl>
     </section>
-    <div className="a2-quick-links"><Link to="/graph">查看知识关联 ↗</Link><Link to="/paths?view=legacy">访问原 A–F 路线目录 ↗</Link></div>
+    <div className="a2-quick-links"><Link to="/graph">View the knowledge graph ↗</Link><Link to="/paths?view=legacy">Browse the original A–F paths ↗</Link></div>
   </div>;
 }
 

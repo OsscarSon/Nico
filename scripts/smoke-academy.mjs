@@ -118,9 +118,9 @@ try {
         check(`${width}: 底栏 ${label} 可用`, new URL(page.url()).hash === hash);
       }
       await page.getByRole("heading", { name: "学习工具", exact: true }).waitFor();
-      check(`${width}: 实验台和作品在手机仍可访问`, await page.getByRole("link", { name: "打开实验台", exact: true }).isVisible() && await page.getByRole("link", { name: "查看作品", exact: true }).isVisible());
-      await page.getByRole("link", { name: "查看作品", exact: true }).scrollIntoViewIfNeeded();
-      const linkRect = await page.getByRole("link", { name: "查看作品", exact: true }).boundingBox();
+      check(`${width}: 实验台和作品在手机仍可访问`, await page.getByRole("link", { name: "Open labs", exact: true }).isVisible() && await page.getByRole("link", { name: "View projects", exact: true }).isVisible());
+      await page.getByRole("link", { name: "View projects", exact: true }).scrollIntoViewIfNeeded();
+      const linkRect = await page.getByRole("link", { name: "View projects", exact: true }).boundingBox();
       const navRect = await bottom.boundingBox();
       check(`${width}: 页面末尾操作不被底栏遮挡`, linkRect.y + linkRect.height <= navRect.y);
     }

@@ -72,7 +72,7 @@ export function coverage() {
     if (!source) throw new Error("Missing source revision for " + id);
     const edition = hasEnglishEdition(id) ? editions[id] : undefined;
     const legacyEdition = source.legacy ? hasLegacyEdition(source.legacy) : false;
-    const pack = packs.get(id) ?? (source.legacy ? packs.get(source.legacy) : undefined);
+    const pack = packs.get(source.legacy ?? id);
     return [
       id, course, module, source.legacy ?? "", source.revision, source.blocks,
       edition || legacyEdition || pack ? "partial" : "untranslated",
@@ -81,8 +81,8 @@ export function coverage() {
       hasEnglishEdition(id) ? englishPractice[id].length : legacyEdition ? 4 : 0,
       edition ? "editorial review of English core and practice" : legacyEdition ? "editorial review of English legacy player" : pack ? "editorial translation, protected spans checked" : "no English academic review",
       edition ? (hasEnglishExtensions(id) ? "specialized labs, executable code comparisons, and associated UI" : "expanded exercises, lab, project, and associated UI")
-        : legacyEdition ? "catalogue and linked experience"
-          : pack ? "untranslated fields, linked experience and independent academic review" : "English reading, questions, and linked experience",
+        : legacyEdition ? "A01 uses a dedicated edition outside the generic overlay; linked experience and independent review pending"
+          : pack ? (pack.mapped + pack.shared === pack.total ? "linked experience and independent academic review" : "untranslated fields, linked experience and independent academic review") : "English reading, questions, and linked experience",
       pack?.mapped ?? 0, pack?.shared ?? 0, inventory[source.legacy ?? id]?.source.length ?? 0,
     ];
   });
@@ -101,21 +101,21 @@ export function coverage() {
   const surfaces = [
     ["type", "id", "route", "english_status", "notes"],
     ...baseline.legacyLessons.map(([id]) => ["legacy_lesson", id, "/lesson/" + id, hasLegacyEdition(id) || packs.has(id) ? "partial" : "untranslated",
-      hasLegacyEdition(id) ? "English player, switch simulator and questions; linked catalogue pending"
+      hasLegacyEdition(id) ? "Dedicated English player, switch simulator and questions; related screens and independent review pending"
         : packs.has(id) ? "English display-text overlay; simulator controls and other sources still need review" : "Original player, lab and assessment retained"]),
     ...laboratories.map(({ id, english }) => ["laboratory", id, "/lab/" + id, "untranslated", english + " instructions, controls, and reports pending"]),
     ...academyCourses.map(({ id }) => ["project", id, "/projects/" + id, id === "foundation-mathematics" ? "english-ui" : "untranslated",
       id === "foundation-mathematics" ? "Brief, rubric, workbench, numeric checks, JSON labels and Markdown report in English" : "Brief, rubric, and report pending"]),
     ["laboratory-workbenches", "foundation-mathematics", "/lab/math?bench=foundation-mathematics/functions", "partial", "Four course workbenches in English; specialized Math Lab tools and directory pending"],
     ["assessment", "p1-core-practice", "/topics/fm-sets", "partial", "132 English core questions across 33 topics with matched original answer contracts"],
-    ["assessment", "extended-question-bank", "/courses", "untranslated", "Structured items, variants, code tasks, hints, and feedback pending"],
-    ["system", "navigation-shell", "/", "partial", "Desktop and mobile navigation, top bar, and loading states"],
+    ["assessment", "extended-question-bank", "/courses", "partial", "Structured questions and selected P1–P3 variants localized; runtime feedback and remaining generators pending"],
+    ["system", "navigation-shell", "/", "english-ui", "Desktop and mobile navigation, homepage shell, top bar, and loading states in English"],
     ["system", "settings", "/settings", "english-ui", "Appearance, preferences, local import, export, confirmation, and error messages in English"],
-    ["system", "profile", "/me", "untranslated", "Profile, progress, and achievement copy pending"],
-    ["system", "course-catalog", "/courses", "untranslated", "Catalog, module headings, filters, and empty states pending"],
-    ["system", "path-guides", "/paths", "untranslated", "Paths and knowledge graph copy pending"],
+    ["system", "profile", "/me", "english-ui", "Profile editor, progress, original path titles, and badges in English"],
+    ["system", "course-catalog", "/courses", "partial", "Main catalogue and course overview in English; module captions, prerequisite reasons, and legacy catalogue pending"],
+    ["system", "path-guides", "/paths", "partial", "Six professional path cards, steps, and pin controls in English; timeline, legacy paths, and knowledge graph pending"],
     ["system", "study", "/study", "partial", "English vocabulary entry; study tools and backup copy pending"],
-    ["system", "technical-vocabulary", "/vocabulary", "english-ui", "Bilingual definitions by design; expansion and independent review pending"],
+    ["system", "technical-vocabulary", "/vocabulary", "english-ui", "4,519 bilingual senses across 11 domains; duplicate review and independent editorial review tracked separately"],
     ["system", "ai-tutor", "/lab/tutor", "partial", "English default responses; UI and live-service validation pending"],
     ["system", "prompt-lab", "/lab/prompt", "untranslated", "Original prompt lab and assessment preserved"],
   ];
