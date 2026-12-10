@@ -130,7 +130,7 @@ export function WebSim({ mode, spec, onSolved }: Props) {
       )}
       {revealed && spec.solution && (
         <div className="code-solution">
-          <p><strong>Reference solution</strong>：</p>
+          <p><strong>Reference solution</strong>:</p>
           <pre><code>{spec.solution}</code></pre>
         </div>
       )}

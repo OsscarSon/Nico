@@ -103,7 +103,7 @@ export function JsSim({ mode, spec, onSolved }: Props) {
       {last && (
         <div className="code-out" aria-live="polite">
           <h4>Console output</h4>
-          <pre className="code-output">{last.stdout || (last.error ? "" : "（没有 Console output）")}</pre>
+          <pre className="code-output">{last.stdout || (last.error ? "" : "(No console output)")}</pre>
           {last.truncated && <p className="muted">Output was truncated.</p>}
           {last.error && <Feedback ok={false}>{last.error}</Feedback>}
         </div>

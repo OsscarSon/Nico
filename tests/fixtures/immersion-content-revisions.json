@@ -1,4 +1,7 @@
 {
   "src/sims/BitSwitches.tsx": "654b92e6ab365317a8eebddcfb597282b4ae679616528e20917021ba22ef58cb",
-  "src/features/settings/SettingsPage.tsx": "e3e1a47dc050f8b195ffc743a67895194e514d47c82b2c1e6370a1e72a59d981"
+  "src/features/settings/SettingsPage.tsx": "e3e1a47dc050f8b195ffc743a67895194e514d47c82b2c1e6370a1e72a59d981",
+  "src/sims/code/JsSim.tsx": "53374518da92aa2f19b4ad5b5c78f3c024602caa391e992f2e5085dfaafc6a6f",
+  "src/sims/code/PythonSim.tsx": "23e64108c00218ba761b6588cfb2e2fa133eb35bfb96974ebe9ff2befe6ea140",
+  "src/sims/code/WebSim.tsx": "722ee2d9f2c7c33c26acea07c62ca4c5d1eb9c8f86ad6ff422d00a4f2b6d5efd"
 }
