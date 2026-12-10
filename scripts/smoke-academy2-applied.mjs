@@ -150,16 +150,16 @@ try {
   await page.getByText("打开课程实验", { exact: true }).click();
   await button(page, "Run experiment").click();
   assert.equal(await metric(page, "交集面积"), "2");
-  await button(page, "以本次为对照").click();
-  await page.getByLabel("预计变化").selectOption("down");
+  await button(page, "Use this run as baseline").click();
+  await page.getByLabel("Expected direction").selectOption("down");
   await page.getByRole("slider", { name: "移动盒横坐标" }).press("Home");
   await button(page, "Run experiment").click();
   await page
     .getByRole("status")
-    .filter({ hasText: /预测吻合/ })
+    .filter({ hasText: /Prediction matched/ })
     .waitFor();
   const draft = page.waitForEvent("download");
-  await button(page, "保存并下载实验报告").click();
+  await button(page, "Save and download report").click();
   assert.match(readFileSync(await (await draft).path(), "utf8"), /交集面积/);
 
   const reasoning = page
@@ -208,7 +208,7 @@ try {
   await button(page, "Run experiment").click();
   assert.equal(await metric(page, "精确双侧 p 值"), "0.1");
   const standalone = page.waitForEvent("download");
-  await button(page, "保存并下载实验报告").click();
+  await button(page, "Save and download report").click();
   await standalone;
 
   await go(page, "/study?view=backup");

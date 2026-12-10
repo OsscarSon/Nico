@@ -212,7 +212,7 @@ export function KnowledgeLessonPage({ id, edition }:{id:string; edition: TopicEd
 export function AcademyProjectPage({ courseId }: {courseId:string}) {
   const course=getAcademyCourse(courseId), source=projectsP1[courseId];
   const copy = p1ProjectText(courseId);
-  const project = source && (copy ? {
+  const project: Project | undefined = source && (copy ? {
     ...source,
     steps: copy.steps,
     review: copy.review,
@@ -224,7 +224,7 @@ export function AcademyProjectPage({ courseId }: {courseId:string}) {
         const output = source.bench.run(values);
         return { ...output, values: output.values.map(([label, value]) => [
           p1ProjectResultText(label), typeof value === "string" ? p1ProjectResultText(value) : value,
-        ]) };
+        ] as const) };
       },
       fields: source.bench.fields.map((field, i) => ({
         ...field,

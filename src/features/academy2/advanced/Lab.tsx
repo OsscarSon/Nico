@@ -20,9 +20,9 @@ import "../data/data.css";
 import "./advanced.css";
 
 import type { LabRecord } from "../../../grading/academy2/advanced/projectEvidence";
-export const directionLabel: Record<Direction, string> = { up: "Increases", down: "Decreases", same: "Approximately unchanged" };
+const directionLabel: Record<Direction, string> = { up: "Increases", down: "Decreases", same: "Approximately unchanged" };
 
-function Lab({
+export function Lab({
   active,
   onResult,
   topic,
