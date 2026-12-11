@@ -192,7 +192,7 @@ try {
       await fits(p);
       if (id === "d16-game-project") {
         await p.goto(`${base}/#/me`);
-        await p.locator(".badge.earned").filter({ hasText: "游戏制作人" }).waitFor();
+        await p.locator(".badge.earned").filter({ hasText: "Game Maker" }).waitFor();
       }
       passed++;
       console.log(`PASS ${width}px ${id} · 插图、实验、门控、问答、迁移、进度`);

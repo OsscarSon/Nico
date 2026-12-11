@@ -210,7 +210,7 @@ try {
       await fit(p);
       if (id === "e01-formula-basics") {
         await p.goto(base + "/#/me");
-        await p.locator(".badge.earned").filter({ hasText: "公式达人" }).waitFor();
+        await p.locator(".badge.earned").filter({ hasText: "Formula Wizard" }).waitFor();
       }
       completed++;
       console.log("PASS " + width + "px " + id + " · 插图、实验、门控、问答、迁移、进度");

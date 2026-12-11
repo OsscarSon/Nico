@@ -60,7 +60,7 @@ try {
     passed++;
 
     await go("/graph");
-    await page.getByLabel("Course").selectOption("advanced-ai");
+    await page.getByRole("combobox", { name: /^Course/ }).selectOption("advanced-ai");
     const example = page.getByRole("link", { name: /five prerequisites for attention/ });
     await example.click();
     const topics = page.locator(".a2-chapter .a2-prereq");

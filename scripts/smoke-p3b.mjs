@@ -38,7 +38,7 @@ async function webChallenge(page) {
   await page.locator('.checklist li[data-ok="false"]').first().waitFor();
   assert.ok(await next(page).isDisabled());
   await fillCode(page, portfolio);
-  const preview = page.frameLocator('iframe[title="网页预览"]').first();
+  const preview = page.frameLocator('iframe[title="Web page preview"]').first();
   await preview.locator("#projects li").first().waitFor();
   assert.equal(await preview.locator("#projects li").count(), 2);
   assert.equal(await preview.locator("header nav a").getAttribute("href"), "#projects");
@@ -124,7 +124,7 @@ try {
 
       for (let step = 0; step < 5; step++) await next(page).click();
       if (index === 0) {
-        const frame = page.frameLocator('iframe[title="网页预览"]');
+        const frame = page.frameLocator('iframe[title="Web page preview"]');
         await frame.getByRole("link", { name: "看作品" }).waitFor();
         assert.equal(await frame.locator("#projects li").count(), 2);
       } else if (index === 1) await tryCalculator(page);

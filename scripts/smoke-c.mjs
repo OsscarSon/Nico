@@ -116,7 +116,7 @@ try {
     assert.deepEqual(errors, []);
     assert.deepEqual(requests, []);
     await page.goto(base + "/#/me");
-    assert.ok(await page.locator(".badge.earned", { hasText: "助手工匠" }).isVisible());
+    assert.ok(await page.locator(".badge.earned", { hasText: "Assistant Builder" }).isVisible());
     await context.close();
   }
 } finally {
