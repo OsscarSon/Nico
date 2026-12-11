@@ -19,6 +19,7 @@ PR #26 remains open for independent review. This report records review evidence 
 
 ## Verification
 
+- The release check on `7c63d27` stopped at ESLint because the A16 browser assertion used Node's `Buffer` without an explicit import. The release fix imports it from `node:buffer` and retains the request body byte-length assertion. Targeted ESLint and the whitespace check passed. The full regression and Immersion browser jobs are tracked on the PR checks page.
 - The original failing `check` job on cb57f0b was reproduced. It reported outdated hashes for the localized simulator implementations. Exact hashes were updated for the reviewed display revisions, retaining the artwork, protected behavior checks and all prior assertions. The subsequent dc300d8 GitHub run passed both jobs. Follow-up UI revisions have their own pinned hashes.
 - `npm run build` passed on the new QA code. The focused P2, P2 Final and P3-A protection suites passed all 17 tests after the last pins were recorded. An earlier local full suite passed 906 of 908 tests with only two outdated UI hash assertions failing. Both GitHub jobs subsequently passed on 4bb6622, including all 908 Vitest cases, the P4 verifier, the build and the Immersion browser job. Both checks also passed on 9c549f7. At the user’s request, the final saved batch was submitted without another local full rerun.
 - The Immersion production browser run passed at 1440, 390 and 360px. It checked reading and vocabulary, formula-preserving translation, keyboard and touch selection, offline lookup, and the AI-off path. A separate intercepted service verified explicit requests for Simplify, Translate and Explain, literal output, cache reuse and clearing, and separate technical and English feedback. The independent Prompt Lab and Tutor smoke also passed in the intercepted AI-on and AI-off configurations.
@@ -26,6 +27,8 @@ PR #26 remains open for independent review. This report records review evidence 
 - All 28 browser scripts passed across the main run and targeted reruns. On 9c549f7, Data Science and Machine Learning passed at 1440, 390 and 360px, opened all 87 topic routes at 390px, and verified four projects with generated reports. It also executed real NumPy, Pandas, Polars, Matplotlib, Seaborn and scikit-learn in Chromium, and graded a submitted Python solution. Both Python assessment sets use English prompts, hints and feedback. Native devices and a real AI provider remain unverified.
 - The review build directly references approximately 1.91 MB of JavaScript and CSS, or 677 kB gzipped. This is a build-size measurement, not a device-load timing. Browser assertions verify that Home does not fetch vocabulary data.
 
-[Browser screenshots from the successful GitHub run](https://github.com/OsscarSon/Nico/actions/runs/48745824902/artifacts/16500523309)
+The release review leaves remaining legacy simulator copy, including the A18–A20 activities, the full field-level academic audit, individual citation verification, native mobile selection and accessibility checks, and live AI provider verification open. Original teaching text, learner-entered content, and simulated protocol payloads can still contain Chinese.
+
+[Desktop and mobile browser screenshots](https://github.com/OsscarSon/Nico/actions/runs/48793324171)
 
 [Surface coverage](SURFACE_COVERAGE.csv) · [Previous E0–E4 checkpoint](CONTINUATION.md) · [GitHub checks](https://github.com/OsscarSon/Nico/pull/26/checks)

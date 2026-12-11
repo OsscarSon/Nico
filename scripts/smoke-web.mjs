@@ -1,6 +1,7 @@
 import { legacySmokeContains, legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Real UI only: all protocol state and challenge evidence comes from user-operable controls.
 import { chromium } from "playwright";
+import { Buffer } from "node:buffer";
 import { mkdirSync } from "node:fs";
 const BASE = process.env.BASE_URL ?? "http://localhost:4173";
 const OUT = process.env.SCREENSHOT_DIR ?? "test-results/web";
