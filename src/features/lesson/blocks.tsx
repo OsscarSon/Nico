@@ -77,7 +77,7 @@ export function SimBlock({
   language = "zh",
 }: { block: Extract<Block, { type: "sim" }>; language?: LegacyLanguage } & Common) {
   const copy = legacyLabels[language];
-  const localizedSimulation = ["bit-switches", "udp", "http", "journey"].includes(block.sim);
+  const localizedSimulation = ["bit-switches", "udp", "http", "journey", "password", "phishing", "privilege"].includes(block.sim);
   return (
     <div>
       <p>{block.intro}</p>

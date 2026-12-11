@@ -3,7 +3,7 @@ import { networkLabText } from "./networkLabCopy";
 import "../styles/network-labs.css";
 export type LabProps = { mode: "free" | "challenge"; onSolved?: () => void };
 export type LabGrade = { ok: boolean; message: string };
-export function LabTasks({ index, total, grade, done, onCheck, onNext, onReset, english = false }: { index: number; total: number; grade: LabGrade | null; done: boolean; onCheck: () => void; onNext: () => void; onReset: () => void; english?: boolean }) {
+export function LabTasks({ index, total, grade, done, onCheck, onNext, onReset, english = false, englishFeedback = false }: { index: number; total: number; grade: LabGrade | null; done: boolean; onCheck: () => void; onNext: () => void; onReset: () => void; english?: boolean; englishFeedback?: boolean }) {
   return <div className="net-task-controls">
     <p>{english ? "Task" : "操作任务"} {Math.min(index + 1, total)} / {total} · {english ? "Complete each task in the simulator." : "每项须有真实状态与结果"}</p>
     <div className="row">
@@ -13,7 +13,7 @@ export function LabTasks({ index, total, grade, done, onCheck, onNext, onReset, 
       </button>
       <button className="btn ghost" disabled={done} onClick={onReset}>{english ? "Reset task" : "重置当前任务"}</button>
     </div>
-    {done ? <Feedback ok>{english ? "All tasks passed. Continue to the quiz." : "全部操作任务通过，可以进入检查题。"}</Feedback> : grade && <Feedback ok={grade.ok}>{english ? networkLabText(grade.message) : grade.message}</Feedback>}
+    {done ? <Feedback english={englishFeedback} ok>{english ? "All tasks passed. Continue to the quiz." : "全部操作任务通过，可以进入检查题。"}</Feedback> : grade && <Feedback english={englishFeedback} ok={grade.ok}>{english ? networkLabText(grade.message) : grade.message}</Feedback>}
   </div>;
 }
 export function LabTrace({ events, english = false }: { events: string[]; english?: boolean }) {

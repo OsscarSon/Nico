@@ -106,11 +106,16 @@ export function coverage() {
   )];
   writeFileSync("docs/academy-2-1/FIELD_ALIGNMENT.csv", fieldRows.join("\n") + "\n");
   const translatedProjects = new Set([...Object.keys(advancedProjectCopy), ...Object.keys(algorithmProjectCopy), ...Object.keys(dataProjectCopy), "foundation-statistics", "intermediate-mathematics", "intermediate-statistics"]);
+  const securityLabNotes: Readonly<Record<string, string>> = {
+    "a18-passwords": "English lesson overlay and simulator controls, derivation status, MFA feedback, and event log; public sample values and verifier bytes retained",
+    "a19-phishing": "English lesson overlay, fictional inbox summaries, evidence, decision feedback, and event log; reserved-domain evidence remains read-only",
+    "a20-least-privilege": "English lesson overlay, permissions, app results, backup and restore feedback, and event log; original note data and checks retained",
+  };
   const surfaces = [
     ["type", "id", "route", "english_status", "notes"],
     ...baseline.legacyLessons.map(([id]) => ["legacy_lesson", id, "/lesson/" + id, hasLegacyEdition(id) || packs.has(id) ? "partial" : "untranslated",
       hasLegacyEdition(id) ? "Dedicated English player, switch simulator and questions; related screens and independent review pending"
-        : packs.has(id) ? "English display-text overlay; simulator controls and other sources still need review" : "Original player, lab and assessment retained"]),
+        : securityLabNotes[id] ?? (packs.has(id) ? "English display-text overlay; simulator controls and other sources still need review" : "Original player, lab and assessment retained")]),
     ...laboratories.map(({ id, english }) => ["laboratory", id, "/lab/" + id, "partial", english + " English directory and workbench UI; model-generated values and prose need individual review"]),
     ...academyCourses.map(({ id }) => {
       const foundation = id === "foundation-mathematics";
@@ -130,7 +135,7 @@ export function coverage() {
     ["system", "profile", "/me", "english-ui", "Profile editor, progress, original path titles, and badges in English"],
     ["system", "course-catalog", "/courses", "partial", "English main and legacy catalogues, module headings, and prerequisite copy"],
     ["system", "path-guides", "/paths", "partial", "English path guides, legacy maps, and knowledge graph controls"],
-    ["simulator", "legacy-foundation-a", "/paths/a", "partial", "English gates, adders, CPU, memory, OS, terminal, subnetting, DNS, switching, reassembly and TCP; other simulator families pending"],
+    ["simulator", "legacy-foundation-a", "/paths/a", "partial", "English controls and feedback for gates, adders, CPU, memory, OS, terminal, subnetting, DNS, switching, reassembly, TCP, A18 passwords, A19 phishing evidence, and A20 least privilege; other simulator families remain partial"],
     ["laboratory-workbenches", "independent-math-statistics", "/lab/math", "partial", "English controls, instructions and report labels across 29 experiments; remaining model error messages need review"],
     ["simulator", "code-editors", "/lesson/b01-variables", "partial", "Python, JavaScript, and HTML controls and common states in English; generated execution diagnostics need full review"],
     ["system", "study", "/study", "partial", "English study library, reading controls, and backup dialog; existing learner data preserved"],

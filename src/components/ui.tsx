@@ -105,12 +105,13 @@ export function ProgressBar({ value, max, label }: { value: number; max: number;
   );
 }
 
-export function Feedback({ ok, children }: { ok: boolean; children: ReactNode }) {
+export function Feedback({ ok, children, english = false }: { ok: boolean; children: ReactNode; english?: boolean }) {
+  const labels = english ? { ok: "Passed.", bad: "Not yet passed." } : { ok: "答对了。", bad: "还不对。" };
   return (
     <div className={`feedback ${ok ? "ok" : "bad"}`} role="status">
       <b aria-hidden="true">{ok ? "✓" : "✗"}</b>
       <span>
-        <span className="sr-only">{ok ? "答对了。" : "还不对。"}</span>
+        <span className="sr-only">{ok ? labels.ok : labels.bad}</span>
         {children}
       </span>
     </div>
