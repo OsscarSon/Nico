@@ -203,7 +203,8 @@ try {
       assert.equal(record.quizTotal, 4);
       assert.equal(record.firstTryCorrect, 0);
       await p.reload();
-      assert.match(await p.locator(".lesson-head").innerText(), /已完成/);
+      await p.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await p.locator(".lesson-head .pill.done").isVisible());
       await fits(p);
       passed++;
       console.log("PASS " + width + "px " + lesson.id + " · 插图、真实结果、反馈、迁移、进度");

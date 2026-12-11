@@ -155,9 +155,10 @@ try {
       assert.equal(record.firstTryCorrect, 0);
       assert.equal(await page.locator(".foundation-sources a").count(), 3);
       if (index < 2) assert.equal(await page.getByRole("link", { name: legacySmokeUi(page, "下一课"), exact: true }).getAttribute("href"), "#/lesson/" + ids[index + 1]);
-      else assert.equal(await page.getByRole("navigation", { name: "课时导航" }).getByRole("link", { name: "回到路线", exact: true }).getAttribute("href"), "#/paths/b");
+      else assert.equal(await page.locator(".stepnav").locator('a[href="#/paths/b"]').getAttribute("href"), "#/paths/b");
       await page.reload();
-      assert.match(await page.locator(".lesson-head").innerText(), /已完成/);
+      await page.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await page.locator(".lesson-head .pill.done").isVisible());
       await noOverflow(page);
       console.log(`PASS ${width}px ${id}: illustration, free task, failure/recovery, challenge, quiz, transfer, saved completion`);
     }

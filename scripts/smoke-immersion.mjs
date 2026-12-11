@@ -298,11 +298,11 @@ try {
     await result.getByText(/could not be reached/).waitFor();
     networkError = false;
     await result.getByRole("button", { name: "Close" }).click();
-    await select(page, "conditions", "conditions", "positive variance");
+    await select(page, "conditions", "conditions", "finite, positive variance");
     const simplified = await clickMode(page, "Simplify");
     await simplified.getByText("The variance is finite and greater than zero.", { exact: true }).waitFor();
     assert.equal(posted.at(-1).mode, "Simplify");
-    assert.equal(posted.at(-1).selected, "positive variance");
+    assert.equal(posted.at(-1).selected, "finite, positive variance");
     await simplified.getByRole("button", { name: "Close" }).click();
     await page.getByText("Practice explaining in English", { exact: true }).click();
     await page.getByRole("textbox", { name: "Your explanation" }).fill("The standardized mean converges to a normal distribution.");

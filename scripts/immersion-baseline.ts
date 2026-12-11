@@ -119,7 +119,7 @@ export function coverage() {
         foundation ? "english-ui" : translatedProjects.has(id) || original ? "partial" : "untranslated",
         foundation ? "Brief, rubric, workbench, numeric checks, JSON labels and Markdown report in English"
           : original ? "Original lesson has a display-text overlay; simulator and runtime copy pending"
-          : translatedProjects.has(id) ? "English workbench copy and report template; shared model data and runtime feedback pending"
+          : translatedProjects.has(id) ? "English workbench and report template; remaining model outputs need review"
           : "Brief, rubric, and report pending"];
     }),
     ["laboratory-workbenches", "foundation-mathematics", "/lab/math?bench=foundation-mathematics/functions", "partial", "Four course workbenches in English; specialized Math Lab tools and directory pending"],
@@ -128,10 +128,12 @@ export function coverage() {
     ["system", "navigation-shell", "/", "english-ui", "Desktop and mobile navigation, homepage shell, top bar, and loading states in English"],
     ["system", "settings", "/settings", "english-ui", "Appearance, preferences, local import, export, confirmation, and error messages in English"],
     ["system", "profile", "/me", "english-ui", "Profile editor, progress, original path titles, and badges in English"],
-    ["system", "course-catalog", "/courses", "partial", "Main catalogue and course overview in English; module headings, prerequisite reasons, and legacy catalogue pending"],
-    ["system", "path-guides", "/paths", "partial", "Six professional path cards, steps, and pin controls in English; knowledge graph controls in English; timeline, legacy paths, and prerequisite reasons pending"],
+    ["system", "course-catalog", "/courses", "partial", "English main and legacy catalogues, module headings, and prerequisite copy"],
+    ["system", "path-guides", "/paths", "partial", "English path guides, legacy maps, and knowledge graph controls"],
+    ["simulator", "legacy-foundation-a", "/paths/a", "partial", "English gates, adders, CPU, memory, OS, terminal, subnetting, DNS, switching, reassembly and TCP; other simulator families pending"],
+    ["laboratory-workbenches", "independent-math-statistics", "/lab/math", "partial", "English controls, instructions and report labels across 29 experiments; remaining model error messages need review"],
     ["simulator", "code-editors", "/lesson/b01-variables", "partial", "Python, JavaScript, and HTML controls and common states in English; generated execution diagnostics need full review"],
-    ["system", "study", "/study", "partial", "English vocabulary entry; study tools and backup copy pending"],
+    ["system", "study", "/study", "partial", "English study library, reading controls, and backup dialog; existing learner data preserved"],
     ["system", "technical-vocabulary", "/vocabulary", "english-ui", "4,519 stored records, 4,515 searchable senses; equivalent records retain bookmark compatibility"],
     ["system", "ai-tutor", "/lab/tutor", "partial", "English default responses; UI and live-service validation pending"],
     ["system", "prompt-lab", "/lab/prompt", "english-ui", "English lab shell, original rule scoring with English examples, and contextual feedback"],

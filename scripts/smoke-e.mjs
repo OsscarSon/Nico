@@ -205,7 +205,8 @@ try {
       assert.equal(record.quizTotal, 4);
       assert.equal(record.firstTryCorrect, 0);
       await p.reload();
-      assert.match(await p.locator(".lesson-head").innerText(), /已完成/);
+      await p.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await p.locator(".lesson-head .pill.done").isVisible());
       await fit(p);
       if (id === "e01-formula-basics") {
         await p.goto(base + "/#/me");

@@ -303,7 +303,7 @@ for (const L of css2) {
   if (L.inline) {
     await setCode(L.inline);
     await btn("Check answer").click();
-    await soon(`${L.id} 用行内 style 绕过：被要求写进 <style>`, async () => (await page.locator("main").innerText()).includes("请把 CSS 写在 <style> 标签里"));
+    await soon(`${L.id} 用行内 style 绕过：被要求写进 <style>`, async () => legacySmokeContains(page, await page.locator("main").innerText(), "请把 CSS 写在 <style> 标签里"));
     check(`${L.id} 绕过时不算通过`, await next().isDisabled());
   }
   await setCode(L.right);
@@ -348,7 +348,7 @@ await btn("Check answer").click();
 await soon("b11 sumTo 通过", async () => (await page.locator("main").innerText()).includes("All checks passed"));
 // 死循环：被停止，页面仍可操作
 await setCode("function sumTo(n) { while (true) {} }");
-await page.getByRole("button", { name: "重置", exact: true }).click();
+await page.getByRole("button", { name: "Reset", exact: true }).click();
 await setCode("while (true) {}");
 const tLoop = Date.now();
 await btn("Run").click();

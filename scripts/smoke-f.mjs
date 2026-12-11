@@ -178,7 +178,8 @@ try {
       assert.equal(saved.quizTotal, 4);
       assert.equal(saved.firstTryCorrect, 0);
       await p.reload();
-      assert.match(await p.locator(".lesson-head").innerText(), /已完成/);
+      await p.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await p.locator(".lesson-head .pill.done").isVisible());
       await fit(p);
       complete++;
       console.log("PASS " + width + "px " + id + " · 开场、实验、故障、判分、迁移、进度");

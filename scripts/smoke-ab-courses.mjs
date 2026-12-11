@@ -141,7 +141,8 @@ try {
       assert.equal(progress.lessons[id].quizTotal, 4);
       assert.equal(progress.lessons[id].firstTryCorrect, 0);
       await p.reload();
-      assert.match(await p.locator(".lesson-head").innerText(), /已完成/);
+      await p.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await p.locator(".lesson-head .pill.done").isVisible());
       await fits(p);
       passed++;
       console.log("PASS " + width + "px " + id + " · 课头、错误恢复、挑战、迁移、进度");

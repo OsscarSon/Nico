@@ -139,7 +139,8 @@ try {
       await p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）")).fill(String(transfers[i])); await click(p, "检查答案"); await next(p).click();
       const record = await p.evaluate(id => JSON.parse(localStorage.getItem("nico-progress")).lessons[id], ids[i]);
       check(`${width}/${ids[i]}: original v1 records actual completion and four assessments`, record.quizTotal === 4 && record.firstTryCorrect === 0 && await p.locator(".foundation-sources a").count() >= 3);
-      await p.reload(); check(`${width}/${ids[i]}: completion persists after reload`, (await p.locator(".lesson-head").innerText()).includes("已完成"));
+      await p.reload(); await p.locator(".lesson-head .pill.done").waitFor();
+      check(`${width}/${ids[i]}: completion persists after reload`, await p.locator(".lesson-head .pill.done").isVisible());
     }
     check(`${width}: no fake remote API, GitHub or deployment requests`, external.length === 0);
     check(`${width}: no uncaught JavaScript errors`, errors.length === 0); await context.close();

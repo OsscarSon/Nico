@@ -195,7 +195,8 @@ try {
       assert.equal(saved.quizTotal, 4);
       assert.equal(saved.firstTryCorrect, 0);
       await p.reload();
-      assert.match(await p.locator(".lesson-head").innerText(), /已完成/);
+      await p.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await p.locator(".lesson-head .pill.done").isVisible());
       passed++;
       console.log(`PASS ${width}px ${id} · 插图、实验、错误与修复、诊断题、迁移、进度`);
     }

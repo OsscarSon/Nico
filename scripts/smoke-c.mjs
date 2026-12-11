@@ -108,7 +108,8 @@ try {
       assert.equal(record.firstTryCorrect, 0);
       assert.equal(await page.locator(".foundation-sources a").count(), 2);
       await page.reload();
-      assert.match(await page.locator(".lesson-head").innerText(), /已完成/);
+      await page.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await page.locator(".lesson-head .pill.done").isVisible());
       await noOverflow(page);
       console.log(`PASS ${width}px ${sample.id} · 插图、自由实验、错误与修复、问答、迁移、进度`);
     }
