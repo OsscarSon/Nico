@@ -247,17 +247,17 @@ try {
       });
     });
     await page.goto(process.env.AI_BASE_URL + "/#/lab/math?experiment=svd&from=im-svd");
-    await opening(page, /课内 AI 导师/);
-    await page.getByLabel("帮助方式").selectOption("答题提示");
-    await page.getByLabel("补充问题").fill("如何开始？");
-    await button(page, "向 AI 导师提问").click();
+    await opening(page, /Lesson AI tutor/);
+    await page.getByLabel("Help mode").selectOption("答题提示");
+    await page.getByLabel("Your question").fill("如何开始？");
+    await button(page, "Ask the AI tutor").click();
     await page.getByText("先检查正交性，再比较误差。", { exact: true }).waitFor();
     assert.equal(request.kind, "tutor");
     assert.match(request.context, /实验目标：SVD/);
     assert.match(request.context, /练习题面/);
     assert.match(request.context, /例题条件/);
     assert.doesNotMatch(request.context, /完整分解为|个人笔记/);
-    assert.match(request.question, /只给第一步/);
+    assert.match(request.question, /Give only the first step/);
     console.log("PASS AI · 配置模式使用本地测试替身核验请求和标识");
     await page.close();
   }
