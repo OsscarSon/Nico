@@ -357,7 +357,7 @@ try {
   await button(task, smokeUi(editor, "运行并检查代码")).click();
   await task
     .getByRole("status")
-    .filter({ hasText: /left candidate|does not match|differs|相等时保留左侧候选|不同/i })
+    .filter({ hasText: /left candidate|candidates on the left|does not match|differs|相等时保留左侧候选|不同/i })
     .last()
     .waitFor({ timeout: 100000 });
   await scratch.fill(

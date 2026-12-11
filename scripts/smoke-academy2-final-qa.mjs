@@ -96,16 +96,16 @@ try {
     }
     await page.goto(site + "/#/lab/research?advanced=research-permutation");
     await page
-      .getByRole("heading", { name: "穷举随机分配检验", exact: true })
+      .getByRole("heading", { name: "Exact randomization test", exact: true })
       .waitFor();
     await page
-      .getByLabel("输入读数，前 n 个属于 A")
+      .getByLabel("Enter readings. The first n belong to group A.")
       .fill("1e-12 2e-12 9e-12 10e-12");
-    await page.getByRole("slider", { name: "A 组人数" }).press("Home");
+    await page.getByRole("slider", { name: "Group A sample size" }).press("Home");
     await button(page, "Run experiment").click();
     assert.equal(
       await page
-        .getByText("精确双侧 p 值", { exact: true })
+        .getByText("Exact two-sided p-value", { exact: true })
         .locator("..")
         .locator("dd")
         .textContent(),
