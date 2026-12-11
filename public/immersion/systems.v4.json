@@ -71,7 +71,7 @@
     "id": "virtual-memory",
     "term": "Virtual memory",
     "meaningZh": "虚拟内存",
-    "definitionEn": "An address-space abstraction that maps virtual addresses to physical storage through operating-system and hardware mechanisms.",
+    "definitionEn": "An address-space abstraction using hardware and operating-system mechanisms to translate virtual addresses and enforce access permissions. Some virtual pages are unmapped, and some pages can be backed by secondary storage.",
     "exampleEn": "Different processes can use the same virtual address without sharing the same memory.",
     "domain": "systems",
     "topicIds": [
@@ -1000,7 +1000,7 @@
     "aliases": [
       "NUL character"
     ],
-    "exampleEn": "The byte after the last visible character of a C string is NUL.",
+    "exampleEn": "A C string stores NUL immediately after its last non-NUL character.",
     "relatedSenseIds": [
       "sys-control-char"
     ],
@@ -1367,7 +1367,7 @@
     "term": "Significand",
     "domain": "systems",
     "partOfSpeech": "noun",
-    "definitionEn": "The coefficient scaled by the base raised to the stored or interpreted exponent in a floating-point number.",
+    "definitionEn": "The coefficient scaled by the format’s radix raised to the effective exponent in a finite floating-point value.",
     "meaningZh": "有效数",
     "aliases": [
       "mantissa",
@@ -1454,7 +1454,7 @@
       "double precision",
       "float64"
     ],
-    "exampleEn": "Binary64 represents all integers up to and including 2⁵³ exactly.",
+    "exampleEn": "Binary64 represents every integer from −2⁵³ through 2⁵³ exactly.",
     "relatedSenseIds": [
       "sys-bin32"
     ],
@@ -1504,7 +1504,7 @@
     "term": "Not a Number",
     "domain": "systems",
     "partOfSpeech": "noun",
-    "definitionEn": "A floating-point result class used for undefined or unrepresentable numerical operations such as zero divided by zero under default IEEE arithmetic.",
+    "definitionEn": "An IEEE floating-point value class distinct from finite values and infinities. Invalid operations such as 0/0 produce a quiet NaN under default exception handling.",
     "meaningZh": "非数值",
     "aliases": [
       "not-a-number",
@@ -2199,7 +2199,7 @@
     "term": "Metastability",
     "domain": "systems",
     "partOfSpeech": "noun",
-    "definitionEn": "A temporary condition in a storage element in which its output has not resolved to a valid logic level within the expected time.",
+    "definitionEn": "A temporary state near an unstable equilibrium in a storage element. Its output can take an unpredictable time to resolve to a valid logic level.",
     "meaningZh": "亚稳态",
     "aliases": [],
     "exampleEn": "An asynchronous input changing near a clock edge can place a flip-flop in metastability.",
@@ -2848,7 +2848,7 @@
     "aliases": [
       "memory barrier"
     ],
-    "exampleEn": "Code using a weak memory model may require a fence between storing data and announcing that the data is ready.",
+    "exampleEn": "A release fence can order earlier writes before a later atomic publication, as part of a matching synchronization protocol.",
     "relatedSenseIds": [
       "sys-memory-ordering"
     ],
@@ -3003,7 +3003,7 @@
     "domain": "systems",
     "partOfSpeech": "noun",
     "definitionEn": "A statement interpreted by the assembler to control output or layout without necessarily encoding a machine instruction.",
-    "meaningZh": "汇编指令声明",
+    "meaningZh": "汇编伪操作（汇编器指令）",
     "aliases": [
       "assembly directive"
     ],
@@ -4014,7 +4014,7 @@
     "term": "Dirty cache line",
     "domain": "systems",
     "partOfSpeech": "noun",
-    "definitionEn": "A cache line whose updated data differs from the copy in the next memory level and may need to be written back.",
+    "definitionEn": "A cache line marked as modified whose data may need to be written to the next memory level.",
     "meaningZh": "脏缓存行",
     "aliases": [],
     "exampleEn": "The dirty indicator is set when a write-back line is modified.",
@@ -4429,7 +4429,7 @@
     "term": "Scalar issue",
     "domain": "systems",
     "partOfSpeech": "noun",
-    "definitionEn": "Dispatching at most one instruction for execution in a single issue opportunity under the usual scalar pipeline model.",
+    "definitionEn": "In a single-issue scalar pipeline, the policy of issuing at most one instruction per clock cycle for execution.",
     "meaningZh": "标量发射",
     "aliases": [],
     "exampleEn": "A scalar-issue processor can still overlap instructions at different pipeline stages.",
@@ -4482,7 +4482,7 @@
     "term": "Random-access memory",
     "domain": "systems",
     "partOfSpeech": "noun",
-    "definitionEn": "Read-write memory whose addressed locations can be accessed directly without processing earlier locations in sequence.",
+    "definitionEn": "Memory in which an addressed location can be accessed directly without first reading the preceding locations. Ordinary main RAM is read-write, but random access describes the access pattern.",
     "meaningZh": "随机访问存储器",
     "aliases": [
       "main memory (common use)"
@@ -5161,7 +5161,7 @@
     "term": "Trap",
     "domain": "systems",
     "partOfSpeech": "noun",
-    "definitionEn": "A synchronous transfer to a handler triggered by the current instruction, such as a system call or an exception.",
+    "definitionEn": "A transfer to an exception or service handler that is synchronous with an instruction. Some architectures use trap for a narrower subtype of synchronous exception.",
     "meaningZh": "陷入（同步处理器异常）",
     "aliases": [],
     "exampleEn": "A system-call instruction triggers a trap so the kernel can handle the request.",
@@ -5619,7 +5619,7 @@
       "glob pattern",
       "pathname expansion"
     ],
-    "exampleEn": "The filename glob *.txt expands to matching text filenames in the working directory.",
+    "exampleEn": "The glob *.txt can expand to the matching filenames. Shell options determine what happens when nothing matches.",
     "relatedSenseIds": [
       "sys-command-line-interface"
     ],
@@ -6326,7 +6326,7 @@
     "term": "Condition variable",
     "domain": "systems",
     "partOfSpeech": "noun",
-    "definitionEn": "A synchronization object that lets a thread wait for a predicate while temporarily releasing its associated mutex.",
+    "definitionEn": "A synchronization object that lets a thread wait for notification. Waiting atomically releases the associated mutex and reacquires it before returning. Check the predicate again after waking.",
     "meaningZh": "条件变量",
     "aliases": [
       "condvar"
@@ -6744,7 +6744,7 @@
     "domain": "systems",
     "partOfSpeech": "noun",
     "definitionEn": "A hardware cache for recent virtual-address translations and related attributes.",
-    "meaningZh": "地址转换后备缓冲器",
+    "meaningZh": "地址转换后备缓冲器（快表）",
     "aliases": [
       "translation cache"
     ],
@@ -6930,7 +6930,7 @@
     "definitionEn": "An approach that shares an object initially and makes a private copy when a participant modifies it.",
     "meaningZh": "写时复制",
     "aliases": [],
-    "exampleEn": "After fork, copy-on-write can let processes share a read-only page until one attempts to write.",
+    "exampleEn": "After fork, parent and child can initially map the same physical copy of a logically writable page. A write triggers a private copy.",
     "relatedSenseIds": [
       "sys-memory-page"
     ],
@@ -8159,7 +8159,7 @@
     "definitionEn": "An IPv6 mechanism through which hosts form addresses using locally generated or configured components and advertised prefixes.",
     "meaningZh": "无状态地址自动配置",
     "aliases": [],
-    "exampleEn": "Using an advertised prefix, a laptop configures a global address with SLAAC.",
+    "exampleEn": "A laptop can form a global address from a suitable advertised prefix whose autonomous-configuration flag is set.",
     "relatedSenseIds": [
       "sys-neighbor-discovery"
     ],

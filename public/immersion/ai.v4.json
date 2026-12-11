@@ -54,7 +54,7 @@
     "id": "pca",
     "term": "Principal component analysis",
     "meaningZh": "主成分分析",
-    "definitionEn": "An orthogonal transformation whose leading directions maximize successive sample variances for centered data.",
+    "definitionEn": "An orthogonal analysis of centered data that finds directions of successively greatest variance subject to orthogonality. Projecting onto the leading directions gives a lower-dimensional representation.",
     "exampleEn": "The first component points along the largest variance of the centered cloud.",
     "domain": "ai",
     "topicIds": [
@@ -170,7 +170,7 @@
     "id": "softmax",
     "term": "Softmax",
     "meaningZh": "Softmax 归一化",
-    "definitionEn": "A mapping that turns finite logits into positive values summing to one by exponentiating and normalizing.",
+    "definitionEn": "A mapping of finite logits to positive probabilities by exponentiating and dividing by their sum, in exact arithmetic.",
     "exampleEn": "Subtracting the largest logit preserves softmax probabilities while improving numerical stability.",
     "domain": "ai",
     "topicIds": [
@@ -191,8 +191,8 @@
     "id": "attention",
     "term": "Scaled dot-product attention",
     "meaningZh": "缩放点积注意力",
-    "definitionEn": "A weighted combination of values whose weights are the softmax of query–key dot products divided by the square root of the key dimension.",
-    "exampleEn": "Causal attention removes future positions from the normalization.",
+    "definitionEn": "A weighted combination of values. For each query, softmax normalizes its dot products with the keys after division by the square root of the key dimension. If a mask is specified, normalization uses the allowed keys.",
+    "exampleEn": "Causal attention excludes keys at future positions from the normalization.",
     "domain": "ai",
     "topicIds": [
       "k-e618e14a8bed"
@@ -1041,8 +1041,8 @@
     "id": "ai-state-space",
     "term": "State space",
     "meaningZh": "状态空间",
-    "definitionEn": "The set of states available in a problem formulation, together with the transitions used in search when specified.",
-    "exampleEn": "On a grid, the state space records each reachable location.",
+    "definitionEn": "The set of states defined by the problem. The transition model specifies which states can follow each state under the available actions.",
+    "exampleEn": "In a grid navigation problem, a state can be a grid location. The transition model describes which location follows a move.",
     "domain": "ai",
     "topicIds": [
       "k-03dfc23a7ccd",
@@ -1228,7 +1228,7 @@
     "term": "Training",
     "meaningZh": "训练（机器学习）",
     "definitionEn": "The process of determining a model's adjustable values or structure from data or experience.",
-    "exampleEn": "During training, the loss decreases as the input weights are updated.",
+    "exampleEn": "During training, an optimizer updates the model weights to reduce the objective over many steps. The loss need not fall at each update.",
     "domain": "ai",
     "topicIds": [
       "k-d299c1d93b22"
@@ -1309,7 +1309,7 @@
     "term": "Weight",
     "meaningZh": "权重（机器学习）",
     "definitionEn": "A model parameter that scales an input, activation, or contribution in a computation.",
-    "exampleEn": "Doubling a positive input weight increases its contribution to the unit's weighted sum.",
+    "exampleEn": "For a fixed positive input to a neuron, doubling its positive weight doubles that input’s contribution to the weighted sum.",
     "domain": "ai",
     "topicIds": [
       "k-d299c1d93b22"
@@ -1892,7 +1892,7 @@
     "term": "Beam search decoding",
     "meaningZh": "束搜索解码",
     "definitionEn": "A sequence decoding method that keeps several high-scoring partial continuations at each step.",
-    "exampleEn": "A beam of width four can maintain four candidate translations until they end.",
+    "exampleEn": "A beam of width four retains up to four high-scoring active candidate translations at a time.",
     "domain": "ai",
     "topicIds": [
       "k-4f6361a116b0"
@@ -2647,7 +2647,7 @@
     "id": "ai-algorithmic-bias",
     "term": "Algorithmic bias",
     "meaningZh": "算法偏差",
-    "definitionEn": "Systematic differences in model errors or outcomes that can disadvantage particular populations or groups.",
+    "definitionEn": "A systematic skew in an algorithm's outputs or errors that can disadvantage particular people or groups. It can stem from data or design choices and depends on deployment context.",
     "exampleEn": "The audit compares false-negative rates across groups after checking sample sizes.",
     "domain": "ai",
     "topicIds": [
@@ -2993,7 +2993,7 @@
     "term": "Ridge regression",
     "meaningZh": "岭回归",
     "definitionEn": "Linear regression fitted using squared prediction loss and a penalty proportional to the squared Euclidean norm of the coefficients.",
-    "exampleEn": "Ridge regression shrinks coefficients when two features are highly correlated.",
+    "exampleEn": "Ridge can stabilize predictions when two features are strongly correlated by penalizing large coefficients.",
     "domain": "ai",
     "topicIds": [
       "k-8e3c17ec3572"
@@ -3021,7 +3021,7 @@
     "term": "Lasso",
     "meaningZh": "套索回归",
     "definitionEn": "Linear regression fitted with a coefficient penalty proportional to the L1 norm, which can set some coefficients exactly to zero.",
-    "exampleEn": "The lasso drops an unhelpful predictor by driving its coefficient to zero.",
+    "exampleEn": "For a sufficiently large penalty, the lasso may set a fitted coefficient to zero.",
     "domain": "ai",
     "topicIds": [
       "k-8e3c17ec3572"
@@ -3101,7 +3101,7 @@
     "id": "ai-logistic-regression",
     "term": "Logistic regression",
     "meaningZh": "逻辑回归",
-    "definitionEn": "A classification model that maps a linear predictor through a logistic link to estimate a binary class probability, or generalizes the construction to several classes.",
+    "definitionEn": "A classification model that applies the logistic function to an affine score to estimate the probability of one of two classes. Multinomial logistic regression generalizes the model with softmax.",
     "exampleEn": "The logistic model estimates the probability that a bird song belongs to the target species.",
     "domain": "ai",
     "topicIds": [
@@ -3534,7 +3534,7 @@
     "term": "Additive smoothing",
     "meaningZh": "加性平滑",
     "definitionEn": "Adding a positive pseudo-count to category counts before normalizing, preventing estimates of zero for unobserved categories.",
-    "exampleEn": "Adding one to each token count prevents a novel word from forcing the class likelihood to zero.",
+    "exampleEn": "Adding one to each vocabulary count prevents a word absent from a particular class's training documents from forcing that class likelihood to zero.",
     "domain": "ai",
     "topicIds": [
       "k-03c5cb6e4675"
@@ -3822,7 +3822,7 @@
     "term": "Cost-complexity pruning",
     "meaningZh": "代价复杂度剪枝",
     "definitionEn": "A method for selecting a subtree by balancing its empirical loss or impurity against a penalty on its number of leaves.",
-    "exampleEn": "Raising the pruning parameter yields a smaller tree with fewer terminal nodes.",
+    "exampleEn": "Raising the pruning parameter from one pruning breakpoint to the next selects a subtree with fewer leaves.",
     "domain": "ai",
     "topicIds": [
       "k-d13adf6dc366"
@@ -3875,7 +3875,7 @@
     "term": "Ensemble learning",
     "meaningZh": "集成学习",
     "definitionEn": "Combining predictions of multiple models to produce one prediction or decision.",
-    "exampleEn": "A voting ensemble combines predictions from several fit classifiers.",
+    "exampleEn": "A voting ensemble combines predictions from several fitted classifiers.",
     "domain": "ai",
     "topicIds": [
       "k-d5304f2edffe",
@@ -3929,7 +3929,7 @@
     "term": "Bagging",
     "meaningZh": "装袋法；自助聚合",
     "definitionEn": "Combining predictions from models fitted on separate bootstrap samples of the training data.",
-    "exampleEn": "Bagging reduces the variability of trees that change substantially when individual rows are replaced.",
+    "exampleEn": "Bagging can stabilize predictions from trees that change substantially when individual training rows are replaced.",
     "domain": "ai",
     "topicIds": [
       "k-d5304f2edffe",
@@ -3957,7 +3957,7 @@
     "term": "Random forest",
     "meaningZh": "随机森林",
     "definitionEn": "An ensemble of trees using randomization in split features and typically bootstrap sampling of training rows.",
-    "exampleEn": "The random forest averages predictions from trees built with different candidate features.",
+    "exampleEn": "A regression forest averages numerical predictions from trees built using randomly selected candidate features.",
     "domain": "ai",
     "topicIds": [
       "k-d5304f2edffe",
@@ -4095,8 +4095,8 @@
     "id": "ai-adaboost",
     "term": "AdaBoost",
     "meaningZh": "自适应提升",
-    "definitionEn": "A boosting method that increases the influence of currently misclassified training examples when fitting the next learner.",
-    "exampleEn": "AdaBoost assigns greater training weight to cases the previous weak learner missed.",
+    "definitionEn": "A boosting method that reweights training examples between rounds, increasing the relative influence of examples the current weak classifier gets wrong.",
+    "exampleEn": "In binary AdaBoost, the weighted errors of the current classifier influence its vote, and misclassified examples receive increased relative weight for the next round.",
     "domain": "ai",
     "topicIds": [
       "k-d5304f2edffe",
@@ -4305,7 +4305,7 @@
     "id": "ai-soft-margin-svm",
     "term": "Soft-margin SVM",
     "meaningZh": "软间隔支持向量机",
-    "definitionEn": "An SVM that permits constraint violations and penalizes them to trade off margin width and classification errors.",
+    "definitionEn": "An SVM that allows and penalizes margin violations to balance a wide margin against its fitting cost. Even a correctly classified point inside the margin can incur a penalty.",
     "exampleEn": "The soft-margin model tolerates a few noisy labels rather than fitting a strict separator.",
     "domain": "ai",
     "topicIds": [
@@ -4521,7 +4521,7 @@
     "term": "Within-cluster sum of squares",
     "meaningZh": "簇内平方和",
     "definitionEn": "The sum of squared distances from each example to its assigned centroid.",
-    "exampleEn": "In the lab, within-cluster SSE decreases as the centroids are updated.",
+    "exampleEn": "Under standard Lloyd updates, within-cluster SSE cannot increase. It stays unchanged once the same assignments and centroids are retained.",
     "domain": "ai",
     "topicIds": [
       "k-15b0d9a0d324",
@@ -4578,7 +4578,7 @@
     "id": "ai-k-means-plus-plus",
     "term": "K-means++ initialization",
     "meaningZh": "K 均值++ 初始化",
-    "definitionEn": "A centroid initialization method that samples later seeds with probability proportional to squared distance from the nearest already chosen seed.",
+    "definitionEn": "A k-means initialization procedure that chooses the first seed uniformly at random and samples later seeds with probability proportional to squared distance to the nearest chosen seed when at least one such distance is positive.",
     "exampleEn": "K-means++ gives a distant point a better chance of becoming an initial centre.",
     "domain": "ai",
     "topicIds": [
@@ -4634,7 +4634,7 @@
     "id": "ai-silhouette-coefficient",
     "term": "Silhouette coefficient",
     "meaningZh": "轮廓系数",
-    "definitionEn": "For a point, the nearest other-cluster mean distance minus its own-cluster mean distance, normalized by the larger of the two distances.",
+    "definitionEn": "For a point in a non-singleton cluster, let a be its mean distance to other points in its cluster and b its minimum mean distance to any other cluster. Its silhouette is (b−a)/max(a,b) when the denominator is positive. A singleton is commonly assigned zero.",
     "exampleEn": "A negative silhouette value suggests the point is closer on average to another cluster.",
     "domain": "ai",
     "topicIds": [
@@ -5031,7 +5031,7 @@
     "term": "Principal component score",
     "meaningZh": "主成分得分",
     "definitionEn": "A centred observation's coordinate after projection onto a selected principal component direction.",
-    "exampleEn": "Two observations with similar first-component scores line up along the same principal axis.",
+    "exampleEn": "Two observations with similar first-component scores project to nearby positions on the first principal component axis.",
     "domain": "ai",
     "topicIds": [
       "k-373f23ff9e76"
@@ -5109,7 +5109,7 @@
     "id": "ai-whitening",
     "term": "Whitening",
     "meaningZh": "白化",
-    "definitionEn": "A linear transformation that gives selected coordinates identity covariance under an assumed covariance model or fitted sample estimate.",
+    "definitionEn": "A linear transformation that gives retained coordinates unit variance and zero covariance under a population covariance model or fitted sample estimate. It requires retaining directions with positive variance.",
     "exampleEn": "PCA whitening divides retained component scores by their standard deviations.",
     "domain": "ai",
     "topicIds": [
@@ -5135,7 +5135,7 @@
     "term": "Reconstruction error",
     "meaningZh": "重构误差",
     "definitionEn": "A measure of the difference between original data and data reconstructed from a compressed or transformed representation.",
-    "exampleEn": "The reconstruction error increases when the lab discards the second principal component.",
+    "exampleEn": "Dropping a PCA component with positive retained variance increases total squared reconstruction error for the fitted data.",
     "domain": "ai",
     "topicIds": [
       "k-373f23ff9e76"
@@ -5554,7 +5554,7 @@
     "term": "Stratified split",
     "meaningZh": "分层划分",
     "definitionEn": "Splitting observations so that each partition approximates the overall proportions of selected groups such as classes.",
-    "exampleEn": "Stratification keeps the rare label represented in most validation folds.",
+    "exampleEn": "If the rare label has enough examples, stratification can keep it represented in every validation fold.",
     "domain": "ai",
     "topicIds": [
       "k-06f0c3f2e9d2",
@@ -6673,7 +6673,7 @@
     "term": "Generalization gap",
     "meaningZh": "泛化差距",
     "definitionEn": "The difference between population risk and empirical risk, often estimated using a representative held-out sample.",
-    "exampleEn": "The large gap between held-out and training losses suggests poor generalization.",
+    "exampleEn": "A large held-out loss minus training loss signals a gap between fitted and held-out performance. The held-out loss itself measures how well the model generalizes.",
     "domain": "ai",
     "topicIds": [
       "ml-loss-gradient",
@@ -7095,7 +7095,7 @@
     "term": "Learning rate",
     "meaningZh": "学习率",
     "definitionEn": "A scale factor controlling the size of a parameter update in an iterative optimizer.",
-    "exampleEn": "A high learning rate makes the iterates oscillate around the minimum.",
+    "exampleEn": "On a quadratic objective, a sufficiently large learning rate can make gradient steps oscillate or diverge.",
     "domain": "ai",
     "topicIds": [
       "ml-loss-gradient",
@@ -7425,7 +7425,7 @@
     "term": "Gradient accumulation",
     "meaningZh": "梯度累积",
     "definitionEn": "Adding gradient contributions across multiple forward and backward passes before a single optimizer step.",
-    "exampleEn": "With properly scaled loss, accumulating gradients over four microbatches matches a larger batch for the same computation.",
+    "exampleEn": "With appropriate normalization and the same per-example computations, accumulating gradients across four microbatches can match a single larger batch.",
     "domain": "ai",
     "topicIds": [
       "ml-loss-gradient",
@@ -8220,7 +8220,7 @@
     "id": "ai-leaf-tensor",
     "term": "Leaf tensor",
     "meaningZh": "叶张量",
-    "definitionEn": "In PyTorch autograd, a tensor at the start of the tracked computation rather than the result of a tracked operation.",
+    "definitionEn": "In PyTorch, a tensor with gradient tracking is a leaf if it was created directly rather than produced by a tracked operation. By convention, tensors that do not require gradients are also leaves.",
     "exampleEn": "A parameter constructed by the module is usually a leaf tensor and receives a gradient after backward.",
     "domain": "ai",
     "topicIds": [
@@ -8274,7 +8274,7 @@
     "id": "ai-no-grad",
     "term": "No-grad mode",
     "meaningZh": "无梯度记录模式",
-    "definitionEn": "A mode that prevents tracking operations for gradient computation even on inputs that normally require gradients.",
+    "definitionEn": "A PyTorch context in which most operations do not record a backward graph, even when inputs require gradients. Tensor factories that take a requires_grad argument are exempt.",
     "exampleEn": "Inference uses no-grad mode to avoid building a derivative graph.",
     "domain": "ai",
     "topicIds": [
@@ -8378,8 +8378,8 @@
     "id": "ai-dataloader",
     "term": "DataLoader",
     "meaningZh": "数据加载器（PyTorch）",
-    "definitionEn": "A PyTorch iterator adapter that draws, batches, and optionally parallelizes data retrieval from a dataset.",
-    "exampleEn": "The DataLoader shuffles training rows and emits batches of sixteen.",
+    "definitionEn": "A PyTorch iterable that combines a dataset with sampling, batching, and optional parallel data loading.",
+    "exampleEn": "A DataLoader configured with shuffling and a batch size of sixteen can return the training examples in batches of sixteen.",
     "domain": "ai",
     "topicIds": [
       "k-4f3a0ab8ffe4"
@@ -8403,7 +8403,7 @@
     "id": "ai-model-state",
     "term": "State dictionary",
     "meaningZh": "状态字典（PyTorch）",
-    "definitionEn": "A mapping from module names to parameter tensors and persistent buffers, or the corresponding optimizer state mapping.",
+    "definitionEn": "In PyTorch, a module state dictionary maps parameter and persistent-buffer names to their saved values. Optimizers have a separate state dictionary with parameter-group settings and per-parameter state.",
     "exampleEn": "The checkpoint reloads the model state dictionary into a matching architecture.",
     "domain": "ai",
     "topicIds": [
@@ -8485,7 +8485,7 @@
     "id": "ai-loss-scaling",
     "term": "Loss scaling",
     "meaningZh": "损失缩放",
-    "definitionEn": "Multiplying the loss before backward and undoing that factor on gradients to avoid low-precision underflow.",
+    "definitionEn": "Multiplying the loss before backpropagation and unscaling the gradients before applying the optimizer update, to reduce gradient underflow in mixed precision.",
     "exampleEn": "Loss scaling keeps small gradients representable in a float16 backward pass.",
     "domain": "ai",
     "topicIds": [
@@ -8694,7 +8694,7 @@
     "term": "Cross-correlation (CNN)",
     "meaningZh": "互相关运算（卷积网络）",
     "definitionEn": "Sliding a kernel across an input and summing elementwise products without flipping kernel coordinates, as most deep learning convolution operators do.",
-    "exampleEn": "A filter with unequal weights gives different responses under cross-correlation and flipped mathematical convolution.",
+    "exampleEn": "On the input window [1, 2], the kernel [−1, 1] yields 1 by cross-correlation and −1 when flipped for mathematical convolution.",
     "domain": "ai",
     "topicIds": [
       "k-bc8297361aff"
@@ -9163,7 +9163,7 @@
     "term": "Forget gate",
     "meaningZh": "遗忘门",
     "definitionEn": "An LSTM gate scaling how much of the previous cell state passes into the next cell state.",
-    "exampleEn": "A near-zero forget gate clears the corresponding stored component.",
+    "exampleEn": "A near-zero forget gate removes most of the corresponding previous-state contribution. The input gate can still write new content there.",
     "domain": "ai",
     "topicIds": [
       "k-20154038db0d"
@@ -9509,7 +9509,7 @@
     "term": "Causal attention mask",
     "meaningZh": "因果注意力掩码",
     "definitionEn": "A mask excluding positions later than the query position to enforce an autoregressive dependency order.",
-    "exampleEn": "During training, the causal mask prevents the predicted token from using the next target token.",
+    "exampleEn": "With shifted targets in next-token prediction, the representation at position t can use inputs through position t to predict the token at position t+1.",
     "domain": "ai",
     "topicIds": [
       "k-e618e14a8bed",
@@ -10227,7 +10227,7 @@
     "term": "WordPiece",
     "meaningZh": "WordPiece 子词算法",
     "definitionEn": "A subword tokenizer family that uses a learned vocabulary and typically applies greedy longest-match segmentation at inference time.",
-    "exampleEn": "WordPiece separates a rare form into a beginning token and continuation pieces.",
+    "exampleEn": "With a learned vocabulary containing un and ##helpful, longest matching can represent unhelpful as those two subword pieces.",
     "domain": "ai",
     "topicIds": [
       "k-3d6ee02e7c2c",
@@ -10279,7 +10279,7 @@
     "term": "Padding token",
     "meaningZh": "填充词元",
     "definitionEn": "A special token used to make sequences in a batch equal length for array operations.",
-    "exampleEn": "The batch pads short sequences and masks their extra positions from attention.",
+    "exampleEn": "A batch pads short sequences and uses a separate attention mask to exclude padding positions as keys.",
     "domain": "ai",
     "topicIds": [
       "k-3d6ee02e7c2c",
@@ -10413,7 +10413,7 @@
     "id": "ai-pretraining",
     "term": "Pretraining",
     "meaningZh": "预训练",
-    "definitionEn": "Learning general parameters or representations from a broad, often large dataset before targeted adaptation.",
+    "definitionEn": "Initial training that learns reusable parameters or representations before a later adaptation or task-specific training stage. It often uses a broad or large dataset.",
     "exampleEn": "The base model learns next-token prediction on a broad text collection before instruction tuning.",
     "domain": "ai",
     "topicIds": [

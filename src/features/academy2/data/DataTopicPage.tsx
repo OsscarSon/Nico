@@ -1,3 +1,4 @@
+import { dataProgramText } from "../../../content/immersion/dataProgramCopy";
 import { topicEditionTitle } from "../../../content/immersion/topicEditions";
 import { englishDataVariant } from "../../../content/immersion/seededQuestions";
 import { localizeCoreLesson, localizeExercise, localizeQuestion, localizeStructuredLesson } from "../../../content/immersion/topicCopy";
@@ -394,8 +395,9 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
           <details>
             <summary>Open the Python assessment</summary>
             <QuestionCard
-                topic={id}
-              question={item.programming.question}
+              topic={id}
+              english={english}
+              question={english ? localizeQuestion(item.programming.question, dataProgramText) : item.programming.question}
               onAttempt={(response) =>
                 save(item.programming!.question, response)
               }
@@ -412,8 +414,9 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
               Extended programming assessment · {item.extension.question.functionName}
             </summary>
             <QuestionCard
-                topic={id}
-              question={item.extension.question}
+              topic={id}
+              english={english}
+              question={english ? localizeQuestion(item.extension.question, dataProgramText) : item.extension.question}
               onAttempt={(response) => save(item.extension!.question, response)}
               last={
                 data.questionBank?.[id]?.[item.extension.question.id]

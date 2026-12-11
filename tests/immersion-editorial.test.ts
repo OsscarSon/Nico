@@ -7,7 +7,10 @@ import { evaluate } from "../src/grading/academy2/teaching/questions";
 import { getLesson } from "../src/content";
 import { findP4Lesson } from "../src/content/academy2/advanced";
 import { findAlgorithmLesson } from "../src/content/academy2/algorithms";
-import { localizeExercise, localizeOriginalLesson, localizeStructuredLesson } from "../src/content/immersion/topicCopy";
+import { codeLesson, p3CodeKeys } from "../src/content/academy2/data/python";
+import { p4DataPrograms } from "../src/content/academy2/data/p4Python";
+import { dataProgramText } from "../src/content/immersion/dataProgramCopy";
+import { localizeExercise, localizeOriginalLesson, localizeQuestion, localizeStructuredLesson } from "../src/content/immersion/topicCopy";
 import { gradeExercise } from "../src/grading/academy2/p1/progress";
 import { translateAlignedTopic } from "../src/features/immersion/alignedTopicReading";
 import type { ReadingSelection } from "../src/features/immersion/selection";
@@ -16,6 +19,16 @@ import { readEditorialPacks } from "../scripts/immersion-editorial-audit";
 
 describe("Editor-supplied lesson copy", () => {
   const edit = (text: string) => "Example English copy: " + text;
+
+  it("uses English for both data-programming assessment sets while preserving executable inputs", () => {
+    for (const key of [...p3CodeKeys, ...Object.keys(p4DataPrograms)]) {
+      const original = codeLesson(key)!.question;
+      const { prompt, explanation, hint, ...assessment } = localizeQuestion(original, dataProgramText);
+      expect([prompt, explanation, hint].join(" "), key).not.toMatch(/\p{Script=Han}/u);
+      const source = { ...original, prompt, explanation, hint };
+      expect({ ...assessment, prompt, explanation, hint }).toEqual(source);
+    }
+  });
 
   it("can translate narration and feedback while preserving formulas, runnable code and grading keys", () => {
     const topic = findAlgorithmLesson("k-2ff5b3b7875e")!.lesson;

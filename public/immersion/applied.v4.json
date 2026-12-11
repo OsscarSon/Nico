@@ -297,7 +297,7 @@
     "id": "applied-delta-time",
     "term": "Delta time",
     "domain": "applied",
-    "definitionEn": "Elapsed time between successive frame updates, typically supplied in seconds.",
+    "definitionEn": "An elapsed-time value for the current update, typically in seconds. A game engine may provide separate real-time and time-scaled values.",
     "meaningZh": "帧间经过时间",
     "aliases": [
       "frame delta"
@@ -1337,7 +1337,7 @@
     "id": "applied-active-in-hierarchy",
     "term": "Active in hierarchy",
     "domain": "applied",
-    "definitionEn": "A Unity GameObject property indicating that both the object and its ancestors are active in the hierarchy.",
+    "definitionEn": "Unity’s effective activation flag for a GameObject. It is true when the object’s own activation flag and those of all its ancestors are true.",
     "meaningZh": "层级中有效激活",
     "aliases": [],
     "exampleEn": "A lit lamp with its own active flag set becomes inactive in the hierarchy when the room parent is deactivated.",
@@ -1388,7 +1388,7 @@
     "id": "applied-awake-callback",
     "term": "Awake callback",
     "domain": "applied",
-    "definitionEn": "A Unity lifecycle function used for early initialization when the engine activates the object or loads its scene under the documented conditions.",
+    "definitionEn": "A Unity initialization callback that runs once per script instance when its active GameObject is loaded, instantiated, or first activated. A disabled component can still receive Awake if its GameObject is active.",
     "meaningZh": "Awake 初始化回调",
     "aliases": [],
     "exampleEn": "The inventory component uses Awake to initialize its item collection before it is read by Start.",
@@ -1492,7 +1492,7 @@
     "id": "applied-enum-underlying-type",
     "term": "Enumeration underlying type",
     "domain": "applied",
-    "definitionEn": "The integral storage type chosen for a C# enumeration.",
+    "definitionEn": "The integral type that determines the storage and range of values of a C# enumeration. If no explicit underlying type is given, it is int.",
     "meaningZh": "枚举基础类型",
     "aliases": [],
     "exampleEn": "Declaring a state enum with byte as its underlying type limits its named values to that type's range.",
@@ -2341,7 +2341,7 @@
     "id": "applied-electric-potential-difference",
     "term": "Potential difference",
     "domain": "applied",
-    "definitionEn": "Energy transferred per unit charge between two specified points, with a sign that depends on ordering.",
+    "definitionEn": "The difference in electric potential between two points. In electrostatics, the change in a charge’s potential energy per unit charge is the final potential minus the initial potential.",
     "meaningZh": "电势差",
     "aliases": [
       "voltage"
@@ -2816,7 +2816,7 @@
     "id": "applied-adc-resolution",
     "term": "ADC resolution",
     "domain": "applied",
-    "definitionEn": "The number of coding levels of a converter, often expressed in bits and tied to the ideal code spacing for a specified range.",
+    "definitionEn": "The granularity of an ADC’s digital representation, often expressed as the number of bits. An ideal uniform N-bit ADC has 2ᴺ codes; actual measurement accuracy can be lower.",
     "meaningZh": "模数转换分辨率",
     "aliases": [],
     "exampleEn": "With the same full-scale range, a 12-bit ADC has four times as many codes as a 10-bit ADC.",
@@ -3298,7 +3298,7 @@
     "definitionEn": "The current drawn by a motor at zero shaft speed for specified electrical conditions.",
     "meaningZh": "堵转电流",
     "aliases": [],
-    "exampleEn": "The simulator reports a large stall current before the shaft starts rotating.",
+    "exampleEn": "At a fixed applied voltage, the current measured with the shaft held stationary after the electrical transient is the steady stall current.",
     "relatedSenseIds": [
       "applied-pwm"
     ],
@@ -3390,7 +3390,7 @@
     "term": "Volatile register access",
     "domain": "applied",
     "definitionEn": "A volatile-qualified access through which firmware tells the compiler to preserve observable reads or writes as required by the implementation.",
-    "meaningZh": "易变寄存器访问",
+    "meaningZh": "volatile 限定的寄存器访问",
     "aliases": [],
     "exampleEn": "Two volatile reads of the timer may produce different counts even when the source code writes neither.",
     "relatedSenseIds": [],
@@ -3551,7 +3551,7 @@
     "definitionEn": "The ordering used by an interrupt controller to decide which pending requests are serviced first and when they may preempt one another.",
     "meaningZh": "中断优先级",
     "aliases": [],
-    "exampleEn": "The design assigns the sampling timer higher priority than a background status LED.",
+    "exampleEn": "The design gives the sampling timer interrupt higher priority than the timer interrupt used to update the status indicator.",
     "relatedSenseIds": [],
     "topicIds": [
       "k-82c626c9206d"
@@ -5010,7 +5010,7 @@
     "definitionEn": "The homogeneous coordinate space in which fixed clipping rules delimit the visible region before perspective division.",
     "meaningZh": "裁剪空间",
     "aliases": [],
-    "exampleEn": "A triangle can straddle the near boundary even when only one vertex lies outside clip space.",
+    "exampleEn": "A triangle can cross the near clipping plane even if only one of its vertices lies outside the clip volume.",
     "relatedSenseIds": [
       "shader"
     ],
@@ -5086,7 +5086,7 @@
     "definitionEn": "The mapping from normalized device coordinates into a selected window rectangle and depth range.",
     "meaningZh": "视口变换",
     "aliases": [],
-    "exampleEn": "The viewport maps the left half of the output to a split-screen camera.",
+    "exampleEn": "A split-screen game maps one camera’s normalized device coordinates into the left half of the output window.",
     "relatedSenseIds": [
       "shader"
     ],
@@ -5244,7 +5244,7 @@
     "aliases": [
       "backface culling"
     ],
-    "exampleEn": "Back-face culling avoids drawing inward-facing triangles of a closed opaque model.",
+    "exampleEn": "Back-face culling skips triangles classified as facing away from the camera by the selected winding convention.",
     "relatedSenseIds": [
       "shader"
     ],
@@ -5438,7 +5438,7 @@
     "id": "applied-shader-sampler",
     "term": "Shader sampler",
     "domain": "applied",
-    "definitionEn": "A shader resource binding used to read texture values with specified sampling behavior.",
+    "definitionEn": "A shader sampling binding that selects sampling behavior such as filtering and coordinate wrapping. Depending on the graphics API, it can be separate from the texture binding or combined with it.",
     "meaningZh": "着色器采样器",
     "aliases": [],
     "exampleEn": "The fragment shader samples a checkerboard using the bound sampler and the current UV.",
@@ -5740,7 +5740,7 @@
     "definitionEn": "A texture holding directions or offsets used to perturb the normal in shading while preserving the original mesh geometry.",
     "meaningZh": "法线贴图",
     "aliases": [],
-    "exampleEn": "A normal map adds fine trim reflections that disappear from the silhouette when the surface is viewed edge-on.",
+    "exampleEn": "A normal map adds small highlights and shading variations while the model’s silhouette remains unchanged.",
     "relatedSenseIds": [
       "shader"
     ],
@@ -5994,7 +5994,7 @@
     "id": "applied-initial-value-problem-sim",
     "term": "Initial-value problem",
     "domain": "applied",
-    "definitionEn": "A differential equation together with the state prescribed at the starting time, defining the evolution to be computed.",
+    "definitionEn": "A differential equation or system together with the initial data prescribed at a starting time. For a higher-order equation, the data can include initial derivatives.",
     "meaningZh": "初值问题",
     "aliases": [],
     "exampleEn": "The initial-value problem specifies both the dropped ball's height and its initial vertical velocity.",
@@ -6091,7 +6091,7 @@
     "id": "applied-collision-impulse",
     "term": "Collision impulse",
     "domain": "applied",
-    "definitionEn": "A momentary momentum change approximating the velocity effect of a short collision.",
+    "definitionEn": "The time integral of a contact force during a collision, equal to that force’s contribution to the body’s momentum change. A simulation can model it as an instantaneous update.",
     "meaningZh": "碰撞冲量",
     "aliases": [],
     "exampleEn": "The solver applies equal and opposite impulses to the two contacting rigid bodies.",
@@ -7033,7 +7033,7 @@
     "definitionEn": "The point about which a planar rigid body is instantaneously rotating when its angular speed is nonzero.",
     "meaningZh": "瞬时旋转中心",
     "aliases": [],
-    "exampleEn": "With one wheel stationary and the other rolling, the differential drive pivots around the stationary side's contact line in the ideal model.",
+    "exampleEn": "If one wheel is stationary and the other rolls without slipping, the ideal differential-drive robot turns about the stationary wheel’s ground-contact point in the plane.",
     "relatedSenseIds": [],
     "topicIds": [
       "k-a7656824dac0"
@@ -7245,7 +7245,7 @@
     "id": "applied-state-covariance",
     "term": "State estimate covariance",
     "domain": "applied",
-    "definitionEn": "A matrix summarizing the estimated error variance of the state components and their cross-correlations.",
+    "definitionEn": "The covariance matrix of the state estimation error. Its diagonal gives component error variances, and its off-diagonal entries give covariances between component errors.",
     "meaningZh": "状态估计误差协方差",
     "aliases": [],
     "exampleEn": "The positional uncertainty ellipse is derived from the position block of the state estimate covariance.",
@@ -7667,7 +7667,7 @@
     "id": "applied-camera-intrinsic-matrix",
     "term": "Camera intrinsic matrix",
     "domain": "applied",
-    "definitionEn": "A matrix mapping ideal normalized camera coordinates to pixel coordinates through focal lengths and principal point parameters.",
+    "definitionEn": "A matrix mapping ideal normalized camera coordinates to pixel coordinates. Its parameters include focal lengths, principal point coordinates, and a skew term when the camera model permits it.",
     "meaningZh": "相机内参矩阵",
     "aliases": [],
     "exampleEn": "Calibration finds that differing horizontal and vertical focal-length estimates are needed to project onto this image grid.",
@@ -7866,7 +7866,7 @@
     "id": "applied-worst-case-execution-time",
     "term": "Worst-case execution time",
     "domain": "applied",
-    "definitionEn": "An upper bound on the runtime of a task under defined assumptions about its code, inputs and execution platform.",
+    "definitionEn": "The maximum execution time of a task under stated assumptions about its code, inputs, and platform. Schedulability analysis can use a conservative upper bound when the exact maximum is unknown.",
     "meaningZh": "最坏情况执行时间",
     "aliases": [],
     "exampleEn": "The schedulability calculation uses the worst-case execution time rather than the mean measured from easy inputs.",

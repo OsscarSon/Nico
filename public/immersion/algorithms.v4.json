@@ -24,7 +24,7 @@
     "id": "invariant",
     "term": "Loop invariant",
     "meaningZh": "循环不变量",
-    "definitionEn": "A property that is true before and after each iteration, and helps establish correctness.",
+    "definitionEn": "A property established before the first iteration and preserved by every completed iteration. At loop exit it can be combined with the stopping condition to prove a postcondition.",
     "exampleEn": "In insertion sort, the processed prefix is sorted after each iteration.",
     "domain": "algorithms",
     "topicIds": [
@@ -245,7 +245,7 @@
     "definitionEn": "The event that different inputs have the same hash value.",
     "meaningZh": "哈希碰撞",
     "aliases": [],
-    "exampleEn": "Two distinct keys in a hash table may hash to the same bucket.",
+    "exampleEn": "The toy hash function h(k) = k mod 11 gives keys 4 and 15 the same hash value, 4.",
     "relatedSenseIds": [
       "hash-function"
     ],
@@ -957,7 +957,7 @@
     "id": "algo-insertion-point",
     "term": "Insertion point",
     "meaningZh": "插入位置",
-    "definitionEn": "A position between elements, possibly at an endpoint, where a new key can be placed without violating sorted order.",
+    "definitionEn": "A location in a sorted sequence, including before the first or after the last element, where a new key can be placed without breaking sorted order. Equal keys can admit more than one insertion point.",
     "exampleEn": "A key of 5 has insertion point 2 in [1,4,7].",
     "domain": "algorithms",
     "topicIds": [
@@ -1140,7 +1140,7 @@
     "id": "algo-bubble-sort",
     "term": "Bubble sort",
     "meaningZh": "冒泡排序",
-    "definitionEn": "A sorting algorithm that repeatedly exchanges adjacent out-of-order items until none remain.",
+    "definitionEn": "A sorting algorithm that makes successive passes, comparing adjacent records and swapping any out-of-order pair. A pass with no swaps establishes that the sequence is sorted.",
     "exampleEn": "One left-to-right bubble-sort pass on [6,4,1,3] moves 6 to the last position.",
     "domain": "algorithms",
     "topicIds": [
@@ -2318,7 +2318,7 @@
     "term": "Rooted tree",
     "meaningZh": "有根树",
     "definitionEn": "A tree with a distinguished root that gives each other vertex a unique parent.",
-    "exampleEn": "A file-system hierarchy can be modeled as a rooted tree when links that introduce cycles are ignored.",
+    "exampleEn": "A directory hierarchy is a rooted tree if each directory except the root has exactly one parent and symbolic links are treated as links outside the tree.",
     "domain": "algorithms",
     "topicIds": [
       "k-589d2767b853",
@@ -3128,7 +3128,7 @@
     "term": "List splice",
     "meaningZh": "链表拼接",
     "definitionEn": "Moving or inserting a known consecutive group of linked records by reconnecting the links at its boundaries.",
-    "exampleEn": "A doubly linked list can splice a range in constant time when both boundaries are already known.",
+    "exampleEn": "A doubly linked list can splice a range with a constant number of pointer changes when both boundaries are known. Updating separately stored lengths can also require the range length.",
     "domain": "algorithms",
     "topicIds": [
       "k-712306d0d959"
@@ -3330,7 +3330,7 @@
     "term": "Double hashing",
     "meaningZh": "双重哈希",
     "definitionEn": "An open-addressing method in which one hash chooses an initial position and another determines the probe step.",
-    "exampleEn": "For a table of prime size, a nonzero second hash step can visit every slot before repeating.",
+    "exampleEn": "A prime table size m and a second hash chosen in 1 through m−1 guarantee that the probe sequence visits every slot before repeating.",
     "domain": "algorithms",
     "topicIds": [
       "k-3ba20d509029",
@@ -3980,7 +3980,7 @@
     "id": "algo-sift-down",
     "term": "Sift-down operation",
     "meaningZh": "下滤操作",
-    "definitionEn": "Repairing heap order beneath a node by repeatedly moving it toward a child with more extreme priority.",
+    "definitionEn": "A heap-order repair that swaps a node that violates heap order with its highest-priority child, repeating until order is restored or the node reaches a leaf.",
     "exampleEn": "After replacing a min-heap root, sift-down compares the replacement with the smaller child at each level.",
     "domain": "algorithms",
     "topicIds": [
@@ -4492,7 +4492,7 @@
     "id": "algo-graph-density",
     "term": "Graph density",
     "meaningZh": "图的密度",
-    "definitionEn": "The number of edges present divided by the maximum possible under the graph model, such as a simple directed or undirected graph.",
+    "definitionEn": "For a simple graph with at least two vertices, the number of edges divided by the maximum permitted by the directed or undirected graph model.",
     "exampleEn": "A simple undirected graph with 4 vertices and 3 edges has density 3/6.",
     "domain": "algorithms",
     "topicIds": [
@@ -5441,7 +5441,7 @@
     "id": "algo-spanning-forest",
     "term": "Spanning forest",
     "meaningZh": "生成森林",
-    "definitionEn": "A collection of spanning trees, one per connected component of an undirected graph.",
+    "definitionEn": "An acyclic subgraph containing every vertex of an undirected graph. A maximal spanning forest has one spanning tree per connected component of the original graph.",
     "exampleEn": "A triangle and one isolated vertex have a spanning forest with a two-edge tree and a singleton.",
     "domain": "algorithms",
     "topicIds": [
@@ -5721,7 +5721,7 @@
     "term": "Quicksort",
     "meaningZh": "快速排序",
     "definitionEn": "A sorting algorithm that partitions an input around a pivot and recursively sorts the partitions.",
-    "exampleEn": "After putting entries below pivot 5 on one side and entries above 5 on the other, quicksort recurses on the two sides.",
+    "exampleEn": "A three-way partition around pivot 5 separates keys below, equal to, and above 5. Quicksort then recurses only on the first and last groups.",
     "domain": "algorithms",
     "topicIds": [
       "k-b17d84d0f79b",
