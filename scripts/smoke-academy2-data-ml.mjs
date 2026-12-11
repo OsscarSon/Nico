@@ -379,7 +379,7 @@ try {
     await route(notebook, "/lab/data?experiment=" + scenario);
     const cell = notebook.locator(".p3-notebook-cell").nth(1);
     await details(cell, "Open Python editor").click();
-    await button(cell, "运行 Python").click();
+    await button(cell, "Run Python").click();
     const output = cell.locator("pre[role=status]");
     await output.waitFor({ timeout: 110000 });
     assert.match(
@@ -391,11 +391,11 @@ try {
   await route(notebook, "/topics/k-8e3c17ec3572");
   await details(notebook, "Compare Python from scratch with a library").click();
   const pair = notebook.locator(".p3-code");
-  await button(pair, "运行 Python").first().click();
+  await button(pair, "Run Python").first().click();
   const scratchOutput = pair.locator("pre[role=status]").first();
   await scratchOutput.waitFor({ timeout: 105000 });
   assert.match(await scratchOutput.textContent(), /^7/);
-  await button(pair, "运行 Python").nth(1).click();
+  await button(pair, "Run Python").nth(1).click();
   await pair
     .getByText("Both runs produced the same result.", { exact: true })
     .waitFor({ timeout: 110000 });

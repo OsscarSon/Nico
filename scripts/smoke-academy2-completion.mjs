@@ -218,22 +218,22 @@ try {
     });
     const py = await ctx.newPage();
     await go(py, "/topics/fs-mean");
-    await opening(py, /进阶题库/);
+    await opening(py, /Extension questions/);
     const program = py.locator(".study-program");
     await program.locator(".cm-content").fill("def mean(values):\n    return sum(values) / len(values)");
-    await button(program, "运行并检查代码").click();
-    await program.getByText("已通过 3 组运行核验。", { exact: true }).waitFor({ timeout: 100000 });
-    await opening(py, /双栏运行对照/);
-    const compare = py.locator("details").filter({ has: py.getByText(/双栏运行对照/) });
+    await button(program, "Run and check code").click();
+    await program.getByText("Passed 3 test cases.", { exact: true }).waitFor({ timeout: 100000 });
+    await opening(py, /Side-by-side code comparison/);
+    const compare = py.locator("details").filter({ has: py.getByText(/Side-by-side code comparison/) });
     await compare.locator(".teaching-python").nth(1).waitFor();
     for (const runner of await compare.locator(".teaching-python").all()) {
-      await button(runner, "运行 Python").click();
+      await button(runner, "Run Python").click();
       await runner
         .locator("pre[role=status]")
         .filter({ hasText: /^4(?:\.0)?$/ })
         .waitFor();
     }
-    await compare.getByText(/两次真实运行结果一致/).waitFor();
+    await compare.getByText(/Both programs produced matching output/).waitFor();
     await ctx.close();
     console.log("PASS Pyodide · 编程题三组输入与双栏真实运行");
   }

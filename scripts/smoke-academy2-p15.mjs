@@ -201,18 +201,18 @@ try {
 
     await go(page, "/topics/fs-population");
     await bank.locator("summary").click();
-    await bank.getByRole("checkbox", { name: /每个年级各抽/ }).check();
-    await bank.getByRole("checkbox", { name: /对所有年级学生普查/ }).check();
-    await bank.getByRole("button", { name: "提交答案" }).click();
-    await bank.getByText("已答对", { exact: false }).first().waitFor();
+    await bank.getByRole("checkbox", { name: /Sample a group of students from each grade/ }).check();
+    await bank.getByRole("checkbox", { name: /Survey every student in every grade/ }).check();
+    await bank.getByRole("button", { name: "Submit answer" }).click();
+    await bank.getByText("Correct", { exact: false }).first().waitFor();
 
     await go(page, "/topics/fm-proof");
     await bank.locator("summary").click();
     await bank
-      .getByRole("textbox", { name: "写下你的论证" })
+      .getByRole("textbox", { name: "Your argument" })
       .fill("有理数可写为整数之比，平方后仍是。");
-    await bank.getByRole("button", { name: "按检查点自行复核" }).click();
-    await bank.getByText("开放题由你或教师复核。", { exact: false }).waitFor();
+    await bank.getByRole("button", { name: "Review with the checklist" }).click();
+    await bank.getByText("Review your response yourself or ask an instructor.", { exact: false }).waitFor();
     assert.ok(
       !(await page.evaluate(
         () =>
@@ -254,14 +254,14 @@ try {
   const offlinePage = await offline.newPage();
   await go(offlinePage, "/topics/fm-trig");
   await offlinePage
-    .getByText("编辑并在浏览器运行 Python", { exact: true })
+    .getByText("Edit and run Python in the browser", { exact: true })
     .click();
   await offlinePage
-    .getByRole("button", { name: "运行 Python", exact: true })
+    .getByRole("button", { name: "Run Python", exact: true })
     .click();
   await offlinePage
     .locator(".teaching-python pre[role=status]", {
-      hasText: "Python 加载失败",
+      hasText: "Python could not load",
     })
     .waitFor();
   await offline.close();
@@ -292,12 +292,12 @@ try {
     }
     const code = await context.newPage();
     await go(code, "/topics/fm-trig");
-    await code.getByText("编辑并在浏览器运行 Python", { exact: true }).click();
+    await code.getByText("Edit and run Python in the browser", { exact: true }).click();
     await code
       .locator(".teaching-python .code-editor[data-engine=cm]")
       .waitFor();
     await code
-      .getByRole("button", { name: "运行 Python", exact: true })
+      .getByRole("button", { name: "Run Python", exact: true })
       .click();
     const output = code.locator(".teaching-python pre[role=status]");
     await output.waitFor({ timeout: 100000 });

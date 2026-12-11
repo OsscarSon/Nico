@@ -134,7 +134,7 @@ function Block({ item, widgets, level, sectionClass, topic, anchor, english }: B
         <figure className="teaching-formula" id={topic?anchor:undefined}>
           <MathText latex={item.latex} display />
           {item.caption && <figcaption data-immersion-block={anchor + "-caption"} tabIndex={-1}>{rich(item.caption)}</figcaption>}
-          {topic&&<div className="study-tools"><CopyFormula latex={item.latex}/><Favorite item={{kind:"formula",topic,anchor,title:item.caption??"数学公式",text:item.latex}}/></div>}
+          {topic&&<div className="study-tools"><CopyFormula latex={item.latex}/><Favorite item={{kind:"formula",topic,anchor,title:item.caption??"Formula",text:item.latex}}/></div>}
         </figure>
       );
     case "note":
@@ -227,16 +227,16 @@ function Block({ item, widgets, level, sectionClass, topic, anchor, english }: B
           </pre>
           {item.expected && (
             <>
-              <p>示例输出</p>
+              <p>Example output</p>
               <pre tabIndex={0}>{item.expected}</pre>
             </>
           )}
           {item.runnable && (
             <details>
-              <summary>编辑并在浏览器运行 Python</summary>
+              <summary>Edit and run Python in the browser</summary>
               <MountOnOpen
                 render={() => (
-                  <Suspense fallback={<p role="status">正在加载代码编辑器…</p>}>
+                  <Suspense fallback={<p role="status">Loading the code editor…</p>}>
                     <PythonExample initial={item.code} />
                   </Suspense>
                 )}
@@ -263,7 +263,7 @@ function Block({ item, widgets, level, sectionClass, topic, anchor, english }: B
     case "summary":
       return (
         <section>
-          <Heading>小结</Heading>
+          <Heading>Summary</Heading>
           <ul>
             {item.points.map((point, i) => (
               <li key={i} data-immersion-block={anchor + "-point-" + (i + 1)} tabIndex={-1}>{rich(point)}</li>
@@ -274,7 +274,7 @@ function Block({ item, widgets, level, sectionClass, topic, anchor, english }: B
     case "references":
       return (
         <section>
-          <Heading>教材与参考</Heading>
+          <Heading>Textbooks and references</Heading>
           <ul className="a2-link-list">
             {item.items.map((source, i) => (
               <li key={i}>

@@ -353,7 +353,7 @@ await setCode("while (true) {}");
 const tLoop = Date.now();
 await btn("Run").click();
 await soon("b11 死循环被停止并给出提示", async () => (await page.locator("main").innerText()).includes("太久") || (await page.locator("main").innerText()).includes("停不下来"), 15000);
-check("b11 死循环之后页面仍然可以操作", (await btn("重置").isEnabled()) && Date.now() - tLoop < 14000);
+check("b11 死循环之后页面仍然可以操作", (await btn("Reset").isEnabled()) && Date.now() - tLoop < 14000);
 
 // B11 第二个挑战（DOM）和 B12：页面在沙盒 iframe 里，检查程序读 DOM
 await page.evaluate(() => localStorage.clear());

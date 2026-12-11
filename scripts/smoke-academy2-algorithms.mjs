@@ -376,8 +376,8 @@ try {
         .filter({ hasText: /Compare two Python implementations/ }),
     })
     .first();
-  await button(pair, "运行 Python").first().click();
-  await button(pair, "运行 Python").nth(1).click();
+  await button(pair, "Run Python").first().click();
+  await button(pair, "Run Python").nth(1).click();
   await pair
     .getByText("Both runs produced the same result.", { exact: true })
     .waitFor({ timeout: 100000 });

@@ -150,7 +150,8 @@ try {
     for (const [alias, id] of [["a21", "a21-http-status"], ["a22", "a22-error-logs"]]) {
       await p.goto(base + "/#/lesson/" + alias);
       await p.locator(".lesson-head").waitFor();
-      assert.ok(await p.getByText("已完成", { exact: true }).isVisible());
+      await p.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await p.locator(".lesson-head .pill.done").isVisible());
       const stored = await p.evaluate(() => JSON.parse(localStorage.getItem("nico-progress")));
       assert.ok(stored.lessons[id]);
       assert.equal(stored.lessons[alias], undefined);
