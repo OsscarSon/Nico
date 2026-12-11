@@ -4797,7 +4797,7 @@
     "id": "ds-join-predicate",
     "term": "Join predicate",
     "meaningZh": "连接谓词",
-    "definitionEn": "A Boolean expression identifying which pairs of input rows qualify as matches in a join.",
+    "definitionEn": "A SQL condition determining which input row pairs match. Only TRUE makes a pair a match. FALSE and UNKNOWN do not.",
     "exampleEn": "The join predicate required equal station IDs and measurement dates.",
     "domain": "data-science",
     "topicIds": [
@@ -6778,8 +6778,8 @@
     ],
     "sources": [
       {
-        "title": "OpenDSA · Relational Algebra",
-        "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/Database/Database/html/RelationalAlgebra.html",
+        "title": "UC Berkeley CS 186 · Relational Algebra",
+        "url": "https://cs186berkeley.net/notes/note6/",
         "section": "Operators of relational algebra"
       }
     ],
@@ -6800,8 +6800,8 @@
     ],
     "sources": [
       {
-        "title": "OpenDSA · Relational Algebra",
-        "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/Database/Database/html/RelationalAlgebra.html",
+        "title": "UC Berkeley CS 186 · Relational Algebra",
+        "url": "https://cs186berkeley.net/notes/note6/",
         "section": "Operators of relational algebra"
       }
     ],
@@ -6822,8 +6822,8 @@
     ],
     "sources": [
       {
-        "title": "OpenDSA · Relational Algebra",
-        "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/Database/Database/html/RelationalAlgebra.html",
+        "title": "UC Berkeley CS 186 · Relational Algebra",
+        "url": "https://cs186berkeley.net/notes/note6/",
         "section": "Operators of relational algebra"
       }
     ],
@@ -6844,8 +6844,8 @@
     ],
     "sources": [
       {
-        "title": "OpenDSA · Relational Algebra",
-        "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/Database/Database/html/RelationalAlgebra.html",
+        "title": "UC Berkeley CS 186 · Relational Algebra",
+        "url": "https://cs186berkeley.net/notes/note6/",
         "section": "Operators of relational algebra"
       }
     ],
@@ -6866,8 +6866,8 @@
     ],
     "sources": [
       {
-        "title": "OpenDSA · Relational Algebra",
-        "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/Database/Database/html/RelationalAlgebra.html",
+        "title": "UC Berkeley CS 186 · Relational Algebra",
+        "url": "https://cs186berkeley.net/notes/note6/",
         "section": "Operators of relational algebra"
       }
     ],
@@ -6888,8 +6888,8 @@
     ],
     "sources": [
       {
-        "title": "OpenDSA · Relational Algebra",
-        "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/Database/Database/html/RelationalAlgebra.html",
+        "title": "UC Berkeley CS 186 · Relational Algebra",
+        "url": "https://cs186berkeley.net/notes/note6/",
         "section": "Operators of relational algebra"
       }
     ],
@@ -6910,8 +6910,8 @@
     ],
     "sources": [
       {
-        "title": "OpenDSA · Relational Algebra",
-        "url": "https://opendsa-server.cs.vt.edu/ODSA/Books/Database/Database/html/RelationalAlgebra.html",
+        "title": "UC Berkeley CS 186 · Relational Algebra",
+        "url": "https://cs186berkeley.net/notes/note6/",
         "section": "Operators of relational algebra"
       }
     ],

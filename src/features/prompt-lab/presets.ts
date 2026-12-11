@@ -14,26 +14,26 @@ export type Preset = {
 export const presets: Preset[] = [
   {
     id: "leave-email",
-    title: "给班主任写请假邮件",
-    scenario: "学生要给班主任写一封请假邮件。",
-    weak: "写个请假邮件",
+    title: "Write an absence request to a teacher",
+    scenario: "A student needs to email their teacher to request an absence.",
+    weak: "Write an absence email.",
     strong:
-      "你是一位帮学生润色邮件的助手。请帮我写一封给班主任的请假邮件。\n背景：我是高二学生，明天（周三）上午要去医院复诊，需要请半天假，下午回学校上课。\n格式：称呼、事由、请假时间、结尾致谢，共 4 段。\n要求：语气礼貌，不超过 150 字，不要编造病情细节。",
+      "You are an assistant who helps students edit emails. Write an absence request to my teacher.\nContext: I have a follow-up appointment on Wednesday morning and will return for afternoon classes.\nFormat: Write four short paragraphs for the greeting, reason, timing, and thanks.\nUse a polite tone and no more than 150 words. Do not invent medical details.",
   },
   {
     id: "explain-dns",
-    title: "给初中生解释 DNS",
-    scenario: "向完全没学过网络的初中生解释 DNS 是什么。",
-    weak: "解释一下 DNS",
+    title: "Explain DNS to a middle school student",
+    scenario: "Explain DNS to a middle school student with no networking background.",
+    weak: "Explain DNS.",
     strong:
-      "你是一位擅长打比方的网络老师。请给一个完全没学过网络的初中生解释 DNS 是什么。\n格式：先用一句话说它做什么，再用一个生活里的比喻，最后列 3 个要点。\n要求：不超过 200 字，不要出现“递归解析”“权威服务器”这类术语。",
+      "You are a networking teacher who uses analogies. Explain DNS to a middle school student.\nFormat: Start with one sentence, give a familiar analogy, then list three points.\nUse no more than 200 words and avoid terms like recursive resolution or authoritative server.",
   },
   {
     id: "meeting-todo",
-    title: "把会议记录整理成待办",
-    scenario: "把一段简短的会议记录整理成待办事项。",
-    weak: "总结一下：小王周五前提交报告，小李下周一联系客户并确认报价，我周三前更新排期。",
+    title: "Turn meeting notes into action items",
+    scenario: "Turn the short meeting notes into action items.",
+    weak: "Summarize: Sam files the report by Friday, Taylor confirms the quote with the client next Monday, and I update the schedule by Wednesday.",
     strong:
-      "请把下面的会议记录整理成待办事项，用表格列出：事项、负责人、截止时间。如果记录里没有写明截止时间，填“未说明”，不要自己猜。\n会议记录：小王周五前提交报告，小李下周一联系客户并确认报价，我周三前更新排期。",
+      "List the action items in a table with task, owner, and deadline columns. If a deadline is missing, write “Not specified”. Do not guess.\nContext: Sam files the report by Friday, Taylor confirms the quote with the client next Monday, and I update the schedule by Wednesday.",
   },
 ];

@@ -60,7 +60,7 @@ try {
     for (const [catalogId, id, settings, answers, transfer, witness] of cases) {
       const intermediate = catalogId.includes("-");
       await p.goto(base + "/#/courses?view=legacy");
-      if (intermediate) await click(p, "中阶阶段");
+      if (intermediate) await click(p, "Intermediate");
       await p.getByRole("searchbox").fill(catalogId);
       const entry = p.locator(".academy-course a");
       assert.equal(await entry.getAttribute("href"), "#/lesson/" + id);

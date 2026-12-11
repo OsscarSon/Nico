@@ -21,14 +21,14 @@ export function BookmarkList({ data }: { data: Study }) {
   return (
     <>
       <section className="a2-panel">
-        <h2>收藏</h2>
-        {!favorites.length && <p>可在课程、知识点、例题和公式旁收藏。</p>}
+        <h2>Bookmarks</h2>
+        {!favorites.length && <p>Bookmark courses, topics, worked examples, and formulas from their pages.</p>}
         <ul className="a2-link-list">
           {favorites.map(([id, item]) => (
             <li key={id}>
               <Link to={bookmarkPath(item)}>{item.title}</Link>{" "}
               <small>
-                {{ course: "课程", topic: "知识点", example: "例题", formula: "公式" }[item.kind]}
+                {{ course: "Course", topic: "Topic", example: "Worked example", formula: "Formula" }[item.kind]}
               </small>
               <button
                 type="button"
@@ -40,25 +40,25 @@ export function BookmarkList({ data }: { data: Study }) {
                   }))
                 }
               >
-                取消收藏
+                Remove bookmark
               </button>
             </li>
           ))}
         </ul>
       </section>
       <section className="a2-panel">
-        <h2>实验与项目报告</h2>
-        {!reports.length && <p>完成实验或验证项目时，可以保存实际输出和分析。</p>}
+        <h2>Experiment and project reports</h2>
+        {!reports.length && <p>Save outputs and analysis when you complete an experiment or verify a project.</p>}
         {reports.map(([id, item]) => (
           <details key={id}>
             <summary>
-              {item.title} · {item.kind === "experiment" ? "实验" : "项目"} ·{" "}
+              {item.title} · {item.kind === "experiment" ? "Experiment" : "Project"} ·{" "}
               {new Date(item.at).toLocaleDateString()}
             </summary>
             <pre className="study-report">{item.markdown}</pre>
             {item.topic && (
               <Link to={reportLink(item.kind, item.topic)}>
-                相关教学 ↗
+                Open related material ↗
               </Link>
             )}
             <div className="row">
@@ -66,7 +66,7 @@ export function BookmarkList({ data }: { data: Study }) {
                 className="btn secondary"
                 onClick={() => downloadText("nico-report-" + id + ".md", item.markdown)}
               >
-                下载报告
+                Download report
               </button>
               <button
                 className="btn ghost"
@@ -77,7 +77,7 @@ export function BookmarkList({ data }: { data: Study }) {
                   }))
                 }
               >
-                移除报告
+                Remove report
               </button>
             </div>
           </details>

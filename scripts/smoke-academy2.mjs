@@ -50,9 +50,9 @@ try {
     assert.equal(await page.locator(".a2-course-card").getAttribute("href"), "#/courses/foundation-systems?module=network");
     await page.locator(".a2-course-card").click();
     const network = page.locator('details[data-module="network"]');
-    await network.locator("a", { hasText: "读懂报错与日志" }).waitFor();
+    await network.locator("a", { hasText: "Reading errors and logs" }).waitFor();
     assert.equal(await network.getAttribute("open"), "");
-    assert.notEqual(await network.locator("a", { hasText: "读懂报错与日志" }).getAttribute("href"), null);
+    assert.notEqual(await network.locator("a", { hasText: "Reading errors and logs" }).getAttribute("href"), null);
     assert.equal(await page.locator(".a2-chapter").count() > 4, true);
     if (width === 390) await screenshot("course");
     assert.equal(await getProgress(page), null);
@@ -66,16 +66,16 @@ try {
     const topics = page.locator(".a2-chapter .a2-prereq");
     await topics.waitFor();
     assert.equal(await topics.getByRole("checkbox").count(), 5);
-    await topics.getByRole("checkbox", { name: "我已掌握：向量点积" }).check();
-    assert.match(await topics.innerText(), /自评 1\/5/);
-    const prerequisite = topics.getByRole("link", { name: /向量点积/ });
+    await topics.getByRole("checkbox", { name: "I understand The dot product" }).check();
+    assert.match(await topics.innerText(), /Self-check 1\/5/);
+    const prerequisite = topics.getByRole("link", { name: /The dot product/ });
     assert.equal(await prerequisite.getAttribute("href"), "#/topics/fm-dot");
     await prerequisite.click();
     await page.getByRole("heading", { name: "The dot product", exact: true, level: 1 }).waitFor();
     await page.locator(".a2-crumbs a").first().click();
-    const review = page.getByRole("link", { name: "向量点积", exact: true }).and(page.locator('[aria-current="location"]'));
+    const review = page.getByRole("link", { name: "The dot product", exact: true }).and(page.locator('[aria-current="location"]'));
     await review.waitFor();
-    assert.equal(await review.innerText(), "向量点积");
+    assert.equal(await review.innerText(), "The dot product");
     assert.equal(await getProgress(page), null);
     if (width === 1440) { await go("/graph"); await screenshot("graph"); }
     console.log("PASS " + width + "px · Attention 先修自评、跨模块复习");

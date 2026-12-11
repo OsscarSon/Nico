@@ -1,0 +1,225 @@
+{
+  "invariant": {
+    "title": "Loop invariants and counting",
+    "label": "Number sequence",
+    "parameterLabel": "Inclusive threshold"
+  },
+  "cost": {
+    "title": "Counting loop operations",
+    "label": "Input size n",
+    "parameterLabel": "Loop type: linear / triangular / halving"
+  },
+  "linear": {
+    "title": "Linear search",
+    "label": "Input list",
+    "parameterLabel": "Target value"
+  },
+  "binary": {
+    "title": "Binary search",
+    "label": "Sorted list",
+    "parameterLabel": "Target value"
+  },
+  "sort": {
+    "title": "Comparing three sorting algorithms",
+    "label": "List to sort",
+    "parameterLabel": "insertion / selection / merge"
+  },
+  "array": {
+    "title": "Array operations",
+    "label": "Comma-separated operations"
+  },
+  "list": {
+    "title": "Linked list operations",
+    "label": "Comma-separated operations"
+  },
+  "stack": {
+    "title": "Stack operations",
+    "label": "Comma-separated operations"
+  },
+  "queue": {
+    "title": "Queue operations",
+    "label": "Comma-separated operations"
+  },
+  "hash": {
+    "title": "Hashing with separate chaining",
+    "label": "List of integer keys",
+    "parameterLabel": "Number of buckets"
+  },
+  "recursive": {
+    "title": "Tracing the recursion stack",
+    "label": "Nonnegative integer n",
+    "parameterLabel": "factorial / fibonacci / memoized"
+  },
+  "representation": {
+    "title": "Graph adjacency representations",
+    "label": "Edges such as A>B",
+    "parameterLabel": "directed / undirected"
+  },
+  "bfs": {
+    "title": "Breadth-first search by layers",
+    "label": "Edges such as A>B (directed) or A-B (undirected)",
+    "parameterLabel": "Start,end"
+  },
+  "dfs": {
+    "title": "Depth-first traversal and backtracking",
+    "label": "Edges such as A>B (directed) or A-B (undirected)",
+    "parameterLabel": "Start,end"
+  },
+  "topo": {
+    "title": "Kahn topological sort",
+    "label": "Directed edges such as A>B"
+  },
+  "dijkstra": {
+    "title": "Dijkstra shortest paths with nonnegative weights",
+    "label": "Weighted directed edges such as A>B:2",
+    "parameterLabel": "Start,end"
+  },
+  "bellman": {
+    "title": "Bellman–Ford and negative cycles",
+    "label": "Weighted directed edges such as A>B:-2",
+    "parameterLabel": "Start,end"
+  },
+  "mst": {
+    "title": "Kruskal’s minimum spanning forest",
+    "label": "Weighted undirected edges such as A-B:4"
+  },
+  "flow": {
+    "title": "Edmonds–Karp maximum flow",
+    "label": "Directed capacities such as A>B:3",
+    "parameterLabel": "Source,sink"
+  },
+  "matching": {
+    "title": "Alternating paths and bipartite matching",
+    "label": "Left-to-right edges such as A>X"
+  },
+  "reverse": {
+    "title": "Reversing a singly linked list",
+    "label": "Node values"
+  },
+  "bst": {
+    "title": "Insertion and search in a binary search tree",
+    "label": "Insertion sequence",
+    "parameterLabel": "Search key"
+  },
+  "avl": {
+    "title": "AVL rotations and search",
+    "label": "Insertion sequence",
+    "parameterLabel": "Search key"
+  },
+  "heap": {
+    "title": "Binary min-heap",
+    "label": "Insertion sequence",
+    "parameterLabel": "Number of pops"
+  },
+  "trie": {
+    "title": "Trie prefix search",
+    "label": "Comma-separated English words",
+    "parameterLabel": "Lowercase prefix"
+  },
+  "union": {
+    "title": "Union–find set merging",
+    "label": "Union operations such as A-B",
+    "parameterLabel": "Endpoints to query"
+  },
+  "segment": {
+    "title": "Iterative segment tree",
+    "label": "Integer array",
+    "parameterLabel": "q:left:right or u:index:value"
+  },
+  "fenwick": {
+    "title": "Fenwick tree prefix differences",
+    "label": "Integer array",
+    "parameterLabel": "q:left:right or u:index:value"
+  },
+  "suffix": {
+    "title": "Doubling suffix array",
+    "label": "Text"
+  },
+  "kmp": {
+    "title": "KMP prefix function and search",
+    "label": "Text",
+    "parameterLabel": "Pattern (overlap allowed)"
+  },
+  "recurrence": {
+    "title": "Cost of a divide-and-conquer recursion tree",
+    "label": "Power of 2, n≤16"
+  },
+  "greedy": {
+    "title": "Earliest-finish-time interval scheduling",
+    "label": "Start,end; separate intervals with semicolons"
+  },
+  "queens": {
+    "title": "N-queens backtracking",
+    "label": "Board size (1–7)"
+  },
+  "dp": {
+    "title": "0/1 knapsack table",
+    "label": "Weight,value; separate items with semicolons",
+    "parameterLabel": "Capacity"
+  },
+  "window": {
+    "title": "Maximum fixed-window sum",
+    "label": "Integer array",
+    "parameterLabel": "Window width"
+  },
+  "pointers": {
+    "title": "Two-sum with sorted input",
+    "label": "Ascending list",
+    "parameterLabel": "Target sum"
+  },
+  "prefix": {
+    "title": "Static prefix sums",
+    "label": "Integer array",
+    "parameterLabel": "Half-open interval: l,r"
+  },
+  "amortized": {
+    "title": "Amortized cost of dynamic-array append",
+    "label": "Number of appends"
+  },
+  "geometry": {
+    "title": "Convex hull of a point set",
+    "label": "x,y; separate points with semicolons"
+  },
+  "random": {
+    "title": "Reproducible randomized Quicksort",
+    "label": "Integer array",
+    "parameterLabel": "Random seed"
+  },
+  "online": {
+    "title": "LRU and optimal offline paging",
+    "label": "Page reference sequence",
+    "parameterLabel": "Cache size in pages"
+  },
+  "approx": {
+    "title": "2-approximation for vertex cover",
+    "label": "Undirected edges"
+  },
+  "fpt": {
+    "title": "Vertex-cover branching with budget k",
+    "label": "Undirected edges",
+    "parameterLabel": "Cover budget k"
+  },
+  "dfa": {
+    "title": "DFA for strings ending in 101",
+    "label": "Binary string"
+  },
+  "tm": {
+    "title": "Turing machine tape and step limit",
+    "label": "Unary input string",
+    "parameterLabel": "Mode,step limit, e.g. increment,20"
+  },
+  "certificate": {
+    "title": "Verifying a subset-sum certificate",
+    "label": "Candidate integers",
+    "parameterLabel": "Target:index list"
+  },
+  "sat-clique": {
+    "title": "Reduction from 3SAT to CLIQUE",
+    "label": "Three literals per clause; separate clauses with semicolons"
+  },
+  "reduction": {
+    "title": "Vertex cover and independent set by complement",
+    "label": "Undirected edges",
+    "parameterLabel": "Candidate cover vertices"
+  }
+}

@@ -1,4 +1,4 @@
-import { smokeCopy } from "./immersion-smoke-copy.mjs";
+import { smokeCopy, smokeTextContaining, smokeUi } from "./immersion-smoke-copy.mjs";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -79,15 +79,15 @@ try {
     assert.equal(await page.locator("[data-course]").count(), 30);
     assert.match(
       await page.locator("[data-course='foundation-applied']").textContent(),
-      /14 个知识点/,
+      /14 topics available/,
     );
     assert.match(
       await page.locator("[data-course='intermediate-applied']").textContent(),
-      /16 个知识点/,
+      /16 topics available/,
     );
     assert.match(
       await page.locator("[data-course='advanced-applied']").textContent(),
-      /20 个知识点/,
+      /20 topics available/,
     );
     await fit(page);
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
@@ -96,19 +96,19 @@ try {
     const quantumTitle = topics.find(([id]) => id === quantum)[3];
     await go(page, "/topics/" + quantum, quantumTitle);
     await page.locator(".katex").first().waitFor();
-    await page.getByText("打开课程实验", { exact: true }).click();
+    await page.getByText(smokeUi(page, "打开课程实验"), { exact: true }).click();
     await button(page, "Run experiment").click();
-    assert.equal(await metric(page, "概率总和"), "1");
-    await page.getByRole("slider", { name: "相位（度）" }).press("Home");
+    assert.equal(await metric(page, "Total probability"), "1");
+    await page.getByRole("slider", { name: "Phase (degrees)" }).press("Home");
     await button(page, "Run experiment").click();
-    assert.equal(await metric(page, "测得 0 的概率"), "1");
+    assert.equal(await metric(page, "Probability of measuring 0"), "1");
     await fit(page);
     if (width !== 360) await capture(page, "quantum-" + width);
 
-    await go(page, "/lab/ml?advanced=train-transformer", "因果注意力层训练");
+    await go(page, "/lab/ml?advanced=train-transformer", "Training a causal attention layer");
     await button(page, "Run experiment").click();
-    const before = Number(await metric(page, "留出集基线损失")),
-      after = Number(await metric(page, "留出集训练后损失"));
+    const before = Number(await metric(page, "Baseline holdout loss")),
+      after = Number(await metric(page, "Holdout loss after training"));
     assert.ok(after < before);
     await fit(page);
     if (width !== 360) await capture(page, "transformer-" + width);
@@ -123,7 +123,7 @@ try {
     if (await ai.isChecked()) await ai.uncheck();
     await go(page, "/topics/" + quantum, quantumTitle);
     assert.equal(
-      await page.getByText("AI 学习帮助", { exact: true }).count(),
+      await page.getByText("AI study help", { exact: true }).count(),
       0,
     );
     assert.equal(
@@ -147,12 +147,12 @@ try {
   const collision = "k-46fe981be8f5";
   const title = topics.find(([id]) => id === collision)[3];
   await go(page, "/topics/" + collision, title);
-  await page.getByText("打开课程实验", { exact: true }).click();
+  await page.getByText(smokeUi(page, "打开课程实验"), { exact: true }).click();
   await button(page, "Run experiment").click();
-  assert.equal(await metric(page, "交集面积"), "2");
+  assert.equal(await metric(page, "Intersection area"), "2");
   await button(page, "Use this run as baseline").click();
   await page.getByLabel("Expected direction").selectOption("down");
-  await page.getByRole("slider", { name: "移动盒横坐标" }).press("Home");
+  await page.getByRole("slider", { name: "Moving box x-coordinate" }).press("Home");
   await button(page, "Run experiment").click();
   await page
     .getByRole("status")
@@ -160,34 +160,34 @@ try {
     .waitFor();
   const draft = page.waitForEvent("download");
   await button(page, "Save and download report").click();
-  assert.match(readFileSync(await (await draft).path(), "utf8"), /交集面积/);
+  assert.match(readFileSync(await (await draft).path(), "utf8"), /Intersection area/);
 
   const reasoning = page
     .locator("details")
-    .filter({ has: page.getByText("结构化推理与独立变式", { exact: true }) });
+    .filter({ has: page.getByText(smokeUi(page, "结构化推理与独立变式"), { exact: true }) });
   await reasoning.locator("summary").click();
-  await button(reasoning, "换一组推理参数").click();
+  await button(reasoning, "Try another reasoning variant").click();
   for (const [name, value] of [
-    ["横向交叠", "2"],
-    ["纵向交叠", "3"],
-    ["交集面积", "6"],
+    ["Horizontal overlap", "2"],
+    ["Vertical overlap", "3"],
+    ["Intersection area", "6"],
   ]) {
     await reasoning.getByLabel(name, { exact: true }).fill(value);
-    const step = button(reasoning, "核对本步");
+    const step = button(reasoning, smokeUi(page, "核对本步"));
     if (await step.count()) await step.click();
   }
-  await button(reasoning, "提交答案").click();
-  await reasoning.getByText(/把第二个矩形的左边界/).waitFor();
-  await page.getByText("Python 判题与种子变式", { exact: true }).click();
-  await button(page, "换一组核验数据").click();
+  await button(reasoning, smokeUi(page, "提交答案")).click();
+  await reasoning.getByText(smokeTextContaining(page, "把第二个矩形的左边界")).waitFor();
+  await page.getByText(smokeUi(page, "Python 判题与种子变式"), { exact: true }).click();
+  await button(page, smokeUi(page, "换一组核验数据")).click();
   await page
     .locator(".study-program .cm-content")
     .fill(
       "def intersection_area(a, b):\n    return max(0,min(a[0]+a[2],b[0]+b[2])-max(a[0],b[0]))*max(0,min(a[1]+a[3],b[1]+b[3])-max(a[1],b[1]))",
     );
-  await button(page, "运行并检查代码").click();
+  await button(page, smokeUi(page, "运行并检查代码")).click();
   await page
-    .getByText("已通过 6 组运行核验。", { exact: true })
+    .getByText(smokeUi(page, "已通过 6 组运行核验。"), { exact: true })
     .waitFor({ timeout: 90_000 });
 
   await go(page, "/projects/advanced-applied", "Study localization, perception, and path planning");
@@ -195,7 +195,7 @@ try {
   await fit(page);
   await capture(page, "applied-project-390");
   await go(page, "/projects/advanced-security");
-  await heading(page, "在本机完成代码交付").waitFor();
+  await heading(page, "Complete the code deliverable locally").waitFor();
   await page
     .getByText("python projects/p4/verify.py --only paper", { exact: true })
     .waitFor();
@@ -203,23 +203,23 @@ try {
   await go(
     page,
     "/lab/research?advanced=research-permutation",
-    "穷举随机分配检验",
+    "Exact randomization test",
   );
   await button(page, "Run experiment").click();
-  assert.equal(await metric(page, "精确双侧 p 值"), "0.1");
+  assert.equal(await metric(page, "Exact two-sided p-value"), "0.1");
   const standalone = page.waitForEvent("download");
   await button(page, "Save and download report").click();
   await standalone;
 
   await go(page, "/study?view=backup");
   const backup = page.waitForEvent("download");
-  await button(page, "导出完整备份").click();
+  await button(page, "Export complete backup").click();
   const file = await (await backup).path();
   const contents = JSON.parse(readFileSync(file, "utf8"));
   assert.ok(
     Object.values(contents.library.reports).some(
       (report) =>
-        report.topic === collision && report.markdown.includes("交集面积"),
+        report.topic === collision && report.markdown.includes("Intersection area"),
     ),
   );
   assert.ok(
@@ -232,33 +232,33 @@ try {
   });
   const restored = await fresh.newPage();
   await go(restored, "/study?view=backup");
-  await restored.getByLabel("完整备份 JSON 文件").setInputFiles(file);
-  await button(restored, "确认恢复完整备份").click();
+  await restored.getByLabel("Complete backup JSON file").setInputFiles(file);
+  await button(restored, "Confirm backup restore").click();
   await restored
     .getByRole("status")
-    .filter({ hasText: "已合并恢复" })
+    .filter({ hasText: "Learning backup merged successfully" })
     .waitFor();
   await go(restored, "/study?view=saved");
   const recoveredReport = restored
     .locator("summary")
-    .filter({ hasText: /两个矩形相撞吗 · 实验/ });
+    .filter({ hasText: /Do these rectangles overlap\? · Experiment/ });
   await recoveredReport.waitFor();
   await recoveredReport.click();
   await recoveredReport
     .locator("..")
-    .getByRole("link", { name: /相关教学/ })
+    .getByRole("link", { name: /Open related material/ })
     .click();
-  await heading(restored, title).waitFor();
+  await heading(restored, smokeCopy(restored, title)).waitFor();
   await go(restored, "/study?view=saved");
   const recoveredLab = restored
     .locator("summary")
-    .filter({ hasText: /穷举随机分配检验 · 实验/ });
+    .filter({ hasText: /Exact randomization test · Experiment/ });
   await recoveredLab.click();
   await recoveredLab
     .locator("..")
-    .getByRole("link", { name: /相关教学/ })
+    .getByRole("link", { name: /Open related material/ })
     .click();
-  await heading(restored, "穷举随机分配检验").waitFor();
+  await heading(restored, "Exact randomization test").waitFor();
   await fresh.close();
   console.log("PASS · 对照预测、报告、结构化评分、真实 Python、项目和备份恢复");
 
@@ -267,7 +267,7 @@ try {
     await go(page, "/courses/" + course);
     await fit(page);
     assert.equal(
-      await page.getByText("找不到这个课程入口", { exact: true }).count(),
+      await page.getByText("Course not found", { exact: true }).count(),
       0,
     );
   }
@@ -287,7 +287,7 @@ try {
     );
     await fit(page);
     assert.equal(
-      await page.getByText("这个知识点尚未开课", { exact: true }).count(),
+      await page.getByText("This topic is not yet available", { exact: true }).count(),
       0,
       id,
     );

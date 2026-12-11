@@ -7543,8 +7543,8 @@
     ],
     "sources": [
       {
-        "title": "IEEE 802.1 Working Group · Bridges and Bridged Networks",
-        "url": "https://1.ieee802.org/maintenance/802-1q-rev/",
+        "title": "IEEE · IEEE 802.1Q-2022",
+        "url": "https://standards.ieee.org/ieee/802.1Q/10323/",
         "section": "Bridge operation and filtering databases"
       }
     ],
@@ -7570,8 +7570,8 @@
     ],
     "sources": [
       {
-        "title": "IEEE 802.1 Working Group · Bridges and Bridged Networks",
-        "url": "https://1.ieee802.org/maintenance/802-1q-rev/",
+        "title": "IEEE · IEEE 802.1Q-2022",
+        "url": "https://standards.ieee.org/ieee/802.1Q/10323/",
         "section": "Bridge operation and filtering databases"
       }
     ],
@@ -8536,8 +8536,8 @@
     ],
     "sources": [
       {
-        "title": "IEEE 802.1 Working Group · Bridges and Bridged Networks",
-        "url": "https://1.ieee802.org/maintenance/802-1q-rev/",
+        "title": "IEEE · IEEE 802.1Q-2022",
+        "url": "https://standards.ieee.org/ieee/802.1Q/10323/",
         "section": "VLAN bridge operation and VLAN tagging"
       }
     ],
@@ -8564,8 +8564,8 @@
     ],
     "sources": [
       {
-        "title": "IEEE 802.1 Working Group · Bridges and Bridged Networks",
-        "url": "https://1.ieee802.org/maintenance/802-1q-rev/",
+        "title": "IEEE · IEEE 802.1Q-2022",
+        "url": "https://standards.ieee.org/ieee/802.1Q/10323/",
         "section": "VLAN bridge operation and VLAN tagging"
       }
     ],
@@ -8590,8 +8590,8 @@
     ],
     "sources": [
       {
-        "title": "IEEE 802.1 Working Group · Bridges and Bridged Networks",
-        "url": "https://1.ieee802.org/maintenance/802-1q-rev/",
+        "title": "IEEE · IEEE 802.1Q-2022",
+        "url": "https://standards.ieee.org/ieee/802.1Q/10323/",
         "section": "VLAN bridge operation and VLAN tagging"
       }
     ],
@@ -8615,8 +8615,8 @@
     ],
     "sources": [
       {
-        "title": "IEEE 802.1 Working Group · Bridges and Bridged Networks",
-        "url": "https://1.ieee802.org/maintenance/802-1q-rev/",
+        "title": "IEEE · IEEE 802.1Q-2022",
+        "url": "https://standards.ieee.org/ieee/802.1Q/10323/",
         "section": "VLAN bridge operation and VLAN tagging"
       }
     ],
@@ -8640,8 +8640,8 @@
     ],
     "sources": [
       {
-        "title": "IEEE 802.1 Working Group · Bridges and Bridged Networks",
-        "url": "https://1.ieee802.org/maintenance/802-1q-rev/",
+        "title": "IEEE · IEEE 802.1Q-2022",
+        "url": "https://standards.ieee.org/ieee/802.1Q/10323/",
         "section": "VLAN bridge operation and VLAN tagging"
       }
     ],
@@ -9316,7 +9316,7 @@
     "aliases": [
       "TCP congestion window"
     ],
-    "exampleEn": "With a congestion window of 800 bytes and 500 already in flight, the window leaves room for 300 new bytes.",
+    "exampleEn": "With a congestion window of 800 bytes and 500 already in flight, congestion control permits at most 300 new bytes. The receiver’s advertised window may allow less.",
     "relatedSenseIds": [
       "tcp"
     ],
@@ -9747,7 +9747,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Introduction · GPUs and Parallel Computing"
       }
     ],
@@ -9775,7 +9775,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Introduction · GPUs and Parallel Computing"
       }
     ],
@@ -9802,7 +9802,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Introduction · GPUs and Parallel Computing"
       }
     ],
@@ -10148,7 +10148,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Hardware Implementation · Multiprocessors"
       }
     ],
@@ -10161,7 +10161,7 @@
     "term": "Single instruction, multiple threads",
     "domain": "systems",
     "partOfSpeech": "noun",
-    "definitionEn": "A GPU execution model that groups individually addressed threads for instruction issue, with control-flow handling for different thread paths.",
+    "definitionEn": "A GPU execution model in which each thread has its own state and execution path, while groups of threads issue instructions together according to the hardware's scheduling and divergence rules.",
     "meaningZh": "单指令多线程",
     "aliases": [],
     "exampleEn": "In SIMT, threads apply one instruction to distinct elements even though they maintain separate register values.",
@@ -10174,7 +10174,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Hardware Implementation · Multiprocessors"
       }
     ],
@@ -10200,7 +10200,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Hardware Implementation · Multiprocessors"
       }
     ],
@@ -10227,7 +10227,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Hardware Implementation · Multiprocessors"
       }
     ],
@@ -10675,7 +10675,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Programming Model · Kernels and Thread Hierarchy"
       }
     ],
@@ -10703,7 +10703,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Programming Model · Kernels and Thread Hierarchy"
       }
     ],
@@ -10730,7 +10730,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Programming Model · Kernels and Thread Hierarchy"
       }
     ],
@@ -10757,7 +10757,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Programming Model · Kernels and Thread Hierarchy"
       }
     ],
@@ -10784,7 +10784,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Programming Model · Kernels and Thread Hierarchy"
       }
     ],
@@ -10811,7 +10811,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Programming Model · Kernels and Thread Hierarchy"
       }
     ],
@@ -10838,7 +10838,7 @@
     "sources": [
       {
         "title": "NVIDIA · CUDA C++ Programming Guide",
-        "url": "https://docs.nvidia.com/cuda/cuda-c-programming-guide/",
+        "url": "https://docs.nvidia.com/cuda/archive/12.8.0/cuda-c-programming-guide/index.html",
         "section": "Programming Model · Kernels and Thread Hierarchy"
       }
     ],
@@ -12233,8 +12233,8 @@
     ],
     "sources": [
       {
-        "title": "Gray and Lamport · Consensus on Transaction Commit",
-        "url": "https://lamport.azurewebsites.net/pubs/transaction-commit.pdf",
+        "title": "Jim Gray and Leslie Lamport · Consensus on Transaction Commit",
+        "url": "https://arxiv.org/abs/cs/0408036",
         "section": "Sections 2 and 3 · Atomic Commit and Two-Phase Commit"
       }
     ],
@@ -12260,8 +12260,8 @@
     ],
     "sources": [
       {
-        "title": "Gray and Lamport · Consensus on Transaction Commit",
-        "url": "https://lamport.azurewebsites.net/pubs/transaction-commit.pdf",
+        "title": "Jim Gray and Leslie Lamport · Consensus on Transaction Commit",
+        "url": "https://arxiv.org/abs/cs/0408036",
         "section": "Sections 2 and 3 · Atomic Commit and Two-Phase Commit"
       }
     ],
@@ -12288,8 +12288,8 @@
     ],
     "sources": [
       {
-        "title": "Gray and Lamport · Consensus on Transaction Commit",
-        "url": "https://lamport.azurewebsites.net/pubs/transaction-commit.pdf",
+        "title": "Jim Gray and Leslie Lamport · Consensus on Transaction Commit",
+        "url": "https://arxiv.org/abs/cs/0408036",
         "section": "Sections 2 and 3 · Atomic Commit and Two-Phase Commit"
       }
     ],
@@ -12315,8 +12315,8 @@
     ],
     "sources": [
       {
-        "title": "Gray and Lamport · Consensus on Transaction Commit",
-        "url": "https://lamport.azurewebsites.net/pubs/transaction-commit.pdf",
+        "title": "Jim Gray and Leslie Lamport · Consensus on Transaction Commit",
+        "url": "https://arxiv.org/abs/cs/0408036",
         "section": "Sections 2 and 3 · Atomic Commit and Two-Phase Commit"
       }
     ],

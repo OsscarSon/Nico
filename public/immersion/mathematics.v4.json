@@ -583,7 +583,7 @@
     "id": "projection",
     "term": "Orthogonal projection",
     "domain": "mathematics",
-    "definitionEn": "The unique point in a subspace whose difference from the original vector is perpendicular to the entire subspace.",
+    "definitionEn": "In a finite-dimensional inner-product space, the orthogonal projection of a vector onto a subspace is the unique vector in that subspace whose residual is perpendicular to every vector in the subspace.",
     "meaningZh": "正交投影",
     "aliases": [],
     "exampleEn": "Projecting (3, 4) onto the horizontal axis yields (3, 0).",
@@ -2944,7 +2944,7 @@
     "term": "Leading term",
     "domain": "mathematics",
     "partOfSpeech": "noun",
-    "definitionEn": "The term of highest degree in a nonzero polynomial written in descending powers.",
+    "definitionEn": "The nonzero term of highest degree in a univariate polynomial, regardless of the order in which its terms are written.",
     "meaningZh": "首项（按次数排列）",
     "aliases": [],
     "exampleEn": "In 7 − 3x² + x³, the leading term is x³.",
@@ -4717,7 +4717,7 @@
     "term": "Matrix product",
     "domain": "mathematics",
     "partOfSpeech": "noun",
-    "definitionEn": "The array obtained when each entry is computed as the product of the corresponding row of the left matrix and column of the right matrix.",
+    "definitionEn": "For compatible matrices, the array whose entry at row i, column j is the sum of pairwise products of entries in row i of the left matrix and column j of the right matrix. The left matrix must have as many columns as the right matrix has rows.",
     "meaningZh": "矩阵乘积",
     "aliases": [
       "matrix multiplication"
@@ -6503,7 +6503,7 @@
     "term": "Gram–Schmidt process",
     "domain": "mathematics",
     "partOfSpeech": "noun",
-    "definitionEn": "A process constructing an orthonormal basis by removing projections onto previously constructed basis vectors and normalizing the leftovers.",
+    "definitionEn": "A process that converts a linearly independent list into an orthonormal list with the same span. Remove projections onto previously constructed vectors and normalize each nonzero residual.",
     "meaningZh": "格拉姆–施密特正交化",
     "aliases": [
       "Gram-Schmidt orthogonalization"
@@ -6622,7 +6622,7 @@
     "definitionEn": "In linear least squares, the equations AᵀAx = Aᵀb expressing orthogonality of the residual to the column space.",
     "meaningZh": "正规方程",
     "aliases": [],
-    "exampleEn": "The normal equations produce one solution whenever b and A have compatible dimensions.",
+    "exampleEn": "With compatible real A and b, the normal equations have at least one solution. The solution is unique if A has full column rank.",
     "relatedSenseIds": [
       "dot-product",
       "orthogonal",
@@ -7063,7 +7063,7 @@
     "term": "Continuous at a point",
     "domain": "mathematics",
     "partOfSpeech": "adjective",
-    "definitionEn": "Having a function value at a point equal to the limit of the function there, with approach restricted to its domain.",
+    "definitionEn": "For every ε > 0 there is a δ > 0 such that any domain point x within δ of the point a satisfies |f(x)−f(a)| < ε. At a domain accumulation point, this is equivalent to the relative limit equaling f(a).",
     "meaningZh": "在一点连续",
     "aliases": [],
     "exampleEn": "The function √x is continuous at zero on its domain, using the right-hand limit.",
@@ -10210,10 +10210,10 @@
     "term": "Floating-point underflow",
     "domain": "mathematics",
     "partOfSpeech": "noun",
-    "definitionEn": "An arithmetic condition occurring when a nonzero result falls below the normal floating-point range, with handling that can yield a subnormal value or zero.",
+    "definitionEn": "In IEEE 754 default handling, underflow is flagged when a result is both tiny and inexact. A tiny rounded result can be subnormal or zero. An exact subnormal result alone does not raise the underflow flag.",
     "meaningZh": "浮点下溢",
     "aliases": [],
-    "exampleEn": "Repeatedly halving the smallest positive normal number in binary64 eventually underflows to zero.",
+    "exampleEn": "Repeated halving of the smallest positive normal binary64 value first gives exact subnormals. Halving the smallest positive subnormal rounds to zero under ties-to-even and raises underflow.",
     "relatedSenseIds": [],
     "topicIds": [
       "k-f3b8a6450bdc"
@@ -10233,7 +10233,7 @@
     "term": "Subnormal number",
     "domain": "mathematics",
     "partOfSpeech": "noun",
-    "definitionEn": "A nonzero floating-point value with magnitude below the smallest normal magnitude, using a leading significand digit of zero.",
+    "definitionEn": "In a floating-point format with gradual underflow, a finite nonzero value with magnitude below the smallest normal value. In IEEE binary formats, it is represented with a leading significand bit of zero.",
     "meaningZh": "次正规数",
     "aliases": [
       "denormal number"
@@ -10704,7 +10704,7 @@
     "definitionEn": "A point of the input domain where the interpolant is required to match its supplied value.",
     "meaningZh": "插值节点",
     "aliases": [],
-    "exampleEn": "The three interpolation nodes x=−1, 0, and 1 uniquely determine a quadratic interpolant of degree at most two.",
+    "exampleEn": "Values supplied at the three distinct nodes x = −1, 0, and 1 determine one interpolating polynomial of degree at most two.",
     "relatedSenseIds": [],
     "topicIds": [
       "k-597e14981a0f"

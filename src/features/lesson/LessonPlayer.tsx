@@ -46,10 +46,10 @@ export function LessonPlayer({ lessonId, edition }: { lessonId: string; edition?
   if (!lesson)
     return (
       <EmptyState
-        title="这一课还没有开放"
-        action={<Link to="/paths" className="btn">回到路线</Link>}
+        title="Lesson not yet available"
+        action={<Link to="/paths" className="btn">Back to learning paths</Link>}
       >
-        目录里有这个名字，但课程内容还在准备中。
+        This lesson is listed in the catalogue and is still in development.
       </EmptyState>
     );
   return <Player key={lesson.id} lessonId={lesson.id} edition={edition} />;

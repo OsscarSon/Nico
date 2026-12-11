@@ -135,7 +135,7 @@ try {
       if (/api\.openai\.com|generativelanguage\.googleapis\.com|\/api\/ai/.test(req.url())) ai.push(req.url());
     });
     await p.goto(base + "/#/courses?view=legacy");
-    await click(p, "中阶阶段");
+    await click(p, "Intermediate");
     await p.getByRole("searchbox").fill("b-i01");
     const first = p.locator(".academy-course a");
     assert.equal(await first.getAttribute("href"), "#/lesson/b-i01");
@@ -144,7 +144,7 @@ try {
     assert.equal(await p.locator("a.pm-card").count(), 2);
     assert.equal(await p.locator(".pm-card.planned a").count(), 0);
     await p.goto(base + "/#/lesson/c-i03");
-    assert.ok(await p.getByText("这一课还没有开放", { exact: true }).isVisible());
+    assert.ok(await p.getByRole("heading", { name: "Lesson not yet available", exact: true }).isVisible());
     for (const [i, lesson] of lessons.entries()) {
       await p.goto(base + "/#/lesson/" + lesson.id);
       const art = p.locator(".lesson-art");

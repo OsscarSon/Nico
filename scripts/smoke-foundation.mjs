@@ -15,20 +15,20 @@ const answers = [[1, 0, 2], [1, 0, 2], [2, 0, 1]];
 const transfers = [1, 4, 2];
 const noOverflow = page => page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1);
 const next = page => page.getByRole("button", { name: legacySmokeUi(page, "下一步"), exact: true });
-const click = (page, name) => page.getByRole("button", { name, exact: true }).click();
-async function command(page, line) { await page.getByRole("textbox", { name: "输入命令", exact: true }).fill(line); await click(page, "运行命令"); }
+const click = (page, name) => page.getByRole("button", { name: legacySmokeUi(page, name), exact: true }).click();
+async function command(page, line) { await page.getByRole("textbox", { name: "Enter a command", exact: true }).fill(line); await click(page, "Run command"); }
 async function solve(page, index) {
   if (index === 0) {
-    for (const name of ["打开文档", "改为修改稿", "保存文档", "断电重启", "打开文档", "读取工作副本", "读取工作副本"]) await click(page, name);
+    for (const name of ["Open document", "Edit draft", "Save document", "Power off and restart", "Open document", "Read working copy", "Read working copy"]) await click(page, name);
   } else if (index === 1) {
-    for (const name of ["调度浏览器", "请求 I/O浏览器", "调度编辑器", "CPU 推进一步", "写入所选文件"]) await click(page, name);
-    await page.getByLabel("编辑器写入目标").selectOption("system");
-    await click(page, "写入所选文件");
-    check("A07 只读写入有明确诊断", (await page.locator(".foundation-note").innerText()).includes("权限拒绝"));
+    for (const name of ["Dispatch: Browser", "Request I/O: Browser", "Dispatch: Editor", "Advance CPU", "Write to selected file"]) await click(page, name);
+    await page.getByLabel("Editor write target").selectOption("system");
+    await click(page, "Write to selected file");
+    check("A07 只读写入有明确诊断", (await page.locator(".foundation-note").innerText()).includes("Permission denied"));
   } else {
     for (const line of ["pwd", "mkdir practice", "cp README.txt practice/note.txt", "cd practice", "cat note.txt"]) await command(page, line);
   }
-  await click(page, "检查任务");
+  await click(page, "Check goals");
 }
 try {
   const saved = { schemaVersion: 1, lessons: { "a01-binary": { completedAt: "2026-11-15T10:00:00.000Z", firstTryCorrect: 3, quizTotal: 4 } }, resume: null, activeDays: ["2026-11-15"] };
@@ -44,16 +44,16 @@ try {
     for (let i = 0; i < 4; i++) await next(page).click();
     check(`${id} 自由互动有模拟标记`, (await page.locator(".device header .pill").innerText()) === "模拟");
     if (index === 0) {
-      for (const name of ["打开文档", "改为修改稿", "断电重启", "打开文档"]) await click(page, name);
-      check("A06 未保存修改丢失", (await page.locator(".foundation-memory dd").allTextContents()).join("|") === "空|原稿|原稿");
+      for (const name of ["Open document", "Edit draft", "Power off and restart", "Open document"]) await click(page, name);
+      check("A06 未保存修改丢失", (await page.locator(".foundation-memory dd").allTextContents()).join("|") === "Empty|Original draft|Original draft");
     } else if (index === 1) {
-      await click(page, "写入所选文件");
-      check("A07 编辑器没有 CPU 时不能写入", (await page.locator(".foundation-note").innerText()).includes("先获得 CPU"));
+      await click(page, "Write to selected file");
+      check("A07 编辑器没有 CPU 时不能写入", (await page.locator(".foundation-note").innerText()).includes("Dispatch the editor to the CPU"));
     } else {
       await command(page, "cat missing");
-      check("A08 不存在文件显示诊断", (await page.locator(".foundation-note").innerText()).includes("文件不存在"));
+      check("A08 不存在文件显示诊断", (await page.locator(".foundation-note").innerText()).includes("The file does not exist"));
       await command(page, "ls | cat");
-      check("A08 拒绝组合命令", (await page.locator(".foundation-note").innerText()).includes("未支持的管道"));
+      check("A08 拒绝组合命令", (await page.locator(".foundation-note").innerText()).includes("Pipes, redirection, and combined commands are unsupported"));
       await command(page, "pwd");
       check("A08 出错后当前位置保持", (await page.locator(".foundation-note").innerText()).includes("/home/nico"));
     }
@@ -61,13 +61,13 @@ try {
     await page.screenshot({ path: `${OUT}/${id}-free-390.png` });
     await next(page).click();
     check(`${id} 挑战初始门控`, await next(page).isDisabled());
-    await click(page, "检查任务");
-    check(`${id} 空操作无法通过且给出任务诊断`, await next(page).isDisabled() && (await page.locator(".feedback").innerText()).includes("还有任务未完成"));
+    await click(page, "Check goals");
+    check(`${id} 空操作无法通过且给出任务诊断`, await next(page).isDisabled() && (await page.locator(".feedback").innerText()).includes("Some goals are incomplete"));
     await page.reload(); await page.locator(".foundation-goals").waitFor();
     check(`${id} 续学回到挑战且需重新完成`, await next(page).isDisabled() && await page.evaluate(() => JSON.parse(localStorage.getItem("nico-progress")).resume.step) === 5);
     await solve(page, index);
     check(`${id} 实际状态达标解除门控`, await next(page).isEnabled());
-    check(`${id} 挑战成功后锁定操作`, await page.getByRole("button", { name: "检查任务", exact: true }).isDisabled());
+    check(`${id} 挑战成功后锁定操作`, await page.getByRole("button", { name: "Check goals", exact: true }).isDisabled());
     check(`${id} 挑战无溢出`, await noOverflow(page));
     await page.screenshot({ path: `${OUT}/${id}-challenge-390.png` });
     await next(page).click();

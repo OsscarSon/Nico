@@ -76,7 +76,7 @@ try {
     await page.locator('[data-course="foundation-algorithms"]').waitFor();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     await page.locator('[data-course="foundation-algorithms"]').click();
-    await page.getByRole("link", { name: /开始学习/ }).click();
+    await page.getByRole("link", { name: /Start learning/ }).click();
     await page.locator(".p2-teaching h1").waitFor();
     for (const [title, slug] of [
       ["基础排序", "foundation"],
@@ -98,7 +98,7 @@ try {
       await cursor.focus();
       await cursor.press("End");
       assert.equal(
-        await arena.getByRole("heading", { name: "执行结束" }).count(),
+        await arena.getByRole("heading", { name: "Finish execution" }).count(),
         1,
       );
       if (title === "基础排序")
@@ -108,14 +108,14 @@ try {
 
     await go(page, "/lab/algorithms?model=dijkstra");
     const arena = page.locator(".p2-arena");
-    await arena.getByLabel("加权有向边，格式 A>B:2").fill("A>B:-2,B>D:1");
+    await arena.getByLabel("Weighted directed edges such as A>B:2").fill("A>B:-2,B>D:1");
     await button(arena, "Run algorithm").click();
     await arena
       .getByRole("alert")
-      .getByText(/非负边/)
+      .getByText(/requires nonnegative edge weights/)
       .waitFor();
     await arena
-      .getByLabel("加权有向边，格式 A>B:2")
+      .getByLabel("Weighted directed edges such as A>B:2")
       .fill("A>B:10,A>C:2,C>B:1,B>D:4");
     await button(arena, "Run algorithm").click();
     const range = arena.getByRole("slider", { name: "Execution step" });
@@ -129,7 +129,7 @@ try {
     await range.focus();
     await range.press("End");
     await arena.getByText("Step trace: A → C → B → D", { exact: true }).waitFor();
-    assert.match(await arena.textContent(), /结果7/);
+    assert.match(await arena.textContent(), /Result7/);
     await arena
       .locator(".p2-trace-frame")
       .evaluate((node) => node.scrollIntoView({ block: "center" }));
@@ -158,7 +158,7 @@ try {
     await page.getByLabel(smokeAnswerLabel(page, "独立迁移核验")).fill("6");
     await button(page, smokeUi(page, "核验掌握")).click();
     await page.getByText(smokeUi(page, "已掌握"), { exact: true }).first().waitFor();
-    await button(page, "收藏知识点").click();
+    await button(page, "Bookmark topic").click();
     await button(page, smokeUi(page, "生成练习变式")).click();
     const variant = page.locator(".p2-exercises section form").first();
     const solve = async (form) => {
@@ -250,12 +250,12 @@ try {
     }
     await go(page, "/study?view=saved");
     await page
-      .getByRole("link", { name: "基础排序", exact: true })
+      .getByRole("link", { name: smokeCopy(lesson("基础排序"), "基础排序"), exact: true })
       .first()
       .waitFor();
     await page
       .locator("summary")
-      .filter({ hasText: "Dijkstra 非负最短路 · 执行报告" })
+      .filter({ hasText: "Dijkstra shortest paths with nonnegative weights · Execution report" })
       .waitFor();
     await go(page, "/study");
     await page.getByRole("searchbox").fill("Dijkstra");
@@ -266,14 +266,14 @@ try {
     if (width === 390) {
       const topic = lesson("基础排序").split("/").at(-1);
       await go(page, lesson("基础排序"));
-      await opening(page, /个人笔记/);
+      await opening(page, /Personal notes/);
       await page
-        .getByLabel("此知识点的笔记")
+        .getByLabel("Notes for this topic")
         .fill("用重复键核查原始排序的稳定性。");
-      await button(page, "保存笔记").click();
+      await button(page, "Save note").click();
       await go(page, "/study?view=backup");
       const saved = page.waitForEvent("download");
-      await button(page, "导出完整备份").click();
+      await button(page, "Export complete backup").click();
       const file = await (await saved).path();
       const backup = JSON.parse(readFileSync(file, "utf8"));
       assert.equal(
@@ -302,22 +302,22 @@ try {
       const restored = await device.newPage();
       await go(restored, "/study?view=backup");
       await restored
-        .getByLabel("完整备份 JSON 文件")
+        .getByLabel("Complete backup JSON file")
         .setInputFiles({
           name: "nico-p2.json",
           mimeType: "application/json",
           buffer: readFileSync(file),
         });
-      await button(restored, "确认恢复完整备份").click();
+      await button(restored, "Confirm backup restore").click();
       await restored
         .getByRole("status")
-        .filter({ hasText: "已合并恢复" })
+        .filter({ hasText: "Learning backup merged successfully" })
         .waitFor();
       await go(restored, lesson("基础排序"));
       await restored.getByText(smokeUi(restored, "已掌握"), { exact: true }).first().waitFor();
-      await opening(restored, /个人笔记/);
+      await opening(restored, /Personal notes/);
       assert.match(
-        await restored.getByLabel("此知识点的笔记").inputValue(),
+        await restored.getByLabel("Notes for this topic").inputValue(),
         /重复键/,
       );
       await device.close();
@@ -350,36 +350,36 @@ try {
   await pythonAssets(py);
   const editor = await py.newPage();
   await go(editor, lesson("二分搜索"));
-  await opening(editor, /打开 Python 编程任务/);
+  await opening(editor, /Open the Python programming task/);
   const task = editor.locator(".study-program");
   const scratch = task.locator(".cm-content");
   await scratch.fill("def solve(data, target):\n    return 0");
-  await button(task, "运行并检查代码").click();
+  await button(task, smokeUi(editor, "运行并检查代码")).click();
   await task
     .getByRole("status")
-    .filter({ hasText: /相等时保留左侧候选|不同/ })
+    .filter({ hasText: /left candidate|does not match|differs|相等时保留左侧候选|不同/i })
     .last()
     .waitFor({ timeout: 100000 });
   await scratch.fill(
     "from bisect import bisect_left\ndef solve(data, target):\n    return bisect_left(data, target[0])",
   );
-  await button(task, "运行并检查代码").click();
+  await button(task, smokeUi(editor, "运行并检查代码")).click();
   await task
-    .getByText("已通过 4 组运行核验。", { exact: true })
+    .getByText(smokeUi(editor, "已通过 4 组运行核验。"), { exact: true })
     .waitFor({ timeout: 100000 });
-  await opening(editor, /运行两种 Python 实现/);
+  await opening(editor, /Compare two Python implementations/);
   const pair = editor
     .locator("details")
     .filter({
       has: editor
         .locator("summary")
-        .filter({ hasText: /运行两种 Python 实现/ }),
+        .filter({ hasText: /Compare two Python implementations/ }),
     })
     .first();
   await button(pair, "运行 Python").first().click();
   await button(pair, "运行 Python").nth(1).click();
   await pair
-    .getByText("两次运行结果一致。", { exact: true })
+    .getByText("Both runs produced the same result.", { exact: true })
     .waitFor({ timeout: 100000 });
   await bound(editor);
   await py.close();
@@ -401,11 +401,11 @@ try {
       });
     });
     await tutor.goto(process.env.AI_BASE_URL + "/#" + lesson("Dijkstra"));
-    await opening(tutor, /AI 学习帮助/);
-    await opening(tutor, /课内 AI 导师/);
-    await tutor.getByLabel("帮助方式").selectOption("答题提示");
-    await tutor.getByLabel("补充问题").fill("我该怎样开始？");
-    await button(tutor, "向 AI 导师提问").click();
+    await opening(tutor, /AI study help/);
+    await opening(tutor, /Lesson AI tutor/);
+    await tutor.getByLabel("Help mode").selectOption("答题提示");
+    await tutor.getByLabel("Your question").fill("我该怎样开始？");
+    await button(tutor, "Ask the AI tutor").click();
     await tutor.getByText("先检查边权是否非负。", { exact: true }).waitFor();
     assert.match(payload.context, /实验目标：Dijkstra/);
     assert.match(payload.context, /例题条件与思路/);

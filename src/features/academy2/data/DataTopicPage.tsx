@@ -1,3 +1,4 @@
+import { topicEditionTitle } from "../../../content/immersion/topicEditions";
 import { englishDataVariant } from "../../../content/immersion/seededQuestions";
 import { localizeCoreLesson, localizeExercise, localizeQuestion, localizeStructuredLesson } from "../../../content/immersion/topicCopy";
 import type { TopicEdition } from "../../immersion/useTopicEdition";
@@ -63,10 +64,10 @@ function Examples({
         if (e.currentTarget.open) setOpen(true);
       }}
     >
-      <summary>手写 Python 与实际库对照</summary>
-      <p>两栏使用同一输入，查看输出后用同一组新值复核。</p>
+      <summary>Compare Python from scratch with a library</summary>
+      <p>Use the same input in both panels, then repeat the comparison with a new shared input.</p>
       {open && (
-        <Suspense fallback={<p role="status">加载 Python 编辑器…</p>}>
+        <Suspense fallback={<p role="status">Loading the Python editor…</p>}>
           <div className="a2-two-col">
             {["From Scratch", "Real-world Library"].map((title, i) => (
               <section key={title}>
@@ -95,10 +96,10 @@ function Examples({
       )}
       <p role="status">
         {out[0] == null || out[1] == null
-          ? "运行两种实现后核对标准输出。"
+          ? "Run both implementations to compare standard output."
           : compareOutputs(out[0], out[1])
-            ? "运行结果一致。"
-            : "两栏输出不同。请检查输入、舍入和输出格式。"}
+            ? "Both runs produced the same result."
+            : "The outputs differ. Check the inputs, rounding, and output format."}
       </p>
     </details>
   );
@@ -120,10 +121,10 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
   if (!item)
     return (
       <EmptyState
-        title="课时没有找到"
-        action={<Link to="/courses">回到目录</Link>}
+        title="Lesson not found"
+        action={<Link to="/courses">Back to the catalogue</Link>}
       >
-        请选择一个知识点。
+        Choose a topic.
       </EmptyState>
     );
   const { copy, text } = edition;
@@ -198,7 +199,7 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
       />
       <div className="row">
         <LearningStatus english={english} status={knowledgeStatus(record, Date.now())} />
-        <span className="pill draft">草稿 · 待真实试学</span>
+        <span className="pill draft">Draft · learner trial pending</span>
       </div>
       {warning && <p role="status">{warning}</p>}
       <ReadingTools
@@ -228,8 +229,8 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
         <h2>{caption("Open the linked experiment", "打开配套实验")}</h2>
         <p>
           {lab === "data"
-            ? "在数据工作台中改变数据和操作，再比较重新计算后的输出。"
-            : "固定种子后改动一个条件，核对派生过程、预测或指标。"}
+            ? "Change the data or operation in Data Studio and compare the recalculated output."
+            : "Fix the seed and change one condition. Check the derivation, predictions, or metrics."}
         </p>
         <div className="row">
           <Link className="btn" to={labLink}>
@@ -245,7 +246,7 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
       <Examples program={item.programming} />
       {item.extension && (
         <section className="a2-panel">
-          <h2>扩展编程 · {item.extension.question.functionName}</h2>
+          <h2>Extended programming · {item.extension.question.functionName}</h2>
           <Examples program={item.extension} />
         </section>
       )}
@@ -255,7 +256,7 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
       >
         <h2>{caption("Practice and verification", "实际核验")}</h2>
         <p>
-          前三题通过后开启迁移核验。输入数字、小数或分数。答案需要来自案例中的单位及条件。
+          Complete the first three exercises to unlock the transfer check. Enter a number, decimal, or fraction using the units and conditions in the problem.
         </p>
         {index.map((i) => {
           const exercise = english ? localizeExercise(item.base.exercises[i], text) : item.base.exercises[i],
@@ -281,7 +282,7 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
               <h3>
                 {english ? englishLevels[i] : levels[i]}{" "}
                 {recorded && (
-                  <small>· {recorded.lastCorrect ? "已答对" : "待重做"}</small>
+                  <small>· {recorded.lastCorrect ? "Correct" : "Try again"}</small>
                 )}
               </h3>
               <p data-immersion-block={"core-question-" + (i + 1)} tabIndex={-1}>
@@ -318,7 +319,7 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
                 >
                   {feedback[i]
                     ? exercise.explanation
-                    : "结果有出入。按题面重新核对条件、分母或顺序后再算。"}
+                    : "Recheck the conditions, denominator, or order specified in the question, then recalculate."}
                 </p>
               )}
             </form>
@@ -391,7 +392,7 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
         ) : null}
         {item.programming && (
           <details>
-            <summary>打开 Python 自动判题</summary>
+            <summary>Open the Python assessment</summary>
             <QuestionCard
                 topic={id}
               question={item.programming.question}
@@ -408,7 +409,7 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
         {item.extension && (
           <details>
             <summary>
-              扩展编程判题 · {item.extension.question.functionName}
+              Extended programming assessment · {item.extension.question.functionName}
             </summary>
             <QuestionCard
                 topic={id}
@@ -437,7 +438,7 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
         >
           <summary>{caption("AI study help", "AI 学习帮助")}</summary>
           {showTutor && (
-            <Suspense fallback={<p>加载导师…</p>}>
+            <Suspense fallback={<p>Loading AI study help…</p>}>
               <Tutor
                 id={id}
                 lesson={english ? { base: localizeCoreLesson(item.base, text), lesson: document } : item}
@@ -459,11 +460,11 @@ export default function DataTopicPage({ id, edition }: { id: string; edition: To
         )}
         {next ? (
           <Link className="btn secondary" to={knowledgeLink(next)}>
-            继续学习 · {findKnowledge(next)?.title} ↗
+            Continue · {topicEditionTitle(next) ?? findKnowledge(next)?.title} ↗
           </Link>
         ) : (
           <Link className="btn secondary" to={"/projects/" + course.id}>
-            开始实践项目 ↗
+            Start the practical project ↗
           </Link>
         )}
       </nav>

@@ -47,33 +47,33 @@ try {
     await page.getByRole("button", { name: /PHASE 02/ }).and(page.locator('[aria-pressed="true"]')).waitFor();
     check(`${width}: Intermediate 有七条路线`, await page.locator(".academy-track").count() === 7);
     check(`${width}: 七条路线都有插画，无占位`, await page.locator(".art-placeholder").count() === 0 && await page.locator(".academy-track img").count() === 7);
-    await page.getByRole("button", { name: /M · 数学基础/ }).click();
-    await page.getByRole("button", { name: /M · 数学基础/ }).and(page.locator('[aria-pressed="true"]')).waitFor();
+    await page.getByRole("button", { name: /M · Mathematics/ }).click();
+    await page.getByRole("button", { name: /M · Mathematics/ }).and(page.locator('[aria-pressed="true"]')).waitFor();
     check(`${width}: 中阶数学两门`, await page.locator(".academy-course").count() === 2);
     await page.getByRole("button", { name: /PHASE 03/ }).click();
     await page.getByRole("button", { name: /PHASE 03/ }).and(page.locator('[aria-pressed="true"]')).waitFor();
     check(`${width}: 进阶保留选中 M，显示三门`, await page.locator(".academy-course").count() === 3);
-    await page.getByRole("button", { name: /F · 硬件与机器人/ }).click();
-    await page.getByRole("button", { name: /F · 硬件与机器人/ }).and(page.locator('[aria-pressed="true"]')).waitFor();
+    await page.getByRole("button", { name: /F · Hardware and Robotics/ }).click();
+    await page.getByRole("button", { name: /F · Hardware and Robotics/ }).and(page.locator('[aria-pressed="true"]')).waitFor();
     check(`${width}: F 精选四门且无学习链接`, await page.locator(".academy-course .course-tag.flagship").count() === 4 && await page.locator(".academy-course a").count() === 0);
     await page.locator(".academy-course summary").first().click();
-    check(`${width}: 规划详情诚实说明尚未开放`, await page.locator("details[open]").innerText().then(t => t.includes("尚未开放")));
+    check(`${width}: 规划详情诚实说明尚未开放`, await page.locator("details[open]").innerText().then(t => t.includes("not yet available")));
     check(`${width}: 长英文标题与展开详情无横向溢出`, await noOverflow(page));
     await page.goto(`${BASE}/#/paths?view=legacy`); await ready(page);
     check(`${width}: 路线页不带搜索框`, await page.getByRole("searchbox").count() === 0);
     await page.goto(`${BASE}/#/courses?view=legacy`); await ready(page);
     check(`${width}: 课程页不显示路线卡片`, await page.locator(".academy-track").count() === 0);
-    const search = page.getByRole("searchbox", { name: "搜索课程标题或编号" });
+    const search = page.getByRole("searchbox", { name: "Search course titles or IDs" });
     await search.fill(" a01 ");
     check(`${width}: 编号搜索`, await page.locator(".academy-course").count() === 1 && await page.locator(".academy-course a").getAttribute("href") === "#/lesson/a01-binary");
-    await page.getByLabel("筛选课程状态").selectOption("planned");
-    check(`${width}: 搜索与状态筛选可组合`, await page.getByText("没有符合条件的课程", { exact: true }).isVisible());
-    await page.getByRole("button", { name: "清除搜索与筛选" }).click();
-    await page.getByRole("button", { name: "全部", exact: true }).click();
-    await page.getByLabel("筛选课程状态").selectOption("live");
-    const more = page.getByRole("button", { name: /^显示更多/ });
+    await page.getByLabel("Filter by availability").selectOption("planned");
+    check(`${width}: 搜索与状态筛选可组合`, await page.getByText("No courses match your filters", { exact: true }).isVisible());
+    await page.getByRole("button", { name: "Clear search and filters" }).click();
+    await page.getByRole("button", { name: "All stages", exact: true }).click();
+    await page.getByLabel("Filter by availability").selectOption("live");
+    const more = page.getByRole("button", { name: /^Show more/ });
     const courseLinks = page.locator(".academy-course a");
-    check(`${width}: 课程分页先显示30门且结果总数116`, await courseLinks.count() === 30 && (await page.locator(".academy-result-count").innerText()) === "找到 116 门课程");
+    check(`${width}: 课程分页先显示30门且结果总数116`, await courseLinks.count() === 30 && (await page.locator(".academy-result-count").innerText()) === "116 courses found");
     for (const count of [60, 90, 116]) {
       await more.click();
       check(`${width}: 分页显示 ${count} 个真实入口`, await courseLinks.count() === count);
@@ -117,7 +117,7 @@ try {
         await page.waitForURL(url => url.hash === hash);
         check(`${width}: 底栏 ${label} 可用`, new URL(page.url()).hash === hash);
       }
-      await page.getByRole("heading", { name: "学习工具", exact: true }).waitFor();
+      await page.getByRole("heading", { name: "Study tools", exact: true }).waitFor();
       check(`${width}: 实验台和作品在手机仍可访问`, await page.getByRole("link", { name: "Open labs", exact: true }).isVisible() && await page.getByRole("link", { name: "View projects", exact: true }).isVisible());
       await page.getByRole("link", { name: "View projects", exact: true }).scrollIntoViewIfNeeded();
       const linkRect = await page.getByRole("link", { name: "View projects", exact: true }).boundingBox();
@@ -137,19 +137,19 @@ try {
       await networkPage.goto(`${BASE}/#/lesson/${id}`);
       await networkPage.reload();
       for (let i = 0; i < 12 && await networkPage.locator(".device").count() === 0; i++) {
-        await networkPage.getByRole("button", { name: "下一步", exact: true }).click();
+        await networkPage.getByRole("button", { name: "Next step", exact: true }).click();
       }
       if (id.startsWith("a09")) {
         const before = await networkPage.locator(".frames-total").innerText();
-        await networkPage.getByRole("button", { name: "下一阶段", exact: true }).click();
+        await networkPage.getByRole("button", { name: "Next stage", exact: true }).click();
         check(`${theme}: A09 封装模拟可操作`, await networkPage.locator(".frames-total").innerText() !== before);
       } else if (id.startsWith("a10")) {
-        await networkPage.getByRole("textbox", { name: "IP 地址", exact: true }).fill("192.168.2.10");
+        await networkPage.getByRole("textbox", { name: "IP address", exact: true }).fill("192.168.2.10");
         check(`${theme}: A10 子网计算器更新`, (await networkPage.locator(".ip-table").innerText()).includes("192.168.2.0"));
       } else {
-        await networkPage.getByRole("button", { name: "查 www.example.com", exact: true }).click();
+        await networkPage.getByRole("button", { name: "Look up www.example.com", exact: true }).click();
         const before = await networkPage.locator(".dns-step").count();
-        await networkPage.getByRole("button", { name: "下一个回应", exact: true }).click();
+        await networkPage.getByRole("button", { name: "Next response", exact: true }).click();
         check(`${theme}: A13 DNS 模拟可操作`, await networkPage.locator(".dns-step").count() > before);
       }
       check(`${theme}: ${id} 互动无溢出`, await noOverflow(networkPage));

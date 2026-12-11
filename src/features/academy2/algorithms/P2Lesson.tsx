@@ -1,6 +1,8 @@
+import { topicEditionTitle } from "../../../content/immersion/topicEditions";
 import { englishAlgorithmVariant } from "../../../content/immersion/seededQuestions";
 import { localizeCoreLesson, localizeExercise, localizeQuestion, localizeStructuredLesson } from "../../../content/immersion/topicCopy";
 import type { TopicEdition } from "../../immersion/useTopicEdition";
+import { arenaModelText } from "../../../content/immersion/arenaText";
 import { usePreferences } from "../../../preferences/store";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "../../../app/router";
@@ -67,12 +69,12 @@ function PythonPair({
         if (event.currentTarget.open) setOpen(true);
       }}
     >
-      <summary>运行两种 Python 实现 · {code.title}</summary>
+      <summary>Compare two Python implementations · {code.title}</summary>
       <p>
-        修改时请给两栏相同的输入。相同的输出只说明这组输入下结果一致。两栏的时间复杂度可能不同。
+        Use the same input in both panels. Matching output demonstrates agreement for those inputs, and the implementations may have different time complexities.
       </p>
       {open && (
-        <Suspense fallback={<p role="status">加载 Python 编辑器…</p>}>
+        <Suspense fallback={<p role="status">Loading the Python editor…</p>}>
           <div className="a2-two-col">
             {(["From Scratch", "Real-world Library"] as const).map(
               (title, i) => (
@@ -102,10 +104,10 @@ function PythonPair({
       )}
       <p role="status">
         {stdout[0] === null || stdout[1] === null
-          ? "运行两栏后会比较标准输出。"
+          ? "Run both implementations to compare standard output."
           : compareOutputs(stdout[0]!, stdout[1]!)
-            ? "两次运行结果一致。"
-            : "运行结果不同，请核查两栏输入和算法。"}
+            ? "Both runs produced the same result."
+            : "The results differ. Check both inputs and implementations."}
       </p>
     </details>
   );
@@ -128,10 +130,10 @@ export default function P2Lesson({ id, edition }: { id: string; edition: TopicEd
   if (!item)
     return (
       <EmptyState
-        title="找不到算法课时"
-        action={<Link to="/courses">回到课程</Link>}
+        title="Algorithm lesson not found"
+        action={<Link to="/courses">Back to courses</Link>}
       >
-        可从课程目录继续。
+        Continue from the course catalogue.
       </EmptyState>
     );
   const { copy, text } = edition;
@@ -239,10 +241,10 @@ export default function P2Lesson({ id, edition }: { id: string; edition: TopicEd
           if (event.currentTarget.open) setOpenLab(true);
         }}
       >
-        <summary>{caption("Lesson experiment", "课内实验")} · {model.title}</summary>
-        <p>先预测结果，执行到关键状态并比较，再改动一项输入检验预测。</p>
+        <summary>{caption("Lesson experiment", "课内实验")} · {arenaModelText(model).title}</summary>
+        <p>Predict the result, run to a key state, and compare. Change one input to test the prediction.</p>
         {openLab && (
-          <Suspense fallback={<p role="status">加载课内实验…</p>}>
+          <Suspense fallback={<p role="status">Loading the lesson experiment…</p>}>
             <Arena initial={model.id} fixed compare topic={id} />
           </Suspense>
         )}
@@ -255,7 +257,7 @@ export default function P2Lesson({ id, edition }: { id: string; edition: TopicEd
       >
         <h2>{caption("Practice and mastery verification", "练习与掌握核验")}</h2>
         <p>
-          通过前三题记录完成。随后通过独立迁移题或独立参数核验，才会记录掌握。
+          The first three exercises record completion. Pass the independent transfer problem or parameter check to record mastery.
         </p>
         {indexes.map((index) => (
           <CoreQuestion
@@ -275,7 +277,7 @@ export default function P2Lesson({ id, edition }: { id: string; edition: TopicEd
           <section>
             <h3>{caption("Seeded variants", "参数变式")}</h3>
             <p>
-              先做练习变式，再开启独立核验。两套数据使用不同种子，完成练习变式不会授予掌握状态。
+              Complete the practice variant before the independent check. The two datasets use different seeds. Mastery is recorded by the independent check.
             </p>
             <button
               type="button"
@@ -337,7 +339,7 @@ export default function P2Lesson({ id, edition }: { id: string; edition: TopicEd
             {complete && attempts?.[programming.question.id]?.lastCorrect && (
               <div>
                 <p>
-                  独立编程核验使用同一规格和两组新种子生成的输入。可用默认编辑框重新实现。
+                  Use the same specification with inputs from two new seeds. You can reimplement the solution in the editor.
                 </p>
                 <button
                   type="button"
@@ -377,13 +379,13 @@ export default function P2Lesson({ id, edition }: { id: string; edition: TopicEd
         >
           <summary>{caption("AI study help", "AI 学习帮助")}</summary>
           {openTutor && (
-            <Suspense fallback={<p role="status">加载导师…</p>}>
+            <Suspense fallback={<p role="status">Loading AI study help…</p>}>
               <TopicTutor
                 id={id}
                 lesson={english ? { base: localizeCoreLesson(item.base, text), lesson: document } : item}
                 englishTitle={english ? text(item.title) : undefined}
                 experiment={{
-                  title: model.title,
+                  title: arenaModelText(model).title,
                   objective: item.material.procedure,
                 }}
               />
@@ -399,7 +401,7 @@ export default function P2Lesson({ id, edition }: { id: string; edition: TopicEd
         )}
         {next ? (
           <Link className="btn secondary p1-next" to={knowledgeLink(next)}>
-            继续学习 · {findAlgorithmLesson(next)?.title} ↗
+            Continue · {topicEditionTitle(next) ?? findAlgorithmLesson(next)?.title} ↗
           </Link>
         ) : (
           <Link className="btn secondary p1-next" to={"/projects/" + course.id}>
@@ -446,7 +448,7 @@ function CoreQuestion({
       <h3>
         {english ? englishLevels[index] : names[index]}
         {previous !== undefined && (
-          <small> · {previous ? "已答对" : "待复核"}</small>
+          <small> · {previous ? "Correct" : "Review needed"}</small>
         )}
       </h3>
       <p data-immersion-block={"core-question-" + (index + 1)} tabIndex={-1}>
@@ -473,7 +475,7 @@ function CoreQuestion({
           {submitted ? (
             <RichText text={exercise.explanation} />
           ) : (
-            "结果有出入。请确认数据约定、边界、下标或操作单位，再重做关键一步。"
+            "Review the data conventions, boundary conditions, indices, or operation units, then repeat the key step."
           )}
         </p>
       )}

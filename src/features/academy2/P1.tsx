@@ -130,7 +130,7 @@ export function KnowledgeLessonPage({ id, edition }:{id:string; edition: TopicEd
   useEffect(()=>{
     if (lesson) updateKnowledge(state=>beginTopic(state,id,Date.now()));
   },[id,lesson]);
-  if (!location||!lesson) return <EmptyState title="这个知识点尚未开课" action={<Link className="btn" to={location?courseLink(location.course,location.module,location.title):"/courses"}>回到课程大纲</Link>}>可查看相关学习路径。</EmptyState>;
+  if (!location||!lesson) return <EmptyState title="This topic is not open yet" action={<Link className="btn" to={location?courseLink(location.course,location.module,location.title):"/courses"}>回到课程大纲</Link>}>可查看相关学习路径。</EmptyState>;
   const course=getAcademyCourse(location.course)!;
   const module=course.modules.find(m=>m.id===location.module)!;
   const benchKey = location.course + "/" + location.module;
@@ -167,10 +167,10 @@ export function KnowledgeLessonPage({ id, edition }:{id:string; edition: TopicEd
     {englishId
       ? <details id="reading-theory" lang="en"><summary>Original Chinese reading</summary><div className="p1-teaching" lang="zh-Hans"><BlockList blocks={legacyBlocks(lesson)} prefix="p1-source" sectionClass="a2-panel" /></div></details>
       : <div className="p1-teaching" id="reading-theory"><BlockList blocks={legacyBlocks(core).map(block => block.type === "section" ? {...block, title: text(block.title)} : block)} topic={copy ? id : undefined} english={english} prefix="p1-source" sectionClass="a2-panel"/></div>}
-    <div id="reading-enhanced"><Suspense fallback={<p role="status">正在加载专题例题与进阶练习…</p>}><P1Teaching id={id} edition={edition}/></Suspense></div>
-    {dependenciesOf(id).length>0&&<section className="a2-panel"><h2>先修与关联</h2><Prerequisites targets={dependenciesOf(id)} /></section>}
-    {reasoning&&<section className="a2-panel p1-inside"><h2>开放推理练习</h2><p>{text(reasoning[0])}</p>
-      <details><summary>查看论证检查点（自行核对）</summary><p>{text(reasoning[1])}</p></details>
+    <div id="reading-enhanced"><Suspense fallback={<p role="status">Loading worked examples and advanced practice…</p>}><P1Teaching id={id} edition={edition}/></Suspense></div>
+    {dependenciesOf(id).length>0&&<section className="a2-panel"><h2>Prerequisites and related topics</h2><Prerequisites targets={dependenciesOf(id)} /></section>}
+    {reasoning&&<section className="a2-panel p1-inside"><h2>Open reasoning exercise</h2><p>{text(reasoning[0])}</p>
+      <details><summary>View reasoning checkpoints for self-review</summary><p>{text(reasoning[1])}</p></details>
     </section>}
     <details className="a2-panel p1-inside" id="reading-lab"><summary>{englishBench ? "Open this module’s lab, code, and references" : "打开本模块实验、代码与参考资料"}</summary>
       <Workbench bench={bench} english={englishBench} />

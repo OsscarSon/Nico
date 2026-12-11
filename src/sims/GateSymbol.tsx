@@ -1,6 +1,6 @@
 import type { GateId } from "../grading/gates";
 
-/** 逻辑门符号：线条颜色表示当前信号（琥珀=1，灰=0），数值另用文字标出，不只靠颜色。 */
+/** 逻辑gate symbol：线条颜色表示当前信号（琥珀=1，灰=0），数值另用文字标出，不只靠颜色。 */
 export function GateSymbol({
   gate,
   a,
@@ -22,7 +22,7 @@ export function GateSymbol({
   const two = gate !== "not";
   const outX = gate === "not" ? 98 : gate === "xor" ? 104 : 98;
   return (
-    <svg viewBox="0 0 160 80" className="gate-symbol" role="img" aria-label={`${gate.toUpperCase()} 门符号`}>
+    <svg viewBox="0 0 160 80" className="gate-symbol" role="img" aria-label={`${gate.toUpperCase()} gate symbol`}>
       <path d={body[gate]} fill="#fff" stroke="#14213d" strokeWidth="2.5" strokeLinejoin="round" />
       {gate === "xor" && <path d="M26 12 Q44 40 26 68" fill="none" stroke="#14213d" strokeWidth="2.5" />}
       {gate === "not" && <circle cx="91" cy="40" r="5" fill="#fff" stroke="#14213d" strokeWidth="2.5" />}

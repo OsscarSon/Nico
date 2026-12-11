@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { arenaModels, modelById } from "../../../grading/academy2/algorithms";
+import { arenaIssue, arenaModelText, arenaTraceAnswer, arenaTraceText, englishArenaParameter, sourceArenaParameter } from "../../../content/immersion/arenaText";
 import type {
   Frame,
   Model,
@@ -242,7 +243,7 @@ function PlotFigure({ plot }: { plot: PlotFrame }) {
 function ResultFrame({ result, frame }: { result: Trace; frame: Frame }) {
   return (
     <div className="p2-trace-frame">
-      <h3>{frame.event}</h3>
+      <h3>{arenaTraceText("events", frame.event)}</h3>
       {result.network && (
         <NetworkFigure network={result.network} path={frame.path ?? []} />
       )}
@@ -265,14 +266,14 @@ function ResultFrame({ result, frame }: { result: Trace; frame: Frame }) {
         <dl className="p2-variables">
           {frame.variables.map(([name, value], i) => (
             <div key={i}>
-              <dt>{name}</dt>
-              <dd>{value}</dd>
+              <dt>{arenaTraceText("vars", name)}</dt>
+              <dd>{name === "结果" ? arenaTraceAnswer(value) : value}</dd>
             </div>
           ))}
         </dl>
       )}
       <p>
-        Cumulative {result.measure} <strong>{frame.count}</strong>
+        Cumulative {arenaTraceText("measure", result.measure)} <strong>{frame.count}</strong>
       </p>
     </div>
   );
@@ -293,7 +294,7 @@ export default function Arena({
     () => modelById(initial ?? "") ?? modelById("sort") ?? arenaModels[0]!,
   );
   const [input, setInput] = useState(model.input),
-    [parameter, setParameter] = useState(model.parameter ?? "");
+    [parameter, setParameter] = useState(englishArenaParameter(model.id, model.parameter ?? ""));
   const [result, setResult] = useState<Trace>(),
     [error, setError] = useState(""),
     [cursor, setCursor] = useState(0);
@@ -322,15 +323,15 @@ export default function Arena({
     reset();
     setModel(next);
     setInput(next.input);
-    setParameter(next.parameter ?? "");
+    setParameter(englishArenaParameter(next.id, next.parameter ?? ""));
   }
   function run(event: FormEvent) {
     event.preventDefault();
     reset();
     try {
-      setResult(model.run(input, parameter));
+      setResult(model.run(input, sourceArenaParameter(model.id, parameter)));
     } catch (issue) {
-      setError(issue instanceof Error ? issue.message : "This input could not run.");
+      setError(issue instanceof Error ? arenaIssue(issue.message) : "This input could not run.");
     }
   }
   function goto(step: number) {
@@ -338,10 +339,11 @@ export default function Arena({
     setCursor(step);
   }
   const sortable = model.id === "sort";
+  const copy = arenaModelText(model);
   return (
     <section className="a2-panel p2-arena">
       <header>
-        <h2>{fixed ? model.title : "Algorithm Arena"}</h2>
+        <h2>{fixed ? copy.title : "Algorithm Arena"}</h2>
         <p>
           Edit the input and run the algorithm to inspect variables, paths, and operation counts. Step back to view an earlier recorded frame.
         </p>
@@ -356,14 +358,14 @@ export default function Arena({
             >
               {arenaModels.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.title}
+                  {arenaModelText(item).title}
                 </option>
               ))}
             </select>
           </label>
         )}
         <label>
-          {model.label}
+          {copy.label}
           <textarea
             rows={2}
             maxLength={450}
@@ -376,7 +378,7 @@ export default function Arena({
         </label>
         {model.parameterLabel && (
           <label>
-            {model.parameterLabel}
+            {copy.parameterLabel}
             <input
               maxLength={300}
               value={parameter}
@@ -464,7 +466,7 @@ export default function Arena({
             <ResultFrame result={result} frame={result.frames[cursor]!} />
           </div>
           <p className="p2-complexity">
-            <strong>Theoretical complexity</strong> {result.complexity}
+            <strong>Theoretical complexity</strong> {arenaTraceText("complexity", result.complexity)}
             . The displayed operation count uses the unit stated above.
           </p>
           {cursor === end && (
@@ -473,17 +475,17 @@ export default function Arena({
                 type="button"
                 className="btn secondary"
                 onClick={() => {
-                  const title = model.title + " · Execution report";
+                  const title = copy.title + " · Execution report";
                   const markdown = [
                     "# " + title,
                     "Input: " + input,
                     ...(model.parameterLabel ? ["Parameter: " + parameter] : []),
-                    "Result: " + result.answer,
+                    "Result: " + arenaTraceAnswer(result.answer),
                     "Count: " +
                       result.frames.at(-1)!.count +
                       " " +
-                      result.measure,
-                    "Theoretical bound: " + result.complexity,
+                      arenaTraceText("measure", result.measure),
+                    "Theoretical bound: " + arenaTraceText("complexity", result.complexity),
                     "## Execution steps",
                     ...result.frames
                       .slice(0, 180)
@@ -492,14 +494,14 @@ export default function Arena({
                           "- " +
                           (i + 1) +
                           " " +
-                          frame.event +
+                          arenaTraceText("events", frame.event) +
                           " · " +
                           frame.count +
                           (frame.variables.length
                             ? " · " +
                               frame.variables
-                                .map(([key, value]) => key + " " + value)
-                                .join("，")
+                                .map(([key, value]) => arenaTraceText("vars", key) + " " + (key === "结果" ? arenaTraceAnswer(value) : value))
+                                .join(", ")
                             : ""),
                       ),
                     ...(result.frames.length > 180

@@ -1,4 +1,4 @@
-import { topicEditionTitle } from "../../content/immersion/topicEditions";
+import { englishLegacyTitle, englishModuleTitle, englishPrerequisiteReason, englishPrerequisiteTitle, englishTopicTitle, originalCourseTitle } from "../../content/immersion/academyShellCopy";
 import { labCopy } from "../../content/immersion/labCopy";
 import { phaseIntroductions } from "../../content/immersion/catalogue";
 import { Favorite } from "./study/reading";
@@ -7,7 +7,7 @@ import { Link, navigate, usePath } from "../../app/router";
 import { artUrl } from "../../art";
 import { EmptyState } from "../../components/ui";
 import {
-  academyCourses, courseDependencies, courseLink, domains, getAcademyCourse, getDomain, getPhase, labelTarget, liveLessons,
+  academyCourses, courseDependencies, courseLink, domains, getAcademyCourse, getDomain, getPhase, liveLessons,
   moduleDependencies, phases, primaryLocation, topicPrerequisites, uniqueLiveCount,
   type AcademyCourse, type AcademyModule, type LegacyEntry, type Phase, type Dependency,
 } from "../../content/academy2/model";
@@ -68,12 +68,12 @@ export function CurriculumPage() {
     if (!preferences.showPlanned && !hasKnowledgeLessons(course.id) && liveLessons(course).length === 0) return false;
     const domain = getDomain(course.domain);
     return !needle || [course.title, course.english, domain.title, domain.english, ...course.modules.flatMap(module => [
-      module.title,
+      module.title, englishModuleTitle(course.id, module),
       ...module.chapters.flatMap(chapter => chapter.flatMap(title => {
         const topic = knowledgeAt(course.id, module.id, title);
-        return [title, (topic && topicEditionTitle(topic.id)) ?? ""];
+        return [title, (topic && englishTopicTitle(topic.id)) ?? ""];
       })),
-      ...module.entries.flatMap(entry => [entry.course.id, entry.lesson?.title ?? entry.course.title, (entry.lesson && topicEditionTitle(entry.lesson.id)) ?? ""]),
+      ...module.entries.flatMap(entry => [entry.course.id, entry.lesson?.title ?? entry.course.title, (entry.lesson && englishLegacyTitle(entry.lesson.id)) ?? ""]),
     ])].some(text => text.toLocaleLowerCase().includes(needle));
   });
   return <div className="a2-page">
@@ -105,36 +105,36 @@ export function CurriculumPage() {
 }
 
 const relationLabels = [
-  ["required", "Required · 必备知识"], ["recommended", "Recommended · 建议熟悉"], ["related", "Related · 相关延伸"],
+  ["required", "Required"], ["recommended", "Recommended"], ["related", "Related"],
 ] as const;
 const selfKey = (target: Dependency) => target.id ?? (target.module ? target.course + "/" + target.module : target.course);
-export function Prerequisites({ targets, label = "建议先修" }: { targets: Dependency[]; label?: string }) {
+export function Prerequisites({ targets, label = "Prerequisites" }: { targets: Dependency[]; label?: string }) {
   const {data,warning} = useKnowledgeProgress();
-  if (!targets.length) return <p className="muted">这里没有已声明的先修，可直接开始。</p>;
+  if (!targets.length) return <p className="muted">You can start here. No prerequisites are listed.</p>;
   const assessable=targets.filter(target=>target.kind!=="related");
   const checked = assessable.filter(target=>data.selfChecks[selfKey(target)]).length;
   return <div className="a2-prereq">
-    <p>{label} · 自评 {checked}/{assessable.length}</p>
+    <p>{label} · Self-check {checked}/{assessable.length}</p>
     {relationLabels.map(([kind,name])=>{
       const items=targets.filter(item=>item.kind===kind);
       return items.length>0&&<div key={kind} className="p1-relation" data-kind={kind}><h4>{name}</h4><ul>{items.map(target=>{
-        const key=selfKey(target), title=labelTarget(target);
+        const key=selfKey(target), title=englishPrerequisiteTitle(target);
         const href = target.id && (availableKnowledge(target.id) || p4LegacyLesson(target.id))
           ? knowledgeLink(target.id)
           : courseLink(target.course, target.module, target.topic);
         return <li key={key}>
-          {kind!=="related"&&<input aria-label={"我已掌握："+title} type="checkbox" checked={data.selfChecks[key]===true} onChange={event=>setSelfCheck(key,event.target.checked)}/>}
-          <div><Link to={href}>{title} ↗</Link><small>{target.reason}</small></div>
+          {kind!=="related"&&<input aria-label={"I understand " + title} type="checkbox" checked={data.selfChecks[key]===true} onChange={event=>setSelfCheck(key,event.target.checked)}/>}
+          <div><Link to={href}>{title} ↗</Link><small>{englishPrerequisiteReason(target.reason)}</small></div>
         </li>;
       })}</ul></div>;
     })}
-    <small>自评保存在本机。掌握状态由练习核验决定。所有学习链接可以自由打开。</small>
+    <small>Self-checks stay on this device. Practice determines mastery. You can open any lesson.</small>
     {warning&&<small role="status">{warning}</small>}
   </div>;
 }
 
 const englishStatus = { new: "Not started", learning: "In progress", complete: "Complete", mastered: "Mastered", review: "Review needed" } as const;
-export function LearningStatus({ status, english = false }: {status: KnowledgeStatus; english?: boolean}) {
+export function LearningStatus({ status, english = true }: {status: KnowledgeStatus; english?: boolean}) {
   return <span className={"p1-state p1-" + status}>{(english ? englishStatus : statusLabel)[status]}</span>;
 }
 
@@ -142,7 +142,7 @@ function EntryList({ items }: { items: LegacyEntry[] }) {
   const progress = useProgress();
   if (!items.length) return null;
   return <ul className="a2-entries">{items.map(({ course, lesson }) => {
-    const name = (lesson && topicEditionTitle(lesson.id)) ?? lesson?.title ?? course.title;
+    const name = originalCourseTitle(course, lesson?.id);
     return <li key={course.id}>
       {lesson ? <Link to={"/lesson/" + lesson.id}><span>{course.id}</span><strong>{name}</strong><small>{progress.lessons[lesson.id] ? "Complete · Review" : progress.resume?.lessonId===lesson.id ? "In progress · Continue ↗" : "Start ↗"}</small></Link>
         : <div><span>{course.id}</span><strong>{name}</strong><small>Planned</small></div>}
@@ -180,23 +180,23 @@ function ModuleOutline({ course, module, index, targetModule, targetTopic }: { c
   }, [selected, targetTopic]);
 
   return <details ref={detailRef} className="a2-module" data-module={module.id} open={index === 0 || selected}>
-    <summary><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{module.title}</h3><small>{module.chapters.length} chapters · {summary.total ? summary.finished + "/" + summary.total + " topics completed" : legacyIds.length ? legacyDone+"/"+legacyIds.length+" lessons completed" : "Lessons planned"}</small>{summary.total>0 ? <LearningStatus status={summary.status} /> : legacyIds.length>0&&<LearningStatus status={legacyStatus} />}</div><span aria-hidden="true" className="a2-plus">＋</span></summary>
+    <summary><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{englishModuleTitle(course.id, module)}</h3><small>{module.chapters.length} chapters · {summary.total ? summary.finished + "/" + summary.total + " topics completed" : legacyIds.length ? legacyDone+"/"+legacyIds.length+" lessons completed" : "Lessons planned"}</small>{summary.total>0 ? <LearningStatus status={summary.status} /> : legacyIds.length>0&&<LearningStatus status={legacyStatus} />}</div><span aria-hidden="true" className="a2-plus">＋</span></summary>
     <div className="a2-module-body">
       {shown.length > 0 && <div><h4>Original lessons</h4><EntryList items={shown} /></div>}
       {(preferences.showPlanned||summary.total>0||module.chapters.flat().some(title=>p4LegacyLesson(knowledgeAt(course.id,module.id,title)?.id??""))) && <div><h4>Chapters and topics</h4>
         {module.chapters.map((topics, chapter) => {
           const chapterStatus=progressSummary(data,topicsFor(topics),now);
           return <section className="a2-chapter" key={topics[0]}>
-          <p >Chapter {String(chapter + 1).padStart(2, "0")} {chapterStatus.total>0&&<><LearningStatus status={chapterStatus.status} /> · {chapterStatus.finished}/{chapterStatus.total} completed</>}</p>
+          <p>Chapter {String(chapter + 1).padStart(2, "0")} {chapterStatus.total>0&&<><LearningStatus status={chapterStatus.status} /> · {chapterStatus.finished}/{chapterStatus.total} completed</>}</p>
           <ul>{topics.map(topic => {
             const active = selected && targetTopic === topic;
             const identity=knowledgeAt(course.id,module.id,topic), lesson=identity&&availableKnowledge(identity.id);
             const previous=identity&&p4LegacyLesson(identity.id);
             if (!preferences.showPlanned&&!lesson&&!previous) return null;
             return <li key={topic}>
-              <Link ref={active ? topicRef : undefined} to={lesson ? knowledgeLink(lesson.id) : previous ? "/lesson/"+previous : courseLink(course.id, module.id, topic)} aria-current={active ? "location" : undefined}>{(identity && topicEditionTitle(identity.id)) ?? (previous && topicEditionTitle(previous)) ?? topic}</Link>
+              <Link ref={active ? topicRef : undefined} to={lesson ? knowledgeLink(lesson.id) : previous ? "/lesson/"+previous : courseLink(course.id, module.id, topic)} aria-current={active ? "location" : undefined}>{(identity && englishTopicTitle(identity.id)) ?? (previous && englishLegacyTitle(previous)) ?? topic}</Link>
               {lesson ? <LearningStatus status={knowledgeStatus(data.records[lesson.id],now)} /> : previous&&<LearningStatus status={progress.lessons[previous]?"complete":progress.resume?.lessonId===previous?"learning":"new"}/>}
-              {active && <Prerequisites key={topic} targets={topicPrerequisites(course, module, topic)} label="知识点先修" />}
+              {active && <Prerequisites key={topic} targets={topicPrerequisites(course, module, topic)} label="Topic prerequisites" />}
             </li>;
           })}</ul>
         </section>})}

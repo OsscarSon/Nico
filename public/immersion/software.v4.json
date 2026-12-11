@@ -8712,7 +8712,7 @@
   {
     "id": "sw-trace-span",
     "term": "Span",
-    "meaningZh": "追踪跨度",
+    "meaningZh": "追踪片段",
     "definitionEn": "A timed operation in a distributed trace with identity, context, and optional attributes or events.",
     "exampleEn": "The inventory span records the lookup attempt and its result status.",
     "domain": "software",

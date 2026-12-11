@@ -67,6 +67,10 @@ export function coverage() {
     id, { title: pack.fields[inventory[id]!.title] ?? null },
   ]));
   writeFileSync("src/content/immersion/topic-edition-index.json", JSON.stringify(index, null, 2) + "\n");
+  const finalReview = new Map(readFileSync("docs/academy-2-1/FINAL_TOPIC_REVIEW.csv", "utf8").trim().split("\n").slice(1).map(row => {
+    const [id, , scope] = row.split(",");
+    return [id, scope];
+  }));
   const sources = new Map(baseline.topics.map(([id, legacy, blocks, revision]) => [id, { legacy, blocks, revision }]));
   const quote = (value: string | number) => '"' + String(value).replaceAll('"', '""') + '"';
   const header = ["topic_id", "course_id", "module_id", "legacy_lesson_id", "source_sha256", "source_blocks", "english_status", "english_revision", "english_reading_blocks", "english_core_questions", "academic_review", "pending", "authored_source_fields", "shared_source_fields", "translatable_source_fields"];
@@ -82,10 +86,10 @@ export function coverage() {
       edition?.revision ?? (legacyEdition ? "legacy-en1" : pack ? "topic-en1" : ""),
       edition?.blocks.length ?? (legacyEdition ? 4 : 0),
       hasEnglishEdition(id) ? englishPractice[id].length : legacyEdition ? 4 : 0,
-      edition ? "editorial review of English core and practice" : legacyEdition ? "editorial review of English legacy player" : pack ? "editorial translation, protected spans checked" : "no English academic review",
+      finalReview.get(id) ?? "no field-level academic review recorded",
       edition ? (hasEnglishExtensions(id) ? "specialized labs, executable code comparisons, and associated UI" : "expanded exercises, lab, project, and associated UI")
         : legacyEdition ? "43 dedicated A01 fields paired and reviewed; linked experience and independent review pending"
-          : pack ? (pack.mapped + pack.shared === pack.total ? "linked experience and independent academic review" : "untranslated fields, linked experience and independent academic review") : "English reading, questions, and linked experience",
+          : pack ? (pack.mapped + pack.shared === pack.total ? "linked experience and complete academic review" : "untranslated fields, linked experience and complete academic review") : "English reading, questions, and linked experience",
       pack?.mapped ?? (legacyEdition ? a01Fields : 0), pack?.shared ?? 0, inventory[source.legacy ?? id]?.source.length ?? 0,
     ];
   });
@@ -126,11 +130,11 @@ export function coverage() {
     ["system", "profile", "/me", "english-ui", "Profile editor, progress, original path titles, and badges in English"],
     ["system", "course-catalog", "/courses", "partial", "Main catalogue and course overview in English; module headings, prerequisite reasons, and legacy catalogue pending"],
     ["system", "path-guides", "/paths", "partial", "Six professional path cards, steps, and pin controls in English; knowledge graph controls in English; timeline, legacy paths, and prerequisite reasons pending"],
-    ["simulator", "code-editors", "/lesson/b01-variables", "partial", "Python, JavaScript, and HTML controls and common status messages in English; generated execution diagnostics and tests pending"],
+    ["simulator", "code-editors", "/lesson/b01-variables", "partial", "Python, JavaScript, and HTML controls and common states in English; generated execution diagnostics need full review"],
     ["system", "study", "/study", "partial", "English vocabulary entry; study tools and backup copy pending"],
     ["system", "technical-vocabulary", "/vocabulary", "english-ui", "4,519 stored records, 4,515 searchable senses; equivalent records retain bookmark compatibility"],
     ["system", "ai-tutor", "/lab/tutor", "partial", "English default responses; UI and live-service validation pending"],
-    ["system", "prompt-lab", "/lab/prompt", "untranslated", "Original prompt lab and assessment preserved"],
+    ["system", "prompt-lab", "/lab/prompt", "english-ui", "English lab shell, original rule scoring with English examples, and contextual feedback"],
   ];
   writeFileSync("docs/academy-2-1/SURFACE_COVERAGE.csv", surfaces.map(row => row.map(quote).join(",")).join("\n") + "\n");
 }

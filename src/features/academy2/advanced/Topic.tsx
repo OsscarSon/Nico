@@ -71,10 +71,10 @@ export default function AdvancedTopic({ id, edition }: { id: string; edition: To
   if (!item)
     return (
       <EmptyState
-        title="找不到进阶课时"
-        action={<Link to="/courses">课程目录</Link>}
+        title="Advanced lesson not found"
+        action={<Link to="/courses">Course catalogue</Link>}
       >
-        请从课程内选择已开放的课时。
+        Choose an available lesson from its course.
       </EmptyState>
     );
   const { copy, text } = edition;
@@ -124,7 +124,7 @@ export default function AdvancedTopic({ id, edition }: { id: string; edition: To
       />
       <div className="row">
         <LearningStatus english={english} status={knowledgeStatus(record, Date.now())} />
-        <span className="pill draft">草稿 · 待真实试学</span>
+        <span className="pill draft">Draft · learner trial pending</span>
       </div>
       {warning && <p role="status">{warning}</p>}
       <ReadingTools
@@ -175,7 +175,7 @@ export default function AdvancedTopic({ id, edition }: { id: string; edition: To
         )}
         {labOpen &&
           (item.spec.lab === "cryptography" ? (
-            <Suspense fallback={<p role="status">加载 Web Crypto…</p>}>
+            <Suspense fallback={<p role="status">Loading Web Crypto…</p>}>
               <Crypto />
             </Suspense>
           ) : (
@@ -183,7 +183,7 @@ export default function AdvancedTopic({ id, edition }: { id: string; edition: To
           ))}
       </details>
       {item.programming && (
-        <Suspense fallback={<p role="status">加载双栏代码…</p>}>
+        <Suspense fallback={<p role="status">Loading code comparison…</p>}>
           <CodeComparison id={id} override={item.programming.pair} />
         </Suspense>
       )}
@@ -260,7 +260,7 @@ export default function AdvancedTopic({ id, edition }: { id: string; edition: To
                   setReasoningSeed((value) => (value >= 12 ? 1 : value + 1))
                 }
               >
-                换一组推理参数
+                Try another reasoning variant
               </button>
             )}
             {reasoning.map((question) => (
@@ -311,7 +311,7 @@ export default function AdvancedTopic({ id, edition }: { id: string; edition: To
         >
           <summary>{caption("AI study help", "AI 学习帮助")}</summary>
           {tutorOpen && (
-            <Suspense fallback={<p role="status">加载导师…</p>}>
+            <Suspense fallback={<p role="status">Loading AI study help…</p>}>
               <Tutor
                 id={id}
                 lesson={english ? { base: localizeCoreLesson(item.base, text), lesson: document } : item}

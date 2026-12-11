@@ -100,8 +100,8 @@ try {
     await route(page, "/courses?phase=all");
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     await page.locator('[data-course="foundation-data-science"]').click();
-    await headings(page, "数据素养与分析").waitFor();
-    await page.getByRole("link", { name: /开始学习/ }).click();
+    await headings(page, "Data Literacy & Analysis").waitFor();
+    await page.getByRole("link", { name: /Start learning/ }).click();
     await page.locator(".p3-lesson h1").waitFor();
     await route(page, "/topics/k-988b00ef49ec");
     await headings(page, "CSV").waitFor();
@@ -119,7 +119,7 @@ try {
       await form.locator(".feedback.ok").waitFor();
     }
     await page.getByText(smokeUi(page, "已掌握"), { exact: true }).waitFor();
-    await button(page, "收藏知识点").click();
+    await button(page, "Bookmark topic").click();
     await route(page, "/topics/k-092fc4770111");
     await page.locator(".p3-lesson .katex").first().waitFor();
     await fit(page);
@@ -256,7 +256,7 @@ try {
         .waitFor();
       await route(page, "/study?view=backup");
       const exported = page.waitForEvent("download");
-      await button(page, "导出完整备份").click();
+      await button(page, "Export complete backup").click();
       const bytes = readFileSync(await (await exported).path()),
         file = JSON.parse(bytes.toString());
       assert.equal(
@@ -269,13 +269,13 @@ try {
       });
       const device = await restored.newPage();
       await route(device, "/study?view=backup");
-      await device.getByLabel("完整备份 JSON 文件").setInputFiles({
+      await device.getByLabel("Complete backup JSON file").setInputFiles({
         name: "p3.json",
         mimeType: "application/json",
         buffer: bytes,
       });
-      await button(device, "确认恢复完整备份").click();
-      await device.getByText(/已合并恢复/).waitFor();
+      await button(device, "Confirm backup restore").click();
+      await device.getByText(/Learning backup merged successfully/).waitFor();
       await route(device, "/lab/data");
       await details(device, "Save and restore workspace").click();
       const saved = device.getByLabel("Saved version");
@@ -389,7 +389,7 @@ try {
     );
   }
   await route(notebook, "/topics/k-8e3c17ec3572");
-  await details(notebook, "手写 Python 与实际库对照").click();
+  await details(notebook, "Compare Python from scratch with a library").click();
   const pair = notebook.locator(".p3-code");
   await button(pair, "运行 Python").first().click();
   const scratchOutput = pair.locator("pre[role=status]").first();
@@ -397,9 +397,9 @@ try {
   assert.match(await scratchOutput.textContent(), /^7/);
   await button(pair, "运行 Python").nth(1).click();
   await pair
-    .getByText("运行结果一致。", { exact: true })
+    .getByText("Both runs produced the same result.", { exact: true })
     .waitFor({ timeout: 110000 });
-  await details(notebook, "打开 Python 自动判题").click();
+  await details(notebook, "Open the Python assessment").click();
   const program = notebook.locator(".study-program");
   await program
     .locator(".cm-content")
@@ -432,14 +432,14 @@ try {
       process.env.AI_BASE_URL +
         "/#/lab/ml?experiment=linear&from=k-8e3c17ec3572",
     );
-    await details(tutor, "实验 AI 学习帮助").click();
-    await tutor.getByLabel("帮助方式").selectOption("答题提示");
-    await tutor.getByLabel("补充问题").fill("怎样开始最小二乘推导？");
-    await button(tutor, "向 AI 导师提问").click();
+    await details(tutor, "AI help for this experiment").click();
+    await tutor.getByLabel("Help mode").selectOption("答题提示");
+    await tutor.getByLabel("Your question").fill("怎样开始最小二乘推导？");
+    await button(tutor, "Ask the AI tutor").click();
     await tutor
       .getByText("从训练样本的中心化计算开始。", { exact: true })
       .waitFor();
-    assert.equal(sent.lessonTitle, "线性回归");
+    assert.match(sent.lessonTitle, /Linear regression/i);
     assert.match(sent.context, /实验目标：ML Playground/);
     assert.match(sent.context, /练习题面/);
     assert.doesNotMatch(sent.context, /训练样本的中心化计算开始/);

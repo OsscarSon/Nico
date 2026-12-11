@@ -1,0 +1,916 @@
+{
+  "research-permutation": {
+    "title": "Exact randomization test",
+    "objective": "Fix both sample sizes and enumerate every possible assignment. Use data from a randomized assignment or data with labels that are exchangeable under the null hypothesis.",
+    "controls": {
+      "size": "Group A sample size"
+    },
+    "input": "Enter readings. The first n belong to group A."
+  },
+  "collision-3d": {
+    "title": "Projected overlap and 3D collision",
+    "objective": "Fix the first two axes and move the second box along the depth axis. Observe when the overlap volume reaches zero.",
+    "controls": {
+      "depth": "Starting depth of the second box"
+    }
+  },
+  "workflow-dag": {
+    "title": "Workflow dependencies and the critical path",
+    "objective": "Edit task durations and predecessors. The model assumes enough workers, computes the earliest finish time, and rejects cycles.",
+    "controls": {},
+    "input": "One task per line: name, duration, predecessor 1, predecessor 2"
+  },
+  "mobile-restore": {
+    "title": "Restoring a page after process eviction",
+    "objective": "Edit and save a draft, close the simulated process, and reopen it. Compare persistent and temporary state.",
+    "controls": {},
+    "input": "Enter edit:number, save, kill, and open in order"
+  },
+  "sensor-calibration": {
+    "title": "Two-point linear sensor calibration",
+    "objective": "Use the reference temperatures 5 °C and 45 °C to estimate the slope and infer temperature. Change the reading offset and compare interpolation and extrapolation.",
+    "controls": {
+      "low": "Low-temperature reference code",
+      "high": "High-temperature reference code",
+      "reading": "Raw reading",
+      "offset": "Known code offset"
+    }
+  },
+  "telemetry-ids": {
+    "title": "Offline telemetry and retransmission",
+    "objective": "Enter the arrival order and compare event sequence numbers. The receiver removes duplicates and reports gaps within the known range.",
+    "controls": {},
+    "input": "Received sequence numbers"
+  },
+  "closed-loop": {
+    "title": "Stability limits of discrete feedback",
+    "objective": "Adjust feedback gain and examine the closed-loop pole, alternating signs, and whether the response decays.",
+    "controls": {
+      "a": "Free-response coefficient a",
+      "b": "Control coefficient b",
+      "gain": "Proportional feedback gain"
+    }
+  },
+  "game-loop": {
+    "title": "A game with a fixed time step",
+    "objective": "Change the rendering interval and compare physics steps, final position, and frame count.",
+    "controls": {
+      "frame": "Rendering interval (ms)"
+    }
+  },
+  "game-movement": {
+    "title": "Direction and displacement on screen",
+    "objective": "Compare mathematical coordinates with screen coordinates, where vertical position increases downwards.",
+    "controls": {
+      "heading": "Heading (degrees)",
+      "speed": "Speed",
+      "duration": "Duration (seconds)"
+    }
+  },
+  "game-collision": {
+    "title": "Do these rectangles overlap?",
+    "objective": "Move one box and distinguish touching edges from overlap with positive area.",
+    "controls": {
+      "x": "Moving box x-coordinate",
+      "y": "Moving box y-coordinate"
+    }
+  },
+  "game-state": {
+    "title": "Game states and valid events",
+    "objective": "Edit the event order and observe how an invalid event leaves the state unchanged.",
+    "controls": {},
+    "input": "Enter start, pause, resume, finish, and reset in order"
+  },
+  "game-behavior": {
+    "title": "A guard’s behavior tree",
+    "objective": "Increase the threat or reduce the energy level. Observe branch priority and short-circuit evaluation.",
+    "controls": {
+      "threat": "Threat level",
+      "energy": "Energy level"
+    }
+  },
+  "game-network": {
+    "title": "Snapshots and interpolation",
+    "objective": "Change the snapshot age and interpolation weight. Compare authoritative state with displayed position.",
+    "controls": {
+      "lag": "Snapshot age (seconds)",
+      "blend": "Interpolation weight",
+      "speed": "Speed"
+    }
+  },
+  "graphics-projection": {
+    "title": "Perspective projection and sample coverage",
+    "objective": "Adjust object depth and inspect projected vertices and covered grid centers.",
+    "controls": {
+      "depth": "Forward depth",
+      "width": "Model width",
+      "light": "Incident light angle (degrees)"
+    }
+  },
+  "graphics-material": {
+    "title": "How materials respond to angle",
+    "objective": "Use the same cosine values in Fresnel reflectance and the GGX normal distribution. Compare the effects of incident angle and roughness.",
+    "controls": {
+      "base": "Diffuse color component",
+      "cosine": "Direction dot product",
+      "roughness": "Roughness"
+    }
+  },
+  "physics-fall": {
+    "title": "Discrete gravity and rebound",
+    "objective": "Adjust the time step and coefficient of restitution. The model corrects the position after it passes below the floor.",
+    "controls": {
+      "height": "Initial height",
+      "elasticity": "Coefficient of restitution",
+      "step": "Time step (seconds)"
+    }
+  },
+  "procedural-terrain": {
+    "title": "Seeded terrain generation",
+    "objective": "Fix the seed, alter only the detail amplitude, then inspect the control points and randomized output.",
+    "controls": {
+      "seed": "Seed",
+      "noise": "Detail amplitude"
+    }
+  },
+  "arduino-board": {
+    "title": "Voltage divider, ADC, and PWM",
+    "objective": "Calculate current using an ideal voltage source and known resistance. ADC and PWM use separate models. Consult the device datasheet for real hardware.",
+    "controls": {
+      "supply": "Supply and ADC reference (V)",
+      "resistance": "Resistance (Ω)",
+      "input": "Sample voltage (V)",
+      "pwm": "Duty cycle (%)"
+    }
+  },
+  "embedded-queue": {
+    "title": "Interrupt events and buffering",
+    "objective": "Adjust arrival or processing frequency to observe backlog and overflow. Each time slot processes an item before enqueuing a new one.",
+    "controls": {
+      "period": "Event interval",
+      "service": "Processing interval",
+      "size": "Buffer capacity"
+    }
+  },
+  "signal-sampling": {
+    "title": "Sampling and aliasing",
+    "objective": "Compare the actual signal frequency with the folded frequency that produces the same samples.",
+    "controls": {
+      "rate": "Sampling rate (Hz)",
+      "frequency": "Input frequency (Hz)"
+    }
+  },
+  "robot-control": {
+    "title": "PID with a load disturbance",
+    "objective": "Adjust proportional, integral, and derivative gains. Examine steady-state error, output limits, and the trajectory.",
+    "controls": {
+      "target": "Target",
+      "gain": "Proportional gain",
+      "integral": "Integral gain",
+      "derivative": "Derivative gain",
+      "external": "Disturbance late in the run"
+    }
+  },
+  "robot-pose": {
+    "title": "Straight and curved differential-drive motion",
+    "objective": "Change one wheel speed at a time and compare orientation and final position.",
+    "controls": {
+      "left": "Left wheel speed (m/s)",
+      "right": "Right wheel speed (m/s)",
+      "spacing": "Wheel separation (m)",
+      "seconds": "Time (s)"
+    }
+  },
+  "robot-filter": {
+    "title": "Measurement fusion and uncertainty",
+    "objective": "Use the same position reading with different measurement variances. Observe the Kalman gain and posterior.",
+    "controls": {
+      "prior": "Predicted position",
+      "observed": "Measured position",
+      "uncertainty": "Prediction variance",
+      "noise": "Measurement variance"
+    }
+  },
+  "robot-particles": {
+    "title": "Particle weighting and systematic resampling",
+    "objective": "Fix the seed and compare effective sample size under different levels of measurement noise.",
+    "controls": {
+      "seed": "Seed",
+      "observed": "Sensor position",
+      "spread": "Measurement standard deviation",
+      "count": "Number of particles"
+    }
+  },
+  "robot-slam": {
+    "title": "Two distances to the same landmark",
+    "objective": "Fix the origin, vary one measurement, and inspect the least-squares residual for the two unknowns.",
+    "controls": {
+      "displacement": "Odometry displacement",
+      "before": "First signed distance",
+      "after": "Second signed distance",
+      "origin": "Fixed origin"
+    }
+  },
+  "robot-route": {
+    "title": "Grid path search",
+    "objective": "Edit obstacles and compare path existence, path length, and explored area.",
+    "controls": {},
+    "input": "Grid map (S = start, G = goal, # = obstacle)"
+  },
+  "robot-vision": {
+    "title": "Object centroid from grayscale pixels",
+    "objective": "Edit a small pixel matrix and adjust the threshold. If no pixels meet the rule, the centroid is undefined.",
+    "controls": {
+      "threshold": "Grayscale threshold"
+    },
+    "input": "Grayscale matrix (0–9)"
+  },
+  "rtos-schedule": {
+    "title": "Real-time scheduling for two periodic tasks",
+    "objective": "Simulate 60 time slots using earliest-deadline-first scheduling on an ideal single core.",
+    "controls": {
+      "period": "Period of task A",
+      "cost": "Execution time of task A",
+      "other": "Period of task B",
+      "second": "Execution time of task B"
+    }
+  },
+  "office-automation": {
+    "title": "Validating and writing automation events idempotently",
+    "objective": "Replay inputs and check duplicate suppression. The experiment never connects to Google or another external service.",
+    "controls": {
+      "minimum": "Minimum accepted value",
+      "retry": "Replay the first event (0/1)"
+    },
+    "input": "One event per line: ID, value, record"
+  },
+  "sequence-align": {
+    "title": "Aligning abstract letter sequences",
+    "objective": "Compare two abstract letter sequences with unit-cost insertion, deletion, and substitution.",
+    "controls": {},
+    "input": "Abstract sequences (two lines)"
+  },
+  "gis-distance": {
+    "title": "Great-circle distance between two points",
+    "objective": "Compare coordinate differences and distance, including the behavior near the antimeridian.",
+    "controls": {
+      "la": "Latitude of A",
+      "lo": "Longitude of A",
+      "lb": "Latitude of B",
+      "ln": "Longitude of B"
+    }
+  },
+  "finance-npv": {
+    "title": "Discounting cash flows",
+    "objective": "Change the discount rate per period and compare receipts with present value. The cash flows are fictional.",
+    "controls": {
+      "rate": "Discount rate (%)"
+    },
+    "input": "Cash flows (separated by spaces)"
+  },
+  "quantum-phase": {
+    "title": "Single-qubit interference",
+    "objective": "Change the phase and toggle the final Hadamard gate. Compare amplitudes and measurement probabilities computed directly with complex arithmetic.",
+    "controls": {
+      "angle": "Phase (degrees)",
+      "gate": "Final Hadamard gate (0/1)"
+    }
+  },
+  "train-cnn": {
+    "title": "End-to-end training of a convolution kernel",
+    "objective": "Train a shared one-dimensional convolution kernel and bias, then evaluate regression loss on independent inputs.",
+    "controls": {
+      "epochs": "Number of gradient updates",
+      "rate": "Learning rate",
+      "seed": "Synthetic data seed"
+    }
+  },
+  "train-transformer": {
+    "title": "Training a causal attention layer",
+    "objective": "Change the step size and seed. Train the query, key, and value projections for soft retrieval within the prefix.",
+    "controls": {
+      "epochs": "Number of gradient updates",
+      "rate": "Learning rate",
+      "seed": "Synthetic data seed"
+    }
+  },
+  "train-vae": {
+    "title": "Training a Gaussian variational autoencoder",
+    "objective": "Optimize the reconstruction and KL terms and evaluate the objective on independently generated samples. Each example uses a pair of opposing Gaussian noise draws.",
+    "controls": {
+      "epochs": "Number of gradient updates",
+      "rate": "Learning rate",
+      "seed": "Synthetic data seed"
+    }
+  },
+  "train-diffusion": {
+    "title": "Training a small diffusion noise model",
+    "objective": "Train a time-conditioned noise predictor. Freeze its parameters and run reverse sampling with a different random seed.",
+    "controls": {
+      "epochs": "Number of gradient updates",
+      "rate": "Learning rate",
+      "seed": "Synthetic data seed"
+    }
+  },
+  "train-lora": {
+    "title": "LoRA training on frozen weights",
+    "objective": "Optimize the A and B factors and check that the base matrix stays fixed and the update has rank at most one.",
+    "controls": {
+      "epochs": "Number of gradient updates",
+      "rate": "Learning rate",
+      "seed": "Synthetic data seed"
+    }
+  },
+  "train-policy": {
+    "title": "Training a policy in a slippery corridor",
+    "objective": "The simulated corridor has known random slips. Q-learning updates from sampled transitions. Compare with value iteration and evaluate using independent seeds.",
+    "controls": {
+      "length": "Number of corridor states",
+      "slip": "Probability of slipping backwards",
+      "episodes": "Training episodes",
+      "seed": "Training seed"
+    }
+  },
+  "precision": {
+    "title": "Floating-point cancellation and compensated summation",
+    "objective": "Increase the magnitude of the large term and see when finite precision erases a small increment.",
+    "controls": {
+      "large": "Exponent of the large term"
+    }
+  },
+  "factorizations": {
+    "title": "Pivots and matrix factorization",
+    "objective": "Modify the near-zero top-left pivot and compare permutations, triangular matrices, orthogonal bases, and reconstruction error.",
+    "controls": {
+      "leading": "Top-left entry"
+    }
+  },
+  "integrate": {
+    "title": "Three numerical integration rules",
+    "objective": "Increase the number of intervals and compare errors when integrating exp(x). The exact result is e−1.",
+    "controls": {
+      "segments": "Number of intervals"
+    }
+  },
+  "interpolate": {
+    "title": "Barycentric interpolation",
+    "objective": "Move the evaluation point and compare the interpolant with the actual quadratic.",
+    "controls": {
+      "point": "Evaluation point"
+    }
+  },
+  "ode": {
+    "title": "Euler and RK4 errors",
+    "objective": "Vary the number of steps for y′=−2y and compare errors at time 1.",
+    "controls": {
+      "steps": "Number of steps"
+    }
+  },
+  "heat": {
+    "title": "Heat diffusion with periodic boundaries",
+    "objective": "Change the discrete diffusion ratio and observe the total and peak temperatures.",
+    "controls": {
+      "ratio": "Diffusion ratio",
+      "steps": "Number of time steps"
+    }
+  },
+  "optimization": {
+    "title": "Gradient descent and Newton’s method",
+    "objective": "Minimize a convex quartic and observe how an oversized gradient step can lead to divergence.",
+    "controls": {
+      "start": "Initial x",
+      "step": "Gradient learning rate"
+    }
+  },
+  "lagrange": {
+    "title": "Minimization with an equality constraint",
+    "objective": "Minimize x²+y² subject to a fixed x+y. Compare the analytical stationary point with another feasible point.",
+    "controls": {
+      "total": "Fixed sum"
+    }
+  },
+  "packing": {
+    "title": "Linear relaxation and integer packing",
+    "objective": "Allocate capacity to two types of item and compare vertices of the continuous polytope with feasible integer points.",
+    "controls": {
+      "capacity": "Total capacity",
+      "reward": "Value of the second item type"
+    }
+  },
+  "dft": {
+    "title": "Discrete frequency spectrum",
+    "objective": "Change the sine wave frequency and observe spectral leakage when the sample window contains a noninteger number of cycles.",
+    "controls": {
+      "frequency": "Cycles within the observation window"
+    }
+  },
+  "tensor": {
+    "title": "Batch matrix multiplication",
+    "objective": "Select an output location to inspect each contraction term and the output shape.",
+    "controls": {
+      "column": "Output column",
+      "batch": "Batch index"
+    }
+  },
+  "entropy": {
+    "title": "Entropy and KL divergence",
+    "objective": "Change two Bernoulli probabilities. Compare the entropy maximum and the asymmetry of KL divergence.",
+    "controls": {
+      "a": "Success probability under P",
+      "b": "Success probability under reference Q"
+    }
+  },
+  "estimation": {
+    "title": "Maximum likelihood, MAP, and posterior mean",
+    "objective": "Hold the observations fixed and change the strength of the symmetric Beta prior. Compare the three estimates.",
+    "controls": {
+      "success": "Number of successes",
+      "strength": "Beta prior shape"
+    }
+  },
+  "bayes": {
+    "title": "Generative model and Bayesian updating",
+    "objective": "Change the base rate and false positive rate. Observe the posterior for the same positive observation.",
+    "controls": {
+      "prior": "Event base rate",
+      "falsePositive": "False positive rate"
+    }
+  },
+  "glm": {
+    "title": "Probability link and model fitting",
+    "objective": "Fit a model with a logit link to fixed binary observations, and examine the inputs and final loss.",
+    "controls": {
+      "x": "Query input"
+    }
+  },
+  "kalman": {
+    "title": "Local-level state-space model",
+    "objective": "Adjust measurement-noise variance and compare the Kalman gain and filtered mean.",
+    "controls": {
+      "noise": "Observation variance"
+    }
+  },
+  "power": {
+    "title": "Power of an exact binomial test",
+    "objective": "Vary sample size and the alternative probability. Enumerate the upper binomial tail to select the rejection threshold.",
+    "controls": {
+      "n": "Sample size",
+      "alternative": "Success probability under the alternative"
+    }
+  },
+  "decision": {
+    "title": "Expected loss and the decision threshold",
+    "objective": "Vary event probability and the cost of a miss. A review costs 2 units, and the model assumes review prevents the entire loss.",
+    "controls": {
+      "probability": "Event probability",
+      "miss": "Cost of a miss"
+    }
+  },
+  "covariance": {
+    "title": "Bivariate variation and projection",
+    "objective": "Change the spread of the second column. Compare the dominant direction and sample variance.",
+    "controls": {
+      "stretch": "Second-column scale factor"
+    }
+  },
+  "bootstrap": {
+    "title": "Bootstrapping a mean",
+    "objective": "Change the extreme observation and seed. Observe the resampling standard error and percentile interval.",
+    "controls": {
+      "outlier": "Last observation",
+      "seed": "Seed"
+    }
+  },
+  "montecarlo": {
+    "title": "Monte Carlo area estimation",
+    "objective": "Sample points in the unit square and compare the standard error and estimate of π at different sample sizes.",
+    "controls": {
+      "n": "Sample size",
+      "seed": "Seed"
+    }
+  },
+  "mcmc": {
+    "title": "Random-walk Metropolis",
+    "objective": "Adjust the proposal scale and inspect acceptance and the trace. The target is the standard normal distribution.",
+    "controls": {
+      "jump": "Proposal standard deviation",
+      "seed": "Seed"
+    }
+  },
+  "markov": {
+    "title": "Two-state Markov chain",
+    "objective": "Adjust the transition probabilities and observe marginal probability propagation and the stationary distribution.",
+    "controls": {
+      "enter": "0→1 transition probability",
+      "leave": "1→0 transition probability"
+    }
+  },
+  "ar": {
+    "title": "AR(1) with a chronological split",
+    "objective": "Fit to the chronological prefix. Use the next observation immediately after training to assess one-step prediction error.",
+    "controls": {
+      "prefix": "Training prefix length"
+    }
+  },
+  "survival": {
+    "title": "Risk sets and survival estimation",
+    "objective": "Change one observation to right-censored and compare the risk set and survival curve around that time.",
+    "controls": {
+      "event": "Did an event occur at time 3?"
+    }
+  },
+  "adjustment": {
+    "title": "Stratified standardization",
+    "objective": "Change the risk-stratum weights in the target population and compare crude and adjusted differences.",
+    "controls": {
+      "weight": "Weight of the high-risk group"
+    }
+  },
+  "multiple": {
+    "title": "Two multiple-testing corrections",
+    "objective": "Adjust the error-rate target and compare Bonferroni and Benjamini–Hochberg decisions for the same set of tests.",
+    "controls": {
+      "alpha": "Target error rate"
+    }
+  },
+  "study-log": {
+    "title": "Data contract for a study log",
+    "objective": "Edit the CSV. Check duration values, invalid records, and an independently computed aggregation total.",
+    "controls": {},
+    "input": "Study log CSV"
+  },
+  "viewport": {
+    "title": "Responsive layout and target sizes",
+    "objective": "Change available width to calculate how many columns fit while preserving minimum width and spacing. This is a layout budget calculation.",
+    "controls": {
+      "width": "Content width",
+      "target": "Minimum target size"
+    }
+  },
+  "closures": {
+    "title": "Arguments and captured environments",
+    "objective": "Fix the value captured when creating a function and change its call argument. Examine evaluation under different external bindings.",
+    "controls": {
+      "capture": "n captured when the closure is created",
+      "argument": "Function argument x"
+    }
+  },
+  "memory": {
+    "title": "Roots and reachable objects",
+    "objective": "Toggle a root’s reference to a cyclic subgraph and compare the actual marking process.",
+    "controls": {
+      "linked": "Root reaches the cycle (1 = yes)"
+    }
+  },
+  "hot": {
+    "title": "Hot compilation threshold and cost estimate",
+    "objective": "Choose the call count and threshold. Compare fixed costs per call with a one-time compilation cost. This model does not execute machine code.",
+    "controls": {
+      "calls": "Total calls",
+      "threshold": "Hot compilation threshold"
+    }
+  },
+  "compiler": {
+    "title": "From tokens to stack bytecode",
+    "objective": "Enter an integer expression. Compare AST interpretation and stack execution, and count instructions before and after constant folding.",
+    "controls": {
+      "x": "Variable x"
+    },
+    "input": "Integer expression"
+  },
+  "scheduling": {
+    "title": "Round-robin process scheduling",
+    "objective": "Change the time quantum and compare response, wait, and completion times. The model assumes one core and no switch overhead.",
+    "controls": {
+      "quantum": "Time quantum",
+      "duration": "CPU time of process A"
+    }
+  },
+  "deadlock": {
+    "title": "Wait-for graphs and deadlock",
+    "objective": "Change the last wait edge. The model assumes each resource type has one instance.",
+    "controls": {
+      "cycle": "C waits for A (1 = yes)"
+    }
+  },
+  "cache": {
+    "title": "LRU cache capacity",
+    "objective": "Enter a key access sequence to inspect eviction order and hit rate. Each key represents an equal-sized page.",
+    "controls": {
+      "capacity": "Cache capacity"
+    },
+    "input": "Key access sequence"
+  },
+  "clocks": {
+    "title": "Lamport clocks",
+    "objective": "Vary the local operations before message delivery and compare logical-clock values. The values represent order rather than wall-clock time.",
+    "controls": {
+      "extra": "Extra local operations on node A"
+    }
+  },
+  "quorum": {
+    "title": "Partitions and majority elections",
+    "objective": "Change which nodes a candidate can reach and which can vote given its log. The model simulates one election term.",
+    "controls": {
+      "nodes": "Total nodes",
+      "reachable": "Nodes reachable by the candidate",
+      "stale": "Nodes that reject a stale candidate"
+    }
+  },
+  "virtual": {
+    "title": "Virtual address translation",
+    "objective": "Enter a virtual address and optionally request write access. The model uses 16-byte pages and a fixed page table.",
+    "controls": {
+      "address": "Virtual address",
+      "write": "Request write access (1 = yes)"
+    }
+  },
+  "sync": {
+    "title": "Concurrent counting and synchronization",
+    "objective": "Choose whether read, modify, and write occur in one critical section. Compare executions of the same two operations.",
+    "controls": {
+      "atomic": "Run the critical section without interruption (1 = yes)"
+    }
+  },
+  "congestion": {
+    "title": "Changes in the TCP congestion window",
+    "objective": "Choose the timeout round. Rounds are measured in RTTs. The model demonstrates slow start and congestion avoidance.",
+    "controls": {
+      "loss": "Timeout RTT (0 = none)",
+      "threshold": "Initial slow-start threshold"
+    }
+  },
+  "lease": {
+    "title": "Address leases and reclamation",
+    "objective": "Assign addresses to unique devices in arrival order. Change the lease duration and observe pool exhaustion and address reclamation.",
+    "controls": {
+      "seconds": "Lease duration in seconds"
+    }
+  },
+  "parallel": {
+    "title": "Parallel tree reduction",
+    "objective": "Build a binary reduction tree for the same data. Measure work and the critical path, assuming all additions at each level can run together.",
+    "controls": {
+      "count": "Number of input elements"
+    }
+  },
+  "vector": {
+    "title": "SIMD throughput and the tail",
+    "objective": "Use one to eight lanes to count vector instructions and leftover elements. This model does not measure hardware timing.",
+    "controls": {
+      "size": "Number of elements",
+      "lanes": "Vector lanes"
+    }
+  },
+  "snapshot": {
+    "title": "MVCC version visibility",
+    "objective": "Set the reader’s commit version and inspect updates, deletion markers, and old snapshots in a committed history.",
+    "controls": {
+      "revision": "Snapshot version to read"
+    }
+  },
+  "index": {
+    "title": "Sorted leaf pages and range queries",
+    "objective": "Change page capacity and query range and compare actual page visits in the model’s bulk-built two-level index.",
+    "controls": {
+      "page": "Leaf-page capacity",
+      "start": "Start key",
+      "width": "Range length"
+    }
+  },
+  "replication": {
+    "title": "Replication of a current-term entry",
+    "objective": "Adjust the count of reachable replicas and acknowledgements. The model checks majority acknowledgement for a single current-term entry.",
+    "controls": {
+      "reachable": "Reachable replicas (including the leader)",
+      "ack": "Durable acknowledgements (including the leader)"
+    }
+  },
+  "transactions": {
+    "title": "States in two-phase commit",
+    "objective": "Change participant votes and whether the coordinator decision is durable. Observe when prepared participants can leave that state after losing the coordinator.",
+    "controls": {
+      "vote": "Second participant (0 = rejects, 1 = agrees, 2 = no reply)",
+      "durable": "Coordinator decision is durable (1 = yes)"
+    }
+  },
+  "balancing": {
+    "title": "Routing requests to healthy instances",
+    "objective": "Adjust healthy capacity and request count. The model distributes individual requests round-robin, excluding failed instances.",
+    "controls": {
+      "replicas": "Instances configured",
+      "down": "Failed instances",
+      "jobs": "Number of requests"
+    }
+  },
+  "wal": {
+    "title": "Write-ahead logging and crash recovery",
+    "objective": "Change how many log entries reach durable storage before the crash. The model recovers only transactions with durable commit records.",
+    "controls": {
+      "durable": "Durable log entries before the crash"
+    }
+  },
+  "pipeline": {
+    "title": "Ingestion, quality checks, and batch aggregation",
+    "objective": "Paste or upload CSV and inspect accepted amounts, duplicate removal, and rejection reasons by batch.",
+    "controls": {},
+    "input": "CSV data batch"
+  },
+  "streaming": {
+    "title": "Event time and late arrivals",
+    "objective": "Enter events in arrival order and change allowed lateness. Observe deduplication, late events, and window closure. No external messaging service is used.",
+    "controls": {
+      "lateness": "Allowed lateness"
+    },
+    "input": "Event stream CSV in arrival order"
+  },
+  "backprop": {
+    "title": "Scalar computation graph and automatic differentiation",
+    "objective": "Change the input and coefficient. Compare chain-rule accumulation and a finite-difference check.",
+    "controls": {
+      "x": "Variable x",
+      "a": "Coefficient a"
+    }
+  },
+  "recurrent": {
+    "title": "Memory in RNNs, LSTMs, and GRUs",
+    "objective": "Adjust recurrence weight and LSTM retention. Hold the impulse input fixed and compare state propagation in three models.",
+    "controls": {
+      "w": "Recurrent weight",
+      "retain": "LSTM forget gate retention"
+    }
+  },
+  "diffusion": {
+    "title": "Forward diffusion noise",
+    "objective": "Adjust the cumulative signal weight and sample from the conditional distribution with seeded Gaussian noise.",
+    "controls": {
+      "alpha": "Cumulative signal weight",
+      "seed": "Seed"
+    }
+  },
+  "variational": {
+    "title": "VAE reparameterization and the ELBO",
+    "objective": "Change the proposed posterior mean and variance. Calculate one latent sample, a reconstruction term, and the analytical KL divergence.",
+    "controls": {
+      "mean": "Posterior mean",
+      "logv": "Log variance",
+      "noise": "Standard normal noise sample"
+    }
+  },
+  "lora": {
+    "title": "Low-rank weight updates",
+    "objective": "Adjust the adapter amplitude. The two-dimensional base weight stays fixed while the model computes a rank-one update.",
+    "controls": {
+      "scale": "Adapter gain"
+    }
+  },
+  "policy": {
+    "title": "Policy gradients in reinforcement learning",
+    "objective": "Sample actions in a two-action bandit and update logits using reward×∇logπ.",
+    "controls": {
+      "advantage": "Reward for the second action",
+      "rate": "Learning rate"
+    }
+  },
+  "vision": {
+    "title": "Intersection over union for boxes and masks",
+    "objective": "Change box displacement and the pixel threshold. Compare the two IoU measurements and their annotation granularity.",
+    "controls": {
+      "offset": "Horizontal shift of the predicted box",
+      "cutoff": "Pixel threshold"
+    }
+  },
+  "bigram": {
+    "title": "Fit a bigram language model to your text",
+    "objective": "Tokenize on whitespace and use Laplace smoothing, with the next word as the self-supervised target. Edit the corpus and fit again.",
+    "controls": {},
+    "input": "Query token on the first line, then the training corpus"
+  },
+  "graphai": {
+    "title": "Graph neighbor aggregation",
+    "objective": "Adjust one node feature and propagate information by averaging over adjacent nodes and the node itself.",
+    "controls": {
+      "node": "Node 0 feature",
+      "edge": "Add an edge from 0 to 2 (1 = yes)"
+    }
+  },
+  "gan": {
+    "title": "Alternating training for a one-dimensional GAN",
+    "objective": "Choose iteration count and learning rate. Update a scalar generator and binary discriminator using backpropagation, with the target data value fixed at 2.",
+    "controls": {
+      "steps": "Iterations",
+      "rate": "Step size"
+    }
+  },
+  "convolution": {
+    "title": "Local response of a 2D convolution layer",
+    "objective": "Move an edge and change the filter coefficient to see cross-correlation without padding.",
+    "controls": {
+      "edge": "Edge position",
+      "gain": "Filter coefficient"
+    }
+  },
+  "attention": {
+    "title": "Scaled dot-product attention and masking",
+    "objective": "Adjust a query component and toggle the causal mask. Compare key weights at the first and second positions.",
+    "controls": {
+      "q": "First query component",
+      "mask": "Causal mask (1 = enabled)"
+    }
+  },
+  "transformer": {
+    "title": "A small Transformer decoder layer",
+    "objective": "Change the final embedding and check whether the causal mask prevents it from changing the prefix representations.",
+    "controls": {
+      "token": "Embedding at the final position"
+    }
+  },
+  "embedding": {
+    "title": "Vector retrieval and normalization",
+    "objective": "Change the two-dimensional query and compare directional similarity and ranking.",
+    "controls": {
+      "angle": "Query angle (degrees)"
+    }
+  },
+  "neural": {
+    "title": "Training XOR by backpropagation",
+    "objective": "Train a two-layer tanh network. Compare loss and predictions at the four fixed truth-table inputs as you change initialization or learning rate.",
+    "controls": {
+      "rate": "Learning rate",
+      "epochs": "Iterations",
+      "seed": "Initialization seed"
+    }
+  },
+  "reinforce": {
+    "title": "Q-learning in a corridor",
+    "objective": "Adjust exploration, learning rate, and discount. Compare observed rewards and the policy derived from the Q-table.",
+    "controls": {
+      "epsilon": "Exploration rate",
+      "gamma": "Discount factor",
+      "length": "Number of states"
+    }
+  },
+  "quantization": {
+    "title": "Symmetric integer weight quantization",
+    "objective": "Reduce bit width and reconstruct the weights to examine the trade-off between precision and storage.",
+    "controls": {
+      "bits": "Bit width"
+    }
+  },
+  "workload": {
+    "title": "Service capacity and request backlog",
+    "objective": "Set per-round throughput and queue capacity. Replay the synthetic workload and observe throughput, backlog, and rejections.",
+    "controls": {
+      "capacity": "Processing capacity per round",
+      "limit": "Maximum queue capacity including this round’s arrivals"
+    }
+  },
+  "gateway": {
+    "title": "Ingress routing and idempotent requests",
+    "objective": "Choose a path, identity, and upstream status. Submit the same fictional request ID twice and compare writes.",
+    "controls": {
+      "auth": "Credentials are valid (1 = yes)",
+      "online": "Upstream service is healthy (1 = yes)"
+    },
+    "input": "Fictional request path"
+  },
+  "slo": {
+    "title": "Service levels and error budgets",
+    "objective": "Compute the indicator from actual counts. The error budget counts whole requests.",
+    "controls": {
+      "failed": "Failed requests",
+      "target": "SLO percentage"
+    }
+  },
+  "federated": {
+    "title": "Parameter updates in federated averaging",
+    "objective": "Update a one-dimensional model independently on two local synthetic datasets. Compare sample-weighted and equal-weight aggregation.",
+    "controls": {
+      "second": "Target value for the second group",
+      "rounds": "Local training rounds"
+    }
+  },
+  "explanation": {
+    "title": "Local explanations of an additive model",
+    "objective": "Change the inputs and calculate each feature’s output contribution relative to the reference input.",
+    "controls": {
+      "x": "First input feature",
+      "y": "Second input feature"
+    }
+  },
+  "privacy": {
+    "title": "Laplace counting mechanism",
+    "objective": "Compare how ε changes the noise scale for synthetic Boolean data. Use the reproducible classroom seed.",
+    "controls": {
+      "eps": "ε",
+      "seed": "Demonstration seed"
+    }
+  },
+  "fairness": {
+    "title": "Diagnosing fairness across groups",
+    "objective": "Change the second group’s classification threshold and compare selection, true positive, and false positive rates. Threshold adjustment serves as a classroom comparison.",
+    "controls": {
+      "threshold": "Threshold for the second group"
+    }
+  }
+}

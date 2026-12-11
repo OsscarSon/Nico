@@ -41,3 +41,13 @@ export const pathTopicNames: Readonly<Record<string, string>> = {
   统计建模: "Statistical Modeling", 贝叶斯: "Bayesian Statistics", 因果推断: "Causal Inference",
   人工智能: "Artificial Intelligence", 数据科学: "Data Science", 其它领域: "Other subjects",
 };
+
+export const originalPathIntroductions: Readonly<Record<string, string>> = {
+  A: "Follow information from bits to a complete web request.",
+  B: "Write your first program, then build and publish your own web page.",
+  C: "Give AI clear instructions and assess the results.",
+  D: "Go from the game loop to your first scene in Unity.",
+  E: "Use formulas, scripts, and AI to automate repetitive work.",
+  F: "Connect software with the physical world.",
+  M: "Understand the mathematics behind computing.",
+};

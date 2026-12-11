@@ -31,9 +31,9 @@ try {
    assert.equal(await p.locator('[data-kind="required"] input').count(),1);
    assert.equal(await p.locator('[data-kind="recommended"] input').count(),1);
    assert.equal(await p.locator('[data-kind="related"] input').count(),0);
-   await p.getByRole("checkbox",{name:"我已掌握：向量点积",exact:true}).check();
+   await p.getByRole("checkbox",{name:"I understand The dot product",exact:true}).check();
    await p.reload();
-   const self=p.getByRole("checkbox",{name:"我已掌握：向量点积",exact:true});
+   const self=p.getByRole("checkbox",{name:"I understand The dot product",exact:true});
    await self.waitFor();assert.ok(await self.isChecked());
    const stored=await p.evaluate(()=>JSON.parse(localStorage.getItem("nico-knowledge-progress")));
    assert.equal(stored.selfChecks["fm-dot"],true);
@@ -85,8 +85,8 @@ try {
      await go("/courses/"+spec.course);
      await p.locator(".a2-course-banner").waitFor();
      assert.match(await p.locator(".a2-course-banner").innerText(),new RegExp("1 / "+spec.count));
-     assert.match(await p.locator(".a2-course-banner .p1-state").innerText(),/学习中/);
-     assert.ok(await p.locator(".a2-chapter").first().getByText("学习中",{exact:true}).isVisible() ||
+     assert.match(await p.locator(".a2-course-banner .p1-state").innerText(),/In progress/);
+     assert.ok(await p.locator(".a2-chapter").first().getByText("In progress",{exact:true}).isVisible() ||
        await p.locator(".a2-module .p1-learning").count()>0);
 
      await go("/projects/"+spec.course);

@@ -1,4 +1,5 @@
-import { topicEditionTitle } from "../../content/immersion/topicEditions";
+import { englishTopicTitle } from "../../content/immersion/academyShellCopy";
+import { resourceSubjects, roadmapCopy, teachingDetails, timelineCopy } from "../../content/immersion/resourceCopy";
 import { labCopy } from "../../content/immersion/labCopy";
 import { useKnowledgeProgress } from "../../progress/knowledge";
 import { knowledgeStatus, practicePassed } from "../../grading/academy2/p1/progress";
@@ -81,7 +82,7 @@ export function LearningPathsPage() {
       <div><p className="a2-kicker">STUDY PLAN</p><h2 id="a2-study-title">Study plan for Data Science and AI</h2><p>Start by reviewing secondary-school mathematics, then move on to core university topics and electives.</p>
         <ul className="a2-alloc">{studyAllocation.map(([name, share]) => <li key={name}><span>{pathTopicNames[name] ?? name}</span><progress max="100" value={share} aria-label={(pathTopicNames[name] ?? name) + " suggested study time"} /><strong>{share}%</strong></li>)}</ul>
       </div>
-      <dl className="a2-timeline">{studyTimeline.map(([period, text]) => <div key={period}><dt>{period}</dt><dd>{text}</dd></div>)}</dl>
+      <dl className="a2-timeline">{studyTimeline.map(([period, text]) => <div key={period}><dt>{timelineCopy[period]?.[0] ?? period}</dt><dd>{timelineCopy[period]?.[1] ?? text}</dd></div>)}</dl>
     </section>
     <div className="a2-quick-links"><Link to="/graph">View the knowledge graph ↗</Link><Link to="/paths?view=legacy">Browse the original A–F paths ↗</Link></div>
   </div>;
@@ -119,14 +120,14 @@ export function KnowledgeGraphPage() {
         {phases.map(phase => <optgroup key={phase.id} label={phase.english}>{academyCourses.filter(item => item.stage === phase.id).map(item => <option key={item.id} value={item.id}>{item.english}</option>)}</optgroup>)}
       </select></label>
       <label>Topic<select value={selected?.id??""} onChange={event=>navigate("/graph?course="+course.id+(event.target.value?"&topic="+event.target.value:""))}>
-        <option value="">Entire course</option>{options.map(topic=><option key={topic.id} value={topic.id}>{topicEditionTitle(topic.id) ?? topic.title}</option>)}
+        <option value="">Entire course</option>{options.map(topic=><option key={topic.id} value={topic.id}>{englishTopicTitle(topic.id) ?? topic.title}</option>)}
       </select></label>
       <Link className="btn secondary" to={courseLink(course.id)}>Open course ↗</Link>
     </div>
     <div className="a2-two-col">
-      <section className="a2-panel"><h2>{(selected && (topicEditionTitle(selected.id) ?? selected.title)) ?? course.english} · Dependencies</h2>{selected&&(findP1Lesson(selected.id)||algorithmTopic(selected.id)||dataTopic(selected.id)||p4Topic(selected.id)||linkedLegacy)&&<div className="row"><LearningStatus status={linkedLegacy?(lessons[linkedLegacy]?"complete":resume?.lessonId===linkedLegacy?"learning":"new"):knowledgeStatus(data.records[selected.id],Date.now())}/><Link to={"/topics/"+selected.id}>Open lesson ↗</Link></div>}<Prerequisites key={selected?.id??course.id} targets={selected?dependenciesOf(selected.id):courseDependencies(course)} /></section>
+      <section className="a2-panel"><h2>{(selected && (englishTopicTitle(selected.id) ?? selected.title)) ?? course.english} · Dependencies</h2>{selected&&(findP1Lesson(selected.id)||algorithmTopic(selected.id)||dataTopic(selected.id)||p4Topic(selected.id)||linkedLegacy)&&<div className="row"><LearningStatus status={linkedLegacy?(lessons[linkedLegacy]?"complete":resume?.lessonId===linkedLegacy?"learning":"new"):knowledgeStatus(data.records[selected.id],Date.now())}/><Link to={"/topics/"+selected.id}>Open lesson ↗</Link></div>}<Prerequisites key={selected?.id??course.id} targets={selected?dependenciesOf(selected.id):courseDependencies(course)} /></section>
       <section className="a2-panel"><h2>{selected?"Topics to study next":"Courses to study next"}</h2>
-        <ul className="a2-link-list">{selected?nextTopics.map(topic=><li key={topic.id}><Link to={"/graph?course="+topic.course+"&topic="+topic.id}>{topicEditionTitle(topic.id) ?? topic.title} ↗</Link></li>):dependents.map(item => <li key={item.id}><Link to={"/graph?course=" + item.id}>{item.english} ↗</Link></li>)}</ul>
+        <ul className="a2-link-list">{selected?nextTopics.map(topic=><li key={topic.id}><Link to={"/graph?course="+topic.course+"&topic="+topic.id}>{englishTopicTitle(topic.id) ?? topic.title} ↗</Link></li>):dependents.map(item => <li key={item.id}><Link to={"/graph?course=" + item.id}>{item.english} ↗</Link></li>)}</ul>
         {!(selected?nextTopics:dependents).length && <p className="muted">There are no listed follow-ons. You can try the project next.</p>}
       </section>
     </div>
@@ -136,16 +137,16 @@ export function KnowledgeGraphPage() {
 
 export function ResourcesPage() {
   return <div className="a2-page"><p lang="en"><Link className="btn secondary" to="/vocabulary">Technical Vocabulary ↗</Link></p>
-    <PageHeading title="教材、教学标准与建设计划" english="ACADEMIC RESOURCES" intro="用公开课程、教材及大学框架核对内容范围。每个领域的正式课时持续建设。" />
-    <div className="a2-quick-links"><Link to="/study?view=terms">中英文术语词典 ↗</Link><Link to="/study?view=formulas">公式手册 ↗</Link><Link to="/study?view=summaries">知识总结 ↗</Link></div>
-    <section className="a2-resource-section"><h2>大学公开资源</h2><div className="a2-resource-grid">{universityResources.map(([title, area, url]) => <a className="a2-panel" key={title} href={url} target="_blank" rel="noreferrer"><strong>{title} <span aria-hidden="true">↗</span></strong><p>{area}</p></a>)}</div></section>
-    <section className="a2-resource-section"><h2>模块教学标准</h2><p>算法和 AI 采用先从零理解与实现，再用专业库实践的教学方式。</p>
-      <dl className="a2-resource-grid">{teachingStandard.map(([title, en, detail]) => <div className="a2-panel" key={en}><dt><strong>{title}</strong> <small>{en}</small></dt><dd>{detail}</dd></div>)}</dl>
+    <PageHeading title="Textbooks, teaching standards, and roadmap" english="ACADEMIC RESOURCES" intro="Compare the curriculum with open courses, textbooks, and university frameworks. Lesson development continues in each subject." />
+    <div className="a2-quick-links"><Link to="/study?view=terms">Bilingual course glossary ↗</Link><Link to="/study?view=formulas">Formula handbook ↗</Link><Link to="/study?view=summaries">Topic summaries ↗</Link></div>
+    <section className="a2-resource-section"><h2>Open university resources</h2><div className="a2-resource-grid">{universityResources.map(([title, area, url]) => <a className="a2-panel" key={title} href={url} target="_blank" rel="noreferrer"><strong>{title} <span aria-hidden="true">↗</span></strong><p>{resourceSubjects[area] ?? area}</p></a>)}</div></section>
+    <section className="a2-resource-section"><h2>Teaching standards</h2><p>In algorithms and AI, first understand and implement the ideas, then apply them with specialized libraries.</p>
+      <dl className="a2-resource-grid">{teachingStandard.map(([, en, detail]) => <div className="a2-panel" key={en}><dt><strong>{en}</strong></dt><dd>{teachingDetails[en] ?? detail}</dd></div>)}</dl>
     </section>
-    <section className="a2-resource-section"><h2>开发优先顺序</h2>
-      <ol className="a2-roadmap">{roadmap.map(([id, title, detail, status]) => <li className="a2-panel" key={id}><span>{id}</span><div><strong>{title}</strong><p>{detail}</p></div><small>{status}</small></li>)}</ol>
+    <section className="a2-resource-section"><h2>Development roadmap</h2>
+      <ol className="a2-roadmap">{roadmap.map(([id, title, detail, status]) => <li className="a2-panel" key={id}><span>{id}</span><div><strong>{roadmapCopy[id]?.[0] ?? title}</strong><p>{roadmapCopy[id]?.[1] ?? detail}</p></div><small>{roadmapCopy[id]?.[2] ?? status}</small></li>)}</ol>
     </section>
-    <p className="muted">Nico Academy · 10 个知识领域 · 3 个难度阶段 · {uniqueLiveCount} 节现有课时。</p>
+    <p className="muted">Nico Academy · 10 subject areas · 3 stages · {uniqueLiveCount} original lessons</p>
   </div>;
 }
 

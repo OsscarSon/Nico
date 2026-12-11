@@ -5109,7 +5109,7 @@
     "id": "algo-single-source-shortest-paths",
     "term": "Single-source shortest paths",
     "meaningZh": "单源最短路径",
-    "definitionEn": "The problem of finding minimum distances from a specified source to all reachable vertices, with distances undefined or unbounded below where negative cycles make a minimum impossible.",
+    "definitionEn": "The problem of finding minimum distances from one source to every vertex. Unreachable vertices have distance +∞. A vertex reachable from a negative cycle that the source can reach has no finite minimum distance.",
     "exampleEn": "A route planner can compute single-source shortest paths from a warehouse to every delivery hub.",
     "domain": "algorithms",
     "topicIds": [
@@ -7966,7 +7966,7 @@
     "id": "algo-ford-fulkerson",
     "term": "Ford–Fulkerson method",
     "meaningZh": "福特–富尔克森方法",
-    "definitionEn": "A framework for computing maximum flow by finding augmenting paths in the residual network and increasing flow along each path.",
+    "definitionEn": "A maximum-flow method that increases the flow along augmenting paths in the residual network until none remains. Integral capacities ensure termination. Arbitrary irrational capacities with unsuitable path choices need not terminate.",
     "exampleEn": "Ford–Fulkerson can use reverse residual arcs to reroute earlier flow and make a later augmentation possible.",
     "domain": "algorithms",
     "topicIds": [
@@ -10253,7 +10253,7 @@
     "term": "NP-completeness",
     "meaningZh": "NP 完全性",
     "definitionEn": "The property of being in NP and also NP-hard under the specified reduction, usually polynomial-time many-one reduction.",
-    "exampleEn": "An NP-completeness proof for a decision problem shows how to verify certificates and how to reduce a known hard problem to it.",
+    "exampleEn": "A proof under polynomial-time many-one reductions shows that the problem has a polynomial-time certificate verifier and reduces a known NP-hard problem to it.",
     "domain": "algorithms",
     "topicIds": [
       "k-eeb7a61a7906",

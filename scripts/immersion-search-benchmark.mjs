@@ -4,7 +4,7 @@ import { performance } from "node:perf_hooks";
 import { createServer } from "vite";
 
 const folder = new URL("../public/immersion/", import.meta.url);
-const corpus = readdirSync(folder).filter(file => file.endsWith(".v3.json"))
+const corpus = readdirSync(folder).filter(file => file.endsWith(".v4.json"))
   .flatMap(file => JSON.parse(readFileSync(new URL(file, folder), "utf8")));
 const queries = ["PCA", "kernel", "反向传播", "极差", "C++", "eigenvaule", "principal comp",
   "categorical observations", "workload throughput", "no-such-sense", "matrix row", "evaluate"];

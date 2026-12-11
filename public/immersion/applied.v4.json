@@ -2231,7 +2231,7 @@
     "id": "applied-client-side-prediction",
     "term": "Client-side prediction",
     "domain": "applied",
-    "definitionEn": "Immediate local simulation of anticipated server actions to reduce perceived input delay.",
+    "definitionEn": "Simulating the expected result of local inputs immediately on the client, then reconciling predictions with the authoritative server state as updates arrive.",
     "meaningZh": "客户端预测",
     "aliases": [],
     "exampleEn": "The client renders the jump instantly rather than waiting for the corresponding server snapshot.",
@@ -3274,7 +3274,7 @@
       "counter EMF",
       "back EMF"
     ],
-    "exampleEn": "For the same supply, a motor spinning faster draws less current as the back EMF rises.",
+    "exampleEn": "For a DC motor at the same supply voltage and armature resistance, higher speed raises the back EMF and reduces the steady armature current.",
     "relatedSenseIds": [
       "applied-pwm"
     ],
@@ -5414,7 +5414,7 @@
     "id": "applied-varying-vectors",
     "term": "Interpolated shader varying",
     "domain": "applied",
-    "definitionEn": "A stage output that is interpolated across a primitive and consumed as a fragment-stage input.",
+    "definitionEn": "A per-vertex output passed to a fragment shader. The declared interpolation qualifier determines whether the fragment receives an interpolated value or a flat value.",
     "meaningZh": "插值着色器变量",
     "aliases": [],
     "exampleEn": "The interpolated UV varying changes smoothly across the triangle before the texture sample.",

@@ -45,7 +45,7 @@
     "id": "iterator",
     "term": "Iterator",
     "meaningZh": "迭代器",
-    "definitionEn": "An object or protocol for retrieving successive elements of a sequence.",
+    "definitionEn": "An object that maintains traversal state and returns successive items from an iterable or other source, with a way to signal exhaustion.",
     "exampleEn": "After the Python iterator is exhausted, next raises StopIteration.",
     "domain": "programming",
     "topicIds": [
@@ -2406,7 +2406,7 @@
     "term": "Function definition",
     "meaningZh": "函数定义",
     "definitionEn": "A declaration or expression that specifies a function's parameters and behavior.",
-    "exampleEn": "The Python def line introduces summarize before any caller invokes it.",
+    "exampleEn": "When Python executes the def statement for summarize, it binds the function to that name without running its body.",
     "domain": "programming",
     "partOfSpeech": "noun",
     "topicIds": [
@@ -3852,7 +3852,7 @@
     "term": "CSV quoting",
     "meaningZh": "CSV 字段引号规则",
     "definitionEn": "Wrapping and escaping field text so characters like delimiters and line breaks remain data.",
-    "exampleEn": "The row \"math, proof\",25 contains two fields because the comma in quotes is data.",
+    "exampleEn": "The CSV row \"math, proof\",25 contains two fields because the comma inside the quoted field is data.",
     "domain": "programming",
     "partOfSpeech": "noun",
     "topicIds": [
@@ -4248,7 +4248,7 @@
     "term": "Breakpoint",
     "meaningZh": "断点",
     "definitionEn": "A selected location or event that pauses a program under a debugger.",
-    "exampleEn": "A breakpoint on the invalid-record branch runs only for rejected rows.",
+    "exampleEn": "A breakpoint on the invalid-record branch pauses execution only when that branch is reached.",
     "domain": "programming",
     "partOfSpeech": "noun",
     "topicIds": [
@@ -5607,7 +5607,7 @@
     "term": "Method resolution order",
     "meaningZh": "方法解析顺序",
     "definitionEn": "The ordered class search used to decide which inherited attribute a class or instance finds.",
-    "exampleEn": "Python's MRO lists the classes consulted by super() for the current method call.",
+    "exampleEn": "In Python, super() searches the receiver's method resolution order starting after the class that defined the current method.",
     "domain": "programming",
     "partOfSpeech": "noun",
     "topicIds": [
@@ -6381,7 +6381,7 @@
     "term": "Type annotation",
     "meaningZh": "类型注解",
     "definitionEn": "An explicit syntactic indication of a program value's intended or required type.",
-    "exampleEn": "The signature total(values: list[int]) -> int declares an integer list input and integer return.",
+    "exampleEn": "In Python, def total(values: list[int]) -> int: annotates integer list input and integer return. Python does not check those types automatically at runtime.",
     "domain": "programming",
     "partOfSpeech": "noun",
     "topicIds": [
@@ -7122,7 +7122,7 @@
     "term": "Negated character class",
     "meaningZh": "否定字符类",
     "definitionEn": "A character class that matches characters outside its specified set.",
-    "exampleEn": "The class [^0-9] matches a non-ASCII-digit character at the current position.",
+    "exampleEn": "The class [^0-9] matches one character other than an ASCII digit, such as A.",
     "domain": "programming",
     "partOfSpeech": "noun",
     "topicIds": [
@@ -7175,7 +7175,7 @@
     "id": "prog-greedy-quantifier",
     "term": "Greedy quantifier",
     "meaningZh": "贪婪量词",
-    "definitionEn": "A regex repetition that initially takes as many matches as possible and can give some back if needed.",
+    "definitionEn": "A regex repetition that prefers the largest possible count. In a backtracking engine, an ordinary greedy quantifier can give back matches to let a later part of the pattern succeed.",
     "exampleEn": "With a greedy star, a tag pattern can begin by consuming through the last closing delimiter.",
     "domain": "programming",
     "partOfSpeech": "noun",
@@ -7394,7 +7394,7 @@
     "term": "Zero-width assertion",
     "meaningZh": "零宽断言",
     "definitionEn": "A match condition that checks position or surrounding text without advancing the match.",
-    "exampleEn": "An end-of-string assertion can require the entire suffix to be consumed without adding any characters.",
+    "exampleEn": "In Python, a pattern ending in \\Z asserts the current position is the end of the string without consuming a character.",
     "domain": "programming",
     "partOfSpeech": "noun",
     "topicIds": [

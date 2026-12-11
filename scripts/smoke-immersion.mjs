@@ -91,7 +91,7 @@ try {
     page.on("pageerror", error => errors.push(error.message));
     page.on("request", request => {
       if (request.method() === "POST") aiCalls.push(request.url());
-      if (/\/immersion\/[a-z-]+\.v[123]\.json$/.test(request.url())) shards.push(request.url());
+      if (/\/immersion\/[a-z-]+\.v[1234]\.json$/.test(request.url())) shards.push(request.url());
     });
     if (width === 360) await page.addInitScript(() => localStorage.setItem("nico-preferences", JSON.stringify({ schemaVersion: 1, theme: "light", showAiLinks: false })));
     await page.goto(base);
@@ -274,7 +274,9 @@ try {
       posted.push(req);
       if (networkError) return await route.abort();
       const data = req.kind === "reading"
-        ? { mode: req.mode, text: "<img src=x onerror=alert(1)> 有限且为正的方差" }
+        ? req.mode === "Simplify"
+          ? { mode: "Simplify", text: "The variance is finite and greater than zero." }
+          : { mode: req.mode, text: "<img src=x onerror=alert(1)> 有限且为正的方差" }
         : { technical: "Correct under the i.i.d. and finite-variance assumptions.", expression: "Use ‘converges in distribution’ to name the precise type of convergence." };
       await route.fulfill({ json: { ok: true, model: "browser-test-only", kind: req.kind, text: JSON.stringify(data) } });
     });
@@ -296,6 +298,12 @@ try {
     await result.getByText(/could not be reached/).waitFor();
     networkError = false;
     await result.getByRole("button", { name: "Close" }).click();
+    await select(page, "conditions", "conditions", "positive variance");
+    const simplified = await clickMode(page, "Simplify");
+    await simplified.getByText("The variance is finite and greater than zero.", { exact: true }).waitFor();
+    assert.equal(posted.at(-1).mode, "Simplify");
+    assert.equal(posted.at(-1).selected, "positive variance");
+    await simplified.getByRole("button", { name: "Close" }).click();
     await page.getByText("Practice explaining in English", { exact: true }).click();
     await page.getByRole("textbox", { name: "Your explanation" }).fill("The standardized mean converges to a normal distribution.");
     const prior = await page.evaluate(() => localStorage.getItem("nico-knowledge-progress"));
@@ -317,7 +325,7 @@ try {
     assert.deepEqual(Object.keys(questionRequest).sort(), ["blocks", "domain", "glossary", "kind", "mode", "selected", "topic"]);
     assert.doesNotMatch(JSON.stringify(questionRequest), /Their sum is 12|Divide by three|Correct answer/);
     await context.close();
-    console.log("Immersion mocked AI: explicit requests, literal output, deduplication, cache clearing, network failure, and separate feedback passed");
+    console.log("Immersion mocked AI: explain, simplify, translation, literal output, cache, network failure, and separate feedback passed");
   }
 } finally {
   await browser.close();

@@ -24,7 +24,7 @@ const shot = async (page, name, width) => {
   if (width === 1440 || width === 390)
     await page.screenshot({ path: screen + "/" + name + "-" + width + ".png" });
 };
-const run = (page) => button(page, "运行实验").click();
+const run = (page) => button(page, "Run experiment").click();
 const independent = (form) =>
   form
     .locator("p")
@@ -57,20 +57,20 @@ try {
     );
     await page.evaluate(() => localStorage.setItem("nico-academy2-path", "data-science"));
     await go(page, "/topics/fm-equations");
-    await button(page, "收藏知识点").click();
-    await opening(page, /个人笔记/);
-    await page.getByLabel("此知识点的笔记").fill("移动端笔记：除以负数必须反向。");
-    await button(page, "保存笔记").click();
-    await button(page, "专注模式").click();
+    await button(page, "Bookmark topic").click();
+    await opening(page, /Personal notes/);
+    await page.getByLabel("Notes for this topic").fill("移动端笔记：除以负数必须反向。");
+    await button(page, "Save note").click();
+    await button(page, "Focus mode").click();
     await page.locator(".study-focus").waitFor();
     assert.equal(await page.locator(".bottomnav").isVisible(), false);
-    await button(page, "退出专注模式").click();
+    await button(page, "Exit focus mode").click();
     await page.locator(".p1-page .teaching-formula").first().waitFor();
-    await button(page, "收藏公式").first().click();
-    await button(page, "收藏例题").first().click();
-    await button(page, "复制 LaTeX").first().click();
+    await button(page, "Bookmark formula").first().click();
+    await button(page, "Bookmark worked example").first().click();
+    await button(page, "Copy LaTeX").first().click();
     await page
-      .getByText(/已复制 LaTeX|可从下面选取原文/)
+      .getByText(/LaTeX copied|Clipboard unavailable/)
       .first()
       .waitFor();
     for (const [label, value] of [
@@ -100,8 +100,8 @@ try {
     await verify.getByRole("textbox").fill(await independent(verify));
     await button(verify, "Submit answer").click();
     assert.match(await page.locator(".p1-page > .row .p1-state").innerText(), /Mastered/);
-    await opening(page, /本节目录/);
-    await button(page, "练习与评估").click();
+    await opening(page, /Lesson contents/);
+    await button(page, "Practice and assessment").click();
     await page.waitForFunction(
       () =>
         JSON.parse(localStorage.getItem("nico-study-library")).visits["fm-equations"].anchor ===
@@ -110,35 +110,35 @@ try {
     await fit(page);
 
     await go(page, "/lab/math?experiment=elimination&from=im-systems");
-    await page.getByLabel("增广矩阵（行用分号）").fill("1,2;1,5,7");
+    await page.getByLabel("Augmented matrix (separate rows with semicolons)").fill("1,2;1,5,7");
     await run(page);
-    assert.match(await page.getByRole("alert").innerText(), /等宽|相同/);
-    await page.getByLabel("增广矩阵（行用分号）").fill("0,2,4;1,1,3");
+    assert.match(await page.getByRole("alert").innerText(), /same length/);
+    await page.getByLabel("Augmented matrix (separate rows with semicolons)").fill("0,2,4;1,1,3");
     await run(page);
-    assert.match(await page.locator(".study-result dl").innerText(), /唯一解/);
-    while (await button(page, "下一步").isEnabled()) await button(page, "下一步").click();
+    assert.match(await page.locator(".study-result dl").innerText(), /Unique solution/);
+    while (await button(page, "Next step").isEnabled()) await button(page, "Next step").click();
     assert.deepEqual(
-      await page.getByRole("table", { name: "当前矩阵" }).locator("td").allTextContents(),
+      await page.getByRole("table", { name: "Current matrix" }).locator("td").allTextContents(),
       ["1", "0", "1", "0", "1", "2"],
     );
-    await button(page, "保存实验报告").click();
-    await page.getByText("报告已保存到我的学习资料。").waitFor();
+    await button(page, "Save experiment report").click();
+    await page.getByText("Report saved to your study library.").waitFor();
     await page.locator(".study-experiment h2").evaluate((el) => el.scrollIntoView({ block: "start" }));
     await shot(page, "math-elimination", width);
     await fit(page);
     await go(page, "/lab/statistics?experiment=testing&from=is-ttest");
     await run(page);
     assert.match(await page.locator(".study-result dl").innerText(), /0\.178462/);
-    await page.getByLabel("设计").selectOption("配对");
+    await page.getByLabel("Design").selectOption("配对");
     await run(page);
-    assert.match(await page.locator(".study-result dl").innerText(), /自由度/);
+    assert.match(await page.locator(".study-result dl").innerText(), /Degrees of freedom/);
     await shot(page, "statistics-testing", width);
     await fit(page);
 
     await go(page, "/study");
     await page.getByRole("searchbox").fill("Gram–Schmidt");
     await page.getByRole("link", { name: "正交投影", exact: true }).first().waitFor();
-    await page.getByRole("link", { name: "公式手册", exact: true }).click();
+    await page.getByRole("link", { name: "Formula handbook", exact: true }).click();
     await page.getByRole("heading", { name: "Formula Handbook" }).waitFor();
     await page.getByRole("searchbox").fill("正交投影");
     await page.locator(".study-search .katex").first().waitFor();
@@ -148,7 +148,7 @@ try {
     await button(page, "Light").click();
     await page.getByRole("link", { name: /Open full backup/ }).click();
     const downloading = page.waitForEvent("download");
-    await button(page, "导出完整备份").click();
+    await button(page, "Export complete backup").click();
     const file = await downloading,
       source = await file.path();
     const parsed = JSON.parse(readFileSync(source, "utf8"));
@@ -161,12 +161,12 @@ try {
     const newDevice = await browser.newContext({ viewport: { width, height: 844 } });
     const restored = await newDevice.newPage();
     await go(restored, "/study?view=backup");
-    await restored.getByLabel("完整备份 JSON 文件").setInputFiles(source);
-    await button(restored, "确认恢复完整备份").click();
-    await restored.getByRole("status").filter({ hasText: "已合并恢复" }).waitFor();
+    await restored.getByLabel("Complete backup JSON file").setInputFiles(source);
+    await button(restored, "Confirm backup restore").click();
+    await restored.getByRole("status").filter({ hasText: "Learning backup merged successfully" }).waitFor();
     await go(restored, "/study?view=saved");
     await restored.getByText(/移动端笔记/).waitFor();
-    await restored.locator("summary").filter({hasText:/Gaussian 消元/}).waitFor();
+    await restored.locator("summary").filter({hasText:/Gaussian elimination/}).waitFor();
     const contents = await restored.evaluate(() => ({
       path: localStorage.getItem("nico-academy2-path"),
       know: JSON.parse(localStorage.getItem("nico-knowledge-progress")),

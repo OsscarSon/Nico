@@ -196,7 +196,7 @@ await page.getByRole("button", { name: legacySmokeMatch(page, "红色"), exact: 
 await btn("下一题").click();
 await page.getByRole("button", { name: legacySmokeMatch(page, /^因为 1 位十六进制/) }).click();
 await btn("完成检查").click();
-await soon("A02 检查完成：第一次答对 2 / 3", async () => legacySmokeContains(page, await text(".feedback"), "第一次就答对 2 / 3"));
+await soon("A02 检查完成：第一次答对 2 / 3", async () => (await text(".feedback")).includes(legacySmokeUi(page, "第一次就答对") + " 2 / 3"));
 await nextBtn().click(); // -> 迁移题
 await page.getByRole("textbox").fill("abc");
 await btn("检查答案").click();
@@ -221,57 +221,57 @@ await soon("进入 A03", async () => legacySmokeContains(page, await text("h1"),
 await soon("A03 课头插图加载成功", async () => (await page.locator(".lesson-art").count()) === 1 && (await imagesOk()));
 check("A03 显示为草稿", (await page.locator(".pill.draft").count()) === 1);
 for (let i = 0; i < 4; i++) await nextBtn().click(); // -> 自由练习
-const swIn = (name) => page.getByRole("switch", { name: new RegExp(`输入 ${name}，`) });
+const swIn = (name) => page.getByRole("switch", { name: new RegExp(`^Input ${name},`) });
 const outDigit = () => text(".gate-out .digit");
 await soon("自由练习默认 AND，输出 0", async () => (await outDigit()) === "0" && (await page.getByRole("button", { name: "AND", exact: true }).getAttribute("aria-pressed")) === "true");
 check("手机宽度无横向溢出：A03 自由练习", await noOverflow());
 await swIn("A").click();
 await swIn("B").click();
 await soon("AND 两个输入都开时输出 1", async () => (await outDigit()) === "1");
-check("真值表标出当前行", (await page.locator('tr[aria-current="true"]').count()) === 1 && (await text('tr[aria-current="true"]')).includes("现在"));
+check("真值表标出当前行", (await page.locator('tr[aria-current="true"]').count()) === 1 && (await text('tr[aria-current="true"]')).includes("Now"));
 check("门符号有图", (await page.locator(".gate-symbol").count()) === 1);
 await page.getByRole("button", { name: "XOR", exact: true }).click();
 await soon("切到 XOR，11 时输出 0", async () => (await outDigit()) === "0");
 await page.getByRole("button", { name: "NOT", exact: true }).click();
-await soon("NOT 只有一个输入（没有 B 开关）", async () => (await page.getByRole("switch", { name: /输入 B，/ }).count()) === 0);
+await soon("NOT 只有一个输入（没有 B 开关）", async () => (await page.getByRole("switch", { name: /^Input B,/ }).count()) === 0);
 await nextBtn().click(); // -> 神秘门
 
 // ---- 神秘门挑战：NOT、OR、XOR ----
 check("神秘门未完成时『下一步』被禁用", await nextBtn().isDisabled());
 check("手机宽度无横向溢出：A03 挑战", await noOverflow());
-const guessBtns = () => page.getByRole("group", { name: "猜这是哪个门" }).getByRole("button");
-const guess = (name) => page.getByRole("group", { name: "猜这是哪个门" }).getByRole("button", { name, exact: true }).click();
+const guessBtns = () => page.getByRole("group", { name: "Identify the gate" }).getByRole("button");
+const guess = (name) => page.getByRole("group", { name: "Identify the gate" }).getByRole("button", { name, exact: true }).click();
 check("没试完所有输入前不能猜", await guessBtns().first().isDisabled());
 await swIn("A").click(); // 神秘门 1（NOT）：试过 0 和 1
 await soon("试完输入后可以猜", () => guessBtns().first().isEnabled());
 await guess("AND");
-await soon("猜错时说明输入个数不符，且不泄露答案", async () => { const t = await text(".feedback"); return t.includes("只有一个输入") && !t.includes("NOT"); });
+await soon("猜错时说明输入个数不符，且不泄露答案", async () => { const t = await text(".feedback"); return t.includes("has one input") && !t.includes("NOT"); });
 await guess("NOT");
-await soon("猜对神秘门 1", async () => legacySmokeContains(page, await text(".feedback"), "对了"));
-await btn("下一个神秘门").click();
+await soon("猜对神秘门 1", async () => (await text(".feedback")).includes("Correct."));
+await btn("Next mystery gate").click();
 
 await soon("神秘门 2 开始时表格只揭开了当前行", async () => (await page.locator(".truth tbody td:nth-child(3)").allInnerTexts()).filter((t) => t.trim() === "?").length === 3);
 await swIn("A").click(); await swIn("B").click(); await swIn("A").click(); // 10, 11, 01
 await soon("试完 4 种输入后可以猜", () => guessBtns().first().isEnabled());
 await guess("AND");
-await soon("猜错时指出一条矛盾的行", async () => { const t = await text(".feedback"); return t.includes("A=0，B=1") && t.includes("应该输出 0") && t.includes("你看到的是 1"); });
+await soon("猜错时指出一条矛盾的行", async () => { const t = await text(".feedback"); return t.includes("A=0, B=1") && t.includes("would output 0") && t.includes("You observed 1"); });
 await guess("OR");
-await soon("猜对神秘门 2", async () => legacySmokeContains(page, await text(".feedback"), "对了"));
-await btn("下一个神秘门").click();
+await soon("猜对神秘门 2", async () => (await text(".feedback")).includes("Correct."));
+await btn("Next mystery gate").click();
 
 await soon("神秘门 3 开始时 00 行已经揭开", async () => (await page.locator(".truth tbody td:nth-child(3)").allInnerTexts()).filter((t) => t.trim() === "?").length === 3);
 await swIn("A").click(); await swIn("B").click(); await swIn("A").click();
 await soon("神秘门 3 可以猜", () => guessBtns().first().isEnabled());
 await guess("OR");
-await soon("猜错 OR 时指出 11 这一行", async () => { const t = await text(".feedback"); return t.includes("A=1，B=1") && t.includes("应该输出 1") && t.includes("你看到的是 0"); });
+await soon("猜错 OR 时指出 11 这一行", async () => { const t = await text(".feedback"); return t.includes("A=1, B=1") && t.includes("would output 1") && t.includes("You observed 0"); });
 await guess("XOR");
-await soon("猜对神秘门 3", async () => legacySmokeContains(page, await text(".feedback"), "对了"));
-await btn("完成").click();
+await soon("猜对神秘门 3", async () => (await text(".feedback")).includes("Correct."));
+await btn("Finish").click();
 await soon("三个神秘门完成后门控解除", () => nextBtn().isEnabled());
 await nextBtn().click(); // -> 检查题
 
 // ---- A03 检查题 ----
-const opt = (name) => page.getByRole("button", { name, exact: true });
+const opt = (name) => page.getByRole("button", { name: legacySmokeMatch(page, name), exact: true });
 await opt("AND 和 OR").click();
 await soon("Q1 选错给出诊断", async () => legacySmokeContains(page, await text(".feedback"), "AND 需要两个输入都是 1"));
 await opt("OR 和 XOR").click();
@@ -280,7 +280,7 @@ await opt("XOR").click();
 await btn("下一题").click();
 await opt("OR").click();
 await btn("完成检查").click();
-await soon("A03 检查完成：第一次答对 2 / 3", async () => legacySmokeContains(page, await text(".feedback"), "第一次就答对 2 / 3"));
+await soon("A03 检查完成：第一次答对 2 / 3", async () => (await text(".feedback")).includes(legacySmokeUi(page, "第一次就答对") + " 2 / 3"));
 await nextBtn().click(); // -> 迁移题
 await page.getByRole("textbox").fill("8");
 await btn("检查答案").click();
@@ -309,22 +309,22 @@ check("自由练习显示两个门符号", (await page.locator(".gate-symbol").c
 check("手机宽度无横向溢出：A04 自由练习", await noOverflow());
 await swIn("A").click();
 await swIn("B").click();
-await soon("1 + 1 = 10（进位 1，和 0）", async () => { const t = await text(".adder-equation"); return t.includes("1 + 1 = 10") && t.includes("进位 1") && t.includes("和 0"); });
+await soon("1 + 1 = 10（进位 1，和 0）", async () => { const t = await text(".adder-equation"); return t.includes("1 + 1 = 10") && t.includes("carry 1") && t.includes("sum 0"); });
 await nextBtn().click(); // -> 挑战
 check("搭电路挑战未完成时『下一步』被禁用", await nextBtn().isDisabled());
 check("手机宽度无横向溢出：A04 挑战", await noOverflow());
-await btn("测试电路").click();
-await soon("两个都用 OR：3 种输入不对，先指出进位", async () => { const t = await text(".feedback"); return t.includes("有 3 种输入不对") && t.includes("「进位」这一位不对"); });
-check("测试结果表里有 3 行不对", (await page.getByText("✗ 不对").count()) === 3);
+await btn("Test circuit").click();
+await soon("两个都用 OR：3 种输入不对，先指出进位", async () => { const t = await text(".feedback"); return t.includes("3 input combinations failed") && t.includes("The carry bit differs."); });
+check("测试结果表里有 3 行不对", (await page.getByText("✗ Fail").count()) === 3);
 const pickGate = (group, name) => page.getByRole("group", { name: group }).getByRole("button", { name, exact: true }).click();
-await pickGate("和用哪个门", "XOR");
+await pickGate("Gate for sum", "XOR");
 await soon("改选门后旧的测试结果被清除", async () => (await page.locator(".truth").count()) === 0 && (await page.locator(".feedback").count()) === 0);
-await btn("测试电路").click();
-await soon("和选对后只剩进位不对", async () => { const t = await text(".feedback"); return t.includes("「进位」这一位不对") && !t.includes("「和」"); });
-await pickGate("进位用哪个门", "AND");
-await btn("测试电路").click();
-await soon("XOR + AND 四种输入全部通过", async () => legacySmokeContains(page, await text(".feedback"), "四种输入全部正确"));
-check("测试结果表里 4 行都通过", (await page.getByText("✓ 通过").count()) === 4);
+await btn("Test circuit").click();
+await soon("和选对后只剩进位不对", async () => { const t = await text(".feedback"); return t.includes("The carry bit differs.") && !t.includes("The sum bit differs."); });
+await pickGate("Gate for carry", "AND");
+await btn("Test circuit").click();
+await soon("XOR + AND 四种输入全部通过", async () => (await text(".feedback")).includes("All four tests passed."));
+check("测试结果表里 4 行都通过", (await page.getByText("✓ Pass").count()) === 4);
 await soon("搭对后门控解除", () => nextBtn().isEnabled());
 await nextBtn().click(); // -> 检查题
 await opt("2").click();
@@ -335,7 +335,7 @@ await opt("AND").click();
 await btn("下一题").click();
 await opt("和 0，进位 1").click();
 await btn("完成检查").click();
-await soon("A04 检查完成：第一次答对 2 / 3", async () => legacySmokeContains(page, await text(".feedback"), "第一次就答对 2 / 3"));
+await soon("A04 检查完成：第一次答对 2 / 3", async () => (await text(".feedback")).includes(legacySmokeUi(page, "第一次就答对") + " 2 / 3"));
 await nextBtn().click(); // -> 迁移题
 await page.getByRole("textbox").fill("8");
 await btn("检查答案").click();
@@ -360,47 +360,47 @@ check("A05 显示为草稿", (await page.locator(".pill.draft").count()) === 1);
 for (let i = 0; i < 3; i++) await nextBtn().click(); // 开场 → 讲解 ×2 → 第 3 段讲解（有简化提示）
 check("A05 简化提示（callout）出现", (await page.locator(".callout").count()) === 1);
 await nextBtn().click(); // -> 单步运行
-const cpuStep = () => page.getByRole("button", { name: /^下一步：/ });
+const cpuStep = () => page.getByRole("button", { name: /^Next:/ });
 const reg = (name) => text(`.cpu-reg[data-reg="${name}"] .cpu-reg-val`);
 check("手机宽度无横向溢出：A05 单步运行", await noOverflow());
-check("初始：PC=0、IR 为空、ACC=0，按钮是『下一步：取指』", (await reg("PC")) === "0" && (await reg("IR")) === "空" && (await reg("ACC")) === "0" && (await cpuStep().innerText()).includes("取指"));
+check("初始：PC=0、IR 为空、ACC=0，按钮是『下一步：取指』", (await reg("PC")) === "0" && (await reg("IR")) === "Empty" && (await reg("ACC")) === "0" && (await cpuStep().innerText()).includes("Fetch"));
 await cpuStep().click();
-await soon("取指后 IR=LOAD 6、PC=1，说明里写明了取指", async () => (await reg("IR")) === "LOAD 6" && (await reg("PC")) === "1" && (await text(".cpu-note")).includes("取指：PC 指向第 0 格"));
-check("按钮变成『下一步：译码』", (await cpuStep().innerText()).includes("译码"));
+await soon("取指后 IR=LOAD 6、PC=1，说明里写明了取指", async () => (await reg("IR")) === "LOAD 6" && (await reg("PC")) === "1" && (await text(".cpu-note")).includes("Fetch: PC points to cell 0"));
+check("按钮变成『下一步：译码』", (await cpuStep().innerText()).includes("Decode"));
 await cpuStep().click();
-await soon("译码只解释，不改 ACC", async () => (await text(".cpu-note")).includes("译码：IR 里是「LOAD 6」") && (await reg("ACC")) === "0");
+await soon("译码只解释，不改 ACC", async () => (await text(".cpu-note")).includes("Decode: IR contains LOAD 6") && (await reg("ACC")) === "0");
 await cpuStep().click();
-await soon("执行 LOAD 6 后 ACC=5，第 6 格标『被读』", async () => (await reg("ACC")) === "5" && (await page.locator(".cpu-cell", { hasText: "被读" }).count()) === 1);
+await soon("执行 LOAD 6 后 ACC=5，第 6 格标『被读』", async () => (await reg("ACC")) === "5" && (await page.locator(".cpu-cell", { hasText: "Read" }).count()) === 1);
 for (let i = 0; i < 9; i++) await cpuStep().click();
-await soon("走完 12 步后程序停止", async () => (await text(".cpu-steps")).includes("已走 12 步") && (await text(".cpu-steps")).includes("程序已停止"));
-check("5 + 3 = 8 写进了第 8 格", (await page.locator('.cpu-cell[aria-label^="第 8 格"]').getAttribute("aria-label"))?.includes("数据 8") === true);
+await soon("走完 12 步后程序停止", async () => (await text(".cpu-steps")).includes("Steps: 12") && (await text(".cpu-steps")).includes("Program halted"));
+check("5 + 3 = 8 写进了第 8 格", (await page.locator('.cpu-cell[aria-label^="Cell 8,"]').getAttribute("aria-label"))?.includes("data 8") === true);
 check("停止后『下一步』按钮被禁用", await cpuStep().isDisabled());
-await btn("重置").click();
-await soon("重置后回到初始状态", async () => (await reg("PC")) === "0" && (await text(".cpu-steps")).includes("已走 0 步"));
+await btn("Reset").click();
+await soon("重置后回到初始状态", async () => (await reg("PC")) === "0" && (await text(".cpu-steps")).includes("Steps: 0"));
 await nextBtn().click(); // -> 挑战
 
 check("A05 挑战未完成时『下一步』被禁用", await nextBtn().isDisabled());
 check("手机宽度无横向溢出：A05 挑战", await noOverflow());
 const guessBox = () => page.getByRole("textbox");
-const checkGuess = () => btn("检查预测").click();
+const checkGuess = () => btn("Check prediction").click();
 await guessBox().fill("很多"); await checkGuess();
-await soon("非整数输入给出提示", async () => legacySmokeContains(page, await text(".feedback"), "请输入一个整数"));
+await soon("非整数输入给出提示", async () => (await text(".feedback")).includes("Enter a whole number"));
 await guessBox().fill("7"); await checkGuess();
-await soon("程序 1 预测错：提示去跟着 ACC 走", async () => legacySmokeContains(page, await text(".feedback"), "跟着 ACC"));
+await soon("程序 1 预测错：提示去跟着 ACC 走", async () => (await text(".feedback")).includes("Track the ACC"));
 await guessBox().fill("8"); await checkGuess();
-await soon("程序 1 预测对，并列出每条指令的变化", async () => { const t = await text(".feedback"); return t.includes("对了") && t.includes("LOAD 6：ACC 变成 5") && t.includes("STORE 8：第 8 格变成 8"); });
-await btn("下一个程序").click();
+await soon("程序 1 预测对，并列出每条指令的变化", async () => { const t = await text(".feedback"); return t.includes("Correct.") && t.includes("LOAD 6: ACC becomes 5") && t.includes("STORE 8: Cell 8 becomes 8"); });
+await btn("Next program").click();
 await guessBox().fill("11"); await checkGuess();
-await soon("程序 2 预测对（11）", async () => legacySmokeContains(page, await text(".feedback"), "对了"));
-await btn("下一个程序").click();
+await soon("程序 2 预测对（11）", async () => (await text(".feedback")).includes("Correct."));
+await btn("Next program").click();
 await guessBox().fill("8"); await checkGuess(); // 陷阱：以为第 7 格还是 3
-await soon("程序 3 掉进陷阱（填 8）会被指出", async () => legacySmokeContains(page, await text(".feedback"), "还不对"));
-check("答错 1 次还不能直接看答案", (await btn("看答案").count()) === 0);
+await soon("程序 3 掉进陷阱（填 8）会被指出", async () => (await text(".feedback")).includes("Try again."));
+check("答错 1 次还不能直接看答案", (await btn("Show answer").count()) === 0);
 await guessBox().fill("3"); await checkGuess();
-await soon("答错 2 次后可以看答案", async () => (await btn("看答案").count()) === 1);
+await soon("答错 2 次后可以看答案", async () => (await btn("Show answer").count()) === 1);
 await guessBox().fill("10"); await checkGuess();
-await soon("程序 3 预测对（10），并讲清楚 STORE 7 覆盖了数据", async () => { const t = await text(".feedback"); return t.includes("对了") && t.includes("STORE 7：第 7 格变成 5") && t.includes("ADD 7：ACC 变成 10"); });
-await btn("完成").click();
+await soon("程序 3 预测对（10），并讲清楚 STORE 7 覆盖了数据", async () => { const t = await text(".feedback"); return t.includes("Correct.") && t.includes("STORE 7: Cell 7 becomes 5") && t.includes("ADD 7: ACC becomes 10"); });
+await btn("Finish").click();
 await soon("三个程序完成后门控解除", () => nextBtn().isEnabled());
 await nextBtn().click(); // -> 检查题
 await opt("停下来等待").click();
@@ -411,7 +411,7 @@ await opt("下一条要取的指令在内存的第几格").click();
 await btn("下一题").click();
 await opt("8").click();
 await btn("完成检查").click();
-await soon("A05 检查完成：第一次答对 2 / 3", async () => legacySmokeContains(page, await text(".feedback"), "第一次就答对 2 / 3"));
+await soon("A05 检查完成：第一次答对 2 / 3", async () => (await text(".feedback")).includes(legacySmokeUi(page, "第一次就答对") + " 2 / 3"));
 await nextBtn().click(); // -> 迁移题
 await page.getByRole("textbox").fill("9");
 await btn("检查答案").click();
@@ -453,7 +453,9 @@ for (const p of ["/paths", "/paths/a", "/paths/c", "/lab", "/projects", "/me", "
 }
 await soon("未知地址显示找不到页面", async () => (await text("main")).includes("Page not found"));
 await page.goto(`${BASE}/#/lesson/c-i03`);
-await soon("规划中的课不会显示假内容", async () => (await text("main")).includes("check its availability"));
+await soon("规划中的课不会显示假内容", async () =>
+  await page.getByRole("heading", { name: "Lesson not yet available", exact: true }).isVisible() &&
+  await page.locator(".device, .lesson-wrap").count() === 0);
 
 // ---- 清除数据需要二次确认 ----
 if (process.env.P2_PROFILE_SCREENSHOTS) {

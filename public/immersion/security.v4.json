@@ -560,7 +560,7 @@
       "salt",
       "加盐"
     ],
-    "exampleEn": "Two identical example passwords have different stored verification values because their salts differ.",
+    "exampleEn": "Two accounts with the same password and different salts will normally have different stored verification values.",
     "relatedSenseIds": [
       "hash-function",
       "sec-password-verifier"

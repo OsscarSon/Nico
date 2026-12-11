@@ -41,23 +41,23 @@ try {
     await page.locator(".katex").first().waitFor();
     await page.getByText(smokeUi(page, "打开课程实验"), { exact: true }).click();
     await button(page, "Run experiment").click();
-    await page.getByText("Simpson 误差", { exact: true }).waitFor();
+    await page.getByText("Simpson’s rule error", { exact: true }).waitFor();
     await fit(page);
     if (width !== 360)
       await page.screenshot({ path: `${path}/math-lesson-${width}.png` });
 
-    await go(page, "/lab/algorithms?advanced=compiler", "从 token 到栈字节码");
-    await page.getByLabel("整数表达式").fill("3+");
+    await go(page, "/lab/algorithms?advanced=compiler", "From tokens to stack bytecode");
+    await page.getByLabel("Integer expression").fill("3+");
     await button(page, "Run experiment").click();
     await page
       .getByRole("alert")
-      .getByText(/缺少操作数/)
+      .getByText(/missing an operand/)
       .waitFor();
-    await page.getByLabel("整数表达式").fill("x*(2+3)-4");
+    await page.getByLabel("Integer expression").fill("x*(2+3)-4");
     await button(page, "Run experiment").click();
     assert.equal(
       await page
-        .getByText("解释/编译结果", { exact: true })
+        .getByText("Interpreter and compiler outputs", { exact: true })
         .locator("..")
         .locator("dd")
         .textContent(),
@@ -65,23 +65,23 @@ try {
     );
     await fit(page);
 
-    await go(page, "/lab/data?advanced=pipeline", "导入、质量检查与批次聚合");
+    await go(page, "/lab/data?advanced=pipeline", "Ingestion, quality checks, and batch aggregation");
     await button(page, "Run experiment").click();
     assert.equal(
       await page
-        .getByText("拒收", { exact: true })
+        .getByText("Rejected records", { exact: true })
         .locator("..")
         .locator("dd")
         .textContent(),
       "2",
     );
     await page
-      .getByLabel("CSV 数据批次")
+      .getByLabel("CSV data batch")
       .fill("id,group,value\na,north,2\nb,south,5\nd,north,4");
     await button(page, "Run experiment").click();
     assert.equal(
       await page
-        .getByText("拒收", { exact: true })
+        .getByText("Rejected records", { exact: true })
         .locator("..")
         .locator("dd")
         .textContent(),
@@ -91,7 +91,7 @@ try {
     if (width !== 360)
       await page.screenshot({ path: `${path}/data-pipeline-${width}.png` });
 
-    await go(page, "/lab/ml?experiment=softmax", "训练配置");
+    await go(page, "/lab/ml?experiment=softmax", "Training configuration");
     await button(page, "Train and predict").click();
     await page
       .getByRole("heading", { name: "Validation metrics", exact: true })
@@ -199,13 +199,13 @@ try {
   console.log("PASS 390px · Pyodide 运行 Simpson 判题与种子变式");
   await go(page, "/projects/advanced-systems", "Run a node isolation drill");
   const election = page
-    .getByRole("heading", { name: "分区与多数派选举", exact: true })
+    .getByRole("heading", { name: "Partitions and majority elections", exact: true })
     .locator("..");
   await button(election, "Run experiment").click();
   // Keyboard changes the controlled slider through an actual browser action.
-  await page.getByRole("slider", { name: "候选人可达节点" }).press("Home");
+  await page.getByRole("slider", { name: "Nodes reachable by the candidate" }).press("Home");
   await button(election, "Run experiment").click();
-  for (const title of ["一条当前任期记录的复制", "两阶段提交的状态"]) {
+  for (const title of ["Replication of a current-term entry", "States in two-phase commit"]) {
     const section = page
       .getByRole("heading", { name: title, exact: true })
       .locator("..");

@@ -4,6 +4,7 @@ import { evaluate } from "../../../grading/academy2/teaching/questions";
 import { QuestionCard } from "../teaching/QuestionBank";
 import { Link } from "../../../app/router";
 import { courseLink, getAcademyCourse } from "../../../content/academy2/model";
+import { englishAdvancedMetrics } from "../../../content/immersion/advancedLabText";
 import { advancedProjectCopy } from "../../../content/immersion/projectCopy";
 import { projectLabs } from "../../../content/academy2/advanced/projects";
 import { codeProjects } from "../../../content/academy2/advanced/codeProjects";
@@ -150,7 +151,7 @@ export default function AdvancedProject({ courseId }: { courseId: string }) {
                     {
                       inputs: r.inputs,
                       text: r.text,
-                      result: r.result.metrics,
+                      result: englishAdvancedMetrics(r.result.metrics),
                     },
                     null,
                     2,
@@ -162,7 +163,7 @@ export default function AdvancedProject({ courseId }: { courseId: string }) {
                   id +
                   "\n\n" +
                   JSON.stringify(
-                    { inputs: record.inputs, result: record.result.metrics },
+                    { inputs: record.inputs, result: englishAdvancedMetrics(record.result.metrics) },
                     null,
                     2,
                   ),

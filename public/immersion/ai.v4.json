@@ -4491,7 +4491,7 @@
     "id": "ai-k-means",
     "term": "K-means clustering",
     "meaningZh": "K 均值聚类",
-    "definitionEn": "A clustering method that minimizes within-cluster squared distances to k cluster centroids, typically using alternating assignment and update.",
+    "definitionEn": "A clustering method that seeks to minimize within-cluster squared Euclidean distances to k centroids. Standard alternating assignment and update may settle at a local solution.",
     "exampleEn": "K-means alternates between assigning each point to its nearest centroid and recomputing the centroids.",
     "domain": "ai",
     "topicIds": [
@@ -6095,8 +6095,8 @@
     "id": "ai-roc-auc",
     "term": "ROC area under the curve",
     "meaningZh": "ROC 曲线下面积",
-    "definitionEn": "The area below the ROC curve, equivalent for binary scores to the chance that a random positive outranks a random negative with half credit for ties.",
-    "exampleEn": "A model that assigns the same score to every example has ROC AUC of 0.5.",
+    "definitionEn": "The area under the ROC curve. With both classes present in a binary task, it equals the probability that a random positive outranks a random negative plus half the probability of a tie.",
+    "exampleEn": "If both classes are present and all examples receive the same score, ROC AUC is 0.5.",
     "domain": "ai",
     "topicIds": [
       "k-f78393575f88",
@@ -6126,7 +6126,7 @@
     "term": "Precision–recall curve",
     "meaningZh": "精确率–召回率曲线",
     "definitionEn": "A curve showing precision versus recall for classifiers at varying score thresholds.",
-    "exampleEn": "With rare positives, the precision–recall curve shows how purity falls as the model catches more cases.",
+    "exampleEn": "With rare positives, a precision–recall curve shows whether precision is maintained as recall increases.",
     "domain": "ai",
     "topicIds": [
       "k-f78393575f88",
@@ -12838,7 +12838,7 @@
     "term": "Variational autoencoder",
     "meaningZh": "变分自编码器",
     "definitionEn": "A latent-variable generative model trained with an approximate posterior encoder and an evidence lower bound objective.",
-    "exampleEn": "The VAE learns a latent distribution from which the decoder can generate varied images.",
+    "exampleEn": "To generate an image, sample a latent vector from the model’s prior and pass it to the decoder. The encoder approximates the posterior given an observed image.",
     "domain": "ai",
     "topicIds": [
       "k-4c987da02542"

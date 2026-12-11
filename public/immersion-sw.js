@@ -1,5 +1,5 @@
 /* global self, caches, fetch, URL, Response */
-const dictionaryCache = "nico-immersion-v3";
+const dictionaryCache = "nico-immersion-v4";
 const maxEntries = 220;
 const brandPath = "art/nico-academy-mark-final.svg";
 
@@ -20,7 +20,7 @@ self.addEventListener("fetch", event => {
   if (request.method !== "GET" || target.origin !== scope.origin || !target.pathname.startsWith(scope.pathname) || target.search) return;
   const path = target.pathname.slice(scope.pathname.length);
   const navigation = request.mode === "navigate" && (path === "" || path === "index.html");
-  const immutable = path === brandPath || /^(assets\/[\w.-]+\.(?:js|css|woff2)|immersion\/[a-z-]+\.v[123]\.json)$/.test(path);
+  const immutable = path === brandPath || /^(assets\/[\w.-]+\.(?:js|css|woff2)|immersion\/[a-z-]+\.v[1234]\.json)$/.test(path);
   if (!navigation && !immutable) return;
   event.respondWith((async () => {
     const cache = await caches.open(dictionaryCache).catch(() => null);
