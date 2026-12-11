@@ -4,10 +4,11 @@ import { courseLink, getAcademyCourse } from "../../../content/academy2/model";
 import { knowledgeLink } from "../../../content/academy2/knowledgeRegistry";
 import { exercise } from "../../../content/academy2/p1/types";
 import { projectKey } from "../../../content/academy2/p1/navigation";
+import { algorithmProjectCopy, algorithmProjectResultText } from "../../../content/immersion/projectCopy";
+import { topicEditionTitle } from "../../../content/immersion/topicEditions";
 import { isAlgorithmCourse } from "../../../content/academy2/algorithms/registry";
 import {
   projectReading,
-  projectsP2,
 } from "../../../content/academy2/algorithms/projects";
 import {
   benchmarkRange,
@@ -31,21 +32,21 @@ import { downloadText } from "../study/files";
 import "./algorithms.css";
 
 const stages = {
-  foundation: ["第一组整数", "第二组整数"],
+  foundation: ["First set of integers", "Second set of integers"],
   intermediate: [
-    "非负有向图（A 到 D）",
-    "含负边的有向图（A 到 D）",
-    "训练输入",
-    "容量或目标和",
+    "Directed graph with nonnegative weights (A to D)",
+    "Directed graph with a negative edge (A to D)",
+    "Practice input",
+    "Capacity or target sum",
   ],
-  advanced: ["整数数组", "点更新与查询", "文本", "模式"],
+  advanced: ["Integer array", "Point updates and queries", "Text", "Pattern"],
 } as const;
 const helpers = {
-  foundation: "用逗号分隔整数。至少一组包含重复值，每组至少三个元素。",
+  foundation: "Separate integers with commas. Use at least three elements in each set and include duplicates in at least one set.",
   intermediate:
-    "图格式如 A>B:4，边之间用逗号。背包格式如 2,4;3,5。双指针使用逗号分隔的非递减列表。",
+    "Enter graph edges such as A>B:4 separated by commas. For knapsack, use a format such as 2,4;3,5. For two pointers, enter a comma-separated nondecreasing list.",
   advanced:
-    "如 u:1:7 表示将下标 1 替换为 7，q:0:3 表示求 [0,3) 之和。字符串按 Unicode 码点给出下标。",
+    "For example, u:1:7 sets index 1 to 7, and q:0:3 sums [0,3). String indices count Unicode code points.",
 };
 const evidence = exercise(
   "自动对照全部项目数据",
@@ -65,17 +66,17 @@ function playerDocument(result: ProjectRun) {
     "\\u003c",
   );
   return `<!doctype html>
-<html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Nico · 归并排序轨迹</title>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Nico · Merge sort trace</title>
 <style>body{font:1.1rem system-ui;max-width:52rem;margin:2rem auto;padding:0 1rem;color:#edf6ff;background:#102035}button,input{margin:.3rem;font:inherit}pre{white-space:pre-wrap;overflow-wrap:anywhere;padding:1rem;border:1px solid #7090a0}</style>
-<h1>归并排序轨迹</h1><p>输入 ${escapeMarkup(result.input)}</p>
-<button id="previous">上一步</button><button id="next">下一步</button><input id="step" aria-label="执行步骤" type="range" min="0" value="0" max="${result.trace!.frames.length - 1}">
+<h1>Merge sort trace</h1><p>Input ${escapeMarkup(result.input)}</p>
+<button id="previous">Previous</button><button id="next">Next</button><input id="step" aria-label="Execution step" type="range" min="0" value="0" max="${result.trace!.frames.length - 1}">
 <pre id="frame" aria-live="polite"></pre>
 <script type="application/json" id="data">${frames}</script>
 <script>
 const frames = JSON.parse(document.getElementById('data').textContent), step = document.getElementById('step');
 function render(){
  const i = Number(step.value), f = frames[i];
- document.getElementById('frame').textContent = [String(i+1)+' / '+frames.length,f.event,(f.items||[]).join(', '), ...f.variables.map(([k,v])=>k+' '+v),'累计键比较 '+f.count].join('\\n');
+ document.getElementById('frame').textContent = [String(i+1)+' / '+frames.length,f.event,(f.items||[]).join(', '), ...f.variables.map(([k,v])=>k+' '+v),'Cumulative key comparisons '+f.count].join('\\n');
  document.getElementById('previous').disabled=i===0;
  document.getElementById('next').disabled=i===frames.length-1;
 }
@@ -101,7 +102,7 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
     [benchmark, setBenchmark] = useState<ReturnType<typeof benchmarkRange>>([]);
   const { data } = useKnowledgeProgress();
   if (!course || !isAlgorithmCourse(courseId)) return null;
-  const project = projectsP2[courseId],
+  const project = algorithmProjectCopy[courseId],
     id = projectKey(courseId);
   function clear() {
     setError("");
@@ -129,38 +130,38 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
       return;
     const markdown = [
       "# " + project.title,
-      "## 核验数据",
+      "## Verification data",
       ...output.map((run) =>
         [
-          "### " + run.name,
-          "输入：" + run.input,
-          ...(run.parameter ? ["参数：" + run.parameter] : []),
-          ...run.rows.map(([name, result]) => "- " + name + "：" + result),
+          "### " + algorithmProjectResultText(run.name),
+          "Input: " + run.input,
+          ...(run.parameter ? ["Parameter: " + run.parameter] : []),
+          ...run.rows.map(([name, result]) => "- " + algorithmProjectResultText(name) + ": " + algorithmProjectResultText(result)),
         ].join("\n"),
       ),
       ...(benchmark.length
         ? [
-            "## 基准 · 查询与更新时间（毫秒）",
+            "## Benchmark: query and update times (milliseconds)",
             ...benchmark.map(
               (item) =>
                 "- " +
-                item.name +
+                algorithmProjectResultText(item.name) +
                 " · n=" +
                 item.size +
                 " · " +
                 item.operations +
-                " 次操作。五轮耗时 " +
+                " operations. Five trial times: " +
                 item.samples.map((x) => x.toFixed(3)).join(", ") +
-                "，中位数 " +
+                " · Median: " +
                 item.median.toFixed(3),
             ),
           ]
         : []),
-      "## 学员分析",
+      "## Learner analysis",
       findings.trim(),
-      "## 人工评分标准",
+      "## Manual review rubric",
       project.rubric,
-      "导出时只自动核验了算法结果与报告齐备性。分析质量等待人工复核。",
+      "Automatic export checks cover algorithm results and report completeness. A reviewer assesses the analysis.",
     ].join("\n\n");
     const persisted = changeStudy((source) => ({
       ...source,
@@ -187,16 +188,16 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
     downloadText(project.title + ".md", markdown, "text/markdown");
     setNotice(
       persisted
-        ? "报告已保存到学习资料并开始下载。"
-        : "浏览器未能保存报告。已提供本地下载。",
+        ? "Report saved to your study library. Download started."
+        : "Your browser could not save the report. You can download a local copy.",
     );
   }
   return (
     <article className="a2-page p2-project">
       <div className="a2-crumbs">
-        <Link to={courseLink(courseId)}>{course.title}</Link>
+        <Link to={courseLink(courseId)}>{course.english}</Link>
         <span>/</span>
-        <span>实践项目</span>
+        <span>Practical project</span>
       </div>
       <PageHeading
         title={project.title}
@@ -204,10 +205,10 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
         intro={project.brief}
       />
       {practicePassed(data.records[id]) && (
-        <p className="pill">已提交可核验的项目证据</p>
+        <p className="pill">Verifiable project evidence submitted</p>
       )}
       <section className="a2-panel">
-        <h2>任务和评分</h2>
+        <h2>Tasks and rubric</h2>
         <ol>
           {project.steps.map((step) => (
             <li key={step}>{step}</li>
@@ -217,13 +218,13 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
         <ul className="a2-link-list">
           {projectReading(courseId).map((topic) => (
             <li key={topic.id}>
-              <Link to={knowledgeLink(topic.id)}>{topic.title} ↗</Link>
+              <Link to={knowledgeLink(topic.id)}>{topicEditionTitle(topic.id) ?? topic.title} ↗</Link>
             </li>
           ))}
         </ul>
       </section>
       <section className="a2-panel">
-        <h2>提交算法输入</h2>
+        <h2>Enter algorithm inputs</h2>
         <p>{helpers[stage]}</p>
         <form
           className="p2-inputs"
@@ -233,13 +234,13 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
             try {
               setOutput(calculate());
             } catch (issue) {
-              setError(issue instanceof Error ? issue.message : "请检查输入。");
+              setError(issue instanceof Error ? algorithmProjectResultText(issue.message) : "Check your input.");
             }
           }}
         >
           {stage === "intermediate" && (
             <label>
-              竞赛题
+              Competition exercise
               <select
                 value={task}
                 onChange={(event) => {
@@ -255,8 +256,8 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
                   ]);
                 }}
               >
-                <option value="dp">0/1 背包</option>
-                <option value="pointers">双指针</option>
+                <option value="dp">0/1 knapsack</option>
+                <option value="pointers">Two pointers</option>
               </select>
             </label>
           )}
@@ -280,7 +281,7 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
           ))}
           <div>
             <button className="btn" type="submit">
-              执行并核对项目
+              Run and verify project
             </button>
           </div>
         </form>
@@ -292,15 +293,15 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
       </section>
       {!!output.length && (
         <section className="a2-panel p2-project-result">
-          <h2>独立核验结果</h2>
+          <h2>Independent verification results</h2>
           {output.map((work, index) => (
             <div key={index}>
-              <h3>{work.name}</h3>
+              <h3>{algorithmProjectResultText(work.name)}</h3>
               <dl className="p2-variables">
                 {work.rows.map(([k, v]) => (
                   <div key={k}>
-                    <dt>{k}</dt>
-                    <dd>{v}</dd>
+                    <dt>{algorithmProjectResultText(k)}</dt>
+                    <dd>{algorithmProjectResultText(v)}</dd>
                   </div>
                 ))}
               </dl>
@@ -316,7 +317,7 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
                     )
                   }
                 >
-                  导出第 {index + 1} 组轨迹播放器
+                  Export trace player {index + 1}
                 </button>
               )}
             </div>
@@ -325,9 +326,9 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
       )}
       {stage === "advanced" && (
         <section className="a2-panel">
-          <h2>测量两个规模的真实运行时间</h2>
+          <h2>Measure runtime at two input sizes</h2>
           <p>
-            每种结构预热一次。计时从构建结束后开始，列出五轮混合查询和更新的时间。浏览器负载、计时精度和分配开销会影响读数。
+            Warm up each structure once. Timing starts after construction. The results show five trials of mixed queries and updates. Browser load, timer precision, and allocation overhead can affect the readings.
           </p>
           <form
             className="p2-inputs"
@@ -341,7 +342,7 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
             }}
           >
             <label>
-              第一组的元素数
+              Elements in the first set
               <input
                 type="number"
                 required
@@ -356,19 +357,19 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
             </label>
             <div>
               <button className="btn secondary" type="submit">
-                运行两组基准
+                Run both benchmarks
               </button>
             </div>
           </form>
           {!!benchmark.length && (
-            <dl className="p2-variables" aria-label="真实计时结果">
+            <dl className="p2-variables" aria-label="Measured benchmark results">
               {benchmark.map((item) => (
                 <div key={item.name + item.size}>
                   <dt>
-                    {item.name} · n={item.size}
+                    {algorithmProjectResultText(item.name)} · n={item.size}
                   </dt>
-                  <dd>中位数 {item.median.toFixed(3)} ms</dd>
-                  <dd>已核验 {item.total} 条查询</dd>
+                  <dd>Median {item.median.toFixed(3)} ms</dd>
+                  <dd>Verified {item.total} queries</dd>
                 </div>
               ))}
             </dl>
@@ -376,13 +377,12 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
         </section>
       )}
       <section className="a2-panel">
-        <h2>完成和导出报告</h2>
+        <h2>Complete and export the report</h2>
         <p>
-          解释结果、操作计数和适用条件，再说明至少一条局限。报告需有至少 20
-          个字符的分析。
+          Explain the results, operation counts, and assumptions. Identify at least one limitation. Write at least 20 characters.
         </p>
         <label>
-          我的分析
+          My analysis
           <textarea
             value={findings}
             rows={5}
@@ -400,7 +400,7 @@ export default function AlgorithmProject({ courseId }: { courseId: string }) {
             (stage === "advanced" && benchmark.length !== 4)
           }
         >
-          保存并下载 Markdown 报告
+          Save and download the Markdown report
         </button>
         {notice && <p role="status">{notice}</p>}
       </section>

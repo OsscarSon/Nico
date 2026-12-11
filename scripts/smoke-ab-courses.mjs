@@ -1,3 +1,4 @@
+import { legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Production-browser coverage for all fifteen new lessons.
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -24,7 +25,7 @@ const cases = [
   ["B-I08", "b-i08", [1, 1, 1, 1], [1, 2, 0], 2, "200 / 201 / 200"],
 ];
 const picture = new Set(["a21-http-status", "a22-error-logs", "a-i04", "b-i05", "b-i08"]);
-const btn = (p, name) => p.getByRole("button", { name, exact: true });
+const btn = (p, name) => p.getByRole("button", { name: legacySmokeMatch(p, name), exact: true });
 const click = (p, name) => btn(p, name).click();
 const next = "下一步";
 const report = (p) => p.getByRole("list", { name: "实验记录" });
@@ -59,7 +60,7 @@ try {
     for (const [catalogId, id, settings, answers, transfer, witness] of cases) {
       const intermediate = catalogId.includes("-");
       await p.goto(base + "/#/courses?view=legacy");
-      if (intermediate) await click(p, "中阶阶段");
+      if (intermediate) await click(p, "Intermediate");
       await p.getByRole("searchbox").fill(catalogId);
       const entry = p.locator(".academy-course a");
       assert.equal(await entry.getAttribute("href"), "#/lesson/" + id);
@@ -127,7 +128,7 @@ try {
         await click(p, index < 2 ? "下一题" : "完成检查");
       }
       await click(p, next);
-      const input = p.getByLabel("你的答案（一个整数）");
+      const input = p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）"));
       await input.fill("9999");
       await click(p, "检查答案");
       assert.ok(await btn(p, next).isDisabled());
@@ -140,7 +141,8 @@ try {
       assert.equal(progress.lessons[id].quizTotal, 4);
       assert.equal(progress.lessons[id].firstTryCorrect, 0);
       await p.reload();
-      assert.match(await p.locator(".lesson-head").innerText(), /已完成/);
+      await p.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await p.locator(".lesson-head .pill.done").isVisible());
       await fits(p);
       passed++;
       console.log("PASS " + width + "px " + id + " · 课头、错误恢复、挑战、迁移、进度");
@@ -148,7 +150,8 @@ try {
     for (const [alias, id] of [["a21", "a21-http-status"], ["a22", "a22-error-logs"]]) {
       await p.goto(base + "/#/lesson/" + alias);
       await p.locator(".lesson-head").waitFor();
-      assert.ok(await p.getByText("已完成", { exact: true }).isVisible());
+      await p.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await p.locator(".lesson-head .pill.done").isVisible());
       const stored = await p.evaluate(() => JSON.parse(localStorage.getItem("nico-progress")));
       assert.ok(stored.lessons[id]);
       assert.equal(stored.lessons[alias], undefined);

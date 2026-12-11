@@ -17,7 +17,7 @@ export function runML(
     );
     const timer = window.setTimeout(() => {
       worker.terminate();
-      reject(Error("训练超时。请减少轮次或输入规模。"));
+      reject(Error("Training timed out. Reduce the iteration count or input size."));
     }, 20_000);
     const finish = () => {
       window.clearTimeout(timer);
@@ -30,7 +30,7 @@ export function runML(
     };
     worker.onerror = () => {
       finish();
-      reject(Error("机器学习 Worker 无法加载。"));
+      reject(Error("The machine learning worker could not load."));
     };
     worker.postMessage({ table, options, evaluation });
   });

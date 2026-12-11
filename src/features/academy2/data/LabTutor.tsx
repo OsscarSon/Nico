@@ -22,9 +22,9 @@ export default function LabTutor({
         if (event.currentTarget.open) setOpened(true);
       }}
     >
-      <summary>实验 AI 学习帮助</summary>
+      <summary>AI study help for this lab</summary>
       {opened && (
-        <Suspense fallback={<p role="status">加载实验导师…</p>}>
+        <Suspense fallback={<p role="status">Loading AI study help…</p>}>
           <Contents topic={topic} scenario={scenario} kind={kind} />
         </Suspense>
       )}

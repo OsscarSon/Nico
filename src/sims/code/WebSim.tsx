@@ -78,7 +78,7 @@ export function WebSim({ mode, spec, onSolved }: Props) {
     try {
       graded = await withProbe(code, (probe) => gradeWebChecks(spec.webChecks ?? [], probe));
     } catch {
-      setResults([{ label: "检查", ok: false, detail: "这次没能完成检查，请再点一次。" }]);
+      setResults([{ label: "Check", ok: false, detail: "The check could not finish. Try again." }]);
       return;
     }
     setResults(graded.results);
@@ -96,24 +96,24 @@ export function WebSim({ mode, spec, onSolved }: Props) {
 
   return (
     <div className="codesim web">
-      <CodeEditor value={code} onChange={setCode} language="html" label="HTML 代码编辑器" apiRef={api} />
+      <CodeEditor value={code} onChange={setCode} language="html" label="HTML editor" apiRef={api} />
       <div className="row code-actions">
         {challenge && (
-          <button type="button" className="btn" onClick={check} disabled={solved}>检查答案</button>
+          <button type="button" className="btn" onClick={check} disabled={solved}>Check answer</button>
         )}
-        <button type="button" className="btn ghost" onClick={() => api.current?.insertIndent()} aria-label="插入 4 个空格的缩进">缩进</button>
-        <button type="button" className="btn ghost" onClick={() => { setCode(spec.starter); setShown(spec.starter); setResults(null); setNote(null); }}>重置</button>
+        <button type="button" className="btn ghost" onClick={() => api.current?.insertIndent()} aria-label="Insert four spaces">Indent</button>
+        <button type="button" className="btn ghost" onClick={() => { setCode(spec.starter); setShown(spec.starter); setResults(null); setNote(null); }}>Reset</button>
       </div>
-      <h4>预览</h4>
+      <h4>Preview</h4>
       {/* sandbox="" ：不允许脚本、表单、弹窗和同源访问；CSP 再禁止联网 */}
-      <iframe className="web-preview" title="网页预览" sandbox="" srcDoc={previewDocument(shown)} />
+      <iframe className="web-preview" title="Web page preview" sandbox="" srcDoc={previewDocument(shown)} />
       {results && (
         <ul className="checklist" aria-live="polite">
           {results.map((r, i) => (
             <li key={i} data-ok={r.ok}>
               <b aria-hidden="true">{r.ok ? "✓" : "✗"}</b>
               <span>
-                <span className="sr-only">{r.ok ? "通过：" : "未通过："}</span>
+                <span className="sr-only">{r.ok ? "Passed: " : "Failed: "}</span>
                 {r.label}
                 {!r.ok && <em>{r.detail}</em>}
               </span>
@@ -122,15 +122,15 @@ export function WebSim({ mode, spec, onSolved }: Props) {
         </ul>
       )}
       {note && <Feedback ok={false}>{note}</Feedback>}
-      {solved && <Feedback ok>全部检查通过。</Feedback>}
+      {solved && <Feedback ok>All checks passed.</Feedback>}
       {canReveal && (
         <div className="row" style={{ marginTop: "var(--s3)" }}>
-          <button type="button" className="btn ghost" onClick={() => setRevealed(true)}>看参考答案</button>
+          <button type="button" className="btn ghost" onClick={() => setRevealed(true)}>Show reference solution</button>
         </div>
       )}
       {revealed && spec.solution && (
         <div className="code-solution">
-          <p><strong>参考答案</strong>：</p>
+          <p><strong>Reference solution</strong>:</p>
           <pre><code>{spec.solution}</code></pre>
         </div>
       )}

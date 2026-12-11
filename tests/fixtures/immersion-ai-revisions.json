@@ -1,0 +1,11 @@
+{
+  "server/core.ts": "c4780983dbc970d27b01088192001c1d869eabb898d0d9de6e88ae886167b4ec",
+  "src/ai/client.ts": "e626ad6759effaf5060b4542c7b75a5dbeb79858ca59b593a1b58a23e1a4a797",
+  "src/ai/prompts.ts": "736cefc4a10aaca13c9fd48eeb02cf23c35f6c377fade9d66ccf1c7ea013a9ea",
+  "src/ai/protocol.ts": "fd7a485b45ee98f01e68d4907aad30228637e6c2b065534906e76598fcd42af0",
+  "src/features/prompt-lab/AiError.tsx": "ea2f9fbde0a5a376ac314332ec8641a8b47c187b851c3413205858305f601885",
+  "src/features/prompt-lab/PromptLab.tsx": "19f66c36eb5fa1954a49ab3775145a159805dfd273edf6a0fd0f616a7101e388",
+  "src/features/prompt-lab/PromptReport.tsx": "79d41dc65f801aa6e6de9ac8d20d0bef62efa061cf724abbbc9d32a7f9ba849a",
+  "src/features/prompt-lab/TutorPage.tsx": "9f1a1d1f5dbd274a9cbc940aa7ce93a923e31574185bbd28f7cf6d0fdfbcfd13",
+  "src/features/prompt-lab/presets.ts": "aa061fc3b7855a55fa00e7b740369c44b5df32fe1ae799ab673a4bc64b24d50a"
+}

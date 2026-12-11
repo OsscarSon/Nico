@@ -37,7 +37,7 @@ function requestSQL<T>(request: {
     );
     const timer = window.setTimeout(() => {
       worker.terminate();
-      reject(Error("SQLite 执行超时。请缩小数据或使用更简单的查询。"));
+      reject(Error("SQLite timed out. Use a smaller dataset or a simpler query."));
     }, 10_000);
     const finish = () => {
       window.clearTimeout(timer);
@@ -50,7 +50,7 @@ function requestSQL<T>(request: {
     };
     worker.onerror = () => {
       finish();
-      reject(Error("SQLite Worker 无法加载。"));
+      reject(Error("The SQLite worker could not load."));
     };
     worker.postMessage(request);
   });

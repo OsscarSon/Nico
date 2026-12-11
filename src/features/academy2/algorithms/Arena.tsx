@@ -1,5 +1,6 @@
 import { useEffect, useId, useState, type FormEvent } from "react";
 import { arenaModels, modelById } from "../../../grading/academy2/algorithms";
+import { arenaIssue, arenaModelText, arenaTraceAnswer, arenaTraceText, englishArenaParameter, sourceArenaParameter } from "../../../content/immersion/arenaText";
 import type {
   Frame,
   Model,
@@ -36,7 +37,7 @@ function NetworkFigure({
       <svg
         viewBox="0 -14 400 246"
         role="img"
-        aria-label={network.directed ? "有向图" : "无向图"}
+        aria-label={network.directed ? "Directed graph" : "Undirected graph"}
       >
         <defs>
           <marker
@@ -124,8 +125,8 @@ function NetworkFigure({
         })}
       </svg>
       <details>
-        <summary>图的文本数据</summary>
-        <p>顶点 {network.nodes.join("、")}</p>
+        <summary>Graph data in text form</summary>
+        <p>Vertices: {network.nodes.join(", ")}</p>
         <ul>
           {network.edges.map((e, i) => (
             <li key={i}>
@@ -165,7 +166,7 @@ function TreeFigure({ tree }: { tree: TreeFrame }) {
       <svg
         viewBox={`0 0 ${width} ${height}`}
         role="img"
-        aria-label="当前二叉树"
+        aria-label="Current binary tree"
       >
         {layout.map(({ node, parent }) => {
           if (parent === undefined) return null;
@@ -190,7 +191,7 @@ function TreeFigure({ tree }: { tree: TreeFrame }) {
         })}
       </svg>
       <figcaption>
-        横向依键排序，纵向为深度。结点的高度同时列在下方。
+        Horizontal position follows key order. Vertical position indicates depth. Node heights are also listed below.
       </figcaption>
     </figure>
   );
@@ -213,7 +214,7 @@ function PlotFigure({ plot }: { plot: PlotFrame }) {
   const chain = plot.chain.map((point) => coords(point).join(",")).join(" ");
   return (
     <figure className="p2-network p2-diagram">
-      <svg viewBox="0 0 360 220" role="img" aria-label="点集与本步凸链">
+      <svg viewBox="0 0 360 220" role="img" aria-label="Point set and current convex chain">
         <g data-highlight="true">
           <path className="p2-axis" d="M 20 10 V 200 H 347" />
           {plot.close ? (
@@ -234,7 +235,7 @@ function PlotFigure({ plot }: { plot: PlotFrame }) {
           );
         })}
       </svg>
-      <figcaption>亮线表示当前凸链。坐标轴按每组输入范围独立缩放。</figcaption>
+      <figcaption>The highlighted segments show the current convex chain. The axes scale to each input.</figcaption>
     </figure>
   );
 }
@@ -242,14 +243,14 @@ function PlotFigure({ plot }: { plot: PlotFrame }) {
 function ResultFrame({ result, frame }: { result: Trace; frame: Frame }) {
   return (
     <div className="p2-trace-frame">
-      <h3>{frame.event}</h3>
+      <h3>{arenaTraceText("events", frame.event)}</h3>
       {result.network && (
         <NetworkFigure network={result.network} path={frame.path ?? []} />
       )}
       {frame.tree && <TreeFigure tree={frame.tree} />}
       {frame.plot && <PlotFigure plot={frame.plot} />}
       {!!frame.items?.length && (
-        <ol className="p2-tokens" aria-label="当前元素">
+        <ol className="p2-tokens" aria-label="Current elements">
           {frame.items.map((item, i) => (
             <li key={i} data-highlight={frame.active?.includes(i)}>
               <small>{i}</small>
@@ -259,20 +260,20 @@ function ResultFrame({ result, frame }: { result: Trace; frame: Frame }) {
         </ol>
       )}
       {!!frame.path?.length && (
-        <p className="p2-path">本步记录 {frame.path.join(" → ")}</p>
+        <p className="p2-path">Step trace: {frame.path.join(" → ")}</p>
       )}
       {!!frame.variables.length && (
         <dl className="p2-variables">
           {frame.variables.map(([name, value], i) => (
             <div key={i}>
-              <dt>{name}</dt>
-              <dd>{value}</dd>
+              <dt>{arenaTraceText("vars", name)}</dt>
+              <dd>{name === "结果" ? arenaTraceAnswer(value) : value}</dd>
             </div>
           ))}
         </dl>
       )}
       <p>
-        累计 {result.measure} <strong>{frame.count}</strong>
+        Cumulative {arenaTraceText("measure", result.measure)} <strong>{frame.count}</strong>
       </p>
     </div>
   );
@@ -293,7 +294,7 @@ export default function Arena({
     () => modelById(initial ?? "") ?? modelById("sort") ?? arenaModels[0]!,
   );
   const [input, setInput] = useState(model.input),
-    [parameter, setParameter] = useState(model.parameter ?? "");
+    [parameter, setParameter] = useState(englishArenaParameter(model.id, model.parameter ?? ""));
   const [result, setResult] = useState<Trace>(),
     [error, setError] = useState(""),
     [cursor, setCursor] = useState(0);
@@ -322,15 +323,15 @@ export default function Arena({
     reset();
     setModel(next);
     setInput(next.input);
-    setParameter(next.parameter ?? "");
+    setParameter(englishArenaParameter(next.id, next.parameter ?? ""));
   }
   function run(event: FormEvent) {
     event.preventDefault();
     reset();
     try {
-      setResult(model.run(input, parameter));
+      setResult(model.run(input, sourceArenaParameter(model.id, parameter)));
     } catch (issue) {
-      setError(issue instanceof Error ? issue.message : "无法运行这个输入。");
+      setError(issue instanceof Error ? arenaIssue(issue.message) : "This input could not run.");
     }
   }
   function goto(step: number) {
@@ -338,32 +339,33 @@ export default function Arena({
     setCursor(step);
   }
   const sortable = model.id === "sort";
+  const copy = arenaModelText(model);
   return (
     <section className="a2-panel p2-arena">
       <header>
-        <h2>{fixed ? model.title : "算法竞技场"}</h2>
+        <h2>{fixed ? copy.title : "Algorithm Arena"}</h2>
         <p>
-          编辑输入并执行，逐步查看变量、路径与累计操作。回退会显示原始执行轨迹的上一帧。
+          Edit the input and run the algorithm to inspect variables, paths, and operation counts. Step back to view an earlier recorded frame.
         </p>
       </header>
       <form className="p2-inputs" onSubmit={run}>
         {!fixed && (
           <label>
-            选择算法
+            Algorithm
             <select
               value={model.id}
               onChange={(event) => pick(modelById(event.target.value)!)}
             >
               {arenaModels.map((item) => (
                 <option key={item.id} value={item.id}>
-                  {item.title}
+                  {arenaModelText(item).title}
                 </option>
               ))}
             </select>
           </label>
         )}
         <label>
-          {model.label}
+          {copy.label}
           <textarea
             rows={2}
             maxLength={450}
@@ -376,7 +378,7 @@ export default function Arena({
         </label>
         {model.parameterLabel && (
           <label>
-            {model.parameterLabel}
+            {copy.parameterLabel}
             <input
               maxLength={300}
               value={parameter}
@@ -389,14 +391,14 @@ export default function Arena({
         )}
         <div className="row">
           <button className="btn" type="submit">
-            运行算法
+            Run algorithm
           </button>
           <button
             className="btn ghost"
             type="button"
             onClick={() => pick(model)}
           >
-            恢复示例
+            Restore example
           </button>
         </div>
       </form>
@@ -414,7 +416,7 @@ export default function Arena({
               disabled={cursor === 0}
               onClick={() => goto(cursor - 1)}
             >
-              上一步
+              Previous step
             </button>
             <button
               className="btn"
@@ -425,7 +427,7 @@ export default function Arena({
                 setPlaying(!playing);
               }}
             >
-              {playing ? "暂停" : cursor === end ? "重播" : "播放"}
+              {playing ? "Pause" : cursor === end ? "Replay" : "Play"}
             </button>
             <button
               className="btn secondary"
@@ -433,10 +435,10 @@ export default function Arena({
               disabled={cursor === end}
               onClick={() => goto(cursor + 1)}
             >
-              下一步
+              Next step
             </button>
             <label>
-              速度
+              Speed
               <select
                 value={speed}
                 onChange={(event) => setSpeed(Number(event.target.value))}
@@ -450,10 +452,10 @@ export default function Arena({
             </label>
           </div>
           <label>
-            步骤 {cursor + 1} / {end + 1}
+            Step {cursor + 1} / {end + 1}
             <input
               type="range"
-              aria-label="执行步骤"
+              aria-label="Execution step"
               min={0}
               max={end}
               value={cursor}
@@ -464,8 +466,8 @@ export default function Arena({
             <ResultFrame result={result} frame={result.frames[cursor]!} />
           </div>
           <p className="p2-complexity">
-            <strong>理论复杂度</strong> {result.complexity}
-            。本次操作计数只衡量上方声明的单位。
+            <strong>Theoretical complexity</strong> {arenaTraceText("complexity", result.complexity)}
+            . The displayed operation count uses the unit stated above.
           </p>
           {cursor === end && (
             <div className="p2-compare">
@@ -473,18 +475,18 @@ export default function Arena({
                 type="button"
                 className="btn secondary"
                 onClick={() => {
-                  const title = model.title + " · 执行报告";
+                  const title = copy.title + " · Execution report";
                   const markdown = [
                     "# " + title,
-                    "输入：" + input,
-                    ...(model.parameterLabel ? ["参数：" + parameter] : []),
-                    "结果：" + result.answer,
-                    "计数：" +
+                    "Input: " + input,
+                    ...(model.parameterLabel ? ["Parameter: " + parameter] : []),
+                    "Result: " + arenaTraceAnswer(result.answer),
+                    "Count: " +
                       result.frames.at(-1)!.count +
                       " " +
-                      result.measure,
-                    "理论界：" + result.complexity,
-                    "## 执行步骤",
+                      arenaTraceText("measure", result.measure),
+                    "Theoretical bound: " + arenaTraceText("complexity", result.complexity),
+                    "## Execution steps",
                     ...result.frames
                       .slice(0, 180)
                       .map(
@@ -492,18 +494,18 @@ export default function Arena({
                           "- " +
                           (i + 1) +
                           " " +
-                          frame.event +
+                          arenaTraceText("events", frame.event) +
                           " · " +
                           frame.count +
                           (frame.variables.length
                             ? " · " +
                               frame.variables
-                                .map(([key, value]) => key + " " + value)
-                                .join("，")
+                                .map(([key, value]) => arenaTraceText("vars", key) + " " + (key === "结果" ? arenaTraceAnswer(value) : value))
+                                .join(", ")
                             : ""),
                       ),
                     ...(result.frames.length > 180
-                      ? ["报告只列前 180 步，完整轨迹可用原输入复算。"]
+                      ? ["This report lists the first 180 steps. Rerun the original input to see the full trace."]
                       : []),
                   ]
                     .join("\n")
@@ -527,12 +529,12 @@ export default function Arena({
                   downloadText(id + ".md", markdown);
                   setNotice(
                     stored
-                      ? "实验报告已保存并开始下载。"
-                      : "本机保存失败。已提供下载。",
+                      ? "Report saved and download started."
+                      : "Could not save locally. Download started.",
                   );
                 }}
               >
-                保存实验报告
+                Save experiment report
               </button>
               {notice && <p role="status">{notice}</p>}
             </div>
@@ -544,21 +546,21 @@ export default function Arena({
                 className="btn secondary"
                 onClick={() => {
                   setComparisons(
-                    ["插入", "选择", "归并"].map((method) => {
+                    ([["插入", "Insertion sort"], ["选择", "Selection sort"], ["归并", "Merge sort"]] as const).map(([method, title]) => {
                       const output = model.run(input, method);
-                      return [method + "排序", output.frames.at(-1)!.count];
+                      return [title, output.frames.at(-1)!.count];
                     }),
                   );
                 }}
               >
-                比较同一输入的排序
+                Compare sorting on the same input
               </button>
               {comparisons && (
                 <dl className="p2-variables">
                   {comparisons.map(([name, count]) => (
                     <div key={name}>
                       <dt>{name}</dt>
-                      <dd>{count} 次比较</dd>
+                      <dd>{count} comparisons</dd>
                     </div>
                   ))}
                 </dl>

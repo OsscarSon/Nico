@@ -2,7 +2,8 @@ import { useState } from "react";
 import { Link } from "../../../app/router";
 import { getAcademyCourse, courseLink } from "../../../content/academy2/model";
 import { isDataCourse } from "../../../content/academy2/data/registry";
-import { projectsP3 } from "../../../content/academy2/data/projects";
+import { dataProjectCopy } from "../../../content/immersion/projectCopy";
+import { modelFeedbackText } from "../../../content/immersion/modelFeedbackCopy";
 import { airTable } from "../../../content/academy2/data/datasets";
 import { projectKey } from "../../../content/academy2/p1/navigation";
 import { exercise } from "../../../content/academy2/p1/types";
@@ -45,20 +46,20 @@ function details(value: MLEvidence["result"]) {
     cv,
   } = value;
   return [
-    "### 模型 " + model,
-    details,
-    "特征 " + features.join("、") + ", 标签 " + options.target,
-    "训练 " + trainSize + "，验证 " + validationSize + "，测试 " + testSize,
-    "验证：" +
+    "### Model " + model,
+    modelFeedbackText(details),
+    "Features: " + features.join(", ") + ", Target: " + options.target,
+    "Training: " + trainSize + ", Validation: " + validationSize + ", Test: " + testSize,
+    "Validation: " +
       JSON.stringify(validation, (key, v) =>
         key === "roc" || key === "residuals" ? undefined : v,
       ),
-    "测试：" +
+    "Test: " +
       JSON.stringify(test, (key, v) =>
         key === "roc" || key === "residuals" ? undefined : v,
       ),
-    "训练折：" + cv.join(", "),
-    "配置：" + JSON.stringify(options),
+    "Training folds: " + cv.join(", "),
+    "Configuration: " + JSON.stringify(options),
   ];
 }
 export default function DataProject({ courseId }: { courseId: string }) {
@@ -70,7 +71,7 @@ export default function DataProject({ courseId }: { courseId: string }) {
   const { data } = useKnowledgeProgress();
   if (!isDataCourse(courseId)) return null;
   const course = getAcademyCourse(courseId)!,
-    project = projectsP3[courseId],
+    project = dataProjectCopy[courseId],
     key = projectKey(courseId),
     model = ml?.result,
     other = ml?.comparison;
@@ -107,21 +108,21 @@ export default function DataProject({ courseId }: { courseId: string }) {
     if (!ready || findings.trim().length < 35) return;
     const report = [
       "# " + project.title,
-      "## 项目任务",
+      "## Project tasks",
       ...project.steps.map((step) => "- " + step),
       ...(studio
         ? [
-            "## 数据工作台证据",
-            "数据集 " +
+            "## Data Studio evidence",
+            "Dataset: " +
               studio.source +
               " · " +
               studio.table.rows.length +
-              " 行",
-            "清洗记录 " + (studio.steps.join("；") || "原始表"),
-            "图表 " + studio.charts.join("、"),
+              " rows",
+            "Cleaning log: " + (studio.steps.join(" | ") || "Original table"),
+            "Charts: " + studio.charts.join(", "),
             ...(studio.result
               ? [
-                  "### 核验查询结果",
+                  "### Verified query results",
                   JSON.stringify(studio.result.rows),
                   "### SQL",
                   ...(studio.queries ?? []),
@@ -134,21 +135,21 @@ export default function DataProject({ courseId }: { courseId: string }) {
       ...details(ml?.final),
       ...(assistant
         ? [
-            "## 助手评估",
+            "## Assistant evaluation",
             ...assistant.table.map(
               (row) =>
                 "- " +
                 row.query +
                 " · " +
-                (row.actual ?? "拒答") +
+                (row.actual ?? "Abstained") +
                 " · " +
-                (row.passed ? "通过" : "失败"),
+                (row.passed ? "Passed" : "Failed"),
             ),
           ]
         : []),
-      "## 分析与限制",
+      "## Analysis and limitations",
       findings.trim(),
-      "自动部分核对实际输出与实验步骤。研究结论、证据解读及表达由人工评阅。",
+      "Automatic checks cover actual outputs and experiment steps. A reviewer assesses the conclusions, interpretation, and writing.",
     ].join("\n\n");
     const saved = saveReport("project", courseId, project.title, report);
     if (saved)
@@ -170,15 +171,15 @@ export default function DataProject({ courseId }: { courseId: string }) {
         ),
       );
     setNotice(
-      saved ? "项目证据已保存并下载报告。" : "已下载报告，浏览器存储不可用。",
+      saved ? "Project evidence saved and report downloaded." : "Report downloaded. Browser storage is unavailable.",
     );
   }
   return (
     <article className="a2-page p3-project">
       <div className="a2-crumbs">
-        <Link to={courseLink(courseId)}>{course.title}</Link>
+        <Link to={courseLink(courseId)}>{course.english}</Link>
         <span>/</span>
-        <span>实践项目</span>
+        <span>Practical project</span>
       </div>
       <PageHeading
         title={project.title}
@@ -186,10 +187,10 @@ export default function DataProject({ courseId }: { courseId: string }) {
         intro={project.summary}
       />
       {practicePassed(data.records[key]) && (
-        <p className="pill">已提交可核验的项目证据</p>
+        <p className="pill">Verifiable project evidence submitted</p>
       )}
       <section className="a2-panel">
-        <h2>实践步骤</h2>
+        <h2>Project steps</h2>
         <ol>
           {project.steps.map((step) => (
             <li key={step}>{step}</li>
@@ -215,20 +216,20 @@ export default function DataProject({ courseId }: { courseId: string }) {
         <>
           <Reasoning initial="retrieve" onEvidence={setAssistant} />
           <Link to="/lesson/c18-assistant-project">
-            打开原版 AI 助手综合实验 ↗
+            Open the original AI assistant capstone ↗
           </Link>
         </>
       )}
       <section className="a2-panel p3-card">
-        <h2>复核与提交</h2>
+        <h2>Review and submit</h2>
         <p role="status">
           {ready
-            ? "已获得符合要求的可核验输出。"
-            : "请完成上方工作台的任务，再核对实际输出。"}{" "}
-          说明需包含解释和限制，至少 35 字。
+            ? "Your output meets the automatic checks."
+            : "Complete the workbench tasks above and verify the outputs."}{" "}
+          Explain your results and limitations in at least 35 characters.
         </p>
         <label>
-          研究说明与局限
+          Research interpretation and limitations
           <textarea
             value={findings}
             onChange={(e) => setFindings(e.target.value)}
@@ -243,7 +244,7 @@ export default function DataProject({ courseId }: { courseId: string }) {
             onClick={submit}
             disabled={!ready || findings.trim().length < 35}
           >
-            保存并下载项目报告
+            Save and download the project report
           </button>
         </div>
         {notice && <p role="status">{notice}</p>}

@@ -60,3 +60,7 @@ Vitest（MIT，仅开发）从 3.2.7 升到 4.1.12，使新版 mocker 修复公�
 
 - [Vitest mocker 公告](https://github.com/advisories/GHSA-82fw-gwwq-j7x9) · [手动 mock 注册公告](https://github.com/advisories/GHSA-qxg6-89mg-rqv8)
 - [Tinypool 公告 1](https://github.com/advisories/GHSA-5gmw-xhrv-c9v3) · [Tinypool 公告 2](https://github.com/advisories/GHSA-85c8-ppgw-ccpr)
+
+## Academy 2.1 · Technical Vocabulary
+
+MiniSearch 7.2.0（MIT）用于浏览器离线词典的倒排索引。按需加载，沿用精确词头与缩写映射，使用自定义中英文分词和专业语境排序。选择单一索引库替代原扫描方案，避免叠加 Fuse.js 或引入服务器搜索。 [MiniSearch 源码与许可](https://github.com/lucaong/minisearch/tree/v7.2.0)

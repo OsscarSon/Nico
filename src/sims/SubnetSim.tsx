@@ -4,6 +4,8 @@ import {
 } from "../grading/ip";
 import { Feedback } from "../components/ui";
 
+import { subnetText } from "./networkBasicsCopy";
+
 type Props = { mode: "free" | "challenge"; onSolved?: () => void };
 
 /** 把 32 位二进制分成「网络号」和「主机号」两段着色（同时有文字说明，不只靠颜色）。 */
@@ -32,31 +34,31 @@ function Free() {
     <div>
       <div className="subnet-inputs">
         <label className="field">
-          <span>IP 地址</span>
+          <span>IP address</span>
           <input type="text" inputMode="decimal" value={text} onChange={(e) => setText(e.target.value)} aria-invalid={ip === null} />
         </label>
         <label className="field">
-          <span>网络号的长度：/{prefix}</span>
-          <input type="range" min={8} max={30} value={prefix} onChange={(e) => setPrefix(Number(e.target.value))} aria-label={`网络号的长度，当前 ${prefix} 位`} />
+          <span>Prefix length: /{prefix}</span>
+          <input type="range" min={8} max={30} value={prefix} onChange={(e) => setPrefix(Number(e.target.value))} aria-label={`Prefix length, currently ${prefix} bits`} />
         </label>
       </div>
       {d === null ? (
-        <Feedback ok={false}>请输入 4 段 0 到 255 的数字，用点隔开，不要多余的 0 或空格以外的字符。</Feedback>
+        <Feedback ok={false}>Enter four numbers from 0 to 255 separated by dots. Avoid leading zeros and extra characters.</Feedback>
       ) : (
         <>
           <p className="ip-legend">
-            <span className="bit-net mono">蓝色粗体：网络号 {prefix} 位</span>
-            <span className="bit-host mono">灰色：主机号 {32 - prefix} 位</span>
+            <span className="bit-net mono">Bold blue: {prefix} network bits</span>
+            <span className="bit-host mono">Gray: {32 - prefix} host bits</span>
           </p>
           <p className="ip-binary"><Bits ip={d.ip} prefix={prefix} /></p>
-          <p className="sr-only">二进制里前 {prefix} 位是网络号，后 {32 - prefix} 位是主机号。</p>
+          <p className="sr-only">The first {prefix} binary bits identify the network. The last {32 - prefix} are host bits.</p>
           <table className="truth ip-table">
             <tbody>
-              <tr><th scope="row">子网掩码</th><td className="mono">{formatIPv4(d.mask)}</td></tr>
-              <tr><th scope="row">网络地址<small>主机位全 0</small></th><td className="mono">{formatIPv4(d.network)}</td></tr>
-              <tr><th scope="row">广播地址<small>主机位全 1</small></th><td className="mono">{formatIPv4(d.broadcast)}</td></tr>
-              <tr><th scope="row">可分配的地址范围</th><td className="mono">{formatIPv4(d.firstHost)} 到 {formatIPv4(d.lastHost)}</td></tr>
-              <tr><th scope="row">最多能接的设备数</th><td className="mono">{d.hosts}</td></tr>
+              <tr><th scope="row">Subnet mask</th><td className="mono">{formatIPv4(d.mask)}</td></tr>
+              <tr><th scope="row">Network address<small>All host bits are 0</small></th><td className="mono">{formatIPv4(d.network)}</td></tr>
+              <tr><th scope="row">Broadcast address<small>All host bits are 1</small></th><td className="mono">{formatIPv4(d.broadcast)}</td></tr>
+              <tr><th scope="row">Assignable address range</th><td className="mono">{formatIPv4(d.firstHost)} to {formatIPv4(d.lastHost)}</td></tr>
+              <tr><th scope="row">Maximum assignable hosts</th><td className="mono">{d.hosts}</td></tr>
             </tbody>
           </table>
         </>
@@ -80,7 +82,7 @@ function Challenge({ onSolved }: { onSolved?: () => void }) {
     }
   }, [all, onSolved]);
 
-  if (all || !task) return <Feedback ok>四组都判断对了。你已经会用网络地址判断同一网段了。</Feedback>;
+  if (all || !task) return <Feedback ok>You correctly used network addresses to compare all four pairs.</Feedback>;
 
   const answer = (saysSame: boolean) => {
     if (done) return;
@@ -94,20 +96,20 @@ function Challenge({ onSolved }: { onSolved?: () => void }) {
 
   return (
     <div>
-      <p className="qmeta">第 {idx + 1} / {subnetTasks.length} 组</p>
-      <p className="target">掩码 <span className="mono">/{task.prefix}</span>：这两台设备在同一个网段吗？</p>
+      <p className="qmeta">Pair {idx + 1} / {subnetTasks.length}</p>
+      <p className="target">Prefix <span className="mono">/{task.prefix}</span>: Are these devices on the same subnet?</p>
       <div className="ip-pair">
-        <div><span className="muted">设备 A</span><span className="mono">{task.a}</span><Bits ip={a} prefix={task.prefix} /></div>
-        <div><span className="muted">设备 B</span><span className="mono">{task.b}</span><Bits ip={b} prefix={task.prefix} /></div>
+        <div><span className="muted">Device A</span><span className="mono">{task.a}</span><Bits ip={a} prefix={task.prefix} /></div>
+        <div><span className="muted">Device B</span><span className="mono">{task.b}</span><Bits ip={b} prefix={task.prefix} /></div>
       </div>
       <div className="row" style={{ marginTop: "var(--s3)" }}>
-        <button type="button" className="btn secondary" disabled={done} onClick={() => answer(true)}>同一网段</button>
-        <button type="button" className="btn secondary" disabled={done} onClick={() => answer(false)}>不同网段</button>
+        <button type="button" className="btn secondary" disabled={done} onClick={() => answer(true)}>Same subnet</button>
+        <button type="button" className="btn secondary" disabled={done} onClick={() => answer(false)}>Different subnets</button>
       </div>
-      {msg && <Feedback ok={msg.ok}>{msg.message}</Feedback>}
+      {msg && <Feedback ok={msg.ok}>{subnetText(msg.message)}</Feedback>}
       {done && (
         <div className="row" style={{ marginTop: "var(--s3)" }}>
-          <button type="button" className="btn" onClick={next}>{idx + 1 < subnetTasks.length ? "下一组" : "完成"}</button>
+          <button type="button" className="btn" onClick={next}>{idx + 1 < subnetTasks.length ? "Next pair" : "Finish"}</button>
         </div>
       )}
     </div>

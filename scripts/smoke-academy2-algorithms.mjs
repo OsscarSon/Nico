@@ -1,3 +1,4 @@
+import { smokeAnswerLabel, smokeCopy, smokeUi } from "./immersion-smoke-copy.mjs";
 import assert from "node:assert/strict";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -75,7 +76,7 @@ try {
     await page.locator('[data-course="foundation-algorithms"]').waitFor();
     assert.equal(await page.locator("html").getAttribute("data-theme"), "dark");
     await page.locator('[data-course="foundation-algorithms"]').click();
-    await page.getByRole("link", { name: /开始学习/ }).click();
+    await page.getByRole("link", { name: /Start learning/ }).click();
     await page.locator(".p2-teaching h1").waitFor();
     for (const [title, slug] of [
       ["基础排序", "foundation"],
@@ -86,83 +87,83 @@ try {
       await page.locator(".p2-teaching .katex").first().waitFor();
       assert.equal(
         await page.getByRole("heading", { level: 1 }).textContent(),
-        title,
+        smokeCopy(page, title),
       );
       await capture(page, slug + "-lesson", width);
-      await opening(page, /课内实验/);
+      await opening(page, smokeUi(page, "课内实验"));
       const arena = page.locator(".p2-arena");
-      await button(arena, "运行算法").click();
+      await button(arena, "Run algorithm").click();
       await arena.locator(".p2-transport").waitFor();
-      const cursor = arena.getByRole("slider", { name: "执行步骤" });
+      const cursor = arena.getByRole("slider", { name: "Execution step" });
       await cursor.focus();
       await cursor.press("End");
       assert.equal(
-        await arena.getByRole("heading", { name: "执行结束" }).count(),
+        await arena.getByRole("heading", { name: "Finish execution" }).count(),
         1,
       );
       if (title === "基础排序")
-        await button(arena, "比较同一输入的排序").click();
+        await button(arena, "Compare sorting on the same input").click();
       await bound(page);
     }
 
     await go(page, "/lab/algorithms?model=dijkstra");
     const arena = page.locator(".p2-arena");
-    await arena.getByLabel("加权有向边，格式 A>B:2").fill("A>B:-2,B>D:1");
-    await button(arena, "运行算法").click();
+    await arena.getByLabel("Weighted directed edges such as A>B:2").fill("A>B:-2,B>D:1");
+    await button(arena, "Run algorithm").click();
     await arena
       .getByRole("alert")
-      .getByText(/非负边/)
+      .getByText(/requires nonnegative edge weights/)
       .waitFor();
     await arena
-      .getByLabel("加权有向边，格式 A>B:2")
+      .getByLabel("Weighted directed edges such as A>B:2")
       .fill("A>B:10,A>C:2,C>B:1,B>D:4");
-    await button(arena, "运行算法").click();
-    const range = arena.getByRole("slider", { name: "执行步骤" });
-    await button(arena, "下一步").click();
+    await button(arena, "Run algorithm").click();
+    const range = arena.getByRole("slider", { name: "Execution step" });
+    await button(arena, "Next step").click();
     assert.equal(await range.inputValue(), "1");
-    await button(arena, "上一步").click();
+    await button(arena, "Previous step").click();
     assert.equal(await range.inputValue(), "0");
-    await arena.getByRole("combobox", { name: "速度" }).selectOption("4");
-    await button(arena, "播放").press("Enter");
-    await button(arena, "暂停").click();
+    await arena.getByRole("combobox", { name: "Speed" }).selectOption("4");
+    await button(arena, "Play").press("Enter");
+    await button(arena, "Pause").click();
     await range.focus();
     await range.press("End");
-    await arena.getByText("本步记录 A → C → B → D", { exact: true }).waitFor();
-    assert.match(await arena.textContent(), /结果7/);
+    await arena.getByText("Step trace: A → C → B → D", { exact: true }).waitFor();
+    assert.match(await arena.textContent(), /Result7/);
     await arena
       .locator(".p2-trace-frame")
       .evaluate((node) => node.scrollIntoView({ block: "center" }));
     await capture(page, "arena", width);
     await bound(page);
     const download = page.waitForEvent("download");
-    await button(arena, "保存实验报告").click();
+    await button(arena, "Save experiment report").click();
     assert.match(
       readFileSync(await (await download).path(), "utf8"),
-      /结果：7/,
+      /Result: 7/,
     );
 
     await go(page, lesson("基础排序"));
-    assert.equal(await button(page, "核验掌握").isDisabled(), true);
+    assert.equal(await button(page, smokeUi(page, "核验掌握")).isDisabled(), true);
     for (const [i, [label, answer]] of [
       ["概念与计算", "10"],
       ["应用", "是"],
       ["分析", "线性"],
     ].entries()) {
       const card = page.locator(".p2-exercises > form").nth(i);
-      await card.getByLabel(label + "答案").fill(answer);
-      await button(card, "检查答案").click();
+      await card.getByLabel(smokeAnswerLabel(page, label)).fill(answer);
+      await button(card, smokeUi(page, "检查答案")).click();
       await card.locator(".feedback.ok").waitFor();
     }
-    await page.getByText("已完成", { exact: true }).first().waitFor();
-    await page.getByLabel("独立迁移核验答案").fill("6");
-    await button(page, "核验掌握").click();
-    await page.getByText("已掌握", { exact: true }).first().waitFor();
-    await button(page, "收藏知识点").click();
-    await button(page, "生成练习变式").click();
+    await page.getByText(smokeUi(page, "已完成"), { exact: true }).first().waitFor();
+    await page.getByLabel(smokeAnswerLabel(page, "独立迁移核验")).fill("6");
+    await button(page, smokeUi(page, "核验掌握")).click();
+    await page.getByText(smokeUi(page, "已掌握"), { exact: true }).first().waitFor();
+    await button(page, "Bookmark topic").click();
+    await button(page, smokeUi(page, "生成练习变式")).click();
     const variant = page.locator(".p2-exercises section form").first();
     const solve = async (form) => {
       const text = await form.locator("p").first().textContent();
-      const input = /待排序列表为「([^」]+)」/.exec(text)?.[1];
+      const input = /待排序列表为「([^」]+)」/.exec(text)?.[1] ?? /Input: ([-,0-9]+)/.exec(text)?.[1];
       assert.ok(input, text);
       await form.getByRole("textbox").fill(
         input
@@ -171,11 +172,11 @@ try {
           .sort((a, b) => a - b)
           .join(","),
       );
-      await button(form, "提交答案").click();
+      await button(form, smokeUi(page, "提交答案")).click();
       await form.locator(".feedback.ok").waitFor();
     };
     await solve(variant);
-    await button(page, "开启独立参数核验").click();
+    await button(page, smokeUi(page, "开启独立参数核验")).click();
     const verification = page.locator(".p2-exercises section form").nth(1);
     assert.notEqual(
       await verification.locator("p").first().textContent(),
@@ -186,27 +187,27 @@ try {
 
     for (const [stage, expected] of [
       ["foundation", "两组"],
-      ["intermediate", "负环回归"],
-      ["advanced", "字符串重叠核验"],
+      ["intermediate", "Negative-cycle regression check"],
+      ["advanced", "Overlapping match verification"],
     ]) {
       await go(page, "/projects/" + stage + "-algorithms");
-      const save = button(page, "保存并下载 Markdown 报告");
+      const save = button(page, "Save and download the Markdown report");
       assert.equal(await save.isDisabled(), true);
       if (stage === "foundation") {
-        const input = page.getByLabel("第二组整数");
+        const input = page.getByLabel("Second set of integers");
         await input.fill("1,2,3,4");
-        await button(page, "执行并核对项目").click();
+        await button(page, "Run and verify project").click();
         await page
           .getByRole("alert")
-          .getByText(/重复键/)
+          .getByText(/duplicate keys/)
           .waitFor();
         await input.fill("4,3,3,0");
       }
-      await button(page, "执行并核对项目").click();
-      await page.getByRole("heading", { name: "独立核验结果" }).waitFor();
+      await button(page, "Run and verify project").click();
+      await page.getByRole("heading", { name: "Independent verification results" }).waitFor();
       if (stage === "foundation") {
         const pending = page.waitForEvent("download");
-        await button(page, "导出第 1 组轨迹播放器").click();
+        await button(page, "Export trace player 1").click();
         const file = await pending;
         const folder = mkdtempSync(join(tmpdir(), "nico-project-"));
         const asset = join(folder, file.suggestedFilename());
@@ -214,7 +215,7 @@ try {
         try {
           await file.saveAs(asset);
           await replay.goto(pathToFileURL(asset).href);
-          await button(replay, "下一步").click();
+          await button(replay, "Next").click();
           assert.match(
             await replay.locator("#frame").textContent(),
             /2 \/ \d+/,
@@ -229,32 +230,32 @@ try {
           .waitFor();
       if (stage === "advanced") {
         assert.equal(await save.isDisabled(), true);
-        await button(page, "运行两组基准").click();
-        await page.getByLabel("真实计时结果").waitFor();
+        await button(page, "Run both benchmarks").click();
+        await page.getByLabel("Measured benchmark results").waitFor();
         if (width === 1440 || width === 390)
           await capture(page, "advanced-project", width);
       }
       await page
-        .getByLabel("我的分析")
+        .getByLabel("My analysis")
         .fill(
           "两组输入使用相同的索引约定。只有可比较的单位才能对照，实测受到浏览器预热影响。",
         );
       const pending = page.waitForEvent("download");
       await save.click();
       const report = readFileSync(await (await pending).path(), "utf8");
-      assert.match(report, /## 学员分析/);
-      assert.match(report, /人工/);
-      await page.getByText("已提交可核验的项目证据", { exact: true }).waitFor();
+      assert.match(report, /## Learner analysis/);
+      assert.match(report, /Manual review rubric/);
+      await page.getByText("Verifiable project evidence submitted", { exact: true }).waitFor();
       await bound(page);
     }
     await go(page, "/study?view=saved");
     await page
-      .getByRole("link", { name: "基础排序", exact: true })
+      .getByRole("link", { name: smokeCopy(lesson("基础排序"), "基础排序"), exact: true })
       .first()
       .waitFor();
     await page
       .locator("summary")
-      .filter({ hasText: "Dijkstra 非负最短路 · 执行报告" })
+      .filter({ hasText: "Dijkstra shortest paths with nonnegative weights · Execution report" })
       .waitFor();
     await go(page, "/study");
     await page.getByRole("searchbox").fill("Dijkstra");
@@ -265,14 +266,14 @@ try {
     if (width === 390) {
       const topic = lesson("基础排序").split("/").at(-1);
       await go(page, lesson("基础排序"));
-      await opening(page, /个人笔记/);
+      await opening(page, /Personal notes/);
       await page
-        .getByLabel("此知识点的笔记")
+        .getByLabel("Notes for this topic")
         .fill("用重复键核查原始排序的稳定性。");
-      await button(page, "保存笔记").click();
+      await button(page, "Save note").click();
       await go(page, "/study?view=backup");
       const saved = page.waitForEvent("download");
-      await button(page, "导出完整备份").click();
+      await button(page, "Export complete backup").click();
       const file = await (await saved).path();
       const backup = JSON.parse(readFileSync(file, "utf8"));
       assert.equal(
@@ -301,22 +302,22 @@ try {
       const restored = await device.newPage();
       await go(restored, "/study?view=backup");
       await restored
-        .getByLabel("完整备份 JSON 文件")
+        .getByLabel("Complete backup JSON file")
         .setInputFiles({
           name: "nico-p2.json",
           mimeType: "application/json",
           buffer: readFileSync(file),
         });
-      await button(restored, "确认恢复完整备份").click();
+      await button(restored, "Confirm backup restore").click();
       await restored
         .getByRole("status")
-        .filter({ hasText: "已合并恢复" })
+        .filter({ hasText: "Learning backup merged successfully" })
         .waitFor();
       await go(restored, lesson("基础排序"));
-      await restored.getByText("已掌握", { exact: true }).first().waitFor();
-      await opening(restored, /个人笔记/);
+      await restored.getByText(smokeUi(restored, "已掌握"), { exact: true }).first().waitFor();
+      await opening(restored, /Personal notes/);
       assert.match(
-        await restored.getByLabel("此知识点的笔记").inputValue(),
+        await restored.getByLabel("Notes for this topic").inputValue(),
         /重复键/,
       );
       await device.close();
@@ -336,7 +337,7 @@ try {
     await page.locator(".p2-teaching .katex").first().waitFor();
     assert.equal(
       await page.getByRole("heading", { level: 1 }).textContent(),
-      title,
+      smokeCopy(page, title),
     );
     await bound(page);
   }
@@ -349,36 +350,36 @@ try {
   await pythonAssets(py);
   const editor = await py.newPage();
   await go(editor, lesson("二分搜索"));
-  await opening(editor, /打开 Python 编程任务/);
+  await opening(editor, /Open the Python programming task/);
   const task = editor.locator(".study-program");
   const scratch = task.locator(".cm-content");
   await scratch.fill("def solve(data, target):\n    return 0");
-  await button(task, "运行并检查代码").click();
+  await button(task, smokeUi(editor, "运行并检查代码")).click();
   await task
     .getByRole("status")
-    .filter({ hasText: /相等时保留左侧候选|不同/ })
+    .filter({ hasText: /left candidate|candidates on the left|does not match|differs|相等时保留左侧候选|不同/i })
     .last()
     .waitFor({ timeout: 100000 });
   await scratch.fill(
     "from bisect import bisect_left\ndef solve(data, target):\n    return bisect_left(data, target[0])",
   );
-  await button(task, "运行并检查代码").click();
+  await button(task, smokeUi(editor, "运行并检查代码")).click();
   await task
-    .getByText("已通过 4 组运行核验。", { exact: true })
+    .getByText(smokeUi(editor, "已通过 4 组运行核验。"), { exact: true })
     .waitFor({ timeout: 100000 });
-  await opening(editor, /运行两种 Python 实现/);
+  await opening(editor, /Compare two Python implementations/);
   const pair = editor
     .locator("details")
     .filter({
       has: editor
         .locator("summary")
-        .filter({ hasText: /运行两种 Python 实现/ }),
+        .filter({ hasText: /Compare two Python implementations/ }),
     })
     .first();
-  await button(pair, "运行 Python").first().click();
-  await button(pair, "运行 Python").nth(1).click();
+  await button(pair, "Run Python").first().click();
+  await button(pair, "Run Python").nth(1).click();
   await pair
-    .getByText("两次运行结果一致。", { exact: true })
+    .getByText("Both runs produced the same result.", { exact: true })
     .waitFor({ timeout: 100000 });
   await bound(editor);
   await py.close();
@@ -400,11 +401,11 @@ try {
       });
     });
     await tutor.goto(process.env.AI_BASE_URL + "/#" + lesson("Dijkstra"));
-    await opening(tutor, /AI 学习帮助/);
-    await opening(tutor, /课内 AI 导师/);
-    await tutor.getByLabel("帮助方式").selectOption("答题提示");
-    await tutor.getByLabel("补充问题").fill("我该怎样开始？");
-    await button(tutor, "向 AI 导师提问").click();
+    await opening(tutor, /AI study help/);
+    await opening(tutor, /Lesson AI tutor/);
+    await tutor.getByLabel("Help mode").selectOption("答题提示");
+    await tutor.getByLabel("Your question").fill("我该怎样开始？");
+    await button(tutor, "Ask the AI tutor").click();
     await tutor.getByText("先检查边权是否非负。", { exact: true }).waitFor();
     assert.match(payload.context, /实验目标：Dijkstra/);
     assert.match(payload.context, /例题条件与思路/);

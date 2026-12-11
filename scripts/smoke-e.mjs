@@ -1,3 +1,4 @@
+import { legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Use BASE_URL with npm run preview, then npm run smoke:e.
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -27,7 +28,7 @@ const cases = [
   { id: "e16-report-project", quiz: [1, 2, 0], answer: "22" },
 ];
 
-const button = (p, label) => p.getByRole("button", { name: label, exact: true });
+const button = (p, label) => p.getByRole("button", { name: legacySmokeMatch(p, label), exact: true });
 const click = (p, label) => button(p, label).click();
 const next = p => button(p, "下一步");
 const choice = (p, label, value) => p.getByLabel(label, { exact: true }).selectOption(value);
@@ -192,7 +193,7 @@ try {
         await click(p, index === 2 ? "完成检查" : "下一题");
       }
       await next(p).click();
-      const answer = p.getByLabel("你的答案（一个整数）");
+      const answer = p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）"));
       await answer.fill("987");
       await click(p, "检查答案");
       assert.ok(await next(p).isDisabled());
@@ -204,11 +205,12 @@ try {
       assert.equal(record.quizTotal, 4);
       assert.equal(record.firstTryCorrect, 0);
       await p.reload();
-      assert.match(await p.locator(".lesson-head").innerText(), /已完成/);
+      await p.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await p.locator(".lesson-head .pill.done").isVisible());
       await fit(p);
       if (id === "e01-formula-basics") {
         await p.goto(base + "/#/me");
-        await p.locator(".badge.earned").filter({ hasText: "公式达人" }).waitFor();
+        await p.locator(".badge.earned").filter({ hasText: "Formula Wizard" }).waitFor();
       }
       completed++;
       console.log("PASS " + width + "px " + id + " · 插图、实验、门控、问答、迁移、进度");

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, usePath } from "../../../app/router";
 import { bookmarkPath, chooseRecent, readingLink, saveVisit } from "./readingState";
+import { englishTopicTitle } from "../../../content/immersion/academyShellCopy";
 import { changeStudy, getStudy, useStudy, type Bookmark } from "../../../progress/study";
 import "./study.css";
 
@@ -22,8 +23,8 @@ export function Favorite({ item }: { item: Omit<Bookmark, "active" | "at"> }) {
         }
       >
         {active
-          ? "取消收藏"
-          : "收藏" + { course: "课程", topic: "知识点", formula: "公式", example: "例题" }[item.kind]}
+          ? "Remove bookmark"
+          : "Bookmark " + { course: "course", topic: "topic", formula: "formula", example: "worked example" }[item.kind]}
       </button>
       {warning && <span role="status">{warning}</span>}
     </span>
@@ -40,18 +41,18 @@ export function CopyFormula({ latex }: { latex: string }) {
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(latex);
-            setStatus("已复制 LaTeX。");
+            setStatus("LaTeX copied.");
           } catch {
-            setStatus("复制权限不可用，可从下面选取原文。");
+            setStatus("Clipboard unavailable. Select the source below.");
           }
         }}
       >
-        复制 LaTeX
+        Copy LaTeX
       </button>
       {status && <span role="status">{status}</span>}
-      {status.startsWith("复制权限") && (
+      {status.startsWith("Clipboard unavailable") && (
         <textarea
-          aria-label="公式 LaTeX 原文"
+          aria-label="Formula LaTeX source"
           readOnly
           value={latex}
           rows={2}
@@ -63,11 +64,11 @@ export function CopyFormula({ latex }: { latex: string }) {
 }
 
 const sections = [
-  ["reading-top", "课时概览"],
-  ["reading-theory", "概念与理论"],
-  ["reading-enhanced", "例题与推导"],
-  ["reading-lab", "实验与代码"],
-  ["reading-practice", "练习与评估"],
+  ["reading-top", "Lesson overview"],
+  ["reading-theory", "Concepts and theory"],
+  ["reading-enhanced", "Examples and derivations"],
+  ["reading-lab", "Labs and code"],
+  ["reading-practice", "Practice and assessment"],
 ] as const;
 export function ReadingTools({
   id,
@@ -143,12 +144,12 @@ export function ReadingTools({
       <div className="row">
         <Favorite item={{ kind: "topic", title, topic: id }} />
         <button className="btn ghost" type="button" aria-pressed={focus} onClick={onFocus}>
-          {focus ? "退出专注模式" : "专注模式"}
+          {focus ? "Exit focus mode" : "Focus mode"}
         </button>
-        <Link to="/study">学习资料</Link>
+        <Link to="/study">Study library</Link>
       </div>
       <details>
-        <summary>本节目录</summary>
+        <summary>Lesson contents</summary>
         <ul className="a2-link-list">
           {sections.map(([key, label]) => (
             <li key={key}>
@@ -176,9 +177,9 @@ function TopicNote({ id }: { id: string }) {
   const [status, setStatus] = useState("");
   return (
     <details className="study-note">
-      <summary>个人笔记</summary>
+      <summary>Personal notes</summary>
       <label>
-        此知识点的笔记
+        Notes for this topic
         <textarea
           rows={4}
           value={draft ?? data.notes[id]?.body ?? ""}
@@ -199,10 +200,10 @@ function TopicNote({ id }: { id: string }) {
             notes: { ...old.notes, [id]: { body, at: Date.now() } },
           }));
           setDraft(null);
-          setStatus(saved ? "已保存笔记。" : "本次笔记未写入浏览器。");
+          setStatus(saved ? "Note saved." : "The browser did not save this note.");
         }}
       >
-        保存笔记
+        Save note
       </button>
       {status && <p role="status">{status}</p>}
     </details>
@@ -213,7 +214,7 @@ export function ContinueTopic() {
   const item = chooseRecent(data)[0];
   return item ? (
     <Link className="btn secondary" to={readingLink(item.id, item.anchor)}>
-      继续学习知识点 · {item.title}
+      Resume topic · {englishTopicTitle(item.id) ?? item.title}
     </Link>
   ) : null;
 }

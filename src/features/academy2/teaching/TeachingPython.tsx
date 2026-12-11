@@ -11,7 +11,7 @@ export default function TeachingPython({
   initial,
   transform,
   onResult,
-  button = "运行 Python",
+  button = "Run Python",
   onChangeCode,
   packages,
   onCode,
@@ -43,7 +43,7 @@ export default function TeachingPython({
   const canStop = useSyncExternalStore(runner.subscribe, () => runner.running);
   async function run() {
     if (runningExample || runner.running || runner.status === "loading") {
-      setNotice("有一段教学代码正在运行，请等它结束。");
+      setNotice("A teaching example is running. Wait for it to finish.");
       return;
     }
     runningExample = true;
@@ -68,7 +68,7 @@ export default function TeachingPython({
           onCode?.(value);
           onChangeCode?.();
         }}
-        label="Python 教学示例"
+        label="Python teaching example"
         language="python"
       />
       <div className="row">
@@ -86,7 +86,7 @@ export default function TeachingPython({
           disabled={!running || !canStop}
           onClick={() => runner.stop()}
         >
-          停止执行
+          Stop execution
         </button>
         <button
           type="button"
@@ -99,24 +99,24 @@ export default function TeachingPython({
             setResult(undefined);
           }}
         >
-          恢复示例
+          Reset example
         </button>
       </div>
       {notice && <p role="status">{notice}</p>}
-      {running && <p role="status">正在准备或运行 Python…</p>}
+      {running && <p role="status">Preparing or running Python…</p>}
       {result && (
         <pre role="status" tabIndex={0}>
           {[
-            result.loadError && "Python 加载失败：" + result.loadError,
+            result.loadError && "Python could not load: " + result.loadError,
             result.error,
             result.stdout,
             result.stderr,
-            result.timedOut && "运行超时",
-            result.stopped && "已停止",
-            result.truncated && "输出已截断",
+            result.timedOut && "Execution timed out",
+            result.stopped && "Stopped",
+            result.truncated && "Output was truncated",
           ]
             .filter(Boolean)
-            .join("\n") || "运行完成，无文本输出。"}
+            .join("\n") || "Execution completed with no text output."}
         </pre>
       )}
     </div>

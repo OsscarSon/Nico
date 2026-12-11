@@ -86,25 +86,25 @@ export function JsSim({ mode, spec, onSolved }: Props) {
   const canReveal = challenge && !solved && !revealed && failCount >= REVEAL_AFTER_WRONG && Boolean(spec.solution);
   return (
     <div className={`codesim${hasPage ? " web" : ""}`}>
-      <CodeEditor value={code} onChange={setCode} language="javascript" label="JavaScript 代码编辑器" apiRef={api} />
+      <CodeEditor value={code} onChange={setCode} language="javascript" label="JavaScript editor" apiRef={api} />
       {hasPage && (
         <div>
-          <h4>页面</h4>
+          <h4>Page</h4>
           <div ref={preview} className="js-preview" />
         </div>
       )}
       <div className="row code-actions">
-        <button type="button" className="btn" onClick={run} disabled={busy}>运行</button>
-        {challenge && <button type="button" className="btn" onClick={check} disabled={busy || solved}>检查答案</button>}
-        <button type="button" className="btn ghost" onClick={() => api.current?.insertIndent()} aria-label="插入 4 个空格的缩进">缩进</button>
-        <button type="button" className="btn ghost" onClick={reset} disabled={busy}>重置</button>
+        <button type="button" className="btn" onClick={run} disabled={busy}>Run</button>
+        {challenge && <button type="button" className="btn" onClick={check} disabled={busy || solved}>Check answer</button>}
+        <button type="button" className="btn ghost" onClick={() => api.current?.insertIndent()} aria-label="Insert four spaces">Indent</button>
+        <button type="button" className="btn ghost" onClick={reset} disabled={busy}>Reset</button>
       </div>
 
       {last && (
         <div className="code-out" aria-live="polite">
-          <h4>console 输出</h4>
-          <pre className="code-output">{last.stdout || (last.error ? "" : "（没有 console 输出）")}</pre>
-          {last.truncated && <p className="muted">输出太多，只显示了前面一部分。</p>}
+          <h4>Console output</h4>
+          <pre className="code-output">{last.stdout || (last.error ? "" : "(No console output)")}</pre>
+          {last.truncated && <p className="muted">Output was truncated.</p>}
           {last.error && <Feedback ok={false}>{last.error}</Feedback>}
         </div>
       )}
@@ -114,7 +114,7 @@ export function JsSim({ mode, spec, onSolved }: Props) {
             <li key={i} data-ok={r.ok}>
               <b aria-hidden="true">{r.ok ? "✓" : "✗"}</b>
               <span>
-                <span className="sr-only">{r.ok ? "通过：" : "未通过："}</span>
+                <span className="sr-only">{r.ok ? "Passed: " : "Failed: "}</span>
                 {r.label}
                 {!r.ok && <em>{r.detail}</em>}
               </span>
@@ -123,15 +123,15 @@ export function JsSim({ mode, spec, onSolved }: Props) {
         </ul>
       )}
       {note && <Feedback ok={false}>{note}</Feedback>}
-      {solved && <Feedback ok>全部检查通过。</Feedback>}
+      {solved && <Feedback ok>All checks passed.</Feedback>}
       {canReveal && (
         <div className="row" style={{ marginTop: "var(--s3)" }}>
-          <button type="button" className="btn ghost" onClick={() => setRevealed(true)}>看参考答案</button>
+          <button type="button" className="btn ghost" onClick={() => setRevealed(true)}>Show reference solution</button>
         </div>
       )}
       {revealed && spec.solution && (
         <div className="code-solution">
-          <p><strong>参考答案</strong>（看过答案也可以继续，但建议自己改一遍再运行）：</p>
+          <p><strong>Reference solution</strong> — You can continue, or modify the code and run it again.</p>
           <pre><code>{spec.solution}</code></pre>
         </div>
       )}

@@ -1,18 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  answerFor, cellText, challengePrograms, freeProgram, initMachine, instrText, phaseName,
+  answerFor, cellText, challengePrograms, freeProgram, initMachine, instrText,
   RESULT_CELL, step, traceSummary, type Machine,
 } from "../grading/cpu";
 import { gradeNumber, REVEAL_AFTER_WRONG } from "../grading/quiz";
+import { englishCpuFeedback, phaseLabels } from "./circuitCopy";
 import { Feedback } from "../components/ui";
 
 type Props = { mode: "free" | "challenge"; onSolved?: () => void };
 
 function Registers({ m }: { m: Machine }) {
   const regs: [string, string, string][] = [
-    ["PC", String(m.pc), "下一条指令在第几格"],
-    ["IR", m.ir ? instrText(m.ir) : "空", "当前指令"],
-    ["ACC", String(m.acc), "计算的中间结果"],
+    ["PC", String(m.pc), "Address of the next instruction"],
+    ["IR", m.ir ? instrText(m.ir) : "Empty", "Current instruction"],
+    ["ACC", String(m.acc), "Intermediate result"],
   ];
   return (
     <div className="cpu-regs">
@@ -30,18 +31,18 @@ function Registers({ m }: { m: Machine }) {
 function Memory({ m }: { m: Machine }) {
   const { fetched, read, write } = m.highlight;
   return (
-    <ul className="cpu-mem" aria-label="内存，共 10 格">
+    <ul className="cpu-mem" aria-label="Memory, 10 cells">
       {m.mem.map((c, i) => {
         const tags: string[] = [];
         if (!m.halted && i === m.pc) tags.push("PC");
-        if (i === fetched) tags.push("刚取出");
-        if (i === read) tags.push("被读");
-        if (i === write) tags.push("被写");
+        if (i === fetched) tags.push("Fetched");
+        if (i === read) tags.push("Read");
+        if (i === write) tags.push("Written");
         return (
           <li
             key={i}
             className={`cpu-cell ${c.kind} ${tags.length ? "hot" : ""} ${i === write ? "wrote" : ""}`}
-            aria-label={`第 ${i} 格，${c.kind === "instr" ? "指令" : "数据"} ${cellText(c)}${tags.length ? "，" + tags.join("、") : ""}`}
+            aria-label={`Cell ${i}, ${c.kind === "instr" ? "instruction" : "data"} ${cellText(c)}${tags.length ? ", " + tags.join(", ") : ""}`}
           >
             <span className="cpu-addr">{i}</span>
             <span className="cpu-content mono">{cellText(c)}</span>
@@ -58,13 +59,13 @@ function Stepper({ m, onStep, onReset }: { m: Machine; onStep: () => void; onRes
     <div>
       <Registers m={m} />
       <Memory m={m} />
-      <p className="cpu-note" aria-live="polite">{m.note}</p>
+      <p className="cpu-note" aria-live="polite">{englishCpuFeedback(m.note)}</p>
       <div className="row">
         <button type="button" className="btn" onClick={onStep} disabled={m.halted}>
-          下一步：{phaseName[m.phase]}
+          Next: {phaseLabels[m.phase]}
         </button>
-        <button type="button" className="btn ghost" onClick={onReset}>重置</button>
-        <span className="muted cpu-steps">已走 {m.steps} 步{m.halted && !m.error ? "，程序已停止" : ""}</span>
+        <button type="button" className="btn ghost" onClick={onReset}>Reset</button>
+        <span className="muted cpu-steps">Steps: {m.steps}{m.halted && !m.error ? " · Program halted" : ""}</span>
       </div>
     </div>
   );
@@ -93,7 +94,7 @@ function Challenge({ onSolved }: { onSolved?: () => void }) {
     }
   }, [allDone, onSolved]);
 
-  if (allDone || !prog) return <Feedback ok>三个程序都预测对了。你已经会像 CPU 一样一步一步跟着走了。</Feedback>;
+  if (allDone || !prog) return <Feedback ok>You worked through all three CPU programs.</Feedback>;
 
   const answer = answerFor(prog);
   const submit = () => {
@@ -117,41 +118,41 @@ function Challenge({ onSolved }: { onSolved?: () => void }) {
 
   return (
     <div>
-      <p className="target">{prog.title} / {challengePrograms.length}：停下来之后，第 {RESULT_CELL} 格是多少？</p>
+      <p className="target">Program {idx + 1} / {challengePrograms.length}: What is in cell {RESULT_CELL} after the CPU halts?</p>
       <Stepper m={m} onStep={() => setM(step(m))} onReset={() => setM(initMachine(prog.mem))} />
       <div className="numfield" style={{ marginTop: "var(--s4)" }}>
         <input
           type="text"
           inputMode="numeric"
-          aria-label={`你的预测：第 ${RESULT_CELL} 格最后是多少（一个整数）`}
+          aria-label={`Predict the final value in cell ${RESULT_CELL} (a whole number)`}
           value={value}
           disabled={done}
           onChange={(e) => { setValue(e.target.value); if (status === "invalid") setStatus("idle"); }}
           onKeyDown={(e) => e.key === "Enter" && submit()}
         />
-        <button type="button" className="btn" onClick={submit} disabled={done}>检查预测</button>
+        <button type="button" className="btn" onClick={submit} disabled={done}>Check prediction</button>
       </div>
-      {status === "invalid" && <Feedback ok={false}>请输入一个整数，只写数字。</Feedback>}
+      {status === "invalid" && <Feedback ok={false}>Enter a whole number using digits only.</Feedback>}
       {status === "wrong" && (
         <Feedback ok={false}>
-          还不对。一条一条跟着 ACC 和内存走，每条指令之后，哪个数变了？可以用上面的单步运行核对。
+          Try again. Track the ACC and memory after each instruction. Use the step controls above to check which value changed.
         </Feedback>
       )}
       {done && (
         <Feedback ok>
-          {revealed ? `答案是 ${answer}。` : "对了。"}
-          {traceSummary(prog.mem).join("；")}。
+          {revealed ? `The answer is ${answer}. ` : "Correct. "}
+          {traceSummary(prog.mem).map(englishCpuFeedback).join(" · ")}.
         </Feedback>
       )}
       {!done && wrong >= REVEAL_AFTER_WRONG && (
         <div className="row" style={{ marginTop: "var(--s3)" }}>
-          <button type="button" className="btn ghost" onClick={() => { setRevealed(true); setStatus("right"); }}>看答案</button>
+          <button type="button" className="btn ghost" onClick={() => { setRevealed(true); setStatus("right"); }}>Show answer</button>
         </div>
       )}
       {done && (
         <div className="row" style={{ marginTop: "var(--s3)" }}>
           <button type="button" className="btn" onClick={next}>
-            {idx + 1 < challengePrograms.length ? "下一个程序" : "完成"}
+            {idx + 1 < challengePrograms.length ? "Next program" : "Finish"}
           </button>
         </div>
       )}

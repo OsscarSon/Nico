@@ -1,3 +1,4 @@
+import { legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Runs D05–D16 using only the lesson player and learner controls.
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -6,7 +7,7 @@ import { chromium } from "playwright";
 const base = process.env.BASE_URL ?? "http://localhost:4173";
 const out = process.env.SCREENSHOT_DIR ?? "test-results/d";
 mkdirSync(out, { recursive: true });
-const button = (p, title) => p.getByRole("button", { name: title, exact: true });
+const button = (p, title) => p.getByRole("button", { name: legacySmokeMatch(p, title), exact: true });
 const click = (p, title) => button(p, title).click();
 const next = p => button(p, "下一步");
 const choose = (p, name, value) => p.getByLabel(name, { exact: true }).selectOption(value);
@@ -175,7 +176,7 @@ try {
         await click(p, i === 2 ? "完成检查" : "下一题");
       }
       await next(p).click();
-      const answer = p.getByLabel("你的答案（一个整数）");
+      const answer = p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）"));
       await answer.fill("99");
       await click(p, "检查答案");
       assert.ok(await next(p).isDisabled());
@@ -187,11 +188,12 @@ try {
       assert.equal(record.quizTotal, 4);
       assert.equal(record.firstTryCorrect, 0);
       await p.reload();
-      assert.match(await p.locator(".lesson-head").innerText(), /已完成/);
+      await p.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await p.locator(".lesson-head .pill.done").isVisible());
       await fits(p);
       if (id === "d16-game-project") {
         await p.goto(`${base}/#/me`);
-        await p.locator(".badge.earned").filter({ hasText: "游戏制作人" }).waitFor();
+        await p.locator(".badge.earned").filter({ hasText: "Game Maker" }).waitFor();
       }
       passed++;
       console.log(`PASS ${width}px ${id} · 插图、实验、门控、问答、迁移、进度`);

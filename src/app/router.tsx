@@ -35,6 +35,7 @@ export type Match =
   | { name: "knowledge" }
   | { name: "resources" }
   | { name: "study" }
+  | { name: "vocabulary" }
   | { name: "prompt-lab" }
   | { name: "tutor"; lessonId?: string }
   | { name: "projects" }
@@ -60,6 +61,7 @@ export function matchRoute(path: string): Match {
   if (!b && a === "lab") return { name: "lab" };
   if (a === "lab" && b) return { name: "academy-lab", id: b };
   if (!b && a === "graph") return { name: "knowledge" };
+  if (!b && a === "vocabulary") return { name: "vocabulary" };
   if (!b && a === "study") return { name:"study" };
   if (!b && a === "resources") return { name: "resources" };
   if (!b && a === "projects") return { name: "projects" };

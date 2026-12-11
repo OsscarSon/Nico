@@ -11,7 +11,7 @@ export function saveWorkspace(
 ) {
   const content = JSON.stringify(payload);
   if (content.length > 500_000)
-    throw Error("当前工作区超过备份文件可恢复的单项大小。可先导出数据和报告。");
+    throw Error("This workspace exceeds the per-item backup limit. Export the data and report first.");
   const at = Date.now(),
     id = kind + "-" + crypto.randomUUID();
   const stored = changeStudy((source) => ({
@@ -21,7 +21,7 @@ export function saveWorkspace(
       [id]: { kind, title, at, payload: content, active: true },
     },
   }));
-  if (!stored) throw Error("浏览器存储已满或不可写。请下载报告和数据。");
+  if (!stored) throw Error("Browser storage is full or read-only. Download your report and data.");
 }
 export function saveReport(
   kind: "project" | "experiment",
@@ -68,9 +68,9 @@ export function Workspaces({
     .sort((a, b) => b[1].at - a[1].at);
   return (
     <details className="a2-panel p3-workspaces">
-      <summary>保存和恢复工作区</summary>
+      <summary>Save and restore workspace</summary>
       <label>
-        工作区名称
+        Workspace name
         <input
           value={title}
           maxLength={120}
@@ -84,23 +84,23 @@ export function Workspaces({
         onClick={() => {
           try {
             save(title.trim());
-            setStatus("工作区已保存到统一学习备份。");
+            setStatus("Workspace saved to your learning backup.");
           } catch (e) {
-            setStatus(e instanceof Error ? e.message : "保存失败。");
+            setStatus(e instanceof Error ? e.message : "Could not save the workspace.");
           }
         }}
       >
-        保存工作区
+        Save workspace
       </button>
       {entries.length > 0 && (
         <>
           <label>
-            已保存版本
+            Saved version
             <select
               value={selected}
               onChange={(e) => setSelected(e.target.value)}
             >
-              <option value="">选择版本</option>
+              <option value="">Choose a version</option>
               {entries.map(([key, entry]) => (
                 <option value={key} key={key}>
                   {entry.title} · {new Date(entry.at).toLocaleString()}
@@ -115,17 +115,17 @@ export function Workspaces({
             onClick={() => {
               try {
                 const entry = entries.find(([key]) => key === selected);
-                if (!entry) throw Error("找不到保存的工作区。");
+                if (!entry) throw Error("The saved workspace could not be found.");
                 const snapshot: unknown = JSON.parse(entry[1].payload);
                 restore(snapshot);
                 onRestore?.();
-                setStatus("工作区已恢复。");
+                setStatus("Workspace restored.");
               } catch (e) {
-                setStatus(e instanceof Error ? e.message : "无法恢复。");
+                setStatus(e instanceof Error ? e.message : "Could not restore the workspace.");
               }
             }}
           >
-            恢复工作区
+            Restore workspace
           </button>
         </>
       )}
@@ -134,5 +134,5 @@ export function Workspaces({
   );
 }
 export function LabReturn({ topic }: { topic?: string }) {
-  return topic ? <Link to={knowledgeLink(topic)}>← 返回知识点</Link> : null;
+  return topic ? <Link to={knowledgeLink(topic)}>← Return to lesson</Link> : null;
 }

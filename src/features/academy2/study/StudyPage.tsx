@@ -6,6 +6,9 @@ import {
   terminology,
   topicTitle,
 } from "../../../content/academy2/teaching/library";
+import { englishCourseGlossaryDefinition, englishStudyCopies, englishStudySearch } from "../../../content/immersion/englishStudySearch";
+import { englishLegacyTitle, englishTopicTitle } from "../../../content/immersion/academyShellCopy";
+import { editionText } from "../../../content/immersion/topicEditions";
 import { changeStudy, useStudy } from "../../../progress/study";
 import { dataLessons } from "../../../content/academy2/data";
 import { algorithmLessons } from "../../../content/academy2/algorithms";
@@ -18,14 +21,20 @@ import { readingLink, chooseRecent } from "./readingState";
 import "../teaching/teaching.css";
 import "./study.css";
 
+const searchKinds: Record<string, string> = {
+  课程: "Course", 知识点: "Topic", 公式: "Formula", 讲解: "Explanation",
+  练习: "Practice", 旧课时: "Original lesson", 术语: "Term",
+};
+const localizedTitle = (id: string) => englishTopicTitle(id) ?? englishLegacyTitle(id) ?? topicTitle(id);
+
 const BackupPanel = lazy(() => import("./BackupPanel"));
 const panels = [
-  ["search", "全文搜索"],
-  ["terms", "术语词典"],
-  ["formulas", "公式手册"],
-  ["summaries", "知识总结"],
-  ["saved", "我的资料"],
-  ["backup", "完整备份"],
+  ["search", "Full-text search"],
+  ["terms", "Course glossary"],
+  ["formulas", "Formula handbook"],
+  ["summaries", "Topic summaries"],
+  ["saved", "Saved materials"],
+  ["backup", "Full backup"],
 ] as const;
 
 export default function StudyPage() {
@@ -34,6 +43,23 @@ export default function StudyPage() {
   const [query, setQuery] = useState(""),
     [limit, setLimit] = useState(25);
   const [notice, setNotice] = useState<string | null>(null);
+  const [englishEntries, setEnglishEntries] = useState<Awaited<ReturnType<typeof englishStudySearch>>>();
+  const [copies, setCopies] = useState<Awaited<ReturnType<typeof englishStudyCopies>>>();
+  const translatedText = (id: string, text: string) => editionText(copies?.get(id) ?? {}, text);
+  const usesTopicCopy = tab === "formulas" || tab === "summaries" || tab === "terms";
+  useEffect(() => {
+    if (!usesTopicCopy || copies) return;
+    let active = true;
+    void englishStudyCopies().then(entries => { if (active) setCopies(entries); }).catch(() => undefined);
+    return () => { active = false; };
+  }, [usesTopicCopy, copies]);
+  const wantsEnglish = tab === "search" && /[a-z]/i.test(query);
+  useEffect(() => {
+    if (!wantsEnglish || englishEntries) return;
+    let active = true;
+    void englishStudySearch().then(entries => { if (active) setEnglishEntries(entries); }).catch(() => undefined);
+    return () => { active = false; };
+  }, [wantsEnglish, englishEntries]);
   useEffect(() => {
     try {
       const value = sessionStorage.getItem("nico-imported");
@@ -45,25 +71,32 @@ export default function StudyPage() {
       /* status is independent of restored data */
     }
   }, []);
-  const results = useMemo(
-    () => (tab === "search" && query.trim() ? searchStudy(studyCatalogue().search, query) : []),
-    [tab, query],
-  );
+  const results = useMemo(() => {
+    if (tab !== "search" || !query.trim()) return [];
+    const source = searchStudy(studyCatalogue().search, query);
+    if (!englishEntries?.length) return source;
+    const translated = searchStudy(englishEntries, query);
+    const ids = new Set(translated.map(entry => entry.id));
+    return [...translated, ...source.filter(entry => !ids.has(entry.id))]
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 40);
+  }, [tab, query, englishEntries]);
   const filter = query.toLowerCase().trim();
   const shown =
     tab === "formulas"
       ? studyCatalogue().formula.filter((item) =>
-          (item.title + " " + item.latex + " " + (item.caption ?? "")).toLowerCase().includes(filter),
+          [item.title, localizedTitle(item.topic), item.latex, item.caption, item.caption && translatedText(item.topic, item.caption)].join(" ").toLowerCase().includes(filter),
         )
       : [];
   return (
-    <div className="a2-page study-library">
+    <div className="a2-page study-library" lang="en">
       <PageHeading
-        title="学习资料"
-        english="STUDY LIBRARY"
-        intro="找回上次读到的位置、公式与个人资料。"
+        title="Study library"
+        english="LEARNING TOOLS"
+        intro="Find a lesson, look up a formula, or return to saved material."
       />
-      <nav className="a2-quick-links" aria-label="学习资料分类">
+      <nav className="a2-quick-links" aria-label="Study library sections">
+        <Link to="/vocabulary" lang="en">Technical Vocabulary</Link>
         {panels.map(([id, name]) => (
           <Link
             key={id}
@@ -81,32 +114,32 @@ export default function StudyPage() {
       {notice && <p role="status">{notice}</p>}
       {warning && <p role="status">{warning}</p>}
       {tab === "backup" ? (
-        <Suspense fallback={<p role="status">正在加载备份工具…</p>}>
+        <Suspense fallback={<p role="status">Loading the backup tools…</p>}>
           <BackupPanel />
         </Suspense>
       ) : tab === "saved" ? (
         <>
           <BookmarkList data={data} />
           <section className="a2-panel">
-            <h2>最近学习</h2>
+            <h2>Recently studied</h2>
             <ul className="a2-link-list">
               {chooseRecent(data).map((visit) => (
                 <li key={visit.id}>
-                  <Link to={readingLink(visit.id, visit.anchor)}>{visit.title}</Link>{" "}
+                  <Link to={readingLink(visit.id, visit.anchor)}>{englishTopicTitle(visit.id) ?? visit.title}</Link>{" "}
                   <small>{new Date(visit.at).toLocaleString()}</small>
                 </li>
               ))}
             </ul>
-            {!Object.keys(data.visits).length && <p>打开一节新课后会显示阅读记录。</p>}
+            {!Object.keys(data.visits).length && <p>Open a lesson to start a reading history.</p>}
           </section>
           <section className="a2-panel">
-            <h2>个人笔记</h2>
+            <h2>Notes</h2>
             <ul className="a2-link-list">
               {Object.entries(data.notes)
                 .filter(([, note]) => note.body.trim())
                 .map(([id, note]) => (
                   <li key={id}>
-                    <Link to={readingLink(id)}>{topicTitle(id)}</Link>
+                    <Link to={readingLink(id)}>{localizedTitle(id)}</Link>
                     <p className="study-report">{note.body}</p>
                     <button
                       type="button"
@@ -118,13 +151,13 @@ export default function StudyPage() {
                         }))
                       }
                     >
-                      移除笔记
+                      Remove note
                     </button>
                   </li>
                 ))}
             </ul>
             {!Object.values(data.notes).some((note) => note.body.trim()) && (
-              <p>在知识点页写下要点，可在这里回看。</p>
+              <p>Notes you write in lessons appear here.</p>
             )}
           </section>
         </>
@@ -133,22 +166,22 @@ export default function StudyPage() {
           <section className="a2-panel">
             <h2>
               {tab === "terms"
-                ? "中英文术语词典"
+                ? "Bilingual course glossary"
                 : tab === "formulas"
                   ? "Formula Handbook"
                   : tab === "summaries"
-                    ? "知识点总结"
-                    : "全文搜索"}
+                    ? "Topic summaries"
+                    : "Full-text search"}
             </h2>
             <label>
-              搜索
+              {"Search "}
               {tab === "terms"
-                ? "术语"
+                ? "terms"
                 : tab === "formulas"
-                  ? "公式"
+                  ? "formulas"
                   : tab === "summaries"
-                    ? "知识点"
-                    : "课程与课文"}
+                    ? "topics"
+                    : "lessons and course content"}
               <input
                 type="search"
                 maxLength={130}
@@ -160,13 +193,13 @@ export default function StudyPage() {
               <>
                 <p role="status">
                   {query.trim()
-                    ? results.length + " 条匹配结果（最多显示 40 条）"
-                    : "可搜索课程、讲解、公式和练习题面，例如 Welch 或 Gram–Schmidt。"}
+                    ? results.length + " matches shown (up to 40)"
+                    : "Search lesson text, formulas, and question prompts. Try Welch or Gram–Schmidt."}
                 </p>
                 <ul className="study-search">
                   {results.map((item) => (
                     <li key={item.id}>
-                      <Link to={item.path}>{item.title}</Link> <small>{item.kind}</small>
+                      <Link to={item.path}>{item.title}</Link> <small>{searchKinds[item.kind] ?? item.kind}</small>
                       <p>{item.snippet}</p>
                     </li>
                   ))}
@@ -180,10 +213,10 @@ export default function StudyPage() {
                   .map(([cn, en, body, id]) => (
                     <div key={cn}>
                       <dt>
-                        <strong>{cn}</strong> · {en}
+                        <strong>{en}</strong> · <span lang="zh-Hans">{cn}</span>
                       </dt>
                       <dd>
-                        {body} <Link to={readingLink(id)}>学习 ↗</Link>
+                        {englishCourseGlossaryDefinition(en) ?? translatedText(id, body)} <Link to={readingLink(id)}>Open lesson ↗</Link>
                       </dd>
                     </div>
                   ))}
@@ -191,20 +224,20 @@ export default function StudyPage() {
             )}
             {tab === "formulas" && (
               <>
-                <p role="status">{shown.length} 条独立公式</p>
+                <p role="status">{shown.length} formulas</p>
                 <ul className="study-search">
                   {shown.slice(0, limit).map((item) => (
                     <li key={item.topic + item.anchor}>
-                      <Link to={readingLink(item.topic, item.anchor)}>{item.title}</Link>
+                      <Link to={readingLink(item.topic, item.anchor)}>{localizedTitle(item.topic)}</Link>
                       <MathText latex={item.latex} display />
-                      {item.caption && <p>{item.caption}</p>}
+                      {item.caption && <p>{translatedText(item.topic, item.caption)}</p>}
                       <div className="study-tools">
                         <CopyFormula latex={item.latex} />
                         <Favorite
                           item={{
                             kind: "formula",
                             topic: item.topic,
-                            title: item.title,
+                            title: localizedTitle(item.topic),
                             anchor: item.anchor,
                             text: item.latex,
                           }}
@@ -215,7 +248,7 @@ export default function StudyPage() {
                 </ul>
                 {shown.length > limit && (
                   <button type="button" className="btn secondary" onClick={() => setLimit(limit + 25)}>
-                    查看更多公式
+                    Show more formulas
                   </button>
                 )}
               </>
@@ -224,18 +257,18 @@ export default function StudyPage() {
               <ul className="study-search">
                 {[...p1Lessons,...algorithmLessons.map(item=>item.base),...dataLessons.map(item=>item.base)]
                   .filter((lesson) =>
-                    (topicTitle(lesson.id) + " " + lesson.concept).toLowerCase().includes(filter),
+                    [topicTitle(lesson.id), localizedTitle(lesson.id), lesson.concept, translatedText(lesson.id, lesson.concept)].join(" ").toLowerCase().includes(filter),
                   )
                   .map((lesson) => (
                     <li key={lesson.id}>
-                      <Link to={readingLink(lesson.id)}>{topicTitle(lesson.id)}</Link>
+                      <Link to={readingLink(lesson.id)}>{localizedTitle(lesson.id)}</Link>
                       <p>
-                        <RichText text={lesson.concept} />
+                        <RichText text={translatedText(lesson.id, lesson.concept)} />
                       </p>
                       <details>
-                        <summary>常见误区</summary>
+                        <summary>Common mistake</summary>
                         <p>
-                          <RichText text={lesson.mistake} />
+                          <RichText text={translatedText(lesson.id, lesson.mistake)} />
                         </p>
                       </details>
                     </li>

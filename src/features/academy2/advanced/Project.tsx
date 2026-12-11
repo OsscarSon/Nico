@@ -4,6 +4,8 @@ import { evaluate } from "../../../grading/academy2/teaching/questions";
 import { QuestionCard } from "../teaching/QuestionBank";
 import { Link } from "../../../app/router";
 import { courseLink, getAcademyCourse } from "../../../content/academy2/model";
+import { englishAdvancedMetrics } from "../../../content/immersion/advancedLabText";
+import { advancedProjectCopy } from "../../../content/immersion/projectCopy";
 import { projectLabs } from "../../../content/academy2/advanced/projects";
 import { codeProjects } from "../../../content/academy2/advanced/codeProjects";
 import { projectKey } from "../../../content/academy2/p1/navigation";
@@ -29,6 +31,8 @@ export default function AdvancedProject({ courseId }: { courseId: string }) {
     [notice, setNotice] = useState("");
   const [programPassed, setProgramPassed] = useState(false);
   if (!project || !course) return null;
+  const copy = advancedProjectCopy[courseId] ?? project;
+  const referenceTitle = advancedProjectCopy[courseId]?.reference ?? project.reference?.title;
   const program =
     courseId.endsWith("-programming") && course.stage !== "advanced"
       ? advancedProgram("study-log", 7)?.question
@@ -43,27 +47,27 @@ export default function AdvancedProject({ courseId }: { courseId: string }) {
   return (
     <div className="a2-page">
       <div className="a2-crumbs">
-        <Link to={courseLink(courseId)}>{course.title}</Link>
+        <Link to={courseLink(courseId)}>{course.english}</Link>
       </div>
       <PageHeading
         english={course.english}
-        title={project.name}
-        intro={project.task}
+        title={copy.name}
+        intro={copy.task}
       />
       {project.reference && (
         <p>
-          <a href={project.reference.url}>{project.reference.title} ↗</a>
+          <a href={project.reference.url}>{referenceTitle} ↗</a>
         </p>
       )}
       {codeProject && (
         <section className="a2-panel">
-          <h2>在本机完成代码交付</h2>
-          <p>{codeProject.notebook}</p>
+          <h2>Complete the code deliverable locally</h2>
+          <p>{advancedProjectCopy[courseId]?.notebook ?? codeProject.notebook}</p>
           <pre className="p4-trace" tabIndex={0}>
             python projects/p4/verify.py --only {codeProject.task}
           </pre>
           <p>
-            提交源代码、独立检查结果和适用范围。评分时分别检查结果（40）、复现步骤（25）、边界处理（20）和解释（15）。下方浏览器实验保存自己的证据，本机运行结果由读者另行核验。
+            Submit source code, independent check results, and the scope of applicability. The rubric awards 40 points for results, 25 for reproducibility, 20 for boundary handling, and 15 for explanation. The browser lab records its own evidence. The reviewer verifies local execution separately.
           </p>
           <a
             href={
@@ -71,7 +75,7 @@ export default function AdvancedProject({ courseId }: { courseId: string }) {
               codeProject.path
             }
           >
-            打开代码交付物 ↗
+            Open the code deliverable ↗
           </a>
         </section>
       )}
@@ -83,8 +87,8 @@ export default function AdvancedProject({ courseId }: { courseId: string }) {
         <section className="a2-panel p1-exercises">
           <h2>
             {courseId.endsWith("-applied")
-              ? "实现项目核心函数"
-              : "实现汇总函数"}
+              ? "Implement the project’s core function"
+              : "Implement the aggregation function"}
           </h2>
           <QuestionCard
             question={program}
@@ -104,20 +108,20 @@ export default function AdvancedProject({ courseId }: { courseId: string }) {
         />
       ))}
       <section className="a2-panel p3-card">
-        <h2>比较实验与报告</h2>
+        <h2>Compare runs and write the report</h2>
         <p>
-          每次记录来自一次实际执行。第二次只更改一个变量或一个数据批次。自动核验比较「
-          {project.primary}」。研究解释由读者评阅。
+          Each record comes from an actual run. Change only one variable or one data batch for the second run. Automatic checks compare{" "}
+          {copy.primary}. A reviewer evaluates the research interpretation.
         </p>
         <ol>
           {evidence.map((entry, i) => (
             <li key={i}>
-              {project.primary} {String(projectValue(courseId, entry))}
+              {copy.primary} {String(projectValue(courseId, entry))}
             </li>
           ))}
         </ol>
         <label>
-          结果解释与局限
+          Interpretation and limitations
           <textarea
             rows={5}
             maxLength={3500}
@@ -132,22 +136,22 @@ export default function AdvancedProject({ courseId }: { courseId: string }) {
           onClick={() => {
             if (!ready) return;
             const markdown = [
-              "# " + project.name,
-              project.task,
+              "# " + copy.name,
+              copy.task,
               ...(project.reference
-                ? [project.reference.title + " · " + project.reference.url]
+                ? [referenceTitle + " · " + project.reference.url]
                 : []),
-              "## 两次执行证据",
+              "## Evidence from both runs",
               ...evidence.map(
                 (r, i) =>
-                  "### 执行 " +
+                  "### Run " +
                   (i + 1) +
                   "\n\n" +
                   JSON.stringify(
                     {
                       inputs: r.inputs,
                       text: r.text,
-                      result: r.result.metrics,
+                      result: englishAdvancedMetrics(r.result.metrics),
                     },
                     null,
                     2,
@@ -155,22 +159,22 @@ export default function AdvancedProject({ courseId }: { courseId: string }) {
               ),
               ...Object.entries(companion).map(
                 ([id, record]) =>
-                  "## 配套执行 " +
+                  "## Companion run " +
                   id +
                   "\n\n" +
                   JSON.stringify(
-                    { inputs: record.inputs, result: record.result.metrics },
+                    { inputs: record.inputs, result: englishAdvancedMetrics(record.result.metrics) },
                     null,
                     2,
                   ),
               ),
-              "## 解释与局限",
+              "## Interpretation and limitations",
               finding.trim(),
             ].join("\n\n");
             const saved = saveReport(
               "project",
               courseId,
-              project.name,
+              copy.name,
               markdown,
             );
             if (saved) {
@@ -196,12 +200,12 @@ export default function AdvancedProject({ courseId }: { courseId: string }) {
             }
             setNotice(
               saved
-                ? "已保存并下载项目报告。"
-                : "已下载报告。浏览器存储暂不可用。",
+                ? "Project report saved and downloaded."
+                : "Report downloaded. Browser storage is temporarily unavailable.",
             );
           }}
         >
-          保存并下载项目报告
+          Save and download the report
         </button>
         {notice && <p role="status">{notice}</p>}
       </section>

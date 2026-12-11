@@ -1,0 +1,2159 @@
+{
+  "k-837a1978f9a5": {
+    "title": "How AI, Machine Learning, and Deep Learning Relate"
+  },
+  "k-893f33e3ae68": {
+    "title": "Supervised and Unsupervised Learning"
+  },
+  "k-dbcf7ca05377": {
+    "title": "Rule-Based Systems"
+  },
+  "k-03dfc23a7ccd": {
+    "title": "Search and Decision-Making"
+  },
+  "k-d299c1d93b22": {
+    "title": "Training and Inference"
+  },
+  "k-3cc7baa23cab": {
+    "title": "Introduction to Neural Networks"
+  },
+  "k-f5d7baf99fed": {
+    "title": "Large Models"
+  },
+  "k-b085dc445f59": {
+    "title": null
+  },
+  "k-4f6361a116b0": {
+    "title": null
+  },
+  "k-956d7b4ce509": {
+    "title": null
+  },
+  "k-d06e17ae3043": {
+    "title": null
+  },
+  "k-092651fc70f8": {
+    "title": "Hallucinations"
+  },
+  "k-80f569c6910d": {
+    "title": null
+  },
+  "k-7b6d3146b27c": {
+    "title": null
+  },
+  "k-16891d813e32": {
+    "title": "Basic Model Evaluation"
+  },
+  "k-2335e5400d74": {
+    "title": "Supervised Learning"
+  },
+  "k-90bb0fe74399": {
+    "title": "Unsupervised and Semi-Supervised Learning"
+  },
+  "k-8e3c17ec3572": {
+    "title": "Linear Regression"
+  },
+  "k-bd44074776c9": {
+    "title": "Logistic Regression"
+  },
+  "k-5a964c5966ed": {
+    "title": null
+  },
+  "k-03c5cb6e4675": {
+    "title": null
+  },
+  "k-d13adf6dc366": {
+    "title": "Decision Trees"
+  },
+  "k-d5304f2edffe": {
+    "title": null
+  },
+  "k-81a7833d634e": {
+    "title": null
+  },
+  "k-bef528e49c84": {
+    "title": null
+  },
+  "k-15b0d9a0d324": {
+    "title": null
+  },
+  "k-87b64be3c4da": {
+    "title": null
+  },
+  "k-373f23ff9e76": {
+    "title": null
+  },
+  "k-6d33f99bca05": {
+    "title": "Feature Engineering"
+  },
+  "k-06f0c3f2e9d2": {
+    "title": "Cross-Validation"
+  },
+  "k-4214a7488a16": {
+    "title": "Hyperparameters"
+  },
+  "k-9572734b2412": {
+    "title": "Overfitting"
+  },
+  "k-b15b40dc83c6": {
+    "title": "Data Leakage"
+  },
+  "k-f78393575f88": {
+    "title": "Evaluation Metrics"
+  },
+  "k-117e404ec5b3": {
+    "title": "Neural Networks"
+  },
+  "k-092fc4770111": {
+    "title": "Introduction to Backpropagation"
+  },
+  "k-ca26ce19ff6c": {
+    "title": "Knowledge Representation"
+  },
+  "k-9d3292b8b354": {
+    "title": "Inference"
+  },
+  "k-2a1989e5eebd": {
+    "title": "A* Search"
+  },
+  "k-afb16ed0207b": {
+    "title": null
+  },
+  "k-ab7dcafe7b99": {
+    "title": null
+  },
+  "k-c963d05eb91a": {
+    "title": "Statistical Learning Theory"
+  },
+  "k-1aeebd3c8271": {
+    "title": "Generalization"
+  },
+  "k-3eca45dc96a7": {
+    "title": "Optimization and Regularization"
+  },
+  "k-4f3a0ab8ffe4": {
+    "title": null
+  },
+  "k-bc8297361aff": {
+    "title": null
+  },
+  "k-d70a4cdfb913": {
+    "title": null
+  },
+  "k-20154038db0d": {
+    "title": null
+  },
+  "k-2f1c750f037d": {
+    "title": null
+  },
+  "k-e618e14a8bed": {
+    "title": null
+  },
+  "k-bd83fe10c488": {
+    "title": null
+  },
+  "k-3d6ee02e7c2c": {
+    "title": null
+  },
+  "k-8b4d8ef40111": {
+    "title": "Computer Vision"
+  },
+  "k-87a21c2e5aab": {
+    "title": "Object Detection"
+  },
+  "k-a6ecad70a32f": {
+    "title": "Semantic Segmentation"
+  },
+  "k-7a8458395580": {
+    "title": "Self-Supervised Learning"
+  },
+  "k-5a00335714e5": {
+    "title": null
+  },
+  "k-4c987da02542": {
+    "title": null
+  },
+  "k-880ee91be2c8": {
+    "title": null
+  },
+  "k-0fb863231273": {
+    "title": "LLM Pretraining"
+  },
+  "k-016f140d3040": {
+    "title": "Fine-Tuning"
+  },
+  "k-007fd0b037de": {
+    "title": null
+  },
+  "k-39ebf046443d": {
+    "title": "Quantization"
+  },
+  "k-218555901c5f": {
+    "title": "Vector Retrieval"
+  },
+  "k-4d6490990b7c": {
+    "title": null
+  },
+  "k-c8cec41b938a": {
+    "title": null
+  },
+  "k-9e54e6d9cb04": {
+    "title": "Multimodal Models"
+  },
+  "k-6cd6d6068498": {
+    "title": null
+  },
+  "k-2a1c15822530": {
+    "title": "Recommender Systems"
+  },
+  "k-5b05d30b3ec8": {
+    "title": "Reinforcement Learning"
+  },
+  "k-94a785e45c62": {
+    "title": null
+  },
+  "k-5e0a281d56b1": {
+    "title": null
+  },
+  "k-2783d506c67f": {
+    "title": null
+  },
+  "k-fbd42f2ffb88": {
+    "title": null
+  },
+  "fa-ethics": {
+    "title": "AI Ethics"
+  },
+  "ml-hierarchy": {
+    "title": "Hierarchical Clustering"
+  },
+  "ml-split": {
+    "title": "Data Splitting"
+  },
+  "ml-loss-gradient": {
+    "title": "Loss Functions and Gradient Descent"
+  },
+  "ml-bias-reg": {
+    "title": "Regularization and the Bias–Variance Trade-Off"
+  },
+  "ml-imbalance": {
+    "title": "Class Imbalance"
+  },
+  "c01-what-is-llm": {
+    "title": "What a Large Language Model Does"
+  },
+  "c02-tokens-context": {
+    "title": "Tokens and the Context Window"
+  },
+  "c03-temperature": {
+    "title": "Temperature and Randomness"
+  },
+  "c04-hallucination": {
+    "title": "Hallucinations and Verification"
+  },
+  "c05-prompt-structure": {
+    "title": "Six Elements of a Prompt"
+  },
+  "c06-few-shot": {
+    "title": "Learning from Examples (Few-Shot Prompting)"
+  },
+  "c07-output-format": {
+    "title": "Specifying the Output Format"
+  },
+  "c08-task-splitting": {
+    "title": "Task Decomposition and Multistep Prompting"
+  },
+  "c09-self-check": {
+    "title": "Having a Model Check Its Own Output"
+  },
+  "c10-prompt-loop": {
+    "title": "The Prompt Iteration Loop"
+  },
+  "c11-rag": {
+    "title": "RAG · Letting a Model Use Your Documents"
+  },
+  "c12-agent-loop": {
+    "title": "Tool Calling and Agent Basics"
+  },
+  "c13-evaluation": {
+    "title": "Evaluating Whether a Prompt Improved"
+  },
+  "c14-local-models": {
+    "title": "Small Local Models and Privacy"
+  },
+  "c15-bias-copyright": {
+    "title": "Bias and Copyright"
+  },
+  "c16-prompt-injection": {
+    "title": "Defending Against Prompt Injection"
+  },
+  "c17-when-not-ai": {
+    "title": "When to Avoid Using AI"
+  },
+  "c18-assistant-project": {
+    "title": "Capstone Project · AI Assistant and Evaluation Table"
+  },
+  "c-i04": {
+    "title": "Advanced Prompt Engineering · Testing Output Contracts and Tool Permissions Together"
+  },
+  "c-i05": {
+    "title": "RAG Engineering · Retrieving Evidence and Ranking It First"
+  },
+  "k-494dfbd26c5e": {
+    "title": "Algorithm Correctness"
+  },
+  "k-7c9c2d87892c": {
+    "title": "Introduction to Time and Space Complexity"
+  },
+  "k-4d7f53ed5633": {
+    "title": "Linear Search"
+  },
+  "k-2ff5b3b7875e": {
+    "title": "Binary Search"
+  },
+  "k-8ef37a03c6ff": {
+    "title": "Elementary Sorting"
+  },
+  "k-53c7175577d8": {
+    "title": "Arrays"
+  },
+  "k-527241e53fee": {
+    "title": "Introduction to Linked Lists"
+  },
+  "k-353ad87ed5a1": {
+    "title": "Stacks"
+  },
+  "k-6d4d43c735bf": {
+    "title": "Queues"
+  },
+  "k-894fa5cb59f6": {
+    "title": "Hashing"
+  },
+  "k-32c01df48a3d": {
+    "title": "Recursion"
+  },
+  "k-589d2767b853": {
+    "title": "Introduction to Trees and Graphs"
+  },
+  "k-62d187108943": {
+    "title": null
+  },
+  "k-2a53cc99f40d": {
+    "title": null
+  },
+  "k-b1da25fe55c6": {
+    "title": null
+  },
+  "k-50fdb7b45a22": {
+    "title": "Recurrences"
+  },
+  "k-995adf16d8e7": {
+    "title": "Deriving Complexity Bounds"
+  },
+  "k-712306d0d959": {
+    "title": "Linked Lists"
+  },
+  "k-3ba20d509029": {
+    "title": "Hash Tables"
+  },
+  "k-c23ed71b701c": {
+    "title": "Binary Search Trees"
+  },
+  "k-51f26af537a1": {
+    "title": null
+  },
+  "k-07f40cb22cea": {
+    "title": null
+  },
+  "k-93d860c2f0b2": {
+    "title": null
+  },
+  "k-9286bb3a8e1e": {
+    "title": null
+  },
+  "k-386aea145417": {
+    "title": "Graph Representations"
+  },
+  "k-46aa2ef31b1f": {
+    "title": null
+  },
+  "k-3554d1992099": {
+    "title": null
+  },
+  "k-8d6c83aa3300": {
+    "title": "Topological Sorting"
+  },
+  "k-58cba2ff9cb8": {
+    "title": null
+  },
+  "k-d6de0d96fe9c": {
+    "title": null
+  },
+  "k-1033fdacd4cc": {
+    "title": "Minimum Spanning Trees"
+  },
+  "k-b17d84d0f79b": {
+    "title": "Divide and Conquer"
+  },
+  "k-0afaa924aaa3": {
+    "title": "Greedy Algorithms"
+  },
+  "k-5b7325053a74": {
+    "title": "Backtracking"
+  },
+  "k-984b15fbdf16": {
+    "title": "Dynamic Programming"
+  },
+  "k-37ebb735fe98": {
+    "title": "Sliding Windows"
+  },
+  "k-8bc200da107b": {
+    "title": "Two Pointers"
+  },
+  "k-9d8af04ed211": {
+    "title": "Prefix Sums"
+  },
+  "k-68ec66217cce": {
+    "title": "Amortized Analysis"
+  },
+  "k-7934ff104beb": {
+    "title": "Proving Algorithm Correctness"
+  },
+  "k-11496b028938": {
+    "title": null
+  },
+  "k-f719d4373c12": {
+    "title": null
+  },
+  "k-a90d4d853482": {
+    "title": null
+  },
+  "k-fbe92b8acc17": {
+    "title": "KMP String Matching"
+  },
+  "k-41bc6d738bbe": {
+    "title": "Network Flow"
+  },
+  "k-ccace5f80830": {
+    "title": "Bipartite Matching"
+  },
+  "k-b64b772ec206": {
+    "title": "Computational Geometry"
+  },
+  "k-c0db68a0e869": {
+    "title": "Randomized Algorithms"
+  },
+  "k-aa1d8f08a6ec": {
+    "title": "Approximation Algorithms"
+  },
+  "k-004921d63f56": {
+    "title": "Online Algorithms"
+  },
+  "k-bfa7cb28f42b": {
+    "title": "Parameterized Algorithms"
+  },
+  "k-713d4f2ab857": {
+    "title": "Automata"
+  },
+  "k-cfc5fdc4bf73": {
+    "title": "Turing Machines"
+  },
+  "k-175b3e8c96ad": {
+    "title": "Computability"
+  },
+  "k-7176b811c05b": {
+    "title": "The Halting Problem"
+  },
+  "k-d6b6252197cc": {
+    "title": null
+  },
+  "k-a9cc028fd116": {
+    "title": null
+  },
+  "k-eeb7a61a7906": {
+    "title": null
+  },
+  "k-06e5ea0dfc81": {
+    "title": null
+  },
+  "k-d8e0bc956dab": {
+    "title": "Proof by Reduction"
+  },
+  "b-i06": {
+    "title": "Choose a Data Structure Based on Its Operations"
+  },
+  "k-18dc6d89df55": {
+    "title": "Game loop"
+  },
+  "k-3480cb7f26a7": {
+    "title": "Coordinates"
+  },
+  "k-88cd833ec42f": {
+    "title": "Moving with vectors"
+  },
+  "k-46fe981be8f5": {
+    "title": "Collision detection"
+  },
+  "k-84d207bb0d06": {
+    "title": "Game state machines"
+  },
+  "k-73ad252fb2c7": {
+    "title": null
+  },
+  "k-973542117170": {
+    "title": "Introduction to C#"
+  },
+  "k-0cd7d0dc70b9": {
+    "title": "Electric circuits"
+  },
+  "k-8671fc7fd000": {
+    "title": null
+  },
+  "k-7a4a31ab4abc": {
+    "title": "Sensors"
+  },
+  "k-aaddd9145a76": {
+    "title": "Electric motors"
+  },
+  "k-f6a9bef3e081": {
+    "title": null
+  },
+  "k-22d6b64cd5ed": {
+    "title": "Triggers"
+  },
+  "k-f12f63dddc67": {
+    "title": "Office workflows and automation"
+  },
+  "k-b00395f9c617": {
+    "title": "Unity architecture"
+  },
+  "k-46b72eb02822": {
+    "title": "2D and 3D game mechanics"
+  },
+  "k-34b53d7ef91a": {
+    "title": "Behavior trees"
+  },
+  "k-0621b70bba41": {
+    "title": "Multiplayer networking"
+  },
+  "k-48231dd4253d": {
+    "title": "Computer graphics fundamentals"
+  },
+  "k-b63db2050d47": {
+    "title": "Embedded C++"
+  },
+  "k-82c626c9206d": {
+    "title": "Interrupts"
+  },
+  "k-9ebbc06ae649": {
+    "title": null
+  },
+  "k-c2a7f1e14857": {
+    "title": "Signal processing"
+  },
+  "k-eb60e755986e": {
+    "title": null
+  },
+  "k-a7656824dac0": {
+    "title": "Robot kinematics"
+  },
+  "k-4f6f9b018d85": {
+    "title": "Simulation experiments"
+  },
+  "k-34a241706257": {
+    "title": "API automation"
+  },
+  "k-b694a5f5007a": {
+    "title": null
+  },
+  "k-bfdf27de02fd": {
+    "title": "Workflow orchestration"
+  },
+  "k-4f50b1101d8e": {
+    "title": "Mobile application development"
+  },
+  "k-0cf97d2cef44": {
+    "title": "Computer graphics"
+  },
+  "k-b6c16354b041": {
+    "title": "Rendering pipeline"
+  },
+  "k-0866c19cfef3": {
+    "title": null
+  },
+  "k-ba0d43ea1507": {
+    "title": null
+  },
+  "k-b84187100bc4": {
+    "title": "Game engines"
+  },
+  "k-b64481cb3fbc": {
+    "title": "Physics simulation"
+  },
+  "k-9b677eeb97b6": {
+    "title": "Procedural generation"
+  },
+  "k-4a7bad0a2367": {
+    "title": "Control theory"
+  },
+  "k-f83593e899a9": {
+    "title": null
+  },
+  "k-a37a7f797a1f": {
+    "title": null
+  },
+  "k-5fc0beb038e9": {
+    "title": null
+  },
+  "k-a607f825c850": {
+    "title": "Path planning"
+  },
+  "k-6a574a1af2a9": {
+    "title": "Robot vision"
+  },
+  "k-64d9c29d15fc": {
+    "title": null
+  },
+  "k-aea293480c44": {
+    "title": "Robot learning"
+  },
+  "k-70f3a00d9538": {
+    "title": "Scientific computing"
+  },
+  "k-9d219250bcaa": {
+    "title": "Computational biology"
+  },
+  "k-5bd5247cfcd4": {
+    "title": null
+  },
+  "k-ffb230146b84": {
+    "title": "Financial data modeling"
+  },
+  "k-74f74b2295b6": {
+    "title": "Introduction to quantum computing"
+  },
+  "d01-game-loop": {
+    "title": "Game loops and when the screen catches up"
+  },
+  "d02-coordinates": {
+    "title": "Coordinates and placing supplies in the right cell"
+  },
+  "d03-vector-movement": {
+    "title": "Vectors and movement over one second"
+  },
+  "d04-input": {
+    "title": "Input and the difference between pressing and holding a key"
+  },
+  "d05-collision": {
+    "title": "Collision detection and touching edges"
+  },
+  "d06-gravity": {
+    "title": "Physics and gravity in free fall"
+  },
+  "d07-state-machine": {
+    "title": "State machines and what happens when a game is paused"
+  },
+  "d08-feedback": {
+    "title": "Sound and feedback for a successful pickup"
+  },
+  "d09-unity-editor": {
+    "title": "The Unity Editor and changes made in Play Mode"
+  },
+  "d10-game-object": {
+    "title": "GameObjects and the components a robot needs"
+  },
+  "d11-csharp": {
+    "title": "C# conditionals and boundary tests"
+  },
+  "d12-unity-physics": {
+    "title": "Unity 2D physics with solid floors and trigger zones"
+  },
+  "d13-hud": {
+    "title": "Game UI and keeping the charge bar visible"
+  },
+  "d14-assets": {
+    "title": "Game assets and splitting a sprite sheet into two frames"
+  },
+  "d15-release": {
+    "title": "Testing a game release under its deployment path"
+  },
+  "d16-game-project": {
+    "title": "Capstone project · Bring two batteries back to the inspection station"
+  },
+  "e09-apps-script": {
+    "title": "Apps Script and batched reads and writes"
+  },
+  "e10-triggers": {
+    "title": "Triggers for scheduled reports without duplicate delivery"
+  },
+  "e11-workflow": {
+    "title": "Workflow approvals and report versions"
+  },
+  "e12-gemini-api": {
+    "title": "Gemini API requests and responses"
+  },
+  "f01-circuits-current": {
+    "title": "Circuits and current with an open switch"
+  },
+  "f02-sensors-actuators": {
+    "title": "Sensors, actuators, and lights that flicker near a threshold"
+  },
+  "f03-arduino-intro": {
+    "title": "Arduino basics and LED on-time in a one-second cycle"
+  },
+  "f04-signals": {
+    "title": "Digital and analog signals and what 512 and 25% measure"
+  },
+  "f05-read-sensors": {
+    "title": "Reading Arduino sensors and deciding whether to react to one low value"
+  },
+  "f06-motors-servos": {
+    "title": "DC motors and servos use different commands"
+  },
+  "f07-uart-i2c": {
+    "title": "Serial and I²C acknowledgments and data reads"
+  },
+  "f08-rover-project": {
+    "title": "Mini-project · Avoid obstacles with an inspection rover across scenarios"
+  },
+  "k-f5c41cfc8927": {
+    "title": "The Data Lifecycle"
+  },
+  "k-bd8dbc144860": {
+    "title": "Structured and Unstructured Data"
+  },
+  "k-988b00ef49ec": {
+    "title": null
+  },
+  "k-0d5a092a7c70": {
+    "title": null
+  },
+  "k-5feb609f4e93": {
+    "title": "Data Collection"
+  },
+  "k-846fbc5f641d": {
+    "title": "Missing Values"
+  },
+  "k-57854723506f": {
+    "title": "Duplicate Records"
+  },
+  "k-a474c9ad856c": {
+    "title": "Data Cleaning"
+  },
+  "k-fd9fca1c0d7d": {
+    "title": "Data Transformation"
+  },
+  "k-407eb81f10ac": {
+    "title": "Spreadsheets"
+  },
+  "k-7611f03ff7d5": {
+    "title": "Pivot Tables"
+  },
+  "k-12638c92d181": {
+    "title": "Basic SQL"
+  },
+  "k-0f5107dbf4cd": {
+    "title": "Choosing a Chart"
+  },
+  "k-b9e3abf31a08": {
+    "title": null
+  },
+  "k-1467f3745de8": {
+    "title": "Data Storytelling"
+  },
+  "k-79a4f4b726f9": {
+    "title": null
+  },
+  "k-cb11bb5fe50e": {
+    "title": null
+  },
+  "k-540f9cc4cc1e": {
+    "title": null
+  },
+  "k-120d937aac89": {
+    "title": null
+  },
+  "k-05ba0af5eea0": {
+    "title": null
+  },
+  "k-c8b76bc6bc6e": {
+    "title": null
+  },
+  "k-2eddc2e86608": {
+    "title": "Exploratory Data Analysis"
+  },
+  "k-d683a0df3d7a": {
+    "title": "Data Cleaning"
+  },
+  "k-34ca4d22890f": {
+    "title": "Feature Processing"
+  },
+  "k-656685960ba7": {
+    "title": "Missing-Value Strategies"
+  },
+  "k-4541eb083d3d": {
+    "title": "Data Transformation"
+  },
+  "k-fe0c4c84e724": {
+    "title": "Relational Databases"
+  },
+  "k-ceb606107026": {
+    "title": null
+  },
+  "k-11a0fefaed56": {
+    "title": null
+  },
+  "k-2ba5eb019fed": {
+    "title": "Window Functions"
+  },
+  "k-0d0e4b2177a3": {
+    "title": null
+  },
+  "k-8eba5afb9e94": {
+    "title": "Entity–Relationship Models"
+  },
+  "k-d104ac197bce": {
+    "title": "Normalization"
+  },
+  "k-c5234fdb22e6": {
+    "title": "Indexes"
+  },
+  "k-699ecb67b353": {
+    "title": "Transactions"
+  },
+  "k-4c49c101a0a2": {
+    "title": null
+  },
+  "k-159b52f78376": {
+    "title": "Data Visualization"
+  },
+  "k-2d05918859c1": {
+    "title": null
+  },
+  "k-03db056657bd": {
+    "title": "Database Internals"
+  },
+  "k-c3f83090820f": {
+    "title": "Relational Algebra"
+  },
+  "k-91ae424f4bed": {
+    "title": "Query Optimization"
+  },
+  "k-0c6bb0c4de59": {
+    "title": null
+  },
+  "k-8459b73ff3f8": {
+    "title": null
+  },
+  "k-c2bc39bddbca": {
+    "title": null
+  },
+  "k-45f9cf406d83": {
+    "title": "Transaction Isolation"
+  },
+  "k-c59f6c75c263": {
+    "title": null
+  },
+  "k-8c86cdffab9a": {
+    "title": "Storage Recovery"
+  },
+  "k-5388bf78bcab": {
+    "title": "Distributed Databases"
+  },
+  "k-c67a1406f037": {
+    "title": "Data Warehouses"
+  },
+  "k-b3e11b560386": {
+    "title": "Data Lakes"
+  },
+  "k-34b2c6727ad0": {
+    "title": null
+  },
+  "k-829a09533faf": {
+    "title": null
+  },
+  "k-b430f60b85fe": {
+    "title": null
+  },
+  "k-02e65d3be566": {
+    "title": null
+  },
+  "k-dbbb8b7125eb": {
+    "title": null
+  },
+  "k-6566e28410c0": {
+    "title": null
+  },
+  "k-3224259a7c23": {
+    "title": "Stream Processing"
+  },
+  "k-a8cfe83c0b64": {
+    "title": null
+  },
+  "k-951eea9ae749": {
+    "title": "Data Lineage"
+  },
+  "k-d2c2afa7d7e0": {
+    "title": "Data Quality Checks"
+  },
+  "k-dd923c880763": {
+    "title": "Governance and Cloud Data Architecture"
+  },
+  "fd-outliers": {
+    "title": "Outliers"
+  },
+  "fd-eda": {
+    "title": "Exploratory Data Analysis"
+  },
+  "e01-formula-basics": {
+    "title": "Data Types: Why Didn't the Spreadsheet Add 08?"
+  },
+  "e02-cell-references": {
+    "title": "Cell References: What Should Move When You Copy a Formula?"
+  },
+  "e03-conditional-formulas": {
+    "title": "IF and Conditional Formulas: Which Side of the Cutoff?"
+  },
+  "e04-lookup": {
+    "title": "Lookup Functions: Find the Row by Its ID"
+  },
+  "e05-dates-text": {
+    "title": "Dates and Text: Clean Up Registration Labels"
+  },
+  "e06-data-cleaning": {
+    "title": "Data Cleaning: How Do You Handle Blanks, Zeros, and Invalid Rows?"
+  },
+  "e07-pivot": {
+    "title": "Pivot Tables: Choose the Groups Before Adding the Amounts"
+  },
+  "e08-charts": {
+    "title": "Charts: Choose an Axis That Fits the Question"
+  },
+  "e13-colab": {
+    "title": "Colab: Why Does the Same Cell Fail After a Restart?"
+  },
+  "e14-looker-studio": {
+    "title": "Looker Studio: Which Rows Does This Scorecard Use?"
+  },
+  "e15-data-pipeline": {
+    "title": "Data Workflows: What Happens When a Batch Runs Twice?"
+  },
+  "e16-report-project": {
+    "title": "Capstone: Build an Event Report Others Can Verify"
+  },
+  "b-i05": {
+    "title": "Database Foundations: Relational Queries, Constraints, and Transactions"
+  },
+  "im-matrix": {
+    "title": "Linear Algebra · Matrix Operations"
+  },
+  "im-determinant": {
+    "title": "Determinants"
+  },
+  "im-rank": {
+    "title": "Matrix Rank"
+  },
+  "im-systems": {
+    "title": "Systems of Linear Equations"
+  },
+  "im-space": {
+    "title": "Vector Spaces"
+  },
+  "im-basis": {
+    "title": "Bases and Coordinates"
+  },
+  "im-transformation": {
+    "title": "Linear Transformations"
+  },
+  "im-eigen": {
+    "title": "Eigenvalues and Eigenvectors"
+  },
+  "im-projection": {
+    "title": "Orthogonal Projection"
+  },
+  "im-least-squares": {
+    "title": "Least Squares"
+  },
+  "im-svd": {
+    "title": null
+  },
+  "im-limit": {
+    "title": "Calculus · Limits"
+  },
+  "im-continuity": {
+    "title": "Continuity"
+  },
+  "im-derivative": {
+    "title": "Differentiation"
+  },
+  "im-integral": {
+    "title": "Integration"
+  },
+  "im-multivariable": {
+    "title": "Multivariable Functions"
+  },
+  "im-partial": {
+    "title": "Partial Derivatives"
+  },
+  "im-gradient": {
+    "title": "Gradients"
+  },
+  "im-jacobian": {
+    "title": null
+  },
+  "im-hessian": {
+    "title": null
+  },
+  "im-sets": {
+    "title": "Discrete Mathematics · Set Theory"
+  },
+  "im-logic": {
+    "title": "Propositional and Predicate Logic"
+  },
+  "im-induction": {
+    "title": "Mathematical Induction"
+  },
+  "im-relations": {
+    "title": "Relations"
+  },
+  "im-counting": {
+    "title": "Combinatorics"
+  },
+  "im-graphs": {
+    "title": "Graph Theory"
+  },
+  "im-number-theory": {
+    "title": "Number Theory"
+  },
+  "k-505d9ae0fe3b": {
+    "title": "Numerical Error"
+  },
+  "k-d18c520a0205": {
+    "title": "Numerical Stability"
+  },
+  "k-f3b8a6450bdc": {
+    "title": "Floating-Point Precision"
+  },
+  "k-26792901cd39": {
+    "title": "LU and QR Factorizations"
+  },
+  "k-ec0de2c9e5b0": {
+    "title": "Numerical Integration"
+  },
+  "k-597e14981a0f": {
+    "title": "Polynomial Interpolation"
+  },
+  "k-946bcb1832cc": {
+    "title": "Ordinary Differential Equations"
+  },
+  "k-6428532dca21": {
+    "title": "Introduction to Partial Differential Equations"
+  },
+  "k-a2a2b7d703b3": {
+    "title": "Convex Optimization"
+  },
+  "k-c5526134120f": {
+    "title": "Gradient Descent"
+  },
+  "k-b97c1a5c0083": {
+    "title": null
+  },
+  "k-de4fbf9ecdf5": {
+    "title": null
+  },
+  "k-b87f9cadcc2d": {
+    "title": "Constrained Optimization"
+  },
+  "k-da30ac789fd5": {
+    "title": "Linear Programming"
+  },
+  "k-c3f3fff910eb": {
+    "title": "Integer Programming"
+  },
+  "k-546ec0001b2b": {
+    "title": "Fourier Transform"
+  },
+  "k-4562c69444e2": {
+    "title": "Tensor Analysis"
+  },
+  "k-11bcbcd00a08": {
+    "title": "Information Theory"
+  },
+  "k-8188da31f891": {
+    "title": "Entropy and KL Divergence"
+  },
+  "k-1d02b727b9e4": {
+    "title": "Operations Research"
+  },
+  "fm-sets": {
+    "title": "Sets"
+  },
+  "fm-numbers": {
+    "title": "Number Systems"
+  },
+  "fm-algebra": {
+    "title": "Algebraic Operations"
+  },
+  "fm-equations": {
+    "title": "Equations and Inequalities"
+  },
+  "fm-inverse": {
+    "title": "Functions and Inverse Functions"
+  },
+  "fm-polynomial": {
+    "title": "Polynomials"
+  },
+  "fm-exponential": {
+    "title": "Exponents and Logarithms"
+  },
+  "fm-sequences": {
+    "title": "Sequences"
+  },
+  "fm-trig": {
+    "title": "Trigonometric Functions"
+  },
+  "fm-coordinate": {
+    "title": "Coordinate Geometry"
+  },
+  "fm-vector": {
+    "title": "Vectors"
+  },
+  "fm-matrix": {
+    "title": "Introduction to Matrices"
+  },
+  "fm-dot": {
+    "title": "Vector Dot Product"
+  },
+  "fm-logic": {
+    "title": "Mathematical Logic"
+  },
+  "fm-proof": {
+    "title": "Introduction to Mathematical Proof"
+  },
+  "k-1d68c0d79ee0": {
+    "title": "Problem Decomposition"
+  },
+  "k-c7d9c7930f7b": {
+    "title": "Abstraction"
+  },
+  "k-683c72576f71": {
+    "title": "Pseudocode"
+  },
+  "k-d945549fbcfd": {
+    "title": "Flowcharts"
+  },
+  "k-1df373892917": {
+    "title": null
+  },
+  "k-632e838df0a4": {
+    "title": "Variables"
+  },
+  "k-c196e9004130": {
+    "title": "Types"
+  },
+  "k-421f9a01d86c": {
+    "title": "Operators"
+  },
+  "k-7a880ba81e32": {
+    "title": "Strings"
+  },
+  "k-d40878a54155": {
+    "title": "Conditions"
+  },
+  "k-d05e58bcd3f0": {
+    "title": "Loops"
+  },
+  "k-0e4fe1769048": {
+    "title": "Functions"
+  },
+  "k-a777609f587d": {
+    "title": "Lists"
+  },
+  "k-0350e8fa0e90": {
+    "title": "Tuples"
+  },
+  "k-6508dfce0876": {
+    "title": "Dictionaries"
+  },
+  "k-7e7a378810db": {
+    "title": "Sets"
+  },
+  "k-46f2248dd289": {
+    "title": "Reading and Writing Files"
+  },
+  "k-9c1a218a3da4": {
+    "title": "Exception Handling"
+  },
+  "k-1450efc55ae9": {
+    "title": "Debugging"
+  },
+  "k-ce1a8114d0be": {
+    "title": "Basic Testing"
+  },
+  "k-e95279233326": {
+    "title": "Python in Depth"
+  },
+  "k-41cdef28272d": {
+    "title": null
+  },
+  "k-c03a9e90afcf": {
+    "title": "Encapsulation, Inheritance, and Polymorphism"
+  },
+  "k-1e0b628fa515": {
+    "title": "Modules and Packages"
+  },
+  "k-0f05b0cce91f": {
+    "title": "Generators"
+  },
+  "k-9fc3945f4df2": {
+    "title": "Iterators"
+  },
+  "k-ae9d86de0a1a": {
+    "title": "Decorators"
+  },
+  "k-f778df8505e7": {
+    "title": "Type Systems"
+  },
+  "k-19e5fc5dbb2e": {
+    "title": "Functional Programming"
+  },
+  "k-5d5c958f965d": {
+    "title": "Exception Handling"
+  },
+  "k-ab6413d9eca6": {
+    "title": "Regular Expressions"
+  },
+  "k-948cf8729a99": {
+    "title": null
+  },
+  "k-4a565b2fdd3d": {
+    "title": "Pointers"
+  },
+  "k-983f80d6739f": {
+    "title": "References"
+  },
+  "k-6ffbf98459a9": {
+    "title": "Memory Management"
+  },
+  "k-348ee9b4144e": {
+    "title": null
+  },
+  "k-f3156351b454": {
+    "title": null
+  },
+  "k-d22a1812c35b": {
+    "title": "Asynchronous Programming"
+  },
+  "k-4bed4e43c25d": {
+    "title": "Unit Testing"
+  },
+  "k-a6ee4ffb96af": {
+    "title": "Performance Analysis"
+  },
+  "k-cd535a64202f": {
+    "title": "Programming Language Semantics"
+  },
+  "k-91da3db89aae": {
+    "title": "Scope"
+  },
+  "k-7922011b4bea": {
+    "title": "Type Inference"
+  },
+  "k-4449e8788113": {
+    "title": "Generics"
+  },
+  "k-9d9e1bbe4d2f": {
+    "title": "Higher-Order Functions"
+  },
+  "k-bc969e978af0": {
+    "title": null
+  },
+  "k-2c815d64916c": {
+    "title": "Regular Languages"
+  },
+  "k-7a9f0c028b61": {
+    "title": "Formal Grammars"
+  },
+  "k-a5a322611f0d": {
+    "title": "Lexical Analysis"
+  },
+  "k-78e350cdc83e": {
+    "title": "Parsing"
+  },
+  "k-f85bfced2ed8": {
+    "title": null
+  },
+  "k-e0fb9658d740": {
+    "title": "Interpreters"
+  },
+  "k-bfaf496d1673": {
+    "title": "Compilers"
+  },
+  "k-4b9462f2e268": {
+    "title": "Intermediate Representation"
+  },
+  "k-5270d2cf1e2c": {
+    "title": "Code Generation"
+  },
+  "k-1568e536e2fd": {
+    "title": "Memory Models"
+  },
+  "k-c088c8aa3893": {
+    "title": "Garbage Collection"
+  },
+  "k-1d05391aa016": {
+    "title": null
+  },
+  "k-636dd18cc530": {
+    "title": "Program Analysis"
+  },
+  "k-4b6444ddfd1d": {
+    "title": "Formal Verification"
+  },
+  "b01-variables": {
+    "title": "Variables · Giving Data a Name"
+  },
+  "b02-conditions": {
+    "title": "Conditions · Making Choices in Code"
+  },
+  "b03-loops": {
+    "title": "Loops · Repeating Work"
+  },
+  "b04-functions": {
+    "title": "Functions · Reusing a Procedure"
+  },
+  "b05-lists": {
+    "title": "Lists · A Sequence of Values"
+  },
+  "b06-dicts": {
+    "title": "Dictionaries · Looking Up Values by Key"
+  },
+  "b07-debugging": {
+    "title": "Debugging · Reading Error Messages"
+  },
+  "b-i01": {
+    "title": "Intermediate Python · Build a Testable Study-Time Ledger"
+  },
+  "b-i02": {
+    "title": "JavaScript and TypeScript · Async Requests and Type Boundaries"
+  },
+  "k-aa9dd42d9ef5": {
+    "title": "Passwords"
+  },
+  "k-763caebb118e": {
+    "title": "Hashing"
+  },
+  "k-40c923b1622e": {
+    "title": null
+  },
+  "k-155f2ffff48b": {
+    "title": "Phishing"
+  },
+  "k-774d3b699a8f": {
+    "title": "Permissions"
+  },
+  "k-9a67b03949cf": {
+    "title": "Data Privacy"
+  },
+  "k-1c530f3ce3e6": {
+    "title": "Copyright"
+  },
+  "k-061f89c8b099": {
+    "title": "Open-Source Licensing"
+  },
+  "k-51cb8bd059e2": {
+    "title": "AI Bias"
+  },
+  "k-c37353332370": {
+    "title": "Prompt Injection"
+  },
+  "k-edb32d40eddb": {
+    "title": "Academic Integrity"
+  },
+  "k-0cc4e9f592b1": {
+    "title": "Finding Sources"
+  },
+  "k-02e1a5c4819b": {
+    "title": "Citation"
+  },
+  "k-4170d976b23a": {
+    "title": "The Scientific Research Process"
+  },
+  "k-eff2108a127b": {
+    "title": "Technical English"
+  },
+  "k-09dbc31bef68": {
+    "title": "Symmetric and Asymmetric Encryption"
+  },
+  "k-e922d216e8ea": {
+    "title": "Digital Signatures"
+  },
+  "k-29c7afe90ba0": {
+    "title": null
+  },
+  "k-f7a9577188ed": {
+    "title": "Access Control"
+  },
+  "k-e54a07d73ec6": {
+    "title": null
+  },
+  "k-bf8de8b89ee4": {
+    "title": "Secure Coding"
+  },
+  "k-c4bee5d5d423": {
+    "title": "Threat Modeling"
+  },
+  "k-3523ee7ebff2": {
+    "title": "Privacy Protection"
+  },
+  "k-6c257fc27068": {
+    "title": "Research Questions"
+  },
+  "k-7861805bae2d": {
+    "title": "Literature Reviews"
+  },
+  "k-f0b789efee40": {
+    "title": "Experimental Design"
+  },
+  "k-3be555f6a8de": {
+    "title": "Confounding Variables"
+  },
+  "k-01b6d89ce983": {
+    "title": "Reproducibility"
+  },
+  "k-51deee6abd54": {
+    "title": "Technical Reports"
+  },
+  "k-91109dd34128": {
+    "title": "Research Ethics"
+  },
+  "k-d2b5691ed782": {
+    "title": "Modern Cryptography"
+  },
+  "k-4a0e346cd89c": {
+    "title": "Security Protocols"
+  },
+  "k-11519174c76e": {
+    "title": "System Security Models"
+  },
+  "k-a277a31aa3c6": {
+    "title": "Cloud Security"
+  },
+  "k-997215dd3590": {
+    "title": "Supply Chain Security"
+  },
+  "k-b34e9a8640e8": {
+    "title": "Privacy-Preserving Computation"
+  },
+  "k-3cb614ed175b": {
+    "title": "Differential Privacy"
+  },
+  "k-f567018b1f26": {
+    "title": "Federated Learning"
+  },
+  "k-05045ca441d1": {
+    "title": "Adversarial Examples"
+  },
+  "k-bfac0bf767b0": {
+    "title": "Model Security"
+  },
+  "k-bd9b81be9853": {
+    "title": "Fairness"
+  },
+  "k-8291a0e83968": {
+    "title": "Explainable AI"
+  },
+  "k-e27f0ba89281": {
+    "title": "Ablation Studies"
+  },
+  "k-6291cab60fbf": {
+    "title": "Statistical Significance"
+  },
+  "k-8e4b88248eb9": {
+    "title": null
+  },
+  "k-8107d88525a2": {
+    "title": "Reproducing Published Research"
+  },
+  "k-9039ccad16fe": {
+    "title": "Research Reports"
+  },
+  "k-df060088e5c3": {
+    "title": "Academic Writing"
+  },
+  "k-2a9c45aba5f2": {
+    "title": "Research Publication"
+  },
+  "a18-passwords": {
+    "title": "Passwords and Hashing · Limiting the Impact of Password Leaks"
+  },
+  "a19-phishing": {
+    "title": "Recognizing Phishing · Verify Before Acting"
+  },
+  "a20-least-privilege": {
+    "title": "Least Privilege · Grant Only What the Task Needs and Verify It Works"
+  },
+  "a-i05": {
+    "title": "Defensive Security Practice · Permissions and Incident Response"
+  },
+  "k-17fd2c5ae242": {
+    "title": null
+  },
+  "k-8987d639b8e8": {
+    "title": null
+  },
+  "k-300c19919bc3": {
+    "title": null
+  },
+  "k-93dca6acb2bd": {
+    "title": null
+  },
+  "k-abe0240d52bc": {
+    "title": "Events"
+  },
+  "k-c8fbd3292847": {
+    "title": null
+  },
+  "k-864fb031e973": {
+    "title": null
+  },
+  "k-cd33dfa0bcd3": {
+    "title": null
+  },
+  "k-ec1eba493af4": {
+    "title": null
+  },
+  "k-112f90265ccf": {
+    "title": "Branching and Merging"
+  },
+  "k-c110cbecc58c": {
+    "title": null
+  },
+  "k-2d0217e2834a": {
+    "title": "Deployment"
+  },
+  "k-14ce8a0c168b": {
+    "title": "Development Environments"
+  },
+  "k-b9a8a6c18e42": {
+    "title": "UI and UX Fundamentals"
+  },
+  "k-6912cb3a62df": {
+    "title": "Responsive Layout and Accessible Design"
+  },
+  "k-ac00f97ab48e": {
+    "title": "Requirements Analysis"
+  },
+  "k-37d474679c0f": {
+    "title": null
+  },
+  "k-0206748a6a47": {
+    "title": "Design Patterns"
+  },
+  "k-fa141623c4aa": {
+    "title": null
+  },
+  "k-1ce72d7ca7d6": {
+    "title": null
+  },
+  "k-f8d18f798d12": {
+    "title": "Frontend and Backend Separation"
+  },
+  "k-f11812a29924": {
+    "title": null
+  },
+  "k-3ecc23bc8487": {
+    "title": "Authentication and Authorization"
+  },
+  "k-b7b3f5d1f4d7": {
+    "title": "Database Integration"
+  },
+  "k-48ca1e5dbcdb": {
+    "title": "State Management"
+  },
+  "k-480e967affef": {
+    "title": "Software Testing"
+  },
+  "k-89effa7be50d": {
+    "title": "Git Collaboration"
+  },
+  "k-1d462af23f6f": {
+    "title": "Code Review"
+  },
+  "k-6dbc0763220c": {
+    "title": null
+  },
+  "k-fb8628f243d6": {
+    "title": "Maintainability"
+  },
+  "k-a423e879d50a": {
+    "title": "Refactoring"
+  },
+  "k-cc0802d587ce": {
+    "title": "UI and UX Research and Usability Testing"
+  },
+  "k-0ca9d0ce5949": {
+    "title": "Domain-Driven Design"
+  },
+  "k-30ab57070ad2": {
+    "title": "Modular Monoliths"
+  },
+  "k-2c58a4c9e441": {
+    "title": "Microservices"
+  },
+  "k-68700e42ca7b": {
+    "title": "Event-Driven Architecture"
+  },
+  "k-aa9a64a016d3": {
+    "title": "Message Queues"
+  },
+  "k-7093cab1b741": {
+    "title": "Caching"
+  },
+  "k-bf8ae03e8bbd": {
+    "title": null
+  },
+  "k-094fefc59405": {
+    "title": "System Design"
+  },
+  "k-9909b4502b74": {
+    "title": "Architecture Decision Records"
+  },
+  "k-188689688664": {
+    "title": "Scalability"
+  },
+  "k-2b64aa7f3f30": {
+    "title": null
+  },
+  "k-4c3a75461cff": {
+    "title": null
+  },
+  "k-9a2a1d1ee94b": {
+    "title": null
+  },
+  "k-40a5551cd1da": {
+    "title": null
+  },
+  "k-7a48d168eef2": {
+    "title": "Monitoring, Logging, and Tracing"
+  },
+  "k-6c3e6b3bfc36": {
+    "title": "Capacity Planning"
+  },
+  "k-4f36751cd6f1": {
+    "title": "Disaster Recovery"
+  },
+  "k-d7616dd7eee5": {
+    "title": "Distributed Application Testing"
+  },
+  "k-2a26c267b1e7": {
+    "title": "Software Evolution"
+  },
+  "b08-html": {
+    "title": "HTML: The Structure of a Web Page"
+  },
+  "b09-css": {
+    "title": "CSS: Styling a Web Page"
+  },
+  "b10-css-layout": {
+    "title": "CSS Layout: The Box Model and Flexbox"
+  },
+  "b11-js-dom": {
+    "title": "JavaScript and the DOM"
+  },
+  "b12-events": {
+    "title": "Events: Making a Page Respond"
+  },
+  "b13-fetch-json": {
+    "title": "fetch and JSON"
+  },
+  "b14-git-basics": {
+    "title": "Git Basics: Save a Snapshot"
+  },
+  "b15-git-branches": {
+    "title": "Branching and Merging"
+  },
+  "b16-github": {
+    "title": "GitHub: Sharing Code Online"
+  },
+  "b17-pages": {
+    "title": "Publish a Static Web Page"
+  },
+  "b18-project-page": {
+    "title": "Project 1: Personal Web Page"
+  },
+  "b19-project-tool": {
+    "title": "Project 2: A Small Utility"
+  },
+  "b20-review": {
+    "title": "Course Review and Self-Check"
+  },
+  "b-i03": {
+    "title": "Back-End Development: Design and Verify a Booking API"
+  },
+  "b-i04": {
+    "title": "Front-End Engineering: Components, State, and Accessible Forms"
+  },
+  "b-i07": {
+    "title": "Software Delivery: Collaboration, Checks, and Releases"
+  },
+  "b-i08": {
+    "title": "Full-Stack Project: Deliver a Shared Reading List"
+  },
+  "fs-population": {
+    "title": "Populations and samples"
+  },
+  "fs-variables": {
+    "title": "Types of variables"
+  },
+  "fs-scales": {
+    "title": "Levels of measurement"
+  },
+  "fs-mean": {
+    "title": "The arithmetic mean"
+  },
+  "fs-median": {
+    "title": "The median"
+  },
+  "fs-mode": {
+    "title": "The mode"
+  },
+  "fs-variance": {
+    "title": "Variance"
+  },
+  "fs-sd": {
+    "title": "Standard deviation"
+  },
+  "fs-quartiles": {
+    "title": "Quartiles and the interquartile range"
+  },
+  "fs-percentiles": {
+    "title": "Percentiles"
+  },
+  "fs-outliers": {
+    "title": "Outliers"
+  },
+  "fs-counting": {
+    "title": "Permutations and Combinations"
+  },
+  "fs-probability": {
+    "title": "Probability Rules"
+  },
+  "fs-conditional": {
+    "title": "Conditional Probability"
+  },
+  "fs-bayes": {
+    "title": "Introduction to Bayes' Theorem"
+  },
+  "fs-correlation": {
+    "title": "Correlation"
+  },
+  "fs-charts": {
+    "title": "Common Statistical Charts"
+  },
+  "is-variable": {
+    "title": "Random Variables"
+  },
+  "is-expectation": {
+    "title": "Expectation"
+  },
+  "is-variance": {
+    "title": "Variance"
+  },
+  "is-covariance": {
+    "title": "Covariance"
+  },
+  "is-joint": {
+    "title": "Joint and Conditional Distributions"
+  },
+  "is-bernoulli": {
+    "title": null
+  },
+  "is-binomial": {
+    "title": null
+  },
+  "is-poisson": {
+    "title": null
+  },
+  "is-normal": {
+    "title": null
+  },
+  "is-exponential": {
+    "title": "Exponential Distribution"
+  },
+  "is-lln": {
+    "title": "Law of Large Numbers"
+  },
+  "is-clt": {
+    "title": "Central Limit Theorem"
+  },
+  "is-sampling": {
+    "title": "Sampling Distributions"
+  },
+  "is-ci": {
+    "title": "Confidence Intervals"
+  },
+  "is-testing": {
+    "title": "Hypothesis Testing"
+  },
+  "is-pvalue": {
+    "title": null
+  },
+  "is-effect": {
+    "title": "Effect Size"
+  },
+  "is-ztest": {
+    "title": null
+  },
+  "is-ttest": {
+    "title": null
+  },
+  "is-chisquare": {
+    "title": "Chi-Square Tests"
+  },
+  "is-anova": {
+    "title": null
+  },
+  "is-regression": {
+    "title": "Linear Regression"
+  },
+  "is-nonparametric": {
+    "title": "Nonparametric Tests"
+  },
+  "k-6f9d06efbba4": {
+    "title": "Maximum Likelihood Estimation"
+  },
+  "k-7940731e1a06": {
+    "title": null
+  },
+  "k-00d06e86e896": {
+    "title": "Bayesian Statistics"
+  },
+  "k-6bef276f0e78": {
+    "title": "Priors and Posteriors"
+  },
+  "k-68fe4ca763f4": {
+    "title": null
+  },
+  "k-cf7789f3e41c": {
+    "title": null
+  },
+  "k-7c498f0ff058": {
+    "title": null
+  },
+  "k-63b3f19df567": {
+    "title": "Multivariate Statistics"
+  },
+  "k-8ac914fa2a17": {
+    "title": null
+  },
+  "k-9342a1d5e9ef": {
+    "title": "Time Series"
+  },
+  "k-885b891e7257": {
+    "title": null
+  },
+  "k-4b2ec24bd26e": {
+    "title": "State-Space Models"
+  },
+  "k-e0868babd222": {
+    "title": "Stochastic Processes"
+  },
+  "k-261db48f1b21": {
+    "title": null
+  },
+  "k-8ce6a82e62e6": {
+    "title": "Bayesian Networks"
+  },
+  "k-f9cc7290740d": {
+    "title": "Survival Analysis"
+  },
+  "k-f909fa4edc99": {
+    "title": "Hierarchical Models"
+  },
+  "k-11b346041e54": {
+    "title": "Causal Inference"
+  },
+  "k-c5249c2d5086": {
+    "title": null
+  },
+  "k-86ebcf944c5b": {
+    "title": "Propensity Scores"
+  },
+  "k-c47d7505d81e": {
+    "title": "Experimental Power"
+  },
+  "k-fec594eb5728": {
+    "title": "Multiple Testing"
+  },
+  "k-6c3dde2deeec": {
+    "title": "Decision Theory"
+  },
+  "k-d56a317d0b56": {
+    "title": "Uncertainty Quantification"
+  },
+  "k-07387eec8e2c": {
+    "title": "Binary"
+  },
+  "k-1f3336d21ec6": {
+    "title": "Hexadecimal"
+  },
+  "k-8fb0277cef3f": {
+    "title": null
+  },
+  "k-ed782d0c4990": {
+    "title": null
+  },
+  "k-cd4537a97123": {
+    "title": "Floating-point numbers"
+  },
+  "k-c1efaf083d26": {
+    "title": "Boolean logic"
+  },
+  "k-31012821f86c": {
+    "title": "Logic gates"
+  },
+  "k-f2051e941b56": {
+    "title": "Adders"
+  },
+  "k-50259e6d2daa": {
+    "title": null
+  },
+  "k-29eceb0862f5": {
+    "title": null
+  },
+  "k-853aedee603c": {
+    "title": "Memory and storage"
+  },
+  "k-5b4841e41fe9": {
+    "title": "Operating systems"
+  },
+  "k-c9d1c01960e8": {
+    "title": "The command line"
+  },
+  "k-e172ea8ad40f": {
+    "title": "Network layers"
+  },
+  "k-4314b0affdf8": {
+    "title": null
+  },
+  "k-882e1203097b": {
+    "title": null
+  },
+  "k-b2d166f7263c": {
+    "title": null
+  },
+  "k-a57d3ca6e891": {
+    "title": null
+  },
+  "k-7d331db941e6": {
+    "title": null
+  },
+  "k-2b26774dd390": {
+    "title": null
+  },
+  "k-8589e058be4a": {
+    "title": null
+  },
+  "k-4169a2c3e494": {
+    "title": null
+  },
+  "k-2256020bd515": {
+    "title": "Assembly language"
+  },
+  "k-9339d8618aba": {
+    "title": "Registers"
+  },
+  "k-617fea1b04c4": {
+    "title": null
+  },
+  "k-162615a59eb2": {
+    "title": "Caches"
+  },
+  "k-12a001d0d10e": {
+    "title": "Pipelining"
+  },
+  "k-551514b1fccb": {
+    "title": "Processes and threads"
+  },
+  "k-86fa3f583dee": {
+    "title": "CPU scheduling"
+  },
+  "k-1b3fa570cd8c": {
+    "title": "Synchronization"
+  },
+  "k-a950e7b7e641": {
+    "title": "Deadlock"
+  },
+  "k-299465b32055": {
+    "title": "Virtual memory"
+  },
+  "k-680d35024881": {
+    "title": "File systems"
+  },
+  "k-78aa313695b4": {
+    "title": null
+  },
+  "k-7d4986f04470": {
+    "title": null
+  },
+  "k-a7a6b930ebae": {
+    "title": null
+  },
+  "k-1ee4804084a5": {
+    "title": null
+  },
+  "k-0493735e17ef": {
+    "title": null
+  },
+  "k-a37bf82caee2": {
+    "title": null
+  },
+  "k-91f106b279df": {
+    "title": null
+  },
+  "k-a33d36d06343": {
+    "title": "Routing"
+  },
+  "k-292fc4c3ebf3": {
+    "title": null
+  },
+  "k-4a35f3095184": {
+    "title": "TCP congestion control"
+  },
+  "k-7e16c294fb1a": {
+    "title": "Virtual machines"
+  },
+  "k-0c1d4535a9ee": {
+    "title": null
+  },
+  "k-9fe126f83b52": {
+    "title": "Multicore and GPU architecture"
+  },
+  "k-1c6b490b86ac": {
+    "title": null
+  },
+  "k-a15766e0d0f3": {
+    "title": "Concurrency models"
+  },
+  "k-a2a19dc42b97": {
+    "title": "Locks and lock-free data structures"
+  },
+  "k-e874881a204f": {
+    "title": null
+  },
+  "k-8e685b78e74b": {
+    "title": "Parallel algorithms"
+  },
+  "k-8a9e0f45f220": {
+    "title": "Performance analysis"
+  },
+  "k-15bea04d0d2f": {
+    "title": "Distributed clocks"
+  },
+  "k-2412757a70db": {
+    "title": "Consistency"
+  },
+  "k-74e11f9d443d": {
+    "title": "Replication"
+  },
+  "k-c5a3ad464802": {
+    "title": "Consensus algorithms"
+  },
+  "k-e0f6db5129ce": {
+    "title": null
+  },
+  "k-a6c1950517e3": {
+    "title": null
+  },
+  "k-5f2750bc6c9e": {
+    "title": "Distributed transactions"
+  },
+  "k-470be3449c75": {
+    "title": "Messaging systems"
+  },
+  "k-48173dfc3026": {
+    "title": "Fault tolerance"
+  },
+  "k-c944c4c83c34": {
+    "title": "Load balancing"
+  },
+  "k-d9085ba81033": {
+    "title": null
+  },
+  "k-c60760d2f973": {
+    "title": "Cloud infrastructure"
+  },
+  "k-4d1ccc9a6167": {
+    "title": "Observability"
+  },
+  "a02-hex-encoding": {
+    "title": "Hexadecimal and character encoding"
+  },
+  "a03-logic-gates": {
+    "title": "Logic gates · AND, OR, NOT, and XOR"
+  },
+  "a04-adder": {
+    "title": "Build an adder from logic gates"
+  },
+  "a05-cpu-cycle": {
+    "title": "The CPU fetches, decodes, and executes"
+  },
+  "a06-memory": {
+    "title": "Why memory and storage are organized in layers"
+  },
+  "a07-os": {
+    "title": "How operating systems manage processes, files, and permissions"
+  },
+  "a08-command-line": {
+    "title": "Command-line basics · Navigate directories"
+  },
+  "a09-network-layers": {
+    "title": "How network layers work"
+  },
+  "a10-ip-subnet": {
+    "title": "IP addresses and subnets"
+  },
+  "a11-devices": {
+    "title": "How switches and routers find the next hop"
+  },
+  "a12-packets": {
+    "title": "Packets · Split, number, and reassemble a message"
+  },
+  "a13-dns": {
+    "title": "How DNS turns names into addresses"
+  },
+  "a14-tcp": {
+    "title": "TCP · The three-way handshake and reliable delivery"
+  },
+  "a15-udp": {
+    "title": "UDP · Keep teammate positions current"
+  },
+  "a16-http-https": {
+    "title": "HTTP and HTTPS · Requests, responses, and trusted connections"
+  },
+  "a17-web-journey": {
+    "title": "Trace and diagnose a web page request"
+  },
+  "a21-http-status": {
+    "title": "What HTTP status codes tell you (404 and 429)"
+  },
+  "a22-error-logs": {
+    "title": "Reading errors and logs"
+  },
+  "a-i01": {
+    "title": "Advanced digital logic and computer architecture"
+  },
+  "a-i02": {
+    "title": "Practical Linux and operating systems"
+  },
+  "a-i03": {
+    "title": "Advanced networking protocols, address families, flow control, and TLS"
+  },
+  "a-i04": {
+    "title": "Network engineering with VLANs, routing, and firewalls"
+  },
+  "a-i06": {
+    "title": "Virtualization and cloud availability after deployment"
+  }
+}

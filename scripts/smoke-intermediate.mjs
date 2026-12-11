@@ -1,3 +1,4 @@
+import { legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Run against the production preview with the same Pyodide runtime used by learners.
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
@@ -15,7 +16,7 @@ const lessons = [
   { id: "c-i04", track: "c", quiz: [0, 1, 2], transfer: "3" },
   { id: "c-i05", track: "c", quiz: [1, 2, 0], transfer: "1" },
 ];
-const btn = (p, name) => p.getByRole("button", { name, exact: true });
+const btn = (p, name) => p.getByRole("button", { name: legacySmokeMatch(p, name), exact: true });
 const click = (p, name) => btn(p, name).click();
 const next = p => btn(p, "下一步");
 const choose = (p, label, value) => p.getByLabel(label, { exact: true }).selectOption(value);
@@ -54,7 +55,7 @@ const pythonSolution = [
 
 async function python(p, challenge) {
   if (!challenge) {
-    await click(p, "运行");
+    await click(p, "Run");
     await p.locator(".code-out, .feedback.bad").first().waitFor({ timeout: 100000 });
     const loadError = p.locator(".feedback.bad");
     if (await loadError.count()) throw Error(await loadError.first().innerText());
@@ -70,7 +71,7 @@ async function python(p, challenge) {
   const results = p.locator(".code-checks");
   await results.waitFor({ timeout: 100000 });
   assert.equal(await p.locator(".checklist li[data-ok=true]").count(), 5, await results.innerText());
-  assert.match(await p.locator(".codesim .feedback.ok").innerText(), /全部检查通过。/);
+  assert.match(await p.locator(".codesim .feedback.ok").innerText(), /All checks passed\./);
 }
 
 async function checkLocked(p) {
@@ -134,7 +135,7 @@ try {
       if (/api\.openai\.com|generativelanguage\.googleapis\.com|\/api\/ai/.test(req.url())) ai.push(req.url());
     });
     await p.goto(base + "/#/courses?view=legacy");
-    await click(p, "中阶阶段");
+    await click(p, "Intermediate");
     await p.getByRole("searchbox").fill("b-i01");
     const first = p.locator(".academy-course a");
     assert.equal(await first.getAttribute("href"), "#/lesson/b-i01");
@@ -143,7 +144,7 @@ try {
     assert.equal(await p.locator("a.pm-card").count(), 2);
     assert.equal(await p.locator(".pm-card.planned a").count(), 0);
     await p.goto(base + "/#/lesson/c-i03");
-    assert.ok(await p.getByText("这一课还没有开放", { exact: true }).isVisible());
+    assert.ok(await p.getByRole("heading", { name: "Lesson not yet available", exact: true }).isVisible());
     for (const [i, lesson] of lessons.entries()) {
       await p.goto(base + "/#/lesson/" + lesson.id);
       const art = p.locator(".lesson-art");
@@ -187,7 +188,7 @@ try {
         await click(p, j === 2 ? "完成检查" : "下一题");
       }
       await next(p).click();
-      const input = p.getByLabel("你的答案（一个整数）");
+      const input = p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）"));
       await input.fill("999");
       await click(p, "检查答案");
       assert.ok(await next(p).isDisabled());
@@ -196,13 +197,14 @@ try {
       await next(p).click();
       assert.equal(await p.locator(".foundation-sources a").count(), 3);
       if (lesson.id === "c-i04") {
-        assert.equal(await p.getByRole("link", { name: "下一课", exact: true }).getAttribute("href"), "#/lesson/c-i05");
+        assert.equal(await p.getByRole("link", { name: legacySmokeUi(p, "下一课"), exact: true }).getAttribute("href"), "#/lesson/c-i05");
       }
       const record = await p.evaluate(id => JSON.parse(localStorage.getItem("nico-progress")).lessons[id], lesson.id);
       assert.equal(record.quizTotal, 4);
       assert.equal(record.firstTryCorrect, 0);
       await p.reload();
-      assert.match(await p.locator(".lesson-head").innerText(), /已完成/);
+      await p.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await p.locator(".lesson-head .pill.done").isVisible());
       await fits(p);
       passed++;
       console.log("PASS " + width + "px " + lesson.id + " · 插图、真实结果、反馈、迁移、进度");

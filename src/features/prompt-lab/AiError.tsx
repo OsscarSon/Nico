@@ -1,9 +1,21 @@
 import { aiArt } from "../../ai/art";
-import type { AiFail } from "../../ai/protocol";
+import type { AiErrorCode, AiFail } from "../../ai/protocol";
 import { Feedback } from "../../components/ui";
 import { artUrl } from "../../art";
 
-/** AI 调用失败时的说明：如实显示原因和多久后可以再试；额度用完时配一张图（图出了才显示）。 */
+const explanation: Record<AiErrorCode, string> = {
+  disabled: "AI service unavailable. Local checks still work.",
+  not_configured: "The AI service has not been configured.",
+  origin_forbidden: "This site is not authorized to use the AI service.",
+  bad_request: "The AI service rejected this request. Try a shorter prompt.",
+  rate_limited: "Too many requests. Wait before trying again.",
+  quota_exhausted: "You've used today's AI quota. Try again tomorrow.",
+  upstream_error: "The AI service returned an error. Try again later.",
+  timeout: "The AI service did not respond in time. You can retry.",
+  bad_output: "The response could not be used. You can retry.",
+  network: "The AI service could not be reached. Check your connection and try again.",
+};
+
 export function AiError({ error }: { error: AiFail }) {
   return (
     <>
@@ -11,8 +23,8 @@ export function AiError({ error }: { error: AiFail }) {
         <img className="empty-art" src={artUrl(aiArt.quota)} alt="" width={400} height={300} />
       )}
       <Feedback ok={false}>
-        {error.message}
-        {error.retryAfterSec ? `（约 ${error.retryAfterSec} 秒后可再试）` : ""}
+        {explanation[error.code]}
+        {error.retryAfterSec ? ` Try again in about ${error.retryAfterSec} seconds.` : ""}
       </Feedback>
     </>
   );

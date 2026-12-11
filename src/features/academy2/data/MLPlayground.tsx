@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { z } from "zod";
+import { modelFeedbackText } from "../../../content/immersion/modelFeedbackCopy";
 import {
   irisTable,
   airTable,
@@ -91,11 +92,28 @@ const relevantModes: Mode[] = [
   "regression",
   "clustering",
 ];
+const modelTitles: Record<ModelKind, string> = {
+  linear: "Linear regression",
+  ridge: "Ridge regression",
+  logistic: "Logistic regression",
+  softmax: "Softmax multinomial logistic regression",
+  knn: "K-nearest neighbors",
+  bayes: "Gaussian naive Bayes",
+  tree: "CART decision tree",
+  forest: "Random forest",
+  svm: "Linear SVM",
+  boosting: "Gradient-boosted trees",
+  neural: "Two-layer neural network",
+  kmeans: "K-means",
+  hierarchy: "Agglomerative hierarchical clustering",
+  dbscan: "DBSCAN",
+};
+
 const modeLabels: Record<Mode, string> = {
-  classification: "二元分类",
-  multiclass: "多类别分类",
-  regression: "连续回归",
-  clustering: "无监督聚类",
+  classification: "Binary classification",
+  multiclass: "Multiclass classification",
+  regression: "Regression",
+  clustering: "Unsupervised clustering",
 };
 const format = (value: number | null | undefined) =>
   value == null ? "—" : Number(value.toPrecision(5)).toString();
@@ -177,42 +195,42 @@ function Measure({ title, result }: { title: string; result: Metrics }) {
 function summarize(result: MLResult) {
   const { options: h } = result;
   return [
-    "# " + modelNames[result.model] + " · 训练报告",
-    "数据内容指纹 " + result.fingerprint,
+    "# " + modelTitles[result.model] + " · Training report",
+    "Dataset fingerprint: " + result.fingerprint,
     result.evaluation === "final"
-      ? "Final Evaluation · 最终评估"
-      : "Development · 验证集调参",
-    "任务=" +
+      ? "Final evaluation"
+      : "Development · Validation tuning",
+    "Task: " +
       modeLabels[h.mode] +
-      "，数据划分种子=" +
+      ", split seed: " +
       h.seed +
-      "，阈值=" +
+      ", threshold: " +
       h.threshold +
-      "。",
-    "特征 " +
+      ".",
+    "Features: " +
       h.features.join(", ") +
-      "；目标字段 " +
-      (h.mode !== "clustering" ? h.target : "无") +
-      (h.mode === "classification" ? "；正类 " + h.positive : "") +
-      "。",
-    "训练 " +
+      " · Target: " +
+      (h.mode !== "clustering" ? h.target : "None") +
+      (h.mode === "classification" ? " · Positive class: " + h.positive : "") +
+      ".",
+    "Train: " +
       result.trainSize +
-      " · 验证 " +
+      " · Validation: " +
       result.validationSize +
-      " · 测试 " +
+      " · Test: " +
       result.testSize +
-      " · 拟合记录 " +
+      " · Fitted rows: " +
       result.fittedSize +
-      "。",
-    "实际耗时 " + result.elapsed.toFixed(3) + " ms。",
+      ".",
+    "Observed runtime: " + result.elapsed.toFixed(3) + " ms.",
     h.leakDemo
-      ? "泄漏对照预处理读取全表，指标不能作为正式测试报告。"
-      : "监督模型只使用训练记录拟合预处理器。",
-    result.details,
-    "超参数 " + JSON.stringify(h),
+      ? "The leakage comparison fits preprocessing with access to the full dataset. Its metrics are unsuitable for final evaluation."
+      : "Supervised models fit their preprocessors using training records only.",
+    modelFeedbackText(result.details),
+    "Hyperparameters: " + JSON.stringify(h),
     ...(result.validation
       ? [
-          "## 验证",
+          "## Validation",
           ...metricRows(result.validation).map(
             ([name, value]) => "- " + name + " " + format(value),
           ),
@@ -220,14 +238,14 @@ function summarize(result: MLResult) {
       : []),
     ...(result.test
       ? [
-          "## 最终测试",
+          "## Final test",
           ...metricRows(result.test).map(
             ([name, value]) => "- " + name + " " + format(value),
           ),
         ]
       : []),
     ...(result.cv.length
-      ? ["## 训练集内部交叉验证", result.cv.map(format).join(", ")]
+      ? ["## Cross-validation within the training set", result.cv.map(format).join(", ")]
       : []),
   ].join("\n\n");
 }
@@ -354,7 +372,7 @@ export default function MLPlayground({
           : undefined,
       };
       if (type === "compare") {
-        if (!result) throw Error("先训练基准模型。");
+        if (!result) throw Error("Train a baseline model first.");
         const next = await runML(data, {
           ...result.options,
           model: other,
@@ -363,43 +381,43 @@ export default function MLPlayground({
         });
         if (!current()) return;
         if (!compareOnHoldout(result, next))
-          throw Error("数据或评估配置改变，无法比较。");
+          throw Error("The data or evaluation configuration changed. The results are not comparable.");
         setComparison(next);
         onEvidence?.({ source, result, comparison: next, final: finalResult });
       } else if (type === "final") {
         if (!result || finalized.current.has(result.fingerprint))
           throw Error(
-            "此数据的本次实验已解锁留出测试。后续调参只能使用验证集。",
+            "The holdout test for this dataset has already been released in this session. Continue tuning on the validation set only.",
           );
         const next = await runML(data, result.options, "final");
         if (!current()) return;
         if (next.fingerprint !== result.fingerprint || !next.test)
-          throw Error("数据改变或无法核验最终评估。");
+          throw Error("The data changed or the final evaluation could not be verified.");
         finalized.current.add(next.fingerprint);
         setFinalResult(next);
         setShowTest(true);
         onEvidence?.({ source, result, comparison, final: next });
       } else if (type === "leak") {
-        if (!result) throw Error("先完成按训练集拟合的模型。");
+        if (!result) throw Error("Fit a model on the training set first.");
         const next = await runML(data, { ...inputs, leakDemo: true });
         if (current()) setLeak(next);
       } else if (type === "contrast") {
-        if (!result) throw Error("先取得基准训练结果。");
+        if (!result) throw Error("Obtain the baseline result first.");
         const h = result.options;
         let next: SplitOptions = { ...h, query: undefined };
         let title: string;
         if (["tree", "forest", "boosting"].includes(h.model)) {
           const depth = h.depth <= 2 ? 6 : 1;
           next = { ...next, depth };
-          title = "同模型深度 " + depth;
+          title = "Same model with depth " + depth;
         } else if (h.model === "knn") {
           const k = h.k === 1 ? 11 : 1;
           next = { ...next, k };
-          title = "同模型邻居数 " + k;
+          title = "Same model with neighbor count " + k;
         } else if (h.model === "bayes") {
           const standard = !h.standard;
           next = { ...next, standard };
-          title = standard ? "高斯模型 · 标准化" : "高斯模型 · 使用原始尺度";
+          title = standard ? "Gaussian model · standardized" : "Gaussian model · original scale";
         } else {
           const lambda = h.lambda < 0.25 ? 0.6 : 0;
           next = {
@@ -407,7 +425,7 @@ export default function MLPlayground({
             lambda,
             model: h.model === "linear" ? "ridge" : h.model,
           };
-          title = "L2 系数 " + lambda;
+          title = "L2 coefficient " + lambda;
         }
         const value = await runML(data, next);
         if (current()) setContrast({ title, value });
@@ -426,7 +444,7 @@ export default function MLPlayground({
       }
     } catch (e) {
       if (current())
-        setError(e instanceof Error ? e.message : "无法完成训练。");
+        setError(e instanceof Error ? modelFeedbackText(e.message) : "Training could not complete.");
     } finally {
       setBusy(false);
     }
@@ -484,14 +502,14 @@ export default function MLPlayground({
       )}
       <div className="p3-grid p3-ml-grid">
         <section className="a2-panel p3-card">
-          <h2>训练配置</h2>
+          <h2>Training configuration</h2>
           <p>
             {source === "iris"
-              ? "UCI Iris · 花卉测量"
+              ? "UCI Iris · Flower measurements"
               : source === "air"
-                ? "纽约 Air Quality · 现场测量"
-                : "本地数据"}{" "}
-            · {data.rows.length} 行
+                ? "New York Air Quality · Field measurements"
+                : "Local dataset"}{" "}
+            · {data.rows.length} rows
             {source !== "local" && (
               <>
                 {" "}
@@ -501,7 +519,7 @@ export default function MLPlayground({
                   target="_blank"
                   rel="noreferrer"
                 >
-                  数据来源 ↗
+                  Data source ↗
                 </a>
               </>
             )}
@@ -516,7 +534,7 @@ export default function MLPlayground({
                   setFileText("");
                 }}
               >
-                使用 Iris
+                Use Iris
               </button>
               <button
                 type="button"
@@ -526,13 +544,13 @@ export default function MLPlayground({
                   setFileText("");
                 }}
               >
-                使用 Air Quality
+                Use Air Quality
               </button>
             </div>
             <details>
-              <summary>选择自定义数据</summary>
+              <summary>Choose custom data</summary>
               <label>
-                数据格式
+                Data format
                 <select
                   value={formatType}
                   onChange={(e) =>
@@ -544,7 +562,7 @@ export default function MLPlayground({
                 </select>
               </label>
               <label>
-                粘贴训练数据
+                Paste training data
                 <textarea
                   rows={3}
                   maxLength={maxImport}
@@ -563,14 +581,14 @@ export default function MLPlayground({
                     );
                     setFileText(text);
                   } catch (e) {
-                    setError(e instanceof Error ? e.message : "无法读取数据。");
+                    setError(e instanceof Error ? e.message : "The data could not be read.");
                   }
                 }}
               >
-                导入训练数据
+                Import training data
               </button>
               <label>
-                选取 CSV 或 JSON 文件
+                Choose a CSV or JSON file
                 <input
                   type="file"
                   accept=".csv,.json"
@@ -578,7 +596,7 @@ export default function MLPlayground({
                     const file = e.target.files?.[0];
                     if (!file) return;
                     try {
-                      if (file.size > maxImport * 4) throw Error("文件过大。");
+                      if (file.size > maxImport * 4) throw Error("The file is too large.");
                       const kind = file.name.toLowerCase().endsWith(".json")
                           ? "json"
                           : "csv",
@@ -591,7 +609,7 @@ export default function MLPlayground({
                       setFileText(input);
                     } catch (e) {
                       setError(
-                        e instanceof Error ? e.message : "文件无法读取。",
+                        e instanceof Error ? e.message : "The file could not be read.",
                       );
                     }
                   }}
@@ -600,7 +618,7 @@ export default function MLPlayground({
             </details>
             <div className="p3-fields">
               <label>
-                机器学习任务
+                Machine learning task
                 <select
                   value={options.mode}
                   onChange={(e) => {
@@ -641,21 +659,21 @@ export default function MLPlayground({
                 </select>
               </label>
               <label>
-                训练模型
+                Model
                 <select
                   value={options.model}
                   onChange={(e) => update("model", e.target.value as ModelKind)}
                 >
                   {models(options.mode).map((model) => (
                     <option key={model} value={model}>
-                      {modelNames[model]}
+                      {modelTitles[model]}
                     </option>
                   ))}
                 </select>
               </label>
               {options.mode !== "clustering" && (
                 <label>
-                  标签列
+                  Label column
                   <select
                     value={options.target}
                     onChange={(e) => {
@@ -686,7 +704,7 @@ export default function MLPlayground({
               )}
               {options.mode === "classification" && (
                 <label>
-                  正类（其余标签并入负类）
+                  Positive class (all other labels become negative)
                   <select
                     value={options.positive}
                     onChange={(e) => update("positive", e.target.value)}
@@ -699,7 +717,7 @@ export default function MLPlayground({
               )}
             </div>
             <fieldset className="p3-feature-list">
-              <legend>输入特征</legend>
+              <legend>Input features</legend>
               {numeric
                 .filter(
                   (key) =>
@@ -724,39 +742,39 @@ export default function MLPlayground({
                 ))}
             </fieldset>
             <div className="p3-fields">
-              {booleanSetting("standard", "标准化数值特征")}
-              {booleanSetting("pca", "PCA 压缩为两个主成分")}
+              {booleanSetting("standard", "Standardize numeric features")}
+              {booleanSetting("pca", "Reduce to two principal components")}
             </div>
             <details>
-              <summary>切分与超参数</summary>
+              <summary>Data splits and hyperparameters</summary>
               <div className="p3-fields">
-                {numberSetting("seed", "随机种子", 0, 2147483647)}
+                {numberSetting("seed", "Random seed", 0, 2147483647)}
                 {options.mode !== "clustering" && (
                   <>
-                    {numberSetting("trainPercent", "训练比例 (%)", 40, 80)}
-                    {numberSetting("validationPercent", "验证比例 (%)", 10, 30)}
+                    {numberSetting("trainPercent", "Training share (%)", 40, 80)}
+                    {numberSetting("validationPercent", "Validation share (%)", 10, 30)}
                     {numberSetting(
                       "folds",
-                      "训练集交叉验证折数（0 表示关闭）",
+                      "Cross-validation folds on the training set (0 to disable)",
                       0,
                       8,
                     )}
                   </>
                 )}
-                {numberSetting("epochs", "迭代轮数 / 树数", 1, 500)}
-                {numberSetting("rate", "学习率", 0.0001, 1, 0.01)}
-                {numberSetting("lambda", "L2 正则系数", 0, 2, 0.01)}
-                {numberSetting("k", "邻居 / 簇 / 隐藏层大小", 1, 32)}
-                {numberSetting("depth", "树深上限", 1, 8)}
+                {numberSetting("epochs", "Epochs or trees", 1, 500)}
+                {numberSetting("rate", "Learning rate", 0.0001, 1, 0.01)}
+                {numberSetting("lambda", "L2 regularization coefficient", 0, 2, 0.01)}
+                {numberSetting("k", "Neighbors, clusters, or hidden layer size", 1, 32)}
+                {numberSetting("depth", "Maximum tree depth", 1, 8)}
                 {options.model === "dbscan" &&
-                  numberSetting("epsilon", "DBSCAN 邻域半径", 0.01, 20, 0.05)}
+                  numberSetting("epsilon", "DBSCAN neighborhood radius", 0.01, 20, 0.05)}
                 {options.mode === "classification" && (
                   <>
-                    {numberSetting("threshold", "正类阈值", 0, 1, 0.01)}
-                    {booleanSetting("balance", "仅对训练集重采样以均衡两类")}
+                    {numberSetting("threshold", "Positive class threshold", 0, 1, 0.01)}
+                    {booleanSetting("balance", "Resample only the training set to balance the classes")}
                     {booleanSetting(
                       "selfTrain",
-                      "遮盖部分训练标签，使用 90% 置信阈值自训练",
+                      "Hide some training labels and self-train at a 90% confidence threshold",
                     )}
                   </>
                 )}
@@ -764,7 +782,7 @@ export default function MLPlayground({
             </details>
             {options.mode !== "clustering" && (
               <label>
-                自定义预测，按特征勾选顺序用逗号分隔
+                Custom prediction input, comma-separated in selected feature order
                 <input
                   value={query}
                   onChange={(e) => {
@@ -782,9 +800,9 @@ export default function MLPlayground({
             disabled={busy || !options.features.length}
             onClick={() => void train("fit")}
           >
-            训练与预测
+            Train and predict
           </button>
-          {busy && <p role="status">正在 Worker 中计算…</p>}
+          {busy && <p role="status">Computing in a worker…</p>}
           {error && (
             <p role="alert" className="feedback bad">
               {error}
@@ -792,49 +810,49 @@ export default function MLPlayground({
           )}
         </section>
         <section className="a2-panel p3-card">
-          <h2>实验结果</h2>
+          <h2>Results</h2>
           {!result && (
             <p>
-              选择数据及特征，然后运行训练。验证集用于比较，完成选择后查看留出的测试集。
+              Select a dataset and features, then train a model. Compare models on the validation set before opening the holdout results.
             </p>
           )}
           {result && (
             <>
               <p>
-                {modelNames[result.model]} · 实测 {result.elapsed.toFixed(1)} ms
+                {modelTitles[result.model]} · Runtime {result.elapsed.toFixed(1)} ms
               </p>
-              <p>{result.details}</p>
+              <p>{modelFeedbackText(result.details)}</p>
               <dl className="p3-values">
                 <div>
-                  <dt>训练</dt>
+                  <dt>Train</dt>
                   <dd>{result.trainSize}</dd>
                 </div>
                 <div>
-                  <dt>验证</dt>
+                  <dt>Validation</dt>
                   <dd>{result.validationSize}</dd>
                 </div>
                 <div>
-                  <dt>测试</dt>
+                  <dt>Test</dt>
                   <dd>{result.testSize}</dd>
                 </div>
                 <div>
-                  <dt>实际拟合</dt>
+                  <dt>Fitted rows</dt>
                   <dd>{result.fittedSize}</dd>
                 </div>
                 <div>
-                  <dt>缺标签丢弃</dt>
+                  <dt>Dropped for missing label</dt>
                   <dd>{result.dropped}</dd>
                 </div>
               </dl>
               {result.pseudo !== undefined && (
                 <p>
-                  本轮实际纳入 {result.pseudo}{" "}
-                  个伪标签。验证与测试仍用原始标签。
+                  This run included {result.pseudo}{" "}
+                  pseudo-labels. Validation and test use the original labels.
                 </p>
               )}
               {result.queryPrediction !== undefined && (
                 <p role="status">
-                  自定义输入预测{" "}
+                  Prediction for custom input{" "}
                   {result.classNames?.[result.queryPrediction] ??
                     format(result.queryPrediction)}
                 </p>
@@ -847,27 +865,27 @@ export default function MLPlayground({
                 </p>
               )}
               {result.validation && (
-                <Measure title="验证集指标" result={result.validation} />
+                <Measure title="Validation metrics" result={result.validation} />
               )}
               {result.cv.length > 0 && (
-                <p>训练集内各折 {result.cv.map(format).join(" · ")}</p>
+                <p>Training-fold scores: {result.cv.map(format).join(" · ")}</p>
               )}
               {result.gap !== undefined && (
-                <p>训练准确率减验证准确率 {format(result.gap)}</p>
+                <p>Training minus validation accuracy: {format(result.gap)}</p>
               )}
               {result.variances && (
                 <p>
-                  PCA 主方向样本方差 {result.variances.map(format).join(" · ")}
+                  PCA component sample variances: {result.variances.map(format).join(" · ")}
                 </p>
               )}
               {result.labels && (
                 <p>
-                  聚类标签计数{" "}
+                  Cluster membership counts{" "}
                   {[...new Set(result.labels)]
                     .sort((a, b) => a - b)
                     .map(
                       (n) =>
-                        (n < 0 ? "噪声" : "簇 " + n) +
+                        (n < 0 ? "Noise" : "Cluster " + n) +
                         " " +
                         result.labels!.filter((v) => v === n).length,
                     )
@@ -878,18 +896,18 @@ export default function MLPlayground({
                 <XYChart
                   title={
                     result.options.mode === "clustering"
-                      ? "聚类迭代曲线"
-                      : "训练 Loss 曲线"
+                      ? "Clustering objective by iteration"
+                      : "Training loss curve"
                   }
                   points={result.losses.map((y, i) => ({ x: i + 1, y }))}
-                  xLabel="轮次"
-                  yLabel="训练目标"
+                  xLabel="Iteration"
+                  yLabel="Training objective"
                   line
                 />
               )}
               {result.labels && (
                 <XYChart
-                  title="聚类与噪声分布"
+                  title="Clusters and noise"
                   points={result.points.map((row) => ({
                     ...row,
                     group: row.label,
@@ -899,10 +917,10 @@ export default function MLPlayground({
                 />
               )}
               {result.options.mode !== "clustering" && (
-                <section aria-label="Final Evaluation · 最终评估">
-                  <h3>Final Evaluation · 最终评估</h3>
+                <section aria-label="Final evaluation">
+                  <h3>Final evaluation</h3>
                   <p>
-                    先用验证集选模型和参数。确认本轮方案后，再运行留出评估。同一工作台会话内，每份数据只解锁一次。测试集已经查看时，继续调参属于探索。
+                    Select the model and parameters on the validation set. Run final evaluation once you settle on a configuration. Each dataset’s test results can be unlocked once per session. Any later tuning is exploratory.
                   </p>
                   <button
                     type="button"
@@ -918,32 +936,32 @@ export default function MLPlayground({
                         : void train("final")
                     }
                   >
-                    {showTest ? "收起测试集结果" : "显示留出测试集"}
+                    {showTest ? "Hide test results" : "Show holdout test results"}
                   </button>
                 </section>
               )}
               {showTest && finalResult?.test && (
                 <>
-                  <Measure title="测试集指标" result={finalResult.test} />
+                  <Measure title="Test metrics" result={finalResult.test} />
                   {finalResult.test.kind === "classification" && (
                     <>
-                      <table className="p3-confusion" aria-label="混淆矩阵">
-                        <caption>混淆矩阵（行是真实标签）</caption>
+                      <table className="p3-confusion" aria-label="Confusion matrix">
+                        <caption>Confusion matrix (rows are actual labels)</caption>
                         <thead>
                           <tr>
-                            <th scope="col">实际 / 预测</th>
-                            <th scope="col">负</th>
-                            <th scope="col">正</th>
+                            <th scope="col">Actual / predicted</th>
+                            <th scope="col">Negative</th>
+                            <th scope="col">Positive</th>
                           </tr>
                         </thead>
                         <tbody>
                           <tr>
-                            <th scope="row">负</th>
+                            <th scope="row">Negative</th>
                             <td>{finalResult.test.tn}</td>
                             <td>{finalResult.test.fp}</td>
                           </tr>
                           <tr>
-                            <th scope="row">正</th>
+                            <th scope="row">Positive</th>
                             <td>{finalResult.test.fn}</td>
                             <td>{finalResult.test.tp}</td>
                           </tr>
@@ -951,7 +969,7 @@ export default function MLPlayground({
                       </table>
                       {!!finalResult.test.roc.length && (
                         <XYChart
-                          title="ROC 曲线"
+                          title="ROC curve"
                           points={finalResult.test.roc.map(([x, y]) => ({
                             x,
                             y,
@@ -963,7 +981,7 @@ export default function MLPlayground({
                       )}
                       {!!finalResult.boundary && (
                         <XYChart
-                          title="模型决策边界与测试观测"
+                          title="Decision boundary and test observations"
                           points={finalResult.points.map((row) => ({
                             ...row,
                             group: row.label,
@@ -971,7 +989,7 @@ export default function MLPlayground({
                           boundary={finalResult.boundary}
                           xLabel={result.features[0]}
                           yLabel={result.features[1]}
-                          caption="背景按预测阈值着色；点的颜色为实际标签（蓝负、橙正）。其余特征固定于拟合中位数。"
+                          caption="The background shows predictions at the selected threshold. Points show actual labels (blue for negative and orange for positive). Other features are fixed at the fitted medians."
                         />
                       )}
                     </>
@@ -981,15 +999,15 @@ export default function MLPlayground({
                       className="p3-table-scroll"
                       tabIndex={0}
                       role="region"
-                      aria-label="多类别混淆矩阵，可横向滚动"
+                      aria-label="Multiclass confusion matrix, scrollable horizontally"
                     >
-                      <table aria-label="多类别混淆矩阵">
+                      <table aria-label="Multiclass confusion matrix">
                         <caption>
-                          混淆矩阵。行是真实类别，列是预测类别。
+                          Confusion matrix. Rows are actual classes and columns are predictions.
                         </caption>
                         <thead>
                           <tr>
-                            <th scope="col">实际 / 预测</th>
+                            <th scope="col">Actual / predicted</th>
                             {finalResult.test.perClass.map(({ label }) => (
                               <th scope="col" key={label}>
                                 {label}
@@ -1012,9 +1030,9 @@ export default function MLPlayground({
                   )}
                   {finalResult.test.kind === "regression" && (
                     <XYChart
-                      title="实际值与模型预测"
-                      xLabel="实际"
-                      yLabel="预测"
+                      title="Actual values and model predictions"
+                      xLabel="Actual"
+                      yLabel="Predicted"
                       points={(finalResult.values ?? [])
                         .filter((row) => row.subset === "test")
                         .map((row) => ({ x: row.label, y: row.prediction }))}
@@ -1028,10 +1046,10 @@ export default function MLPlayground({
       </div>
       {result && options.mode !== "clustering" && (
         <section className="a2-panel p3-card">
-          <h2>同一切分比较模型</h2>
+          <h2>Compare models on the same split</h2>
           <div className="p3-fields">
             <label>
-              对比模型
+              Comparison model
               <select
                 value={
                   models(options.mode).includes(other)
@@ -1042,7 +1060,7 @@ export default function MLPlayground({
               >
                 {models(options.mode).map((model) => (
                   <option key={model} value={model}>
-                    {modelNames[model]}
+                    {modelTitles[model]}
                   </option>
                 ))}
               </select>
@@ -1053,7 +1071,7 @@ export default function MLPlayground({
               disabled={busy || other === result.model}
               onClick={() => void train("compare")}
             >
-              训练对比模型
+              Train comparison model
             </button>
             <button
               className="btn secondary"
@@ -1061,7 +1079,7 @@ export default function MLPlayground({
               disabled={busy}
               onClick={() => void train("leak")}
             >
-              运行预处理泄漏对照
+              Run preprocessing leakage comparison
             </button>
             <button
               className="btn secondary"
@@ -1069,34 +1087,34 @@ export default function MLPlayground({
               disabled={busy}
               onClick={() => void train("contrast")}
             >
-              运行模型复杂度对照
+              Compare model complexity
             </button>
           </div>
           {comparison?.validation && (
             <Measure
-              title={modelNames[comparison.model] + " · 同一验证集"}
+              title={modelTitles[comparison.model] + " · Same validation set"}
               result={comparison.validation}
             />
           )}
           {contrast?.value.validation && (
             <>
               <Measure
-                title={contrast.title + " · 同一验证集"}
+                title={contrast.title + " · Same validation set"}
                 result={contrast.value.validation}
               />
               {contrast.value.gap !== undefined && (
-                <p>对照组训练与验证准确率差 {format(contrast.value.gap)}。</p>
+                <p>Comparison run’s training minus validation accuracy: {format(contrast.value.gap)}.</p>
               )}
             </>
           )}
           {leak?.validation && (
             <>
               <Measure
-                title="全表拟合预处理 · 泄漏对照"
+                title="Preprocess on the full table · Leakage comparison"
                 result={leak.validation}
               />
               <p>
-                预处理已读到验证和测试集的统计量。准确率未必提高，但实验已破坏留出假设。
+                Preprocessing used statistics from the validation and test sets, which violates the holdout design regardless of whether accuracy improves.
               </p>
             </>
           )}
@@ -1125,7 +1143,7 @@ export default function MLPlayground({
           const saved = storeSchema.parse(raw),
             h = saved.options as SplitOptions;
           if (!models(h.mode).includes(h.model))
-            throw Error("恢复文件包含未知模型。");
+            throw Error("The restore file contains an unknown model.");
           const table =
             saved.source === "iris"
               ? irisTable
@@ -1156,15 +1174,15 @@ export default function MLPlayground({
                 saveReport(
                   "experiment",
                   topic ?? "ml",
-                  modelNames[result.model] + " · 训练记录",
+                  modelTitles[result.model] + " · Training record",
                   text,
                 )
-                  ? "报告已保存并下载。"
-                  : "已下载报告。浏览器存储不可用。",
+                  ? "Report saved and downloaded."
+                  : "Report downloaded. Browser storage is unavailable.",
               );
             }}
           >
-            保存和下载训练报告
+            Save and download training report
           </button>
           {!!result.values?.length && (
             <button
@@ -1186,7 +1204,7 @@ export default function MLPlayground({
                 )
               }
             >
-              导出真实预测 CSV
+              Export predictions as CSV
             </button>
           )}
           {notice && <p role="status">{notice}</p>}

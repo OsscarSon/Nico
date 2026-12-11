@@ -1,3 +1,4 @@
+import { legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Three full conclusion lessons through the public browser UI, no injected progress.
 import assert from "node:assert/strict";
 import { mkdirSync } from "node:fs";
@@ -20,7 +21,7 @@ document.querySelector("#estimate").addEventListener("click", function () {
     : "请输入有效数字";
 });`;
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
-const button = (page, name) => page.getByRole("button", { name, exact: true });
+const button = (page, name) => page.getByRole("button", { name: legacySmokeMatch(page, name), exact: true });
 const next = (page) => button(page, "下一步");
 const click = (page, name) => button(page, name).click();
 const noOverflow = async page => assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1));
@@ -37,16 +38,16 @@ async function webChallenge(page) {
   await page.locator('.checklist li[data-ok="false"]').first().waitFor();
   assert.ok(await next(page).isDisabled());
   await fillCode(page, portfolio);
-  const preview = page.frameLocator('iframe[title="网页预览"]').first();
+  const preview = page.frameLocator('iframe[title="Web page preview"]').first();
   await preview.locator("#projects li").first().waitFor();
   assert.equal(await preview.locator("#projects li").count(), 2);
   assert.equal(await preview.locator("header nav a").getAttribute("href"), "#projects");
   await click(page, "检查答案");
-  await contains(page, "全部检查通过");
+  await contains(page, "All checks passed");
 }
 
 async function tryCalculator(page) {
-  await click(page, "运行");
+  await click(page, "Run");
   const preview = page.frameLocator('iframe[title="页面预览"]').first();
   await preview.locator("#pages").fill("37");
   await preview.locator("#speed").fill("4");
@@ -64,7 +65,7 @@ async function jsChallenge(page) {
   await fillCode(page, calculator);
   await tryCalculator(page);
   await click(page, "检查答案");
-  await contains(page, "全部检查通过");
+  await contains(page, "All checks passed");
 }
 
 async function releaseChallenge(page) {
@@ -117,13 +118,13 @@ try {
       await art.evaluate(image => image.decode());
       assert.match(await art.getAttribute("src"), new RegExp("lesson-" + id + "\\.png$"));
       assert.ok(await art.evaluate(image => image.naturalWidth > 0 && getComputedStyle(image).objectFit === "contain" && Math.abs(image.width / image.height - 16 / 9) < 0.02));
-      assert.match(await page.locator(".lesson-head").innerText(), /草稿/);
+      assert.equal(await page.locator(".lesson-head .pill.draft").count(), 1);
       await noOverflow(page);
       if (width !== 360) await page.screenshot({ path: `${output}/${id}-${width}.png` });
 
       for (let step = 0; step < 5; step++) await next(page).click();
       if (index === 0) {
-        const frame = page.frameLocator('iframe[title="网页预览"]');
+        const frame = page.frameLocator('iframe[title="Web page preview"]');
         await frame.getByRole("link", { name: "看作品" }).waitFor();
         assert.equal(await frame.locator("#projects li").count(), 2);
       } else if (index === 1) await tryCalculator(page);
@@ -142,7 +143,7 @@ try {
         await click(page, q < 2 ? "下一题" : "完成检查");
       }
       await next(page).click();
-      const answer = page.getByLabel("你的答案（一个整数）");
+      const answer = page.getByLabel(legacySmokeUi(page, "你的答案（一个整数）"));
       await answer.fill("99");
       await click(page, "检查答案");
       assert.ok(await next(page).isDisabled());
@@ -153,10 +154,11 @@ try {
       assert.equal(record.quizTotal, 4);
       assert.equal(record.firstTryCorrect, 0);
       assert.equal(await page.locator(".foundation-sources a").count(), 3);
-      if (index < 2) assert.equal(await page.getByRole("link", { name: "下一课", exact: true }).getAttribute("href"), "#/lesson/" + ids[index + 1]);
-      else assert.equal(await page.getByRole("navigation", { name: "课时导航" }).getByRole("link", { name: "回到路线", exact: true }).getAttribute("href"), "#/paths/b");
+      if (index < 2) assert.equal(await page.getByRole("link", { name: legacySmokeUi(page, "下一课"), exact: true }).getAttribute("href"), "#/lesson/" + ids[index + 1]);
+      else assert.equal(await page.locator(".stepnav").locator('a[href="#/paths/b"]').getAttribute("href"), "#/paths/b");
       await page.reload();
-      assert.match(await page.locator(".lesson-head").innerText(), /已完成/);
+      await page.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await page.locator(".lesson-head .pill.done").isVisible());
       await noOverflow(page);
       console.log(`PASS ${width}px ${id}: illustration, free task, failure/recovery, challenge, quiz, transfer, saved completion`);
     }

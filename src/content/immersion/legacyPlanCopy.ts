@@ -1,0 +1,91 @@
+const unitTopics: Readonly<Record<string, string>> = {
+  "A-U01": "Instruction sets and assembly|Pipelining|Cache hierarchy|Multicore processors",
+  "A-U02": "Scheduling|Synchronization and deadlock|Virtual memory|File systems",
+  "A-U03": "Protocol layers|Reliable transport|Routing algorithms|Performance analysis",
+  "A-U04": "Clocks and consistency|Replication|Consensus|Distributed transactions",
+  "A-U05": "Security models|Cryptographic protocols|System security|Threat modeling",
+  "A-U06": "Container orchestration|Infrastructure as code|Observability|Reliability",
+  "A-U07": "Concurrency models|Synchronization|Parallel algorithms|Scalability",
+  "A-U08": "Sockets|Protocol experiments|Measurement|Fault injection",
+  "B-U01": "Complexity|Trees and heaps|Graph algorithms|Dynamic programming",
+  "B-U02": "Divide and conquer|Proving greedy algorithms correct|Amortized analysis|NP-completeness",
+  "B-U03": "Relational algebra|Query optimization|Transactions and concurrency|Storage and recovery",
+  "B-U04": "Type systems|Scoping rules|Functional programming|Interpreters",
+  "B-U05": "Lexing and parsing|Abstract syntax trees|Intermediate representations|Code generation",
+  "B-U06": "Requirements engineering|Architecture|Quality assurance|Software evolution",
+  "B-U07": "HTTP and browsers|Authentication and security|Caching and performance|Scalable architecture",
+  "B-U08": "Architectural styles|Domain modeling|Messages and events|Architecture evaluation",
+  "B-U09": "Logical specifications|Invariants|Model checking|Property-based testing",
+  "B-U10": "Build and release|CI/CD|Monitoring and SLOs|Failure recovery",
+  "C-I01": "NumPy|pandas|Visualization|Notebooks",
+  "C-I02": "Vectors and matrices|Derivatives and gradients|Probability distributions|Optimization",
+  "C-I03": "Data and features|Regression and classification|Training and validation|Metrics",
+  "C-I06": "Tool interfaces|State and memory|Orchestration|Permissions and security",
+  "C-I07": "Quantization|Inference services|Performance|Privacy-conscious deployment",
+  "C-I08": "Preparing data|System design|Evaluation sets|Production monitoring",
+  "C-U01": "Statistical learning|Linear and logistic regression|Ensemble models|Generalization",
+  "C-U02": "Backpropagation|Optimization and regularization|CNNs|Sequence models",
+  "C-U03": "Language representations|Sequence modeling|Attention|Evaluation",
+  "C-U04": "Self-attention|Transformers|Pretraining|Key–value caching",
+  "C-U05": "Dataset construction|Supervised fine-tuning|LoRA|Alignment evaluation",
+  "C-U06": "Inverted indexes|Dense retrieval|Ranking|Retrieval-augmented generation",
+  "C-U07": "Markov decision processes|Bellman equations|Policy methods|Deep reinforcement learning",
+  "C-U08": "Versioning|Training pipelines|Serving models|Drift",
+  "C-U09": "Fairness and bias|Privacy|Safety evaluations|Governance",
+  "C-U10": "Reading papers|Experimental design|Ablation studies|Reproducibility",
+  "D-I01": "Classes and interfaces|Generics|Events and delegates|Asynchronous programming",
+  "D-I02": "Prefabs|Scene assets|Component architecture|Data-driven design",
+  "D-I03": "Character control|Collision|Animation|Cameras",
+  "D-I04": "State machines|Behavior trees|Pathfinding|Non-player characters",
+  "D-I05": "User interfaces|Inventory|Save systems|Quests",
+  "D-I06": "Client/server architecture|State synchronization|Latency compensation|Sessions",
+  "D-I07": "Profiling|Memory|Cross-platform builds|Testing and publishing",
+  "D-U01": "The graphics pipeline|Geometric transformations|Lighting|Textures",
+  "D-U02": "Entity component systems|Scene graphs|Resource management|The main loop",
+  "D-U03": "Rigid bodies|Collisions|Constraints|Numerical integration",
+  "D-U04": "Shaders|Physically based rendering|Shadows|GPUs",
+  "D-U05": "A* search|Action planning|Utility systems|Reinforcement learning",
+  "D-U06": "Network topology|Synchronization|Prediction and reconciliation|Authoritative servers",
+  "D-U07": "Random generation|Noise-based terrain|Constraint-based generation|Evaluation",
+  "D-U08": "Game economies|Balancing|Telemetry|Player experiments",
+  "D-U09": "Rendering|Input and scenes|Physics integration|Benchmarking",
+  "E-I01": "Dynamic arrays|Lookup functions|QUERY|Performance",
+  "E-I02": "JavaScript|Workspace APIs|Triggers and permissions|Error recovery",
+  "E-I03": "SQL|Joins|Normalization|Data modeling",
+  "E-I04": "pandas|Data cleaning|Statistics|Visualization",
+  "E-I05": "Webhooks|REST|Scheduling|Idempotent retries",
+  "E-I06": "Metrics|Dashboards|Data quality|Reporting",
+  "E-I07": "Storage|Synchronization|Batch processing|Monitoring",
+  "E-U01": "Ingestion|ETL and ELT|Data quality|Architecture",
+  "E-U02": "Dimensional modeling|Columnar storage|Query optimization|Lakehouses",
+  "E-U03": "MapReduce|Apache Spark|Partitioning and shuffles|Fault tolerance",
+  "E-U04": "Directed acyclic graphs|Scheduling|Failure recovery|Data lineage",
+  "E-U05": "Event streams|Message queues|Windows|Stream semantics",
+  "E-U06": "Inference|Experimental design|Introduction to causality|Decision-making",
+  "E-U07": "Cloud platforms|Permissions governance|Cost|Disaster recovery",
+  "E-U08": "Data classification|Access control|Privacy|Auditing",
+  "E-U09": "Platform design|Integrated batch and stream processing|Monitoring and testing|Performance",
+};
+
+const projectIdeas: Readonly<Record<string, string>> = {
+  "分布式平台与故障注入": "Distributed platform with fault injection",
+  "生产级 Web 平台": "Production-grade web platform",
+  "RAG 学习导师": "Study tutor with retrieval-augmented generation",
+  "模型研究或 AI 工程项目": "Model research or AI engineering project",
+  "3D 游戏原型": "3D game prototype",
+  "游戏引擎或专业垂直切片": "Game engine or polished vertical slice",
+  "自动化数据处理平台": "Automated data processing platform",
+  "批流一体数据平台": "Combined batch and streaming data platform",
+};
+
+export function originalPlanUnits(id: string, source: string[]) {
+  return unitTopics[id]?.split("|") ?? source;
+}
+
+export function originalPlanPrerequisites(source: string) {
+  return source.replaceAll("、", ", ").replaceAll("B 基础", "Path B foundations");
+}
+
+export function originalProjectIdea(source: string) {
+  return projectIdeas[source] ?? source;
+}

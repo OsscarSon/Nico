@@ -1,3 +1,4 @@
+import { legacySmokeMatch, legacySmokeUi } from "./immersion-smoke-copy.mjs";
 // Run against the production preview, optionally setting BASE_URL and SCREENSHOT_DIR.
 import assert from "node:assert/strict";
 import { mkdirSync, readFileSync } from "node:fs";
@@ -17,7 +18,7 @@ const cases = [
   { id: "f08-rover-project", quiz: [2, 0, 1], answer: "3" },
 ];
 
-const button = (p, name) => p.getByRole("button", { name, exact: true });
+const button = (p, name) => p.getByRole("button", { name: legacySmokeMatch(p, name), exact: true });
 const click = (p, name) => button(p, name).click();
 const next = p => button(p, "下一步");
 const choose = (p, label, value) => p.getByLabel(label, { exact: true }).selectOption(value);
@@ -165,7 +166,7 @@ try {
         await click(p, index === 2 ? "完成检查" : "下一题");
       }
       await next(p).click();
-      const field = p.getByLabel("你的答案（一个整数）");
+      const field = p.getByLabel(legacySmokeUi(p, "你的答案（一个整数）"));
       await field.fill("999");
       await click(p, "检查答案");
       assert.ok(await next(p).isDisabled());
@@ -177,7 +178,8 @@ try {
       assert.equal(saved.quizTotal, 4);
       assert.equal(saved.firstTryCorrect, 0);
       await p.reload();
-      assert.match(await p.locator(".lesson-head").innerText(), /已完成/);
+      await p.locator(".lesson-head .pill.done").waitFor();
+      assert.ok(await p.locator(".lesson-head .pill.done").isVisible());
       await fit(p);
       complete++;
       console.log("PASS " + width + "px " + id + " · 开场、实验、故障、判分、迁移、进度");

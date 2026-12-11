@@ -4,6 +4,7 @@ import {
   type Bit, type GateId,
 } from "../grading/gates";
 import { Feedback } from "../components/ui";
+import { englishGateFeedback, gateRules } from "./circuitCopy";
 import { GateSymbol } from "./GateSymbol";
 
 type Props = { mode: "free" | "challenge"; gates?: GateId[]; onSolved?: () => void };
@@ -16,7 +17,7 @@ export function InputSwitch({ label, value, onToggle }: { label: string; value: 
         type="button"
         role="switch"
         aria-checked={value === 1}
-        aria-label={`输入 ${label}，当前 ${value}`}
+        aria-label={`Input ${label}, current value ${value}`}
         className="switch"
         onClick={onToggle}
       >
@@ -65,7 +66,7 @@ export function LogicGateSim({ mode, gates = [], onSolved }: Props) {
 
   const guess = (g: GateId) => {
     const r = identifyFeedback(gate, g, observed);
-    setResult(r);
+    setResult({ ...r, message: englishGateFeedback(r.message) });
     if (r.ok) setSolvedCurrent(true);
   };
   const nextGate = () => {
@@ -76,14 +77,14 @@ export function LogicGateSim({ mode, gates = [], onSolved }: Props) {
     setSolvedCurrent(false);
   };
 
-  if (allSolved) return <Feedback ok>三个神秘门全部猜对了。你已经会读真值表了。</Feedback>;
+  if (allSolved) return <Feedback ok>You identified all three gates by reading their truth tables.</Feedback>;
 
   return (
     <div>
       {challenge ? (
-        <p className="target">神秘门 {idx + 1} / {gates.length}</p>
+        <p className="target">Mystery gate {idx + 1} / {gates.length}</p>
       ) : (
-        <div className="gate-picker" role="group" aria-label="选择逻辑门">
+        <div className="gate-picker" role="group" aria-label="Choose a logic gate">
           {allGates.map((g) => (
             <button
               key={g}
@@ -104,27 +105,27 @@ export function LogicGateSim({ mode, gates = [], onSolved }: Props) {
           {arity === 2 && <InputSwitch label="B" value={b} onToggle={() => toggle(1)} />}
         </div>
         {challenge ? (
-          <div className="gate-box" aria-label="神秘门">?</div>
+          <div className="gate-box" aria-label="Mystery gate">?</div>
         ) : (
           <GateSymbol gate={gate} a={a} b={arity === 2 ? b : undefined} out={out} />
         )}
         <div className="gate-out" aria-live="polite">
-          <span className="pv">输出</span>
+          <span className="pv">Output</span>
           <span className={`lamp ${out ? "on" : ""}`} aria-hidden="true" />
           <span className="digit">{out}</span>
         </div>
       </div>
 
-      {!challenge && <p className="muted">{gateInfo[gate].name}：{gateInfo[gate].rule}</p>}
+      {!challenge && <p className="muted">{gateInfo[gate].name}: {gateRules[gate]}</p>}
 
       <table className="truth">
-        <caption className="sr-only">{challenge ? "神秘门的真值表（试过的行才会显示输出）" : `${gateInfo[gate].name} 的真值表`}</caption>
+        <caption className="sr-only">{challenge ? "Mystery gate truth table. Outputs appear for tested inputs." : `${gateInfo[gate].name} truth table`}</caption>
         <thead>
           <tr>
             <th scope="col">A</th>
             {arity === 2 && <th scope="col">B</th>}
-            <th scope="col">输出</th>
-            <th scope="col"><span className="sr-only">当前行</span></th>
+            <th scope="col">Output</th>
+            <th scope="col"><span className="sr-only">Current row</span></th>
           </tr>
         </thead>
         <tbody>
@@ -137,7 +138,7 @@ export function LogicGateSim({ mode, gates = [], onSolved }: Props) {
                 <td>{r.inputs[0]}</td>
                 {arity === 2 && <td>{r.inputs[1]}</td>}
                 <td>{known ? r.out : "?"}</td>
-                <td aria-hidden="true">{current ? "◀ 现在" : ""}</td>
+                <td aria-hidden="true">{current ? "◀ Now" : ""}</td>
               </tr>
             );
           })}
@@ -146,8 +147,8 @@ export function LogicGateSim({ mode, gates = [], onSolved }: Props) {
 
       {challenge && (
         <>
-          {!allSeen && <p className="muted">还有输入没试过。把每一种输入都拨一遍，表格才能全部揭开。</p>}
-          <div className="gate-picker" role="group" aria-label="猜这是哪个门">
+          {!allSeen && <p className="muted">Try every input combination to reveal the full table.</p>}
+          <div className="gate-picker" role="group" aria-label="Identify the gate">
             {allGates.map((g) => (
               <button
                 key={g}
@@ -164,7 +165,7 @@ export function LogicGateSim({ mode, gates = [], onSolved }: Props) {
           {solvedCurrent && (
             <div className="row" style={{ marginTop: "var(--s3)" }}>
               <button type="button" className="btn" onClick={nextGate}>
-                {idx + 1 < gates.length ? "下一个神秘门" : "完成"}
+                {idx + 1 < gates.length ? "Next mystery gate" : "Finish"}
               </button>
             </div>
           )}

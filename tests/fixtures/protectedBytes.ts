@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const teachingPackages = {
+  "node_modules/minisearch": [
+    "7.2.0",
+    "sha512-dqT2XBYUOZOiC5t2HRnwADjhNS2cecp9u+TJRiJ1Qp/f5qjkeT5APcGPjHw+bz89Ms8Jp+cG4AlE+QZ/QnDglg==",
+  ],
   "node_modules/sql.js": [
     "1.17.0",
     "sha512-HNdo5+2eSTEm7iLcfXUd2mjZX3Oe+5mJ0uDgIpirS7gSLHhZIw9kWDWxNcDVeFGEIBxJlkgo525g0CZJoH8GgA==",
@@ -28,8 +32,9 @@ export function protectedBytes(file: string): Buffer | string {
   const raw = readFileSync(file);
   if (file !== "package-lock.json") return raw;
 
-  // Validate fixed versions and integrity for the P1.5 and P3 additions before checking both original baselines.
+  // Validate fixed versions and integrity for the P1.5, P3 and 2.1 additions before checking both original baselines.
   const lock = JSON.parse(raw.toString());
+  assert.equal(lock.packages[""].dependencies.minisearch, "7.2.0");
   assert.equal(lock.packages[""].dependencies.katex, "^0.19.1");
   assert.equal(lock.packages[""].dependencies["sql.js"], "1.17.0");
   assert.equal(lock.packages[""].devDependencies["@types/sql.js"], "1.16.1");
@@ -38,6 +43,7 @@ export function protectedBytes(file: string): Buffer | string {
     assert.equal(lock.packages[path]?.integrity, integrity, path);
     delete lock.packages[path];
   }
+  delete lock.packages[""].dependencies.minisearch;
   delete lock.packages[""].dependencies.katex;
   delete lock.packages[""].dependencies["sql.js"];
   delete lock.packages[""].devDependencies["@types/sql.js"];

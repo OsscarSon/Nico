@@ -27,11 +27,11 @@ const activities = [
 ] as const;
 type Activity = (typeof activities)[number];
 const titles: Record<Activity, string> = {
-  retrieve: "有来源的资料助手",
-  temperature: "温度与采样概率",
-  rules: "规则与知识推理",
-  astar: "A* 网格决策",
-  minimax: "Minimax 对弈决策",
+  retrieve: "Grounded document assistant",
+  temperature: "Temperature and sampling probability",
+  rules: "Rule-based inference",
+  astar: "A* grid search",
+  minimax: "Minimax game search",
 };
 export type AssistantEvidence = ReturnType<typeof evaluateAssistant>;
 
@@ -75,7 +75,7 @@ export default function Reasoning({
           setOutput(
             <div>
               <h3>
-                {result.hit ? "来源 " + result.hit.id : "资料不足，暂不回答"}
+                {result.hit ? "Source " + result.hit.id : "Insufficient evidence to answer"}
               </h3>
               {result.hit && <blockquote>{result.hit.text}</blockquote>}
               <p>
@@ -86,7 +86,7 @@ export default function Reasoning({
             </div>,
           );
           setDescription(
-            result.hit?.id + " · " + (result.hit?.text ?? "没有达到阈值的资料"),
+            result.hit?.id + " · " + (result.hit?.text ?? "No source met the threshold"),
           );
           break;
         }
@@ -94,10 +94,10 @@ export default function Reasoning({
           const probs = temperature(numbers(logits), heat);
           setOutput(
             <XYChart
-              title="softmax 概率"
+              title="Softmax probabilities"
               points={probs.map((y, x) => ({ x, y }))}
-              xLabel="候选索引"
-              yLabel="概率"
+              xLabel="Candidate index"
+              yLabel="Probability"
               line
             />,
           );
@@ -108,12 +108,12 @@ export default function Reasoning({
           const result = infer(facts, resourceRules);
           setOutput(
             <div>
-              <h3>派生知识</h3>
+              <h3>Inferred facts</h3>
               <p>{result.known.join(" · ")}</p>
               <ol>
                 {result.applied.map((row) => (
                   <li key={row.rule}>
-                    规则 {row.rule} 导出 {row.result}
+                    Rule {row.rule} derives {row.result}
                   </li>
                 ))}
               </ol>
@@ -128,23 +128,23 @@ export default function Reasoning({
             .filter(Boolean)
             .map((row) => {
               const pair = numbers(row);
-              if (pair.length !== 2) throw Error("每个障碍需要两个坐标。");
+              if (pair.length !== 2) throw Error("Each obstacle needs two coordinates.");
               return [pair[0]!, pair[1]!] as const;
             });
           const result = astar(6, [0, 0], [5, 5], bad, heuristic);
           setOutput(
             <>
               <p>
-                访问 {result.visited.length} 个格子 ·{" "}
+                Visited {result.visited.length} cells ·{" "}
                 {result.length === null
-                  ? "不可达"
-                  : "最短路 " + result.length + " 步"}
+                  ? "Unreachable"
+                  : "Shortest path: " + result.length + " steps"}
               </p>
               <div
                 className="p3-grid-map"
                 role="img"
                 aria-label={
-                  "路径 " +
+                  "Path: " +
                   result.path.map((point) => point.join(",")).join(" → ")
                 }
               >
@@ -155,9 +155,9 @@ export default function Reasoning({
                       set.some((p) => p[0] === x && p[1] === y);
                   const label =
                     i === 0
-                      ? "起"
+                      ? "S"
                       : i === 35
-                        ? "终"
+                        ? "G"
                         : inSet(bad)
                           ? "■"
                           : inSet(result.path)
@@ -175,7 +175,7 @@ export default function Reasoning({
             </>,
           );
           setDescription(
-            result.path.map((point) => point.join(",")).join(" → ") || "不可达",
+            result.path.map((point) => point.join(",")).join(" → ") || "Unreachable",
           );
           break;
         }
@@ -184,30 +184,30 @@ export default function Reasoning({
           setOutput(
             <div>
               <h3>
-                根效用 {result.value} · 访问叶节点 {result.count}
+                Root utility {result.value} · Leaves visited {result.count}
               </h3>
               <ol>
                 {result.lines.map((line, i) => (
                   <li key={i}>
-                    层 {line.level} · {line.action} · {line.value}
+                    Level {line.level} · {line.action} · {line.value}
                   </li>
                 ))}
               </ol>
             </div>,
           );
-          setDescription("根效用 " + result.value + "，已读叶 " + result.count);
+          setDescription("Root utility " + result.value + ", leaves visited " + result.count);
           break;
         }
       }
     } catch (e) {
-      setError(e instanceof Error ? e.message : "无法执行。");
+      setError(e instanceof Error ? e.message : "The experiment could not run.");
     }
   }
   return (
     <section className="a2-panel p3-card">
-      <h2>智能系统实验</h2>
+      <h2>Intelligent Systems Lab</h2>
       <label>
-        实验
+        Experiment
         <select
           value={activity}
           onChange={(e) => {
@@ -225,10 +225,10 @@ export default function Reasoning({
       {activity === "retrieve" && (
         <>
           <p>
-            用词频向量作余弦检索。回答摘录实际命中的本地文档，低于阈值时拒答。此实验演示可追踪的检索与评估。
+            Compare word-frequency vectors with cosine similarity. The assistant quotes a matching local document and declines when no source clears the threshold.
           </p>
           <label>
-            问题
+            Question
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -236,7 +236,7 @@ export default function Reasoning({
             />
           </label>
           <label>
-            最低相似度
+            Minimum similarity
             <input
               type="number"
               min="0"
@@ -247,7 +247,7 @@ export default function Reasoning({
             />
           </label>
           <details>
-            <summary>编辑三份资料</summary>
+            <summary>Edit the three source documents</summary>
             {references.map((d, i) => (
               <label key={d.id}>
                 {d.id}
@@ -275,14 +275,14 @@ export default function Reasoning({
               setOutput(
                 <div>
                   <h3>
-                    固定任务通过 {result.passed}/{result.table.length}
+                    Fixed test cases passed {result.passed}/{result.table.length}
                   </h3>
                   <ul>
                     {result.table.map((test) => (
                       <li key={test.query}>
-                        {test.query} · 预期 {test.expected ?? "拒答"} · 实际{" "}
-                        {test.actual ?? "拒答"} ·{" "}
-                        {test.passed ? "通过" : "待调整"}
+                        {test.query} · Expected {test.expected ?? "No answer"} · Actual{" "}
+                        {test.actual ?? "No answer"} ·{" "}
+                        {test.passed ? "Passed" : "Needs adjustment"}
                       </li>
                     ))}
                   </ul>
@@ -292,14 +292,14 @@ export default function Reasoning({
               onEvidence?.(result);
             }}
           >
-            验证资料助手
+            Evaluate document assistant
           </button>
         </>
       )}
       {activity === "temperature" && (
         <>
           <label>
-            候选 logits
+            Candidate logits
             <input
               value={logits}
               maxLength={160}
@@ -307,7 +307,7 @@ export default function Reasoning({
             />
           </label>
           <label>
-            温度 T
+            Temperature T
             <input
               type="number"
               value={heat}
@@ -321,7 +321,7 @@ export default function Reasoning({
       )}
       {activity === "rules" && (
         <>
-          <p>从所勾选事实开始，用声明式规则推导结论。缺少某事实时保持未知。</p>
+          <p>Apply declarative rules to the selected facts. Conclusions remain unknown if any required fact is missing.</p>
           <div className="p3-fields">
             {["reservation", "trained", "room-open", "project"].map((fact) => (
               <label className="p3-check" key={fact}>
@@ -352,7 +352,7 @@ export default function Reasoning({
       {activity === "astar" && (
         <>
           <label>
-            障碍 x,y，使用分号分隔
+            Obstacles as x,y pairs separated by semicolons
             <input
               value={walls}
               maxLength={160}
@@ -365,13 +365,13 @@ export default function Reasoning({
               checked={heuristic}
               onChange={(e) => setHeuristic(e.target.checked)}
             />
-            启用曼哈顿启发式
+            Use Manhattan distance
           </label>
         </>
       )}
       {activity === "minimax" && (
         <label>
-          按顺序录入叶效用
+          Enter leaf utilities in order
           <input
             value={leaves}
             maxLength={160}
@@ -381,7 +381,7 @@ export default function Reasoning({
       )}
       <div>
         <button className="btn" type="button" onClick={run}>
-          运行智能系统实验
+          Run experiment
         </button>
       </div>
       {error && <p role="alert">{error}</p>}
@@ -399,7 +399,7 @@ export default function Reasoning({
             )
           }
         >
-          导出本次实验
+          Export experiment
         </button>
       )}
     </section>

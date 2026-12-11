@@ -1,0 +1,147 @@
+{
+  "senses": 4519,
+  "searchableSenses": 4515,
+  "totalPacks": 719,
+  "domains": [
+    {
+      "domain": "mathematics",
+      "senses": 418,
+      "topicLinks": 51,
+      "sourceURLs": 75,
+      "topicEditions": 62,
+      "legacyEditions": 0,
+      "authoredFields": 2047
+    },
+    {
+      "domain": "statistics",
+      "senses": 286,
+      "topicLinks": 60,
+      "sourceURLs": 42,
+      "topicEditions": 64,
+      "legacyEditions": 0,
+      "authoredFields": 2121
+    },
+    {
+      "domain": "programming",
+      "senses": 284,
+      "topicLinks": 35,
+      "sourceURLs": 34,
+      "topicEditions": 60,
+      "legacyEditions": 9,
+      "authoredFields": 1552
+    },
+    {
+      "domain": "algorithms",
+      "senses": 375,
+      "topicLinks": 62,
+      "sourceURLs": 22,
+      "topicEditions": 60,
+      "legacyEditions": 1,
+      "authoredFields": 1826
+    },
+    {
+      "domain": "systems",
+      "senses": 525,
+      "topicLinks": 66,
+      "sourceURLs": 118,
+      "topicEditions": 65,
+      "legacyEditions": 23,
+      "authoredFields": 1952
+    },
+    {
+      "domain": "data-science",
+      "senses": 451,
+      "topicLinks": 58,
+      "sourceURLs": 118,
+      "topicEditions": 63,
+      "legacyEditions": 13,
+      "authoredFields": 2033
+    },
+    {
+      "domain": "ai",
+      "senses": 546,
+      "topicLinks": 81,
+      "sourceURLs": 82,
+      "topicEditions": 80,
+      "legacyEditions": 20,
+      "authoredFields": 2715
+    },
+    {
+      "domain": "software",
+      "senses": 376,
+      "topicLinks": 53,
+      "sourceURLs": 93,
+      "topicEditions": 51,
+      "legacyEditions": 17,
+      "authoredFields": 1605
+    },
+    {
+      "domain": "security",
+      "senses": 382,
+      "topicLinks": 50,
+      "sourceURLs": 75,
+      "topicEditions": 49,
+      "legacyEditions": 4,
+      "authoredFields": 1137
+    },
+    {
+      "domain": "applied",
+      "senses": 375,
+      "topicLinks": 50,
+      "sourceURLs": 65,
+      "topicEditions": 50,
+      "legacyEditions": 28,
+      "authoredFields": 2485
+    },
+    {
+      "domain": "academic",
+      "senses": 501,
+      "topicLinks": 100,
+      "sourceURLs": 38,
+      "topicEditions": 0,
+      "legacyEditions": 0,
+      "authoredFields": 0
+    }
+  ],
+  "duplicateKeys": [
+    {
+      "label": "function / 函数",
+      "ids": [
+        "math-function",
+        "prog-function"
+      ]
+    },
+    {
+      "label": "regression coefficient / 回归系数",
+      "ids": [
+        "stat-regression-coefficient",
+        "ai-regression-coefficient"
+      ],
+      "canonical": "stat-regression-coefficient"
+    },
+    {
+      "label": "ordinary least squares / 普通最小二乘法",
+      "ids": [
+        "stat-least-squares",
+        "ai-ordinary-least-squares"
+      ],
+      "canonical": "stat-least-squares"
+    },
+    {
+      "label": "weighted least squares / 加权最小二乘法",
+      "ids": [
+        "stat-weighted-least-squares",
+        "ai-weighted-least-squares"
+      ],
+      "canonical": "stat-weighted-least-squares"
+    },
+    {
+      "label": "coefficient of determination / 决定系数",
+      "ids": [
+        "stat-coefficient-determination",
+        "ai-coefficient-of-determination"
+      ],
+      "canonical": "stat-coefficient-determination"
+    }
+  ]
+}

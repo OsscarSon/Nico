@@ -63,16 +63,16 @@ export function PromptLab() {
 
   return (
     <>
-      <Link to="/lab" className="backlink">← 实验台</Link>
+      <Link to="/lab" className="backlink">← Learning labs</Link>
       <header className="page-head">
-        <h1>Prompt 训练场</h1>
-        <p>写一条给 AI 的指令，先在本地检查六个要素，再决定要不要请 AI 点评。</p>
+        <h1>Prompt Lab</h1>
+        <p>Write a prompt, check six elements locally, and optionally ask AI for feedback.</p>
       </header>
       <img className="lesson-art compact" src={artUrl("lab-prompt-banner.png")} alt="" width={1600} height={533} />
 
-      <Device title="我的指令">
+      <Device title="My prompt">
         <label htmlFor="pl-text" className="pl-label">
-          在这里写你的指令
+          Your prompt
         </label>
         <textarea
           id="pl-text"
@@ -80,7 +80,7 @@ export function PromptLab() {
           rows={8}
           value={text}
           maxLength={LIMITS.prompt + 200}
-          placeholder="例如：你是一位……请帮我……"
+          placeholder="For example: You are a … Help me …"
           onChange={(e) => {
             setText(e.target.value);
             setCritique(null);
@@ -88,41 +88,41 @@ export function PromptLab() {
         />
         <div className="row pl-meta">
           <span className={tooLong ? "pl-count over" : "pl-count"} aria-live="polite">
-            {text.length} / {LIMITS.prompt} 字
+            {text.length} / {LIMITS.prompt} characters
           </span>
-          <button type="button" className="btn ghost" onClick={() => setText(preset.weak)}>载入示例：差指令</button>
-          <button type="button" className="btn ghost" onClick={() => setText(preset.strong)}>载入示例：好指令</button>
+          <button type="button" className="btn ghost" onClick={() => setText(preset.weak)}>Load brief example</button>
+          <button type="button" className="btn ghost" onClick={() => setText(preset.strong)}>Load detailed example</button>
         </div>
         <div className="pl-scenario">
-          <label htmlFor="pl-preset">示例场景</label>
+          <label htmlFor="pl-preset">Example scenario</label>
           <select id="pl-preset" value={presetId} onChange={(e) => { setPresetId(e.target.value); setOutputs(null); }}>
             {presets.map((p) => <option key={p.id} value={p.id}>{p.title}</option>)}
           </select>
-          <span className="pill">示例指令是我们写的</span>
+          <span className="pill">Nico-authored examples</span>
         </div>
       </Device>
 
-      <h2 className="section-title">本地检查</h2>
-      <section className="panel" aria-label="本地检查结果">
+      <h2 className="section-title">Local check</h2>
+      <section className="panel" aria-label="Local check results">
         {text.trim() === "" ? (
-          <p className="muted" style={{ margin: 0 }}>写点什么，或者载入一条示例，这里就会显示六个要素各自有没有写到。这一步完全在你的浏览器里完成，不联网。</p>
+          <p className="muted" style={{ margin: 0 }}>Write a prompt or load an example. Your browser checks which elements appear without sending it anywhere.</p>
         ) : (
           <ReportView report={report} />
         )}
       </section>
 
-      <h2 className="section-title">请 AI 帮忙</h2>
+      <h2 className="section-title">AI feedback</h2>
       {!enabled ? (
         <AiUnavailable />
       ) : (
         <section className="panel">
-          <p className="muted">会把你的指令发给 AI 服务。每天有次数限制。请不要写入密码、真实姓名、住址等隐私信息。</p>
+          <p className="muted">Feedback sends your prompt to the AI service and counts toward a daily limit. Keep passwords, real names, and addresses out of the prompt.</p>
           <div className="row">
             <button type="button" className="btn" disabled={busy || text.trim() === "" || tooLong} onClick={askCritique}>
-              {pending === "critique" ? "AI 正在看……" : "请 AI 点评我的指令"}
+              {pending === "critique" ? "Requesting feedback…" : "Ask AI for feedback"}
             </button>
             <button type="button" className="btn secondary" disabled={busy} onClick={runCompare}>
-              {pending === "run" ? "AI 正在做两遍……" : "对比：差指令 vs 好指令的结果"}
+              {pending === "run" ? "Running both examples…" : "Compare example outputs"}
             </button>
           </div>
           {error && <AiError error={error} />}
@@ -130,17 +130,17 @@ export function PromptLab() {
       )}
 
       {critique && (
-        <AiBox title="AI 点评" model={critique.model}>
+        <AiBox title="AI feedback" model={critique.model}>
           <p>{critique.data.summary}</p>
           {critique.data.strengths.length > 0 && (
             <>
-              <h3>写得好的地方</h3>
+              <h3>Strengths</h3>
               <ul>{critique.data.strengths.map((s, i) => <li key={i}>{s}</li>)}</ul>
             </>
           )}
           {critique.data.fixes.length > 0 && (
             <>
-              <h3>可以这样改</h3>
+              <h3>Suggested improvements</h3>
               <ul>
                 {critique.data.fixes.map((f, i) => (
                   <li key={i}><strong>{ELEMENTS[f.element].name}：</strong>{f.advice}</li>
@@ -148,26 +148,26 @@ export function PromptLab() {
               </ul>
             </>
           )}
-          <h3>改写版本</h3>
+          <h3>Suggested rewrite</h3>
           <pre className="pl-rewrite">{critique.data.rewrite}</pre>
-          <button type="button" className="btn secondary" onClick={() => setText(critique.data.rewrite)}>用这个改写替换我的指令</button>
+          <button type="button" className="btn secondary" onClick={() => setText(critique.data.rewrite)}>Replace my prompt with the rewrite</button>
         </AiBox>
       )}
 
       {outputs && (
         <>
-          <h2 className="section-title">同一件事，两条指令，两种结果</h2>
-          <p className="muted">场景：{preset.scenario} 两条指令都是我们写的示例；下面的回答是 AI 实时生成的，每次运行都可能不一样。</p>
+          <h2 className="section-title">Compare two prompts for the same task</h2>
+          <p className="muted">Scenario: {preset.scenario} Nico provides the prompts. AI generates the responses when you run them, and they can vary.</p>
           <div className="pl-compare">
             <div>
-              <h3>差指令</h3>
+              <h3>Brief prompt</h3>
               <pre className="pl-prompt">{preset.weak}</pre>
-              <AiBox title="AI 的回答" model={outputs.model}><Markdown text={outputs.weak ?? ""} /></AiBox>
+              <AiBox title="AI response" model={outputs.model}><Markdown text={outputs.weak ?? ""} /></AiBox>
             </div>
             <div>
-              <h3>好指令</h3>
+              <h3>Detailed prompt</h3>
               <pre className="pl-prompt">{preset.strong}</pre>
-              <AiBox title="AI 的回答" model={outputs.model}><Markdown text={outputs.strong ?? ""} /></AiBox>
+              <AiBox title="AI response" model={outputs.model}><Markdown text={outputs.strong ?? ""} /></AiBox>
             </div>
           </div>
         </>
@@ -180,9 +180,9 @@ export function AiUnavailable() {
   return (
     <section className="panel">
       {aiArt.unavailable && <img className="empty-art" src={artUrl(aiArt.unavailable)} alt="" width={400} height={300} />}
-      <h3>AI 功能还没有接上服务器</h3>
+      <h3>AI service unavailable</h3>
       <p className="muted" style={{ margin: 0 }}>
-        点评和对比需要一个 AI 服务。现在这个版本还没有配置服务地址，所以这两个按钮不会出现，也不会拿预先写好的内容冒充 AI 的回答。上面的本地检查不受影响。
+        The local check still works. Feedback and comparison become available when an AI service is configured.
       </p>
     </section>
   );

@@ -1,6 +1,7 @@
 import { lazy, Suspense } from "react";
 import { useState, type FormEvent } from "react";
 import { Link } from "../../../app/router";
+import { experimentText } from "../../../content/immersion/experimentCopy";
 import { experiments } from "../../../content/academy2/experiments";
 import type { Curve, Experiment, Result } from "../../../content/academy2/experiments/types";
 import { knowledgeLink } from "../../../content/academy2/knowledgeRegistry";
@@ -58,7 +59,7 @@ function Plot({ curves, equal }: { curves: Curve[]; equal: boolean }) {
       <svg
         viewBox="0 0 640 310"
         role="img"
-        aria-label={curves.map((v) => v.label).join("、") + "，图下有数据"}
+        aria-label={curves.map((v) => experimentText(v.label)).join(", ") + ". Data appear below the chart."}
       >
         <rect width="640" height="310" rx="12" fill="#101c31" />
         {grid.map((p, i) => (
@@ -124,15 +125,15 @@ function Plot({ curves, equal }: { curves: Curve[]; equal: boolean }) {
         {curves.map((curve, i) => (
           <span key={i}>
             <i style={{ background: colors[i % colors.length] }} />
-            {curve.label}
+            {experimentText(curve.label)}
           </span>
         ))}
       </figcaption>
       <details>
-        <summary>查看绘图数据</summary>
+        <summary>View chart data</summary>
         {curves.map((curve, i) => (
           <p key={i}>
-            {curve.label} ·{" "}
+            {experimentText(curve.label)} ·{" "}
             {curve.points.map(([a, b]) => "(" + display(a) + ", " + display(b) + ")").join("  ")}
           </p>
         ))}
@@ -159,33 +160,33 @@ function Session({ experiment }: { experiment: Experiment }) {
       setError("");
     } catch (issue) {
       setResult(null);
-      setError(issue instanceof Error ? issue.message : "无法计算此输入。");
+      setError(issue instanceof Error ? experimentText(issue.message) : "Unable to calculate with this input.");
     }
   }
   function report() {
     return [
-      "# " + experiment.title,
-      "## 问题",
-      experiment.objective,
-      "## 输入",
-      ...experiment.controls.map((field, i) => "- " + field.label + "：" + values[i]),
-      "## 输出",
-      ...(result?.values ?? []).map(([label, value]) => "- " + label + "：" + value),
-      "## 解释与局限",
-      note || "未填写观察与局限。",
-      "课时路径：#/topics/" + experiment.topic,
+      "# " + experimentText(experiment.title),
+      "## Research question",
+      experimentText(experiment.objective),
+      "## Inputs",
+      ...experiment.controls.map((field, i) => "- " + experimentText(field.label) + ": " + (field.choices ? experimentText(values[i] ?? "") : values[i])),
+      "## Results",
+      ...(result?.values ?? []).map(([label, value]) => "- " + experimentText(label) + ": " + (typeof value === "string" ? experimentText(value) : value)),
+      "## Interpretation and limitations",
+      note || "No observations or limitations recorded.",
+      "Lesson: #/topics/" + experiment.topic,
     ].join("\n\n");
   }
   return (
     <section className="a2-panel study-experiment">
-      <h2>{experiment.title}</h2>
-      <p>{experiment.objective}</p>
-      <Link to={knowledgeLink(experiment.topic)}>阅读相关知识点 ↗</Link>
+      <h2>{experimentText(experiment.title)}</h2>
+      <p>{experimentText(experiment.objective)}</p>
+      <Link to={knowledgeLink(experiment.topic)}>Read the related lesson ↗</Link>
       <form onSubmit={run}>
         <div className="p1-fields">
           {experiment.controls.map((field, i) => (
-            <label key={field.label}>
-              {field.label}
+            <label key={experimentText(field.label)}>
+              {experimentText(field.label)}
               {field.choices ? (
                 <select
                   value={values[i]}
@@ -198,7 +199,7 @@ function Session({ experiment }: { experiment: Experiment }) {
                   }}
                 >
                   {field.choices.map((value) => (
-                    <option key={value}>{value}</option>
+                    <option key={value} value={value}>{experimentText(value)}</option>
                   ))}
                 </select>
               ) : (
@@ -219,7 +220,7 @@ function Session({ experiment }: { experiment: Experiment }) {
           ))}
         </div>
         <button className="btn" type="submit">
-          运行实验
+          Run experiment
         </button>
       </form>
       {error && (
@@ -232,8 +233,8 @@ function Session({ experiment }: { experiment: Experiment }) {
           <dl aria-live="polite">
             {result.values.map(([label, value], i) => (
               <div key={i}>
-                <dt>{label}</dt>
-                <dd>{value}</dd>
+                <dt>{experimentText(label)}</dt>
+                <dd>{typeof value === "string" ? experimentText(value) : value}</dd>
               </div>
             ))}
           </dl>
@@ -246,10 +247,10 @@ function Session({ experiment }: { experiment: Experiment }) {
           {stage && (
             <section>
               <p aria-live="polite">
-                {step + 1}/{result.steps!.length} · {stage.label}
+                {step + 1}/{result.steps!.length} · {experimentText(stage.label)}
               </p>
               <div className="teaching-table">
-                <table aria-label="当前矩阵">
+                <table aria-label="Current matrix">
                   <tbody>
                     {stage.matrix.map((row, i) => (
                       <tr key={i}>
@@ -264,21 +265,21 @@ function Session({ experiment }: { experiment: Experiment }) {
               {result.steps!.length > 1 && (
                 <div className="row">
                   <button className="btn secondary" disabled={!step} onClick={() => setStep(step - 1)}>
-                    上一步
+                    Previous step
                   </button>
                   <button
                     className="btn secondary"
                     disabled={step === result.steps!.length - 1}
                     onClick={() => setStep(step + 1)}
                   >
-                    下一步
+                    Next step
                   </button>
                 </div>
               )}
             </section>
           )}
           <label>
-            观察与局限{" "}
+            Observations and limitations{" "}
             <textarea
               rows={3}
               maxLength={3000}
@@ -298,7 +299,7 @@ function Session({ experiment }: { experiment: Experiment }) {
                     ...old.reports,
                     [id]: {
                       kind: "experiment",
-                      title: experiment.title,
+                      title: experimentText(experiment.title),
                       topic: experiment.topic,
                       at,
                       markdown: report(),
@@ -306,16 +307,16 @@ function Session({ experiment }: { experiment: Experiment }) {
                     },
                   },
                 }));
-                setStatus(saved ? "报告已保存到我的学习资料。" : "报告暂未写入浏览器，可立即下载。");
+                setStatus(saved ? "Report saved to your study library." : "The browser could not save the report. You can still download it.");
               }}
             >
-              保存实验报告
+              Save experiment report
             </button>
             <button
               className="btn secondary"
               onClick={() => downloadText(experiment.id + ".md", report())}
             >
-              下载实验报告
+              Download experiment report
             </button>
           </div>
           {status && <p role="status">{status}</p>}
@@ -340,7 +341,7 @@ export default function ExperimentPanel({
     <div className="study-lab">
       {selected && (
         <>
-          {from && <Link to={knowledgeLink(from)}>← 返回知识点学习</Link>}
+          {from && <Link to={knowledgeLink(from)}>← Return to lesson</Link>}
           <Session key={selected.id} experiment={selected} />
           <Suspense fallback={null}>
             <TopicTutor id={selected.topic} experiment={selected} />
@@ -348,8 +349,8 @@ export default function ExperimentPanel({
         </>
       )}
       <section className="a2-panel">
-        <h2>{domain === "math" ? "数学专题实验" : "统计专题实验"}</h2>
-        {value && !selected && <p role="status">找不到该实验。请选择一个可运行的专题。</p>}
+        <h2>{domain === "math" ? "Math experiments" : "Statistics experiments"}</h2>
+        {value && !selected && <p role="status">Experiment not found. Choose an available experiment.</p>}
         <div className="study-cards">
           {list.map((item) => (
             <Link
@@ -357,7 +358,7 @@ export default function ExperimentPanel({
               to={"/lab/" + domain + "?experiment=" + item.id + "&from=" + item.topic}
               aria-current={item.id === value ? "page" : undefined}
             >
-              {item.title}
+              {experimentText(item.title)}
             </Link>
           ))}
         </div>

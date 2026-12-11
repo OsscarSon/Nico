@@ -20,6 +20,7 @@ import {
   searchStudy,
 } from "../src/content/academy2/teaching/library";
 import { topicLessonSchema } from "../src/content/academy2/teaching/schema";
+import { arenaModelText, arenaTraceText, englishArenaParameter, sourceArenaParameter } from "../src/content/immersion/arenaText";
 import { renderFormula } from "../src/features/academy2/teaching/renderFormula";
 import { arenaModels, modelById } from "../src/grading/academy2/algorithms";
 import { algorithmVariant } from "../src/grading/academy2/algorithms/variants";
@@ -165,6 +166,21 @@ describe("P2 stable lessons and teaching infrastructure", () => {
 function newline(item: { id: string; title: string }) {
   return item.id + " " + item.title;
 }
+it("keeps every Arena trace identical when a default argument is presented in English", () => {
+  for (const model of arenaModels) {
+    const copy = arenaModelText(model);
+    expect(copy.title, model.id).not.toMatch(/\p{Script=Han}/u);
+    expect(copy.label, model.id).not.toMatch(/\p{Script=Han}/u);
+    const raw = model.parameter ?? "";
+    const localized = englishArenaParameter(model.id, raw);
+    expect(localized, model.id).not.toMatch(/\p{Script=Han}/u);
+    const original = model.run(model.input, raw);
+    expect(model.run(model.input, sourceArenaParameter(model.id, localized)), model.id).toEqual(original);
+    expect(model.run(model.input, sourceArenaParameter(model.id, raw)), model.id).toEqual(original);
+    expect(arenaTraceText("events", original.frames.at(-1)!.event), model.id).toBe("Finish execution");
+  }
+});
+
 describe("real traces against independent oracles", () => {
   it("runs all model examples to a terminal result with stable snapshots and monotone counts", () => {
     expect(new Set(arenaModels.map((model) => model.id)).size).toBe(

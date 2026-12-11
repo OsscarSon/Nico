@@ -17,13 +17,13 @@ const PythonExample = lazy(() => import("./TeachingPython"));
 type Interactives = Readonly<Record<string, () => ReactNode>>;
 const rich = (text: string) => <RichText text={text} />;
 type Steps = Extract<TeachingBlock, { type: "sequence" }>["steps"];
-function StepList({ steps }: { steps: Steps }) {
+function StepList({ steps, anchor }: { steps: Steps; anchor?: string }) {
   return (
     <ol className="teaching-steps">
       {steps.map((step, index) => (
         <li key={index}>
           <strong>{step.title}</strong>
-          <p>{rich(step.body)}</p>
+          <p data-immersion-block={anchor && anchor + "-step-" + (index + 1)} tabIndex={anchor ? -1 : undefined}>{rich(step.body)}</p>
           {step.formula && <MathText latex={step.formula} display />}
         </li>
       ))}
@@ -31,43 +31,46 @@ function StepList({ steps }: { steps: Steps }) {
   );
 }
 function Example({
-  example,
+  example, anchor, english,
 }: {
+  anchor: string;
+  english: boolean;
   example: Extract<TeachingBlock, { type: "example" }>;
 }) {
   const stats = example.kind === "statistics";
+  const caption = (en: string, zh: string) => english ? en : zh;
   const solution = (
-    <>
+    <div data-immersion-exclude>
       <StepList steps={example.steps} />
       <p>
-        <strong>{stats ? "结果解释" : "最终答案"} </strong>
+        <strong>{stats ? caption("Interpretation", "结果解释") : caption("Answer", "最终答案")} </strong>
         {rich(example.answer)}
       </p>
       <p>
-        <strong>{stats ? "局限性" : "结果检查"} </strong>
+        <strong>{stats ? caption("Limitations", "局限性") : caption("Check", "结果检查")} </strong>
         {rich(example.check)}
       </p>
-    </>
+    </div>
   );
   return (
     <div className="teaching-example">
       <dl>
-        <dt>{stats ? "研究问题" : "目标"}</dt>
-        <dd>{rich(example.goal)}</dd>
-        <dt>{stats ? "数据与抽样条件" : "已知条件"}</dt>
-        <dd>{rich(example.given)}</dd>
+        <dt>{stats ? caption("Research question", "研究问题") : caption("Goal", "目标")}</dt>
+        <dd data-immersion-block={anchor + "-goal"} tabIndex={-1}>{rich(example.goal)}</dd>
+        <dt>{stats ? caption("Data and sampling", "数据与抽样条件") : caption("Given", "已知条件")}</dt>
+        <dd data-immersion-block={anchor + "-given"} tabIndex={-1}>{rich(example.given)}</dd>
         {example.assumptions && (
           <>
-            <dt>模型假设</dt>
-            <dd>{rich(example.assumptions)}</dd>
+            <dt>{caption("Assumptions", "模型假设")}</dt>
+            <dd data-immersion-block={anchor + "-assumptions"} tabIndex={-1}>{rich(example.assumptions)}</dd>
           </>
         )}
-        <dt>{stats ? "方法选择" : "公式或定理"}</dt>
+        <dt>{stats ? caption("Method", "方法选择") : caption("Formula or theorem", "公式或定理")}</dt>
         <dd>{rich(example.method)}</dd>
       </dl>
       {example.reveal ? (
         <details>
-          <summary>展开逐步解答</summary>
+          <summary>{caption("Show worked solution", "展开逐步解答")}</summary>
           {solution}
         </details>
       ) : (
@@ -99,8 +102,9 @@ type BlockProps = {
   sectionClass?: string;
   topic?: string;
   anchor: string;
+  english: boolean;
 };
-function Block({ item, widgets, level, sectionClass, topic, anchor }: BlockProps) {
+function Block({ item, widgets, level, sectionClass, topic, anchor, english }: BlockProps) {
   const Heading = `h${Math.min(level, 6)}` as "h2" | "h3" | "h4" | "h5" | "h6";
   switch (item.type) {
     case "section":
@@ -113,24 +117,24 @@ function Block({ item, widgets, level, sectionClass, topic, anchor }: BlockProps
           }
         >
           <Heading>{item.title}</Heading>
-          <BlockList blocks={item.blocks} widgets={widgets} level={level + 1} topic={topic} prefix={anchor} />
+          <BlockList blocks={item.blocks} widgets={widgets} level={level + 1} topic={topic} prefix={anchor} english={english} />
         </section>
       );
     case "disclosure":
       return (
         <details className="teaching-disclosure">
           <summary>{item.title}</summary>
-          <BlockList blocks={item.blocks} widgets={widgets} level={level + 1} topic={topic} prefix={anchor} />
+          <BlockList blocks={item.blocks} widgets={widgets} level={level + 1} topic={topic} prefix={anchor} english={english} />
         </details>
       );
     case "paragraph":
-      return <p>{rich(item.body)}</p>;
+      return <p data-immersion-block={anchor} tabIndex={-1}>{rich(item.body)}</p>;
     case "math":
       return (
         <figure className="teaching-formula" id={topic?anchor:undefined}>
           <MathText latex={item.latex} display />
-          {item.caption && <figcaption>{rich(item.caption)}</figcaption>}
-          {topic&&<div className="study-tools"><CopyFormula latex={item.latex}/><Favorite item={{kind:"formula",topic,anchor,title:item.caption??"数学公式",text:item.latex}}/></div>}
+          {item.caption && <figcaption data-immersion-block={anchor + "-caption"} tabIndex={-1}>{rich(item.caption)}</figcaption>}
+          {topic&&<div className="study-tools"><CopyFormula latex={item.latex}/><Favorite item={{kind:"formula",topic,anchor,title:item.caption??"Formula",text:item.latex}}/></div>}
         </figure>
       );
     case "note":
@@ -139,15 +143,15 @@ function Block({ item, widgets, level, sectionClass, topic, anchor }: BlockProps
           <Heading>
             {tones[item.tone]} · {item.title}
           </Heading>
-          <p>{rich(item.body)}</p>
+          <p data-immersion-block={anchor} tabIndex={-1}>{rich(item.body)}</p>
         </aside>
       );
     case "sequence":
       return (
         <section>
           <Heading>{item.title}</Heading>
-          <p>{rich(item.strategy)}</p>
-          <StepList steps={item.steps} />
+          <p data-immersion-block={anchor + "-strategy"} tabIndex={-1}>{rich(item.strategy)}</p>
+          <StepList steps={item.steps} anchor={anchor} />
           {item.check && <p>{rich(item.check)}</p>}
         </section>
       );
@@ -155,9 +159,9 @@ function Block({ item, widgets, level, sectionClass, topic, anchor }: BlockProps
       return (
         <section id={topic?anchor:undefined}>
           <Heading>
-            {exampleLabels[item.level]}例题 · {item.title}
+            {english ? item.title : exampleLabels[item.level] + "例题 · " + item.title}
           </Heading>
-          <Example example={item} />
+          <Example example={item} anchor={anchor} english={english} />
           {topic&&<Favorite item={{kind:"example",topic,anchor,title:item.title}}/>}
         </section>
       );
@@ -201,7 +205,7 @@ function Block({ item, widgets, level, sectionClass, topic, anchor }: BlockProps
             loading="lazy"
             decoding="async"
           />
-          {item.caption && <figcaption>{rich(item.caption)}</figcaption>}
+          {item.caption && <figcaption data-immersion-block={anchor + "-caption"} tabIndex={-1}>{rich(item.caption)}</figcaption>}
         </figure>
       );
     case "interactive":
@@ -223,16 +227,16 @@ function Block({ item, widgets, level, sectionClass, topic, anchor }: BlockProps
           </pre>
           {item.expected && (
             <>
-              <p>示例输出</p>
+              <p>Example output</p>
               <pre tabIndex={0}>{item.expected}</pre>
             </>
           )}
           {item.runnable && (
             <details>
-              <summary>编辑并在浏览器运行 Python</summary>
+              <summary>Edit and run Python in the browser</summary>
               <MountOnOpen
                 render={() => (
-                  <Suspense fallback={<p role="status">正在加载代码编辑器…</p>}>
+                  <Suspense fallback={<p role="status">Loading the code editor…</p>}>
                     <PythonExample initial={item.code} />
                   </Suspense>
                 )}
@@ -259,10 +263,10 @@ function Block({ item, widgets, level, sectionClass, topic, anchor }: BlockProps
     case "summary":
       return (
         <section>
-          <Heading>小结</Heading>
+          <Heading>Summary</Heading>
           <ul>
             {item.points.map((point, i) => (
-              <li key={i}>{rich(point)}</li>
+              <li key={i} data-immersion-block={anchor + "-point-" + (i + 1)} tabIndex={-1}>{rich(point)}</li>
             ))}
           </ul>
         </section>
@@ -270,7 +274,7 @@ function Block({ item, widgets, level, sectionClass, topic, anchor }: BlockProps
     case "references":
       return (
         <section>
-          <Heading>教材与参考</Heading>
+          <Heading>Textbooks and references</Heading>
           <ul className="a2-link-list">
             {item.items.map((source, i) => (
               <li key={i}>
@@ -313,6 +317,7 @@ export function BlockList({
   topic,
   prefix="advanced",
   start=0,
+  english=false,
 }: {
   blocks: TeachingBlock[];
   widgets?: Interactives;
@@ -321,6 +326,7 @@ export function BlockList({
   topic?: string;
   prefix?: string;
   start?: number;
+  english?: boolean;
 }) {
   return (
     <>
@@ -333,6 +339,7 @@ export function BlockList({
           sectionClass={sectionClass}
           topic={topic}
           anchor={prefix+"-"+(start+i+1)}
+          english={english}
         />
       ))}
     </>

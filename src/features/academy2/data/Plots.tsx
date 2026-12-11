@@ -25,7 +25,7 @@ const number = (x: number) =>
   Number(x.toPrecision(5)).toLocaleString("en-US", {
     maximumFractionDigits: 6,
   });
-const units = ["数值", "类别"];
+const units = ["Value", "Category"];
 const tick = (val: number, a: number, b: number) => a + (b - a) * val;
 function domain(values: number[]) {
   const lo = Math.min(...values),
@@ -81,7 +81,7 @@ export function Chart({
               );
           }}
         >
-          下载 SVG 图表
+          Download SVG
         </button>
       )}
     </figure>
@@ -158,7 +158,7 @@ export function XYChart({
   boundary?: MLResult["boundary"];
   caption?: string;
 }) {
-  if (!points.length) return <p role="status">所选列暂时没有成对数值。</p>;
+  if (!points.length) return <p role="status">The selected columns have no paired numeric observations.</p>;
   const [xmin, xmax] = domain([
       ...points.map((x) => x.x),
       ...(boundary?.x ?? []),
@@ -169,7 +169,7 @@ export function XYChart({
   const tone = (group: number) =>
     group < 0 ? "#9fb0c4" : colors[group % colors.length]!;
   return (
-    <Chart title={title} caption={caption ?? points.length + " 个有效观测"}>
+    <Chart title={title} caption={caption ?? points.length + " valid observations"}>
       {boundary &&
         boundary.y.flatMap((value, i) =>
           boundary.x.map((x, j) => {
@@ -236,7 +236,7 @@ export function DataChart({
     ).map(([x, y]) => ({ x, y }));
     return (
       <XYChart
-        title={kind === "line" ? "按 X 排序的折线" : "数值散点图"}
+        title={kind === "line" ? "Line plot sorted by X" : "Scatter plot"}
         points={points}
         xLabel={x}
         yLabel={y}
@@ -248,13 +248,13 @@ export function DataChart({
     const keys = table.columns
       .filter((key) => numericValues(table, key).length >= 2)
       .slice(0, 8);
-    if (!keys.length) return <p>需要至少一个有两个数值的列。</p>;
+    if (!keys.length) return <p>At least one column must contain two numeric values.</p>;
     const count = keys.length,
       size = Math.min(61, 198 / count);
     return (
       <Chart
-        title="Pearson 相关矩阵"
-        caption="每对变量按共同可用记录计算。蓝色为正相关，橙色为负相关，— 表示无法计算。"
+        title="Pearson correlation matrix"
+        caption="Each correlation uses the available pairs. Blue indicates a positive correlation, orange indicates a negative correlation, and — means the correlation is undefined."
       >
         {keys.map((key, j) => (
           <g key={key} fontSize="10">
@@ -278,7 +278,7 @@ export function DataChart({
               by = 33 + size * i;
             return (
               <g key={i + "-" + j}>
-                <title>{a + " 与 " + b + " · " + pairs.length + " 条"}</title>
+                <title>{a + " and " + b + " · " + pairs.length + " observations"}</title>
                 <rect
                   x={bx}
                   y={by}
@@ -304,7 +304,7 @@ export function DataChart({
   }
   const values = numericValues(table, x),
     stats = numberSummary(values);
-  if (!stats) return <p>选择有数值的列。</p>;
+  if (!stats) return <p>Select a numeric column.</p>;
   const bounds = domain(values),
     X = (v: number) =>
       tick((v - bounds[0]) / (bounds[1] - bounds[0]), left, right);
@@ -312,10 +312,10 @@ export function DataChart({
     const mid = 134;
     return (
       <Chart
-        title="箱线图 · Tukey 围栏"
-        caption={`Q1 ${number(stats.q1)} · 中位数 ${number(stats.median)} · Q3 ${number(stats.q3)} · 围栏外 ${stats.outliers.length} 条`}
+        title="Box plot · Tukey fences"
+        caption={`Q1 ${number(stats.q1)} · Median ${number(stats.median)} · Q3 ${number(stats.q3)} · ${stats.outliers.length} outside the fences`}
       >
-        <Axes x={bounds} y={[0, 1]} xLabel={x} yLabel="分布" />
+        <Axes x={bounds} y={[0, 1]} xLabel={x} yLabel="Distribution" />
         <path
           d={`M${X(stats.whiskers[0])} ${mid} H${X(stats.whiskers[1])}`}
           stroke={colors[0]}
@@ -346,10 +346,10 @@ export function DataChart({
     max = Math.max(...bins.map((row) => row.count), 1);
   return (
     <Chart
-      title="直方图"
-      caption={values.length + " 个有限数值。最后一箱包含右端。"}
+      title="Histogram"
+      caption={values.length + " finite values. The last bin includes its right endpoint."}
     >
-      <Axes x={bounds} y={[0, max]} xLabel={x} yLabel="频数" />
+      <Axes x={bounds} y={[0, max]} xLabel={x} yLabel="Frequency" />
       {bins.map(({ edge, end, count }, i) => {
         const barWidth = values.every((value) => value === values[0])
           ? 42
@@ -365,7 +365,7 @@ export function DataChart({
             fill={colors[0]}
           >
             <title>
-              {number(edge) + " 至 " + number(end) + "，" + count + " 条"}
+              {number(edge) + " to " + number(end) + ": " + count + " observations"}
             </title>
           </rect>
         );

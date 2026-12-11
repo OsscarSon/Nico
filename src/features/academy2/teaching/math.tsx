@@ -39,7 +39,7 @@ export function MathText({ latex, display = false }: MathProps) {
       {formula}
     </div>
   ) : (
-    <span className="teaching-math-inline">{formula}</span>
+    <span className="teaching-math-inline" data-immersion-formula={latex}>{formula}</span>
   );
 }
 

@@ -18,7 +18,7 @@ type View =
   | { kind: "check"; ok: boolean; results: CheckResult[]; note?: string };
 
 const loadMessage = (err: string) =>
-  `Python 没能加载（${err}）。第一次使用需要联网下载约 10 MB 的运行环境，请检查网络后再点一次。`;
+  `Python could not load (${err}). The first run needs a network connection to download about 10 MB. Check your connection and try again.`;
 
 export function PythonSim({ mode, spec, onSolved }: Props) {
   const challenge = mode === "challenge";
@@ -106,7 +106,7 @@ export function PythonSim({ mode, spec, onSolved }: Props) {
   };
 
   const statusText =
-    status === "loading" ? "正在加载 Python……首次需要下载约 10 MB，请稍等。" : null;
+    status === "loading" ? "Loading Python. The first run downloads about 10 MB." : null;
   const canReveal = challenge && !solved && !revealed && failCount >= REVEAL_AFTER_WRONG && Boolean(spec.solution);
 
   return (
@@ -115,41 +115,41 @@ export function PythonSim({ mode, spec, onSolved }: Props) {
         value={code}
         onChange={setCode}
         language="python"
-        label="Python 代码编辑器"
+        label="Python editor"
         apiRef={api}
       />
       {!challenge && spec.allowInput && (
         <label className="code-input">
-          <span>程序输入（每行给一次 input()，可以留空）</span>
+          <span>Program input (one line per input() call, optional)</span>
           <textarea value={input} rows={2} onChange={(e) => setInput(e.target.value)} spellCheck={false} />
         </label>
       )}
       <div className="row code-actions">
         {running ? (
-          <button type="button" className="btn secondary" onClick={() => runner.stop()}>停止</button>
+          <button type="button" className="btn secondary" onClick={() => runner.stop()}>Stop</button>
         ) : (
-          <button type="button" className="btn" onClick={run} disabled={busy}>运行</button>
+          <button type="button" className="btn" onClick={run} disabled={busy}>Run</button>
         )}
         {challenge && (
-          <button type="button" className="btn" onClick={check} disabled={busy || solved}>检查答案</button>
+          <button type="button" className="btn" onClick={check} disabled={busy || solved}>Check answer</button>
         )}
-        <button type="button" className="btn ghost" onClick={() => api.current?.insertIndent()} aria-label="插入 4 个空格的缩进">缩进</button>
-        <button type="button" className="btn ghost" onClick={reset} disabled={busy}>重置</button>
+        <button type="button" className="btn ghost" onClick={() => api.current?.insertIndent()} aria-label="Insert four spaces">Indent</button>
+        <button type="button" className="btn ghost" onClick={reset} disabled={busy}>Reset</button>
       </div>
       {statusText && <p className="muted" role="status">{statusText}</p>}
 
       {view.kind === "run" && <RunOutput result={view.result} lines={view.lines} />}
       {view.kind === "check" && <CheckOutput view={view} />}
-      {solved && <Feedback ok>全部检查通过。</Feedback>}
+      {solved && <Feedback ok>All checks passed.</Feedback>}
 
       {canReveal && (
         <div className="row" style={{ marginTop: "var(--s3)" }}>
-          <button type="button" className="btn ghost" onClick={() => setRevealed(true)}>看参考答案</button>
+          <button type="button" className="btn ghost" onClick={() => setRevealed(true)}>Show reference solution</button>
         </div>
       )}
       {revealed && spec.solution && (
         <div className="code-solution">
-          <p><strong>参考答案</strong>（看过答案也可以继续，但建议自己改一遍再运行）：</p>
+          <p><strong>Reference solution</strong> — You can continue, or modify the code and run it again.</p>
           <pre><code>{spec.solution}</code></pre>
         </div>
       )}
@@ -159,14 +159,14 @@ export function PythonSim({ mode, spec, onSolved }: Props) {
 
 function RunOutput({ result, lines }: { result: RunResult; lines: number }) {
   if (result.loadError) return <Feedback ok={false}>{loadMessage(result.loadError)}</Feedback>;
-  if (result.stopped) return <p className="muted">已停止。</p>;
+  if (result.stopped) return <p className="muted">Stopped.</p>;
   return (
     <div className="code-out" aria-live="polite">
-      <h4>输出</h4>
-      <pre className="code-output">{result.stdout || (result.error || result.timedOut ? "" : "（程序没有输出任何内容）")}</pre>
-      {result.truncated && <p className="muted">输出太多，只显示了前面一部分。</p>}
+      <h4>Output</h4>
+      <pre className="code-output">{result.stdout || (result.error || result.timedOut ? "" : "(The program produced no output)")}</pre>
+      {result.truncated && <p className="muted">Output was truncated.</p>}
       {result.timedOut && (
-        <Feedback ok={false}>运行超过 5 秒，已被停止。检查有没有写出停不下来的循环。</Feedback>
+        <Feedback ok={false}>Execution stopped after 5 seconds. Check for a loop that does not terminate.</Feedback>
       )}
       {result.error && <Feedback ok={false}>{describeError(result.error, lines)}</Feedback>}
     </div>
@@ -183,7 +183,7 @@ function CheckOutput({ view }: { view: Extract<View, { kind: "check" }> }) {
             <li key={i} data-ok={r.ok}>
               <b aria-hidden="true">{r.ok ? "✓" : "✗"}</b>
               <span>
-                <span className="sr-only">{r.ok ? "通过：" : "未通过："}</span>
+                <span className="sr-only">{r.ok ? "Passed: " : "Failed: "}</span>
                 {r.label}
                 {!r.ok && <em>{r.detail}</em>}
               </span>

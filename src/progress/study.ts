@@ -46,6 +46,17 @@ const workspace = z.object({
   payload: z.string().max(500_000),
   active: z.boolean(),
 });
+const vocabularySave = z.object({
+  at: time,
+  active: z.boolean(),
+  personal: z.object({
+    term: title,
+    note: z.string().max(1200).optional(),
+    topic: safeKey.optional(),
+  }).optional(),
+});
+export type VocabularySave = z.infer<typeof vocabularySave>;
+
 export const studySchema = z.object({
   version: z.literal(1),
   notes: z.record(safeKey, note),
@@ -53,6 +64,7 @@ export const studySchema = z.object({
   visits: z.record(safeKey, visit),
   reports: z.record(safeKey, report),
   workspaces: z.record(safeKey, workspace).optional(),
+  vocabulary: z.record(safeKey, vocabularySave).optional(),
 });
 export type Study = z.infer<typeof studySchema>;
 export type SavedReport = z.infer<typeof report>;
@@ -140,6 +152,7 @@ export function mergeStudy(mine: Study, other: Study): Study {
     bookmarks: mergeTimestamped(mine.bookmarks, other.bookmarks),
     visits: mergeTimestamped(mine.visits, other.visits),
     reports: mergeTimestamped(mine.reports, other.reports),
+    ...((mine.vocabulary || other.vocabulary) && { vocabulary: mergeTimestamped(mine.vocabulary ?? {}, other.vocabulary ?? {}) }),
     ...((mine.workspaces || other.workspaces) && {workspaces: mergeTimestamped(mine.workspaces ?? {}, other.workspaces ?? {})}),
   };
 }

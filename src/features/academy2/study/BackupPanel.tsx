@@ -36,10 +36,10 @@ export default function BackupPanel() {
       const parsed = file.size > 4_000_000 ? null : readBackup(await file.text());
       setPending(parsed);
       setMessage(
-        parsed ? "文件已验证，请确认后恢复。" : "无法验证此备份。请使用有效的 Nico JSON 文件。",
+        parsed ? "Backup verified. Confirm to restore it." : "This backup could not be verified. Choose a valid Nico JSON file.",
       );
     } catch {
-      setMessage("无法读取文件。");
+      setMessage("Could not read the file.");
     }
   }
   function restore() {
@@ -48,7 +48,7 @@ export default function BackupPanel() {
       if ("format" in pending) {
         applyBackup(localStorage, mergeBackup(current(), pending, settings));
         try {
-          sessionStorage.setItem("nico-imported", "已合并恢复跨设备学习备份。");
+          sessionStorage.setItem("nico-imported", "Learning backup merged successfully.");
         } catch {
           /* persisted restore does not depend on the one-time message */
         }
@@ -56,17 +56,17 @@ export default function BackupPanel() {
       } else {
         importProgress(pending);
         setPending(null);
-        setMessage("已合并旧版课时记录。");
+        setMessage("Original lesson records merged successfully.");
       }
     } catch (issue) {
-      setMessage(issue instanceof Error ? issue.message : "恢复失败。");
+      setMessage(issue instanceof Error ? issue.message : "Could not restore the backup.");
     }
   }
   return (
     <section className="a2-panel">
-      <h2>完整学习备份</h2>
+      <h2>Complete learning backup</h2>
       <p>
-        备份包含旧课时、知识点与题库、笔记、收藏、报告、阅读位置、设置和专业路线。文件只在设备间手动传送。
+        The backup includes original lessons, topic and practice progress, notes, bookmarks, reports, reading positions, settings, and your professional path. Transfer the file to your other device to restore it there.
       </p>
       <div className="row">
         <button
@@ -78,20 +78,20 @@ export default function BackupPanel() {
                 JSON.stringify(current(), null, 2),
                 "application/json",
               );
-              setMessage("已导出完整备份。");
+              setMessage("Complete backup exported.");
             } catch {
-              setMessage("浏览器无法读取完整备份。");
+              setMessage("This browser could not read the complete backup.");
             }
           }}
         >
-          导出完整备份
+          Export complete backup
         </button>
         <button className="btn secondary" onClick={() => ref.current?.click()}>
-          选择恢复文件
+          Choose backup file
         </button>
         <input
           ref={ref}
-          aria-label="完整备份 JSON 文件"
+          aria-label="Complete backup JSON file"
           type="file"
           hidden
           accept=".json,application/json"
@@ -111,21 +111,21 @@ export default function BackupPanel() {
                 checked={settings}
                 onChange={(event) => setSettings(event.target.checked)}
               />{" "}
-              同时从文件恢复设置和专业路线
+              Also restore settings and the professional path from this file
             </label>
           )}
           <div className="row">
             <button className="btn" onClick={restore}>
-              确认恢复完整备份
+              Confirm backup restore
             </button>
             <button
               className="btn ghost"
               onClick={() => {
                 setPending(null);
-                setMessage("已取消。");
+                setMessage("Canceled.");
               }}
             >
-              取消
+              Cancel
             </button>
           </div>
         </div>

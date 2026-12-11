@@ -1,3 +1,8 @@
+import { dataProgramText } from "../../../content/immersion/dataProgramCopy";
+import { topicEditionTitle } from "../../../content/immersion/topicEditions";
+import { englishDataVariant } from "../../../content/immersion/seededQuestions";
+import { localizeCoreLesson, localizeExercise, localizeQuestion, localizeStructuredLesson } from "../../../content/immersion/topicCopy";
+import type { TopicEdition } from "../../immersion/useTopicEdition";
 import { usePreferences } from "../../../preferences/store";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { Link } from "../../../app/router";
@@ -41,6 +46,7 @@ import "./data.css";
 const Tutor = lazy(() => import("../study/TopicTutor")),
   Python = lazy(() => import("../teaching/TeachingPython"));
 const levels = ["概念核查", "动手计算", "分析", "迁移核验"] as const;
+const englishLevels = ["Concept check", "Calculation", "Analysis", "Transfer check"] as const;
 const index = [0, 1, 2, 3] as const;
 function Examples({
   program,
@@ -59,10 +65,10 @@ function Examples({
         if (e.currentTarget.open) setOpen(true);
       }}
     >
-      <summary>手写 Python 与实际库对照</summary>
-      <p>两栏使用同一输入，查看输出后用同一组新值复核。</p>
+      <summary>Compare Python from scratch with a library</summary>
+      <p>Use the same input in both panels, then repeat the comparison with a new shared input.</p>
       {open && (
-        <Suspense fallback={<p role="status">加载 Python 编辑器…</p>}>
+        <Suspense fallback={<p role="status">Loading the Python editor…</p>}>
           <div className="a2-two-col">
             {["From Scratch", "Real-world Library"].map((title, i) => (
               <section key={title}>
@@ -91,15 +97,15 @@ function Examples({
       )}
       <p role="status">
         {out[0] == null || out[1] == null
-          ? "运行两种实现后核对标准输出。"
+          ? "Run both implementations to compare standard output."
           : compareOutputs(out[0], out[1])
-            ? "运行结果一致。"
-            : "两栏输出不同。请检查输入、舍入和输出格式。"}
+            ? "Both runs produced the same result."
+            : "The outputs differ. Check the inputs, rounding, and output format."}
       </p>
     </details>
   );
 }
-export default function DataTopicPage({ id }: { id: string }) {
+export default function DataTopicPage({ id, edition }: { id: string; edition: TopicEdition }) {
   const { showAiLinks } = usePreferences();
   const item = findDataLesson(id);
   const { data, warning } = useKnowledgeProgress();
@@ -116,12 +122,16 @@ export default function DataTopicPage({ id }: { id: string }) {
   if (!item)
     return (
       <EmptyState
-        title="课时没有找到"
-        action={<Link to="/courses">回到目录</Link>}
+        title="Lesson not found"
+        action={<Link to="/courses">Back to the catalogue</Link>}
       >
-        请选择一个知识点。
+        Choose a topic.
       </EmptyState>
     );
+  const { copy, text } = edition;
+  const english = Boolean(copy);
+  const caption = (en: string, zh: string) => english ? en : zh;
+  const document = english ? localizeStructuredLesson(item.lesson, text) : item.lesson;
   const course = getAcademyCourse(item.course)!,
     seq = dataIds(item.course),
     position = seq.indexOf(id);
@@ -139,7 +149,8 @@ export default function DataTopicPage({ id }: { id: string }) {
     "&from=" +
     id;
   const canPractice = Boolean(dataVariant(material.lab, material.recipe, 1));
-  function save(q: Question, response: Response, verify = false) {
+  function save(source: Question, response: Response, verify = false) {
+    const q = english ? localizeQuestion(source, text) : source;
     updateKnowledge((state) => {
       const outcome = evaluate(q, response);
       if (outcome.status !== "correct" && outcome.status !== "incorrect")
@@ -168,14 +179,14 @@ export default function DataTopicPage({ id }: { id: string }) {
     });
   }
   return (
-    <article
+    <article lang={english ? "en" : "zh-Hans"}
       className={
         "a2-page study-anchors p3-lesson" + (focus ? " study-focus" : "")
       }
     >
       <div className="a2-crumbs">
         <Link to={courseLink(item.course, item.module, item.title)}>
-          {course.title}
+          {english ? course.english : course.title}
         </Link>
         <span>/</span>
         <span>
@@ -183,50 +194,52 @@ export default function DataTopicPage({ id }: { id: string }) {
         </span>
       </div>
       <PageHeading
-        title={item.title}
+        title={text(item.title)}
         english={material.english}
-        intro="案例、实验和独立核验"
+        intro={caption("Case studies, experiments, and independent practice", "案例、实验和独立核验")}
       />
       <div className="row">
-        <LearningStatus status={knowledgeStatus(record, Date.now())} />
-        <span className="pill draft">草稿 · 待真实试学</span>
+        <LearningStatus english={english} status={knowledgeStatus(record, Date.now())} />
+        <span className="pill draft">Draft · learner trial pending</span>
       </div>
       {warning && <p role="status">{warning}</p>}
       <ReadingTools
         id={id}
-        title={item.title}
+        title={text(item.title)}
         focus={focus}
         onFocus={() => setFocus((value) => !value)}
       />
       <div className="p3-reading" id="reading-theory">
         <BlockList
           topic={id}
+          english={english}
           sectionClass="a2-panel"
-          blocks={item.lesson.blocks.slice(0, 2)}
+          blocks={document.blocks.slice(0, 2)}
         />
       </div>
       <div className="p3-reading" id="reading-enhanced">
         <BlockList
           topic={id}
+          english={english}
           sectionClass="a2-panel"
           start={2}
-          blocks={item.lesson.blocks.slice(2)}
+          blocks={document.blocks.slice(2)}
         />
       </div>
       <section className="a2-panel p3-card" id="reading-lab">
-        <h2>打开配套实验</h2>
+        <h2>{caption("Open the linked experiment", "打开配套实验")}</h2>
         <p>
           {lab === "data"
-            ? "在数据工作台中改变数据和操作，再比较重新计算后的输出。"
-            : "固定种子后改动一个条件，核对派生过程、预测或指标。"}
+            ? "Change the data or operation in Data Studio and compare the recalculated output."
+            : "Fix the seed and change one condition. Check the derivation, predictions, or metrics."}
         </p>
         <div className="row">
           <Link className="btn" to={labLink}>
-            {lab === "data" ? "打开 Data Studio" : "打开 ML Playground"}
+            {lab === "data" ? caption("Open Data Studio", "打开 Data Studio") : caption("Open ML Playground", "打开 ML Playground")}
           </Link>
           {material.legacy && (
             <Link className="btn secondary" to={"/lesson/" + material.legacy}>
-              打开原版互动课 ↗
+              {caption("Open the original interactive lesson ↗", "打开原版互动课 ↗")}
             </Link>
           )}
         </div>
@@ -234,7 +247,7 @@ export default function DataTopicPage({ id }: { id: string }) {
       <Examples program={item.programming} />
       {item.extension && (
         <section className="a2-panel">
-          <h2>扩展编程 · {item.extension.question.functionName}</h2>
+          <h2>Extended programming · {item.extension.question.functionName}</h2>
           <Examples program={item.extension} />
         </section>
       )}
@@ -242,12 +255,12 @@ export default function DataTopicPage({ id }: { id: string }) {
         id="reading-practice"
         className="a2-panel p1-exercises teaching-engine"
       >
-        <h2>实际核验</h2>
+        <h2>{caption("Practice and verification", "实际核验")}</h2>
         <p>
-          前三题通过后开启迁移核验。输入数字、小数或分数。答案需要来自案例中的单位及条件。
+          Complete the first three exercises to unlock the transfer check. Enter a number, decimal, or fraction using the units and conditions in the problem.
         </p>
         {index.map((i) => {
-          const exercise = item.base.exercises[i],
+          const exercise = english ? localizeExercise(item.base.exercises[i], text) : item.base.exercises[i],
             enabled = i !== 3 || complete,
             recorded = i === 3 ? record?.verification : record?.practice[i];
           return (
@@ -268,17 +281,17 @@ export default function DataTopicPage({ id }: { id: string }) {
               }}
             >
               <h3>
-                {levels[i]}{" "}
+                {english ? englishLevels[i] : levels[i]}{" "}
                 {recorded && (
-                  <small>· {recorded.lastCorrect ? "已答对" : "待重做"}</small>
+                  <small>· {recorded.lastCorrect ? "Correct" : "Try again"}</small>
                 )}
               </h3>
-              <p>
+              <p data-immersion-block={"core-question-" + (i + 1)} tabIndex={-1}>
                 <RichText text={exercise.prompt} />
               </p>
               <div className="row">
                 <label className="sr-only" htmlFor={"p3-answer-" + i}>
-                  {levels[i]}答案
+                  {english ? englishLevels[i] + " answer" : levels[i] + "答案"}
                 </label>
                 <input
                   id={"p3-answer-" + i}
@@ -297,7 +310,7 @@ export default function DataTopicPage({ id }: { id: string }) {
                   type="submit"
                   disabled={!enabled}
                 >
-                  {i === 3 ? "核验掌握" : "检查答案"}
+                  {i === 3 ? caption("Check mastery", "核验掌握") : caption("Check answer", "检查答案")}
                 </button>
               </div>
               {feedback[i] !== undefined && (
@@ -307,7 +320,7 @@ export default function DataTopicPage({ id }: { id: string }) {
                 >
                   {feedback[i]
                     ? exercise.explanation
-                    : "结果有出入。按题面重新核对条件、分母或顺序后再算。"}
+                    : "Recheck the conditions, denominator, or order specified in the question, then recalculate."}
                 </p>
               )}
             </form>
@@ -315,22 +328,25 @@ export default function DataTopicPage({ id }: { id: string }) {
         })}
         {canPractice && (
           <section>
-            <h3>参数变式</h3>
+            <h3>{caption("Seeded variants", "参数变式")}</h3>
             <button
               className="btn secondary"
               type="button"
               onClick={() => {
-                setVariant(dataVariant(material.lab, material.recipe, seed));
+                const next = dataVariant(material.lab, material.recipe, seed);
+                setVariant(english ? englishDataVariant(next) : next);
                 setSeed(seed + 1);
                 setTransfer(undefined);
               }}
             >
-              生成参数题
+              {caption("Generate a variant", "生成参数题")}
             </button>
             {variant && (
               <QuestionCard
+                topic={id}
                 key={variant.id}
-                question={variant}
+                english={english}
+                question={english ? localizeQuestion(variant, text) : variant}
                 onAttempt={(response) => save(variant, response)}
               />
             )}
@@ -341,24 +357,20 @@ export default function DataTopicPage({ id }: { id: string }) {
                   className="btn secondary"
                   type="button"
                   onClick={() => {
-                    setTransfer(
-                      dataVariant(
-                        material.lab,
-                        material.recipe,
-                        seed + 1500,
-                        true,
-                      ),
-                    );
+                    const next = dataVariant(material.lab, material.recipe, seed + 1500, true);
+                    setTransfer(english ? englishDataVariant(next) : next);
                     setSeed(seed + 1);
                   }}
                 >
-                  开启独立变式核验
+                  {caption("Start independent verification", "开启独立变式核验")}
                 </button>
               )}
             {transfer && (
               <QuestionCard
+                topic={id}
                 key={transfer.id}
-                question={transfer}
+                english={english}
+                question={english ? localizeQuestion(transfer, text) : transfer}
                 onAttempt={(response) => save(transfer, response, true)}
               />
             )}
@@ -366,11 +378,13 @@ export default function DataTopicPage({ id }: { id: string }) {
         )}
         {material.questions?.length ? (
           <details>
-            <summary>结构化推理练习</summary>
+            <summary>{caption("Structured reasoning", "结构化推理练习")}</summary>
             {material.questions.map((question) => (
               <QuestionCard
+                topic={id}
                 key={question.id}
-                question={question}
+                english={english}
+                question={english ? localizeQuestion(question, text) : question}
                 onAttempt={(response) => save(question, response)}
                 last={data.questionBank?.[id]?.[question.id]?.lastCorrect}
               />
@@ -379,9 +393,11 @@ export default function DataTopicPage({ id }: { id: string }) {
         ) : null}
         {item.programming && (
           <details>
-            <summary>打开 Python 自动判题</summary>
+            <summary>Open the Python assessment</summary>
             <QuestionCard
-              question={item.programming.question}
+              topic={id}
+              english={english}
+              question={english ? localizeQuestion(item.programming.question, dataProgramText) : item.programming.question}
               onAttempt={(response) =>
                 save(item.programming!.question, response)
               }
@@ -395,10 +411,12 @@ export default function DataTopicPage({ id }: { id: string }) {
         {item.extension && (
           <details>
             <summary>
-              扩展编程判题 · {item.extension.question.functionName}
+              Extended programming assessment · {item.extension.question.functionName}
             </summary>
             <QuestionCard
-              question={item.extension.question}
+              topic={id}
+              english={english}
+              question={english ? localizeQuestion(item.extension.question, dataProgramText) : item.extension.question}
               onAttempt={(response) => save(item.extension!.question, response)}
               last={
                 data.questionBank?.[id]?.[item.extension.question.id]
@@ -410,7 +428,7 @@ export default function DataTopicPage({ id }: { id: string }) {
       </section>
       {dependenciesOf(id).length > 0 && (
         <section className="a2-panel">
-          <h2>先修与关联</h2>
+          <h2>{caption("Prerequisites and related topics", "先修与关联")}</h2>
           <Prerequisites targets={dependenciesOf(id)} />
         </section>
       )}
@@ -421,12 +439,13 @@ export default function DataTopicPage({ id }: { id: string }) {
             if (e.currentTarget.open) setShowTutor(true);
           }}
         >
-          <summary>AI 学习帮助</summary>
+          <summary>{caption("AI study help", "AI 学习帮助")}</summary>
           {showTutor && (
-            <Suspense fallback={<p>加载导师…</p>}>
+            <Suspense fallback={<p>Loading AI study help…</p>}>
               <Tutor
                 id={id}
-                lesson={item}
+                lesson={english ? { base: localizeCoreLesson(item.base, text), lesson: document } : item}
+                englishTitle={english ? text(item.title) : undefined}
                 experiment={{
                   title: lab === "data" ? "Data Studio" : "ML Playground",
                   objective: material.aim,
@@ -436,7 +455,7 @@ export default function DataTopicPage({ id }: { id: string }) {
           )}
         </details>
       )}
-      <nav className="study-nav" aria-label="相邻课时">
+      <nav className="study-nav" aria-label={caption("Adjacent lessons", "相邻课时")}>
         {previous && (
           <Link className="btn secondary" to={knowledgeLink(previous)}>
             ← {findKnowledge(previous)?.title}
@@ -444,11 +463,11 @@ export default function DataTopicPage({ id }: { id: string }) {
         )}
         {next ? (
           <Link className="btn secondary" to={knowledgeLink(next)}>
-            继续学习 · {findKnowledge(next)?.title} ↗
+            Continue · {topicEditionTitle(next) ?? findKnowledge(next)?.title} ↗
           </Link>
         ) : (
           <Link className="btn secondary" to={"/projects/" + course.id}>
-            开始实践项目 ↗
+            Start the practical project ↗
           </Link>
         )}
       </nav>

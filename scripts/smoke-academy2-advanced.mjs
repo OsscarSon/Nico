@@ -1,3 +1,4 @@
+import { hasSmokeEdition, smokeCopy, smokeTextContaining, smokeUi } from "./immersion-smoke-copy.mjs";
 import assert from "node:assert/strict";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
@@ -12,7 +13,7 @@ const button = (page, name) => page.getByRole("button", { name, exact: true });
 async function go(page, route, title) {
   await page.goto(base + "/#" + route);
   await page
-    .getByRole("heading", { name: title, exact: true })
+    .getByRole("heading", { name: smokeCopy(route, title), exact: true })
     .first()
     .waitFor();
 }
@@ -38,25 +39,25 @@ try {
     page.on("pageerror", (error) => errors.push(error.message));
     await go(page, "/topics/k-ec0de2c9e5b0", "数值积分");
     await page.locator(".katex").first().waitFor();
-    await page.getByText("打开课程实验", { exact: true }).click();
-    await button(page, "执行实验").click();
-    await page.getByText("Simpson 误差", { exact: true }).waitFor();
+    await page.getByText(smokeUi(page, "打开课程实验"), { exact: true }).click();
+    await button(page, "Run experiment").click();
+    await page.getByText("Simpson’s rule error", { exact: true }).waitFor();
     await fit(page);
     if (width !== 360)
       await page.screenshot({ path: `${path}/math-lesson-${width}.png` });
 
-    await go(page, "/lab/algorithms?advanced=compiler", "从 token 到栈字节码");
-    await page.getByLabel("整数表达式").fill("3+");
-    await button(page, "执行实验").click();
+    await go(page, "/lab/algorithms?advanced=compiler", "From tokens to stack bytecode");
+    await page.getByLabel("Integer expression").fill("3+");
+    await button(page, "Run experiment").click();
     await page
       .getByRole("alert")
-      .getByText(/缺少操作数/)
+      .getByText(/missing an operand/)
       .waitFor();
-    await page.getByLabel("整数表达式").fill("x*(2+3)-4");
-    await button(page, "执行实验").click();
+    await page.getByLabel("Integer expression").fill("x*(2+3)-4");
+    await button(page, "Run experiment").click();
     assert.equal(
       await page
-        .getByText("解释/编译结果", { exact: true })
+        .getByText("Interpreter and compiler outputs", { exact: true })
         .locator("..")
         .locator("dd")
         .textContent(),
@@ -64,23 +65,23 @@ try {
     );
     await fit(page);
 
-    await go(page, "/lab/data?advanced=pipeline", "导入、质量检查与批次聚合");
-    await button(page, "执行实验").click();
+    await go(page, "/lab/data?advanced=pipeline", "Ingestion, quality checks, and batch aggregation");
+    await button(page, "Run experiment").click();
     assert.equal(
       await page
-        .getByText("拒收", { exact: true })
+        .getByText("Rejected records", { exact: true })
         .locator("..")
         .locator("dd")
         .textContent(),
       "2",
     );
     await page
-      .getByLabel("CSV 数据批次")
+      .getByLabel("CSV data batch")
       .fill("id,group,value\na,north,2\nb,south,5\nd,north,4");
-    await button(page, "执行实验").click();
+    await button(page, "Run experiment").click();
     assert.equal(
       await page
-        .getByText("拒收", { exact: true })
+        .getByText("Rejected records", { exact: true })
         .locator("..")
         .locator("dd")
         .textContent(),
@@ -90,27 +91,27 @@ try {
     if (width !== 360)
       await page.screenshot({ path: `${path}/data-pipeline-${width}.png` });
 
-    await go(page, "/lab/ml?experiment=softmax", "训练配置");
-    await button(page, "训练与预测").click();
+    await go(page, "/lab/ml?experiment=softmax", "Training configuration");
+    await button(page, "Train and predict").click();
     await page
-      .getByRole("heading", { name: "验证集指标", exact: true })
+      .getByRole("heading", { name: "Validation metrics", exact: true })
       .waitFor();
     assert.equal(
       await page
-        .getByRole("heading", { name: "测试集指标", exact: true })
+        .getByRole("heading", { name: "Test metrics", exact: true })
         .count(),
       0,
     );
-    await button(page, "训练对比模型").click();
-    await page.getByText("K 近邻 · 同一验证集", { exact: true }).waitFor();
+    await button(page, "Train comparison model").click();
+    await page.getByText("K-nearest neighbors · Same validation set", { exact: true }).waitFor();
     assert.equal(
       await page
-        .getByRole("heading", { name: "测试集指标", exact: true })
+        .getByRole("heading", { name: "Test metrics", exact: true })
         .count(),
       0,
     );
-    await button(page, "显示留出测试集").click();
-    const matrix = page.getByRole("table", { name: "多类别混淆矩阵" });
+    await button(page, "Show holdout test results").click();
+    const matrix = page.getByRole("table", { name: "Multiclass confusion matrix" });
     await matrix.waitFor();
     const entries = (await matrix.locator("tbody td").allTextContents()).map(
       Number,
@@ -126,7 +127,7 @@ try {
     if (width !== 360)
       await page.screenshot({ path: `${path}/multiclass-final-${width}.png` });
 
-    await go(page, "/topics/k-07387eec8e2c", "二进制：电脑只认 0 和 1");
+    await go(page, "/topics/k-07387eec8e2c", "Binary: how computers represent numbers");
     await fit(page);
     assert.deepEqual(errors, []);
     console.log(
@@ -162,28 +163,28 @@ try {
   }
   await go(page, "/topics/k-ec0de2c9e5b0", "数值积分");
   await page
-    .getByRole("heading", { name: /Simpson 对非光滑函数的行为/ })
+    .getByRole("heading", { name: smokeTextContaining(page, "Simpson 对非光滑函数的行为") })
     .waitFor();
   const practice = page.locator("#reading-practice form");
-  const mastery = button(page, "核验掌握");
+  const mastery = button(page, smokeUi(page, "核验掌握"));
   assert.ok(await mastery.isDisabled());
   await practice.nth(0).getByRole("textbox").fill("奇数");
-  await button(practice.nth(0), "检查答案").click();
-  await practice.nth(0).getByText(/核对你的假设和计算/).waitFor();
+  await button(practice.nth(0), smokeUi(page, "检查答案")).click();
+  await practice.nth(0).getByText(hasSmokeEdition(page) ? /check your assumptions and calculation/ : /核对你的假设和计算/).waitFor();
   for (const [index, answer] of ["偶数", "4", "8/3"].entries()) {
     const question = practice.nth(index);
     await question.getByRole("textbox").fill(answer);
-    await button(question, "检查答案").click();
+    await button(question, smokeUi(page, "检查答案")).click();
   }
   assert.ok(await mastery.isEnabled());
   await practice.nth(3).getByRole("textbox").fill("24");
   await mastery.click();
-  await page.getByText("已掌握", { exact: true }).first().waitFor();
+  await page.getByText(smokeUi(page, "已掌握"), { exact: true }).first().waitFor();
   await page.reload();
-  await page.getByText("已掌握", { exact: true }).first().waitFor();
+  await page.getByText(smokeUi(page, "已掌握"), { exact: true }).first().waitFor();
   console.log("PASS 390px · 由练习和独立迁移判分，刷新后保留掌握记录");
-  await page.getByText("Python 判题与种子变式", { exact: true }).click();
-  await button(page, "换一组核验数据").click();
+  await page.getByText(smokeUi(page, "Python 判题与种子变式"), { exact: true }).click();
+  await button(page, smokeUi(page, "换一组核验数据")).click();
   await page.locator(".study-program .cm-content")
     .fill(`def simpson_square(bounds, controls):
     a, b = bounds
@@ -191,73 +192,73 @@ try {
     h = (b-a)/n
     internal = sum((4 if i%2 else 2)*(a+i*h)**2 for i in range(1, n))
     return h*(a*a+b*b+internal)/3`);
-  await button(page, "运行并检查代码").click();
+  await button(page, smokeUi(page, "运行并检查代码")).click();
   await page
-    .getByText("已通过 6 组运行核验。", { exact: true })
+    .getByText(smokeUi(page, "已通过 6 组运行核验。"), { exact: true })
     .waitFor({ timeout: 90_000 });
   console.log("PASS 390px · Pyodide 运行 Simpson 判题与种子变式");
-  await go(page, "/projects/advanced-systems", "节点隔离演练");
+  await go(page, "/projects/advanced-systems", "Run a node isolation drill");
   const election = page
-    .getByRole("heading", { name: "分区与多数派选举", exact: true })
+    .getByRole("heading", { name: "Partitions and majority elections", exact: true })
     .locator("..");
-  await button(election, "执行实验").click();
+  await button(election, "Run experiment").click();
   // Keyboard changes the controlled slider through an actual browser action.
-  await page.getByRole("slider", { name: "候选人可达节点" }).press("Home");
-  await button(election, "执行实验").click();
-  for (const title of ["一条当前任期记录的复制", "两阶段提交的状态"]) {
+  await page.getByRole("slider", { name: "Nodes reachable by the candidate" }).press("Home");
+  await button(election, "Run experiment").click();
+  for (const title of ["Replication of a current-term entry", "States in two-phase commit"]) {
     const section = page
       .getByRole("heading", { name: title, exact: true })
       .locator("..");
-    await button(section, "执行实验").click();
+    await button(section, "Run experiment").click();
   }
   await page
-    .getByLabel("结果解释与局限")
+    .getByLabel("Interpretation and limitations")
     .fill(
       "固定节点总数后改变候选者可达节点。多数无法形成时，不应启动相同任期的服务。",
     );
   const download = page.waitForEvent("download");
-  await button(page, "保存并下载项目报告").click();
-  assert.match(readFileSync(await (await download).path(), "utf8"), /执行证据/);
-  await go(page, "/lab/research?crypto=1", "密码学完整性实验");
-  await button(page, "运行 Web Crypto 核验").click();
-  await page.getByText("原消息核验", { exact: true }).waitFor();
+  await button(page, "Save and download the report").click();
+  assert.match(readFileSync(await (await download).path(), "utf8"), /Evidence from both runs/);
+  await go(page, "/lab/research?crypto=1", "Cryptographic Integrity Lab");
+  await button(page, "Run Web Crypto check").click();
+  await page.getByText("Original message verification", { exact: true }).waitFor();
   assert.equal(
     await page
-      .getByText("替代消息核验", { exact: true })
+      .getByText("Modified message verification", { exact: true })
       .locator("..")
       .locator("dd")
       .textContent(),
-    "拒绝",
+    "Rejected",
   );
-  await page.getByLabel("密码学操作").selectOption("encryption");
-  await button(page, "运行 Web Crypto 核验").click();
-  await page.getByText("合法密文还原", { exact: true }).waitFor();
+  await page.getByLabel("Cryptographic operation").selectOption("encryption");
+  await button(page, "Run Web Crypto check").click();
+  await page.getByText("Valid ciphertext decryption", { exact: true }).waitFor();
   assert.equal(
     await page
-      .getByText("不匹配的附加数据", { exact: true })
+      .getByText("Mismatched associated data", { exact: true })
       .locator("..")
       .locator("dd")
       .textContent(),
-    "拒绝",
+    "Rejected",
   );
   await fit(page);
   await page.screenshot({ path: path + "/web-crypto-390.png" });
-  await go(page, "/lab/research", "研究复现记录");
-  await page.getByLabel("研究名称").fill("浏览器复现记录");
+  await go(page, "/lab/research", "Replication record");
+  await page.getByLabel("Study title").fill("浏览器复现记录");
   await page
-    .getByLabel("研究问题和待验证主张")
+    .getByLabel("Research question and claim to test")
     .fill("检查多数派在网络分区下的可达性。");
   await page
-    .getByLabel("数据版本、环境、种子与步骤")
+    .getByLabel("Data version, environment, seed, and procedure")
     .fill("五节点教学模型，分别比较可达三台与两台。");
   await page
-    .getByLabel("实际输出、差异与局限")
+    .getByLabel("Observed results, discrepancies, and limitations")
     .fill("不足多数的分区未能选举，教学模型只描述一任投票。");
-  await page.getByLabel("书目标题").fill("Raft");
-  await page.getByLabel("书目 HTTPS 地址").fill("https://raft.github.io/");
-  await button(page, "添加书目").click();
+  await page.getByLabel("Source title").fill("Raft");
+  await page.getByLabel("Source HTTPS URL").fill("https://raft.github.io/");
+  await button(page, "Add reference").click();
   const report = page.waitForEvent("download");
-  await button(page, "保存并下载研究记录").click();
+  await button(page, "Save and download replication record").click();
   assert.match(
     readFileSync(await (await report).path(), "utf8"),
     /raft.github.io/,
