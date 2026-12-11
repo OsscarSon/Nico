@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
 import { z } from "zod";
+import { modelFeedbackText } from "../../../content/immersion/modelFeedbackCopy";
 import {
   irisTable,
   airTable,
@@ -205,13 +206,13 @@ function summarize(result: MLResult) {
       h.seed +
       ", threshold: " +
       h.threshold +
-      "。",
+      ".",
     "Features: " +
       h.features.join(", ") +
       " · Target: " +
       (h.mode !== "clustering" ? h.target : "None") +
       (h.mode === "classification" ? " · Positive class: " + h.positive : "") +
-      "。",
+      ".",
     "Train: " +
       result.trainSize +
       " · Validation: " +
@@ -220,12 +221,12 @@ function summarize(result: MLResult) {
       result.testSize +
       " · Fitted rows: " +
       result.fittedSize +
-      "。",
+      ".",
     "Observed runtime: " + result.elapsed.toFixed(3) + " ms.",
     h.leakDemo
       ? "The leakage comparison fits preprocessing with access to the full dataset. Its metrics are unsuitable for final evaluation."
       : "Supervised models fit their preprocessors using training records only.",
-    result.details,
+    modelFeedbackText(result.details),
     "Hyperparameters: " + JSON.stringify(h),
     ...(result.validation
       ? [
@@ -443,7 +444,7 @@ export default function MLPlayground({
       }
     } catch (e) {
       if (current())
-        setError(e instanceof Error ? e.message : "Training could not complete.");
+        setError(e instanceof Error ? modelFeedbackText(e.message) : "Training could not complete.");
     } finally {
       setBusy(false);
     }
@@ -820,7 +821,7 @@ export default function MLPlayground({
               <p>
                 {modelTitles[result.model]} · Runtime {result.elapsed.toFixed(1)} ms
               </p>
-              <p>{result.details}</p>
+              <p>{modelFeedbackText(result.details)}</p>
               <dl className="p3-values">
                 <div>
                   <dt>Train</dt>

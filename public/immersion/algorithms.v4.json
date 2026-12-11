@@ -6257,7 +6257,7 @@
     "term": "Rolling array",
     "meaningZh": "滚动数组",
     "definitionEn": "A compact dynamic programming table that reuses storage for earlier layers after their values are no longer needed.",
-    "exampleEn": "An edit-distance calculation that needs only the preceding row can alternate between two arrays.",
+    "exampleEn": "A row-wise edit-distance calculation can alternate between two arrays, using the previous row and the portion already computed in the current row.",
     "domain": "algorithms",
     "topicIds": [
       "k-984b15fbdf16"
@@ -6565,7 +6565,7 @@
     "term": "Fast and slow pointers",
     "meaningZh": "快慢指针",
     "definitionEn": "A two-pointer pattern in which one pointer advances faster than the other, often to find list midpoints or detect cycles.",
-    "exampleEn": "A pointer moving two links per step reaches the end when one moving a single link per step reaches the middle.",
+    "exampleEn": "On a finite list, advancing the fast pointer two links per slow step leaves the slow pointer near the middle when the fast pointer reaches the end. For even lengths, the loop condition determines which middle node is selected.",
     "domain": "algorithms",
     "topicIds": [
       "k-8bc200da107b",
@@ -7410,7 +7410,7 @@
     "term": "Suffix rank",
     "meaningZh": "后缀排名",
     "definitionEn": "The position of a suffix in the lexicographic order of all suffixes of the text.",
-    "exampleEn": "In banana, the suffix a has rank 0 with zero-based ranks because it comes first in the suffix array.",
+    "exampleEn": "Among the nonempty suffixes of banana, a comes first and has zero-based rank 0.",
     "domain": "algorithms",
     "topicIds": [
       "k-a90d4d853482",
@@ -8380,7 +8380,7 @@
     "term": "Andrew’s monotone chain algorithm",
     "meaningZh": "安德鲁单调链算法",
     "definitionEn": "A planar convex hull algorithm that sorts points lexicographically and constructs lower and upper hull chains by rejecting unsuitable turns.",
-    "exampleEn": "While building the lower chain, a turn toward the interior causes the algorithm to remove the middle point from the chain.",
+    "exampleEn": "When building the lower chain left to right in standard Cartesian coordinates, remove the middle candidate on a clockwise turn. Whether to remove collinear points depends on the desired boundary convention.",
     "domain": "algorithms",
     "topicIds": [
       "k-b64b772ec206"
@@ -8876,7 +8876,7 @@
     "id": "algo-metric-tsp",
     "term": "Metric traveling salesperson problem",
     "meaningZh": "度量旅行商问题",
-    "definitionEn": "The problem of finding a minimum-cost tour visiting every vertex when the distances form a metric, including the triangle inequality.",
+    "definitionEn": "The problem of finding a minimum-cost closed tour that visits each vertex exactly once before returning to its start, with pairwise costs given by a metric.",
     "exampleEn": "For points in a plane with Euclidean distances, seeking the shortest tour through all points is an instance of metric TSP.",
     "domain": "algorithms",
     "topicIds": [
@@ -9014,7 +9014,7 @@
     "term": "Paging problem",
     "meaningZh": "分页问题",
     "definitionEn": "An online caching problem in which requests for pages absent from a bounded cache incur faults and may require eviction.",
-    "exampleEn": "With a cache holding two pages, requesting a third distinct page causes a page fault unless it is already resident.",
+    "exampleEn": "If a full two-page cache holds A and B, requesting page C causes a fault and requires an eviction to load C.",
     "domain": "algorithms",
     "topicIds": [
       "k-004921d63f56"
@@ -9317,7 +9317,7 @@
     "id": "algo-nondeterministic-finite-automaton",
     "term": "Nondeterministic finite automaton",
     "meaningZh": "非确定有限自动机",
-    "definitionEn": "A finite-state machine that can have several possible next states, and accepts when at least one allowed computation ends in an accepting state.",
+    "definitionEn": "A finite-state machine that may have zero, one, or several possible next states. It accepts when some valid run consumes the entire input and ends in an accepting state.",
     "exampleEn": "An automaton recognizing strings ending in 01 can branch to guess which 0 begins the final pair.",
     "domain": "algorithms",
     "topicIds": [
@@ -9403,7 +9403,7 @@
     "id": "algo-automaton-transition-function",
     "term": "Automaton transition function",
     "meaningZh": "自动机转移函数",
-    "definitionEn": "A rule that maps a state and input symbol to the permitted successor state or states in an automaton.",
+    "definitionEn": "A rule assigning permitted successor states to a state and an input symbol. In models with ε-transitions, it also specifies transitions that consume no input.",
     "exampleEn": "The transition function can move the even-parity state to the odd-parity state on input 1.",
     "domain": "algorithms",
     "topicIds": [
@@ -9516,8 +9516,8 @@
     "id": "algo-pumping-lemma-regular",
     "term": "Pumping lemma for regular languages",
     "meaningZh": "正则语言泵引理",
-    "definitionEn": "The theorem that each sufficiently long string in a regular language has a nonempty early substring whose repeated or omitted copies stay in the language under a suitable decomposition.",
-    "exampleEn": "To rule out regularity of equal blocks of 0s and 1s, choose a long block of 0s so pumping inside that initial block changes only the count of 0s.",
+    "definitionEn": "If a language is regular, there is a positive integer p such that every member string w of length at least p can be split as w=xyz with |xy|≤p and |y|>0, and xyⁱz remains in the language for every integer i≥0.",
+    "exampleEn": "For the language of strings 0ⁿ1ⁿ, choose 0ᵖ1ᵖ. Every split with |xy|≤p and |y|>0 has y made only of zeros, so pumping with i=0 leaves fewer zeros than ones.",
     "domain": "algorithms",
     "topicIds": [
       "k-713d4f2ab857",
@@ -9828,7 +9828,7 @@
     "term": "Decidable language",
     "meaningZh": "可判定语言",
     "definitionEn": "A language with membership determined by a Turing machine that halts on every input.",
-    "exampleEn": "The set of valid binary encodings that start with 00 is decidable by reading the first two symbols and checking the encoding.",
+    "exampleEn": "The language of binary strings starting with 00 is decidable. Inspect the first two symbols and reject any string that ends before both are read.",
     "domain": "algorithms",
     "topicIds": [
       "k-175b3e8c96ad",
@@ -9970,7 +9970,7 @@
     "term": "Polynomial time",
     "meaningZh": "多项式时间",
     "definitionEn": "A bound on runtime of the form O(n^c) for a fixed constant c, where n is the input encoding length.",
-    "exampleEn": "An algorithm taking O(n³) steps uses polynomial time even when doubling the input makes it about eight times slower.",
+    "exampleEn": "If the step count is exactly n³, doubling the input length multiplies that count by eight. The algorithm still runs in polynomial time.",
     "domain": "algorithms",
     "topicIds": [
       "k-d6b6252197cc",

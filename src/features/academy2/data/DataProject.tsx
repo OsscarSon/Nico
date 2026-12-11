@@ -3,6 +3,7 @@ import { Link } from "../../../app/router";
 import { getAcademyCourse, courseLink } from "../../../content/academy2/model";
 import { isDataCourse } from "../../../content/academy2/data/registry";
 import { dataProjectCopy } from "../../../content/immersion/projectCopy";
+import { modelFeedbackText } from "../../../content/immersion/modelFeedbackCopy";
 import { airTable } from "../../../content/academy2/data/datasets";
 import { projectKey } from "../../../content/academy2/p1/navigation";
 import { exercise } from "../../../content/academy2/p1/types";
@@ -46,7 +47,7 @@ function details(value: MLEvidence["result"]) {
   } = value;
   return [
     "### Model " + model,
-    details,
+    modelFeedbackText(details),
     "Features: " + features.join(", ") + ", Target: " + options.target,
     "Training: " + trainSize + ", Validation: " + validationSize + ", Test: " + testSize,
     "Validation: " +

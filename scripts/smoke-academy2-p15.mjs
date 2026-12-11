@@ -145,13 +145,13 @@ try {
       }
       if (spec.name === "p1b") {
         await panel.getByText(smokeCopy(page, "打开交互式概率树"), { exact: true }).click();
-        const slider = panel.getByRole("slider", { name: /^良品报警率/ });
+        const slider = panel.getByRole("slider", { name: /^Alarm rate for nondefective items/ });
         await slider.press("Home");
-        await panel.getByText(/不良率为 100%/).waitFor();
-        await panel.getByRole("slider", { name: /不良品报警率/ }).press("Home");
-        await panel.getByText(/后验未定义/).waitFor();
+        await panel.getByText(/probability of a defect is 100%/).waitFor();
+        await panel.getByRole("slider", { name: /^Alarm rate for defective items/ }).press("Home");
+        await panel.getByText(/posterior probability is undefined/).waitFor();
         await slider.press("ArrowRight");
-        await panel.getByText(/不良率为 0%/).waitFor();
+        await panel.getByText(/probability of a defect is 0%/).waitFor();
       }
       await fit(page);
       if (width !== 360) {

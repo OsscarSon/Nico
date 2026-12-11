@@ -25,12 +25,11 @@ import "./teaching.css";
 
 const CodeComparison=lazy(()=>import("./CodeComparison"));
 
-const widgets = { "probability-tree": () => <ProbabilityTree /> };
-
 export default function P1Teaching({ id, edition }: { id: string; edition: TopicEdition }) {
   const source = localizeFoundationExtensions(enhanceLesson(id));
   const lesson = edition.copy ? localizeStructuredLesson(source, edition.text) : source;
   const english = hasEnglishExtensions(id) || Boolean(edition.copy);
+  const widgets = { "probability-tree": () => <ProbabilityTree english={english} /> };
   const { data } = useKnowledgeProgress();
   const record = data.questionBank?.[lesson.id];
   const linked=topicExperiments(id);

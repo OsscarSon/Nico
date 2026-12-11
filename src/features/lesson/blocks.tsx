@@ -77,10 +77,11 @@ export function SimBlock({
   language = "zh",
 }: { block: Extract<Block, { type: "sim" }>; language?: LegacyLanguage } & Common) {
   const copy = legacyLabels[language];
+  const localizedSimulation = ["bit-switches", "udp", "http", "journey"].includes(block.sim);
   return (
     <div>
       <p>{block.intro}</p>
-      <Device title={block.title} label={language === "en" && block.sim === "bit-switches" ? copy.simulator : simLabel(block.sim)}>
+      <Device title={block.title} label={language === "en" && localizedSimulation ? copy.simulator : simLabel(block.sim)}>
         {block.sim === "evidence-contract" ? <EvidenceContractLab mode={block.mode} onSolved={onDone} />
           : block.sim === "retrieval-pilot" ? <RetrievalLab mode={block.mode} onSolved={onDone} />
           : block.sim === "ab-course-lab" && block.abLab ? <AbCourseLab id={block.abLab} mode={block.mode} onSolved={onDone} />

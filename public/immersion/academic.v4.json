@@ -24,7 +24,7 @@
     "term": "Justify",
     "meaningZh": "论证",
     "definitionEn": "Give evidence or reasoning that supports a claim or choice.",
-    "exampleEn": "Justify why a finite-sample statistic needs a particular denominator.",
+    "exampleEn": "Justify why the unbiased estimator of the variance of an i.i.d. sample uses n − 1 when the mean is estimated from that sample.",
     "domain": "academic",
     "topicIds": [],
     "aliases": [],
@@ -129,7 +129,7 @@
     "id": "provided-that",
     "term": "Provided that",
     "meaningZh": "在……条件下",
-    "definitionEn": "A connective introducing a condition that must hold for the preceding statement to apply.",
+    "definitionEn": "A connective introducing a condition under which the preceding statement applies.",
     "exampleEn": "The estimator is unbiased provided that the sample is drawn under the stated model.",
     "domain": "academic",
     "topicIds": [],
@@ -260,7 +260,7 @@
     "definitionEn": "Give the requested fact or result directly.",
     "meaningZh": "陈述；写出",
     "aliases": [],
-    "exampleEn": "State the central limit theorem for independent and identically distributed observations.",
+    "exampleEn": "State the central limit theorem for independent and identically distributed observations with finite nonzero variance.",
     "relatedSenseIds": [
       "define"
     ],
@@ -283,7 +283,7 @@
     "definitionEn": "Identify the relevant difference between two concepts that may appear similar.",
     "meaningZh": "辨析；区分",
     "aliases": [],
-    "exampleEn": "Distinguish the probability of data under a model from the likelihood of that model.",
+    "exampleEn": "Distinguish treating the observed data as fixed in a likelihood function from treating the model parameter as fixed in a sampling distribution.",
     "relatedSenseIds": [
       "contrast"
     ],
@@ -1383,7 +1383,7 @@
     "term": "Solve",
     "meaningZh": "求方程的解或解决问题",
     "definitionEn": "Determine the values or choices that meet every stated condition.",
-    "exampleEn": "Solve the system and state whether it has one solution or infinitely many.",
+    "exampleEn": "Solve the linear system, or show that it is inconsistent. If it has solutions, state whether the solution is unique.",
     "domain": "academic",
     "topicIds": [
       "im-systems"
@@ -1572,7 +1572,7 @@
     "term": "Name",
     "meaningZh": "给出名称",
     "definitionEn": "Supply the accepted term for the specified object or feature.",
-    "exampleEn": "Name the condition needed for the standard central limit theorem in this lesson.",
+    "exampleEn": "Name the property violated when a stated probability mass function assigns a negative mass.",
     "domain": "academic",
     "topicIds": [
       "is-clt"
@@ -1812,7 +1812,7 @@
     "term": "Assertion",
     "meaningZh": "明确陈述的断言",
     "definitionEn": "A statement presented as holding, whose truth may have to be established.",
-    "exampleEn": "The assertion that every connected graph has a unique path between vertices is false.",
+    "exampleEn": "The assertion that every connected graph has a unique simple path between each pair of distinct vertices is false.",
     "domain": "academic",
     "topicIds": [
       "im-graphs"
@@ -2143,7 +2143,7 @@
     "term": "Constructive proof",
     "meaningZh": "构造性证明",
     "definitionEn": "A proof of existence that provides a witness or a procedure for obtaining one.",
-    "exampleEn": "A constructive proof gives an explicit closed walk when every vertex has even degree.",
+    "exampleEn": "A constructive proof can build an Euler circuit in a finite connected graph of even degrees by joining closed trails.",
     "domain": "academic",
     "topicIds": [
       "im-graphs"
@@ -2556,7 +2556,7 @@
     "term": "Scope of a quantifier",
     "meaningZh": "量词作用域",
     "definitionEn": "The portion of a logical expression governed by a particular quantifier.",
-    "exampleEn": "The proof fails because the bound variable was used outside the scope of its quantifier.",
+    "exampleEn": "In (∀x P(x)) ∧ Q(x), the occurrence of x in Q(x) lies outside the scope of ∀x and is free.",
     "domain": "academic",
     "topicIds": [
       "im-logic"
@@ -2953,7 +2953,7 @@
     "term": "Consistent with",
     "meaningZh": "与……相容",
     "definitionEn": "Able to hold alongside the referenced facts without logical conflict.",
-    "exampleEn": "The estimated difference is consistent with zero because the reported interval contains zero.",
+    "exampleEn": "Under the stated model, a confidence interval for the difference that contains zero leaves a zero difference compatible with the data at the corresponding level.",
     "domain": "academic",
     "topicIds": [
       "im-logic",
@@ -3151,7 +3151,7 @@
     "term": "Under the assumption that",
     "meaningZh": "在假定……的条件下",
     "definitionEn": "Restrict a conclusion to the situation specified by a working assumption.",
-    "exampleEn": "The rows are exchangeable under the assumption that assignment was randomized.",
+    "exampleEn": "Under the assumption of independent and identically distributed rows, permuting the rows leaves their joint distribution unchanged.",
     "domain": "academic",
     "topicIds": [
       "is-nonparametric"
@@ -3274,7 +3274,7 @@
     "id": "acad-nontrivial",
     "term": "Nontrivial",
     "meaningZh": "非平凡的",
-    "definitionEn": "Requires attention beyond the immediate, zero or otherwise excluded special case.",
+    "definitionEn": "Describes a case other than an immediate, degenerate or specifically excluded one, such as a nonzero solution of a homogeneous system.",
     "exampleEn": "Find a nontrivial solution of the homogeneous system, meaning a solution other than the zero vector.",
     "domain": "academic",
     "topicIds": [
@@ -3940,7 +3940,7 @@
     "term": "Jointly",
     "meaningZh": "联合地；一起考虑",
     "definitionEn": "Treat quantities, conditions or decisions together in the same analysis.",
-    "exampleEn": "The two predictors are estimated jointly in the regression model.",
+    "exampleEn": "The coefficients of both predictors are estimated jointly in the regression model.",
     "domain": "academic",
     "topicIds": [
       "is-regression"
@@ -4245,7 +4245,7 @@
     "term": "In theory",
     "meaningZh": "理论上",
     "definitionEn": "Indicate an expectation derived from a model or analysis under stated assumptions.",
-    "exampleEn": "In theory, hashing gives expected constant-time lookup under the stated distribution assumptions.",
+    "exampleEn": "In theory, lookup in a separate-chaining hash table takes expected constant time under simple uniform hashing with a bounded load factor.",
     "domain": "academic",
     "topicIds": [
       "k-894fa5cb59f6"
@@ -4428,7 +4428,7 @@
     "id": "acad-although",
     "term": "Although",
     "meaningZh": "虽然……",
-    "definitionEn": "Introduce a subordinate clause that qualifies the expectation created by the main claim.",
+    "definitionEn": "Introduces a subordinate clause whose content contrasts with the main statement, often by setting up an expectation the main statement defies.",
     "exampleEn": "Although the accuracy rose, the rare-class recall fell.",
     "domain": "academic",
     "topicIds": [
@@ -4636,7 +4636,7 @@
     "id": "acad-in-parallel",
     "term": "In parallel",
     "meaningZh": "并行地",
-    "definitionEn": "Describe separate processes that proceed concurrently rather than in the stated order.",
+    "definitionEn": "Describes separate tasks being carried out at the same time. In computing, these tasks can execute simultaneously on different processing units.",
     "exampleEn": "The three reviewers assess assigned batches in parallel and reconcile their decisions afterward.",
     "domain": "academic",
     "topicIds": [
@@ -5113,7 +5113,7 @@
     "term": "Warrant",
     "meaningZh": "把证据连到论点的推理前提",
     "definitionEn": "An often implicit principle that shows why the stated evidence supports a claim.",
-    "exampleEn": "To infer improved usability from faster completion, the warrant is that both groups performed comparable tasks.",
+    "exampleEn": "When a report uses lower waiting time to argue that a service is more responsive, the warrant is that waiting time is a valid measure of responsiveness for this task.",
     "domain": "academic",
     "topicIds": [
       "k-4170d976b23a"
@@ -5445,7 +5445,7 @@
     "term": "Burden of proof",
     "meaningZh": "提出主张者的举证责任",
     "definitionEn": "The obligation to supply adequate evidence or reasoning for a position.",
-    "exampleEn": "The burden of proof for a claimed speed gain rests on a comparison under matching conditions.",
+    "exampleEn": "The team claiming a speed gain bears the burden of proof and supplies a benchmark run under matching conditions.",
     "domain": "academic",
     "topicIds": [
       "k-8e4b88248eb9"
@@ -5840,7 +5840,7 @@
     "id": "acad-calibration",
     "term": "Measurement calibration",
     "meaningZh": "测量仪器的校准",
-    "definitionEn": "Comparison with a known reference to characterize or adjust an instrument's measurements.",
+    "definitionEn": "A procedure that relates instrument indications to measurement standards under specified conditions, taking their uncertainties into account. That relationship is then used to obtain a measurement result from an indication.",
     "exampleEn": "The team checked measurement calibration against reference durations before collecting new sessions.",
     "domain": "academic",
     "topicIds": [
@@ -5853,6 +5853,10 @@
         "title": "University of Manchester · Academic Phrasebank",
         "url": "https://www.phrasebank.manchester.ac.uk/describing-methods/",
         "section": "Describing methods"
+      },
+      {
+        "title": "JCGM · International Vocabulary of Metrology, calibration",
+        "url": "https://jcgm.bipm.org/vim/en/2.39.html"
       }
     ],
     "reviewStatus": "editorial-reviewed",
@@ -6071,7 +6075,7 @@
     "term": "Is compatible with",
     "meaningZh": "与……相符；可与……并存",
     "definitionEn": "Indicate that the observations allow an explanation among their possible accounts.",
-    "exampleEn": "The observed interval is compatible with a small improvement and with no improvement.",
+    "exampleEn": "An estimated change of 2 points with a confidence interval from −1 to 5 points is compatible with both no change and a small improvement, under the stated model.",
     "domain": "academic",
     "topicIds": [
       "is-ci"
@@ -6571,7 +6575,7 @@
     "term": "Robustness check",
     "meaningZh": "稳健性核验",
     "definitionEn": "A targeted reanalysis that tests whether a substantive conclusion remains under a reasonable alternative.",
-    "exampleEn": "A robustness check uses the median latency in place of the mean after a few unusually long requests.",
+    "exampleEn": "A robustness check repeats the model comparison with a second defensible missing-data rule and checks whether the conclusion still holds.",
     "domain": "academic",
     "topicIds": [
       "k-8e4b88248eb9",
@@ -6976,7 +6980,7 @@
     "term": "Conclusive",
     "meaningZh": "足以确定结论的",
     "definitionEn": "Sufficiently decisive for resolving the particular question or claim.",
-    "exampleEn": "The finite tests do not provide conclusive proof of correctness for all possible inputs.",
+    "exampleEn": "Tests of a few representative inputs do not provide conclusive proof of correctness over an unrestricted input domain.",
     "domain": "academic",
     "topicIds": [
       "k-4b6444ddfd1d"
@@ -7043,7 +7047,7 @@
   {
     "id": "acad-inconsistent",
     "term": "Inconsistent findings",
-    "meaningZh": "相互不一致的研究结果",
+    "meaningZh": "不一致的；互不相符的（如研究结果）",
     "definitionEn": "Findings whose directions, estimates or interpretations are difficult to fit into one account.",
     "exampleEn": "The inconsistent findings motivated a comparison of how the two studies defined their outcome.",
     "domain": "academic",
@@ -7328,7 +7332,7 @@
     "term": "Pattern of results",
     "meaningZh": "多个结果共同呈现的规律",
     "definitionEn": "A regular relationship visible across several outcomes, groups or analyses.",
-    "exampleEn": "The pattern of results suggests that errors rise as sample size falls.",
+    "exampleEn": "Across several runs, the pattern of results suggests that prediction error rises as the training sample shrinks.",
     "domain": "academic",
     "topicIds": [
       "is-sampling"
@@ -8430,7 +8434,7 @@
     "id": "acad-doi",
     "term": "Digital object identifier",
     "meaningZh": "数字对象标识符",
-    "definitionEn": "A persistent identifier registered for a digital object or scholarly output.",
+    "definitionEn": "A persistent identifier in the DOI system assigned to an object such as a publication, dataset or other registered entity.",
     "exampleEn": "Record the DOI so a reader can locate the article even if the publisher changes the page address.",
     "domain": "academic",
     "topicIds": [
@@ -8616,7 +8620,7 @@
   {
     "id": "acad-competing-interest",
     "term": "Competing interest",
-    "meaningZh": "可能影响研究判断的竞合利益",
+    "meaningZh": "利益冲突；可能影响或被视为影响判断的利益关系",
     "definitionEn": "A relationship or incentive that could influence or reasonably appear to influence a scholarly decision.",
     "exampleEn": "The paper discloses funding from a vendor whose system appears in the comparison.",
     "domain": "academic",
@@ -8763,7 +8767,7 @@
     "id": "acad-must",
     "term": "MUST",
     "meaningZh": "必须；强制要求",
-    "definitionEn": "In a specification using RFC 2119 conventions, mark an absolute requirement for conformance.",
+    "definitionEn": "In a specification using the BCP 14 convention, uppercase MUST marks an absolute requirement for conformance.",
     "exampleEn": "The receiver MUST reject values outside the specified range.",
     "domain": "academic",
     "topicIds": [
@@ -8780,6 +8784,10 @@
         "title": "IETF · RFC 2119",
         "url": "https://www.rfc-editor.org/rfc/rfc2119.html",
         "section": "Requirement levels"
+      },
+      {
+        "title": "IETF · RFC 8174, Uppercase and Lowercase Keywords",
+        "url": "https://www.rfc-editor.org/rfc/rfc8174.html"
       }
     ],
     "reviewStatus": "editorial-reviewed",
@@ -8790,7 +8798,7 @@
     "id": "acad-must-not",
     "term": "MUST NOT",
     "meaningZh": "不得；禁止",
-    "definitionEn": "In a specification using RFC 2119 conventions, mark an absolute prohibition.",
+    "definitionEn": "In a specification using the BCP 14 convention, uppercase MUST NOT marks an absolute prohibition.",
     "exampleEn": "An assessor MUST NOT reuse the final evaluation set to select model settings.",
     "domain": "academic",
     "topicIds": [
@@ -8807,6 +8815,10 @@
         "title": "IETF · RFC 2119",
         "url": "https://www.rfc-editor.org/rfc/rfc2119.html",
         "section": "Requirement levels"
+      },
+      {
+        "title": "IETF · RFC 8174, Uppercase and Lowercase Keywords",
+        "url": "https://www.rfc-editor.org/rfc/rfc8174.html"
       }
     ],
     "reviewStatus": "editorial-reviewed",
@@ -8817,7 +8829,7 @@
     "id": "acad-should",
     "term": "SHOULD",
     "meaningZh": "原则上应当；有充分理由可例外",
-    "definitionEn": "In a specification using RFC 2119 conventions, recommend behaviour unless a considered exception applies.",
+    "definitionEn": "In a specification using the BCP 14 convention, uppercase SHOULD marks a recommendation that may be set aside only for valid reasons after considering the implications.",
     "exampleEn": "The parser SHOULD return a line number when an entry cannot be read.",
     "domain": "academic",
     "topicIds": [
@@ -8834,6 +8846,10 @@
         "title": "IETF · RFC 2119",
         "url": "https://www.rfc-editor.org/rfc/rfc2119.html",
         "section": "Requirement levels"
+      },
+      {
+        "title": "IETF · RFC 8174, Uppercase and Lowercase Keywords",
+        "url": "https://www.rfc-editor.org/rfc/rfc8174.html"
       }
     ],
     "reviewStatus": "editorial-reviewed",
@@ -8844,7 +8860,7 @@
     "id": "acad-may",
     "term": "MAY",
     "meaningZh": "允许；可选择",
-    "definitionEn": "In an RFC-style specification, indicate permission or an option for implementation.",
+    "definitionEn": "In a specification using the BCP 14 convention, uppercase MAY indicates that a feature or behaviour is optional.",
     "exampleEn": "A client MAY cache the result until the stated age limit expires.",
     "domain": "academic",
     "topicIds": [
@@ -8861,6 +8877,10 @@
         "title": "IETF · RFC 2119",
         "url": "https://www.rfc-editor.org/rfc/rfc2119.html",
         "section": "Requirement levels"
+      },
+      {
+        "title": "IETF · RFC 8174, Uppercase and Lowercase Keywords",
+        "url": "https://www.rfc-editor.org/rfc/rfc8174.html"
       }
     ],
     "reviewStatus": "editorial-reviewed",
@@ -9241,7 +9261,7 @@
     "id": "acad-fold-change",
     "term": "Fold change",
     "meaningZh": "相对基准的倍数变化",
-    "definitionEn": "The ratio of a changed value to a comparable reference value, with the direction stated where needed.",
+    "definitionEn": "The ratio of a changed value to a comparable nonzero reference value. A ratio of 1 means no change.",
     "exampleEn": "A fold change of 1.5 means the new queue length is 1.5 times its reference value.",
     "domain": "academic",
     "topicIds": [
@@ -10176,7 +10196,7 @@
     "term": "Dimensional consistency",
     "meaningZh": "量纲一致性",
     "definitionEn": "The requirement that a physical equation equates or combines quantities with compatible dimensions.",
-    "exampleEn": "Dimensional consistency shows that dividing distance by time gives a speed unit.",
+    "exampleEn": "A proposed speed formula of distance divided by elapsed time is dimensionally consistent because the result has dimensions of length per time.",
     "domain": "academic",
     "topicIds": [
       "fs-scales"
@@ -10199,7 +10219,7 @@
     "term": "SI unit",
     "meaningZh": "国际单位制中的单位",
     "definitionEn": "A measurement unit defined or derived within the International System of Units.",
-    "exampleEn": "The report expresses the setup's time delay in seconds, an SI base unit.",
+    "exampleEn": "The report measures the time delay in seconds. The second is the SI base unit of time.",
     "domain": "academic",
     "topicIds": [
       "fs-scales"
@@ -10213,6 +10233,10 @@
         "title": "NIST · SP 811, Guide for the Use of the International System of Units",
         "url": "https://www.nist.gov/pml/special-publication-811",
         "section": "Rules and style conventions"
+      },
+      {
+        "title": "BIPM · The International System of Units",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
     "reviewStatus": "editorial-reviewed",
@@ -10247,7 +10271,7 @@
     "id": "acad-unitless",
     "term": "Unitless",
     "meaningZh": "无量纲的；不带单位的",
-    "definitionEn": "Describe a quantity whose physical dimensions cancel or have no measurement unit.",
+    "definitionEn": "Describes a quantity of dimension one, whose base dimensions cancel. Such a value can still be expressed using a notation such as percent.",
     "exampleEn": "The ratio of two measurements in metres is unitless.",
     "domain": "academic",
     "topicIds": [
@@ -10262,6 +10286,10 @@
         "title": "NIST · SP 811, Guide for the Use of the International System of Units",
         "url": "https://www.nist.gov/pml/special-publication-811",
         "section": "Rules and style conventions"
+      },
+      {
+        "title": "BIPM · The International System of Units",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
     "reviewStatus": "editorial-reviewed",
@@ -10273,7 +10301,7 @@
     "term": "Conversion factor",
     "meaningZh": "单位换算因子",
     "definitionEn": "A multiplier expressing how a quantity's numerical value changes between equivalent units.",
-    "exampleEn": "A conversion factor of 1000 converts seconds to milliseconds.",
+    "exampleEn": "Since 1 s = 1000 ms, multiply the numerical value in seconds by 1000 to express the same duration in milliseconds.",
     "domain": "academic",
     "topicIds": [
       "fs-scales"
@@ -10285,6 +10313,10 @@
         "title": "NIST · SP 811, Guide for the Use of the International System of Units",
         "url": "https://www.nist.gov/pml/special-publication-811",
         "section": "Rules and style conventions"
+      },
+      {
+        "title": "BIPM · The International System of Units",
+        "url": "https://www.bipm.org/en/publications/si-brochure"
       }
     ],
     "reviewStatus": "editorial-reviewed",
@@ -10580,7 +10612,7 @@
   {
     "id": "acad-first-use",
     "term": "First use",
-    "meaningZh": "首次出现的用法",
+    "meaningZh": "首次出现；首次使用（某术语或缩写）",
     "definitionEn": "The earliest appearance at which an unfamiliar term or abbreviation may need explanation.",
     "exampleEn": "Expand the technical term at first use, then use the agreed short form in later sections.",
     "domain": "academic",
@@ -10798,7 +10830,7 @@
     "id": "acad-conditional-clause",
     "term": "Conditional clause",
     "meaningZh": "条件从句",
-    "definitionEn": "A subordinate clause naming what must hold for the stated consequence or instruction to apply.",
+    "definitionEn": "A subordinate clause introducing the circumstances under which the main statement or instruction applies.",
     "exampleEn": "The conditional clause ‘if the matrix is invertible’ limits the next operation.",
     "domain": "academic",
     "topicIds": [
@@ -11532,7 +11564,7 @@
     "term": "Expected result",
     "meaningZh": "预期结果",
     "definitionEn": "The output or observation the stated procedure should yield if performed under its assumptions.",
-    "exampleEn": "The expected result for input zero is an empty sequence, not an error.",
+    "exampleEn": "The specification says that requesting zero items returns an empty sequence. An empty sequence is therefore the expected result for that input.",
     "domain": "academic",
     "topicIds": [
       "k-ce1a8114d0be"

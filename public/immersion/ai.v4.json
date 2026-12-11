@@ -11365,7 +11365,7 @@
     "term": "Vector index",
     "meaningZh": "向量索引",
     "definitionEn": "A searchable structure organizing embeddings for efficient similarity or nearest-neighbour queries.",
-    "exampleEn": "Rebuilding the vector index is necessary when the application changes embedding models.",
+    "exampleEn": "After switching to an incompatible embedding model, the application re-embeds the stored documents and builds a new index in that embedding space.",
     "domain": "ai",
     "topicIds": [
       "k-218555901c5f"
@@ -11389,7 +11389,7 @@
     "id": "ai-approximate-nearest-neighbour",
     "term": "Approximate nearest-neighbour search",
     "meaningZh": "近似最近邻搜索",
-    "definitionEn": "Finding near-neighbours without guaranteeing the exact distance ordering, trading some recall for speed or memory.",
+    "definitionEn": "Searching for nearby points with a method that may miss some exact nearest neighbours, usually in exchange for lower latency or memory use.",
     "exampleEn": "The ANN index retrieves nearly all exact top-ten matches while cutting latency.",
     "domain": "ai",
     "topicIds": [
@@ -12367,7 +12367,7 @@
     "term": "Mean average precision",
     "meaningZh": "平均精确率均值",
     "definitionEn": "The average of per-class average precision scores and, for some detection benchmarks, multiple localization thresholds.",
-    "exampleEn": "The detector report states whether mAP averages IoU thresholds from 0.50 to 0.95.",
+    "exampleEn": "The COCO-style detection metric averages AP over ten IoU thresholds from 0.50 to 0.95 in steps of 0.05.",
     "domain": "ai",
     "topicIds": [
       "k-87a21c2e5aab",
@@ -13282,8 +13282,8 @@
     "id": "ai-zero-shot-classification",
     "term": "Zero-shot classification",
     "meaningZh": "零样本分类",
-    "definitionEn": "Classifying examples in target classes without labelled training examples for those classes in the task-specific fit.",
-    "exampleEn": "The vision system recognizes an unseen class by comparing the image against a textual class description.",
+    "definitionEn": "Classifying examples into target classes without training on labelled examples for those classes in the target task.",
+    "exampleEn": "Without fitting on labelled examples of the target classes, a vision–language model compares an image embedding with text embeddings of candidate class names.",
     "domain": "ai",
     "topicIds": [
       "k-9e54e6d9cb04"
@@ -13436,7 +13436,7 @@
     "term": "Graph convolutional network",
     "meaningZh": "图卷积网络",
     "definitionEn": "A GNN family extending convolution-like feature mixing to graphs, commonly through normalized neighborhood propagation.",
-    "exampleEn": "The graph convolution sums transformed neighbor features with weights based on graph degrees.",
+    "exampleEn": "A common GCN layer adds self-loops and sums transformed neighbor features with symmetric weights based on both endpoint degrees.",
     "domain": "ai",
     "topicIds": [
       "k-6cd6d6068498"
@@ -13916,7 +13916,7 @@
     "term": "Episode (reinforcement learning)",
     "meaningZh": "回合（强化学习）",
     "definitionEn": "A bounded sequence of agent–environment transitions ending at termination, truncation, or a specified episode boundary.",
-    "exampleEn": "Each game begins from the initial board and ends when one player wins.",
+    "exampleEn": "In a board-game task, an episode can begin at the initial board and end on a win, loss, or draw.",
     "domain": "ai",
     "topicIds": [
       "k-5b05d30b3ec8",
@@ -14051,7 +14051,7 @@
     "term": "Q-learning",
     "meaningZh": "Q 学习",
     "definitionEn": "An off-policy temporal-difference method estimating optimal action values using a target with the next state's best estimated action.",
-    "exampleEn": "Q-learning updates the current state's chosen action toward immediate reward plus a discounted maximum next value.",
+    "exampleEn": "On a nonterminal transition, Q-learning updates the chosen action value toward the observed reward plus the discounted maximum next action value. On a terminal transition, its target is the observed reward.",
     "domain": "ai",
     "topicIds": [
       "k-5e0a281d56b1"
@@ -14209,8 +14209,8 @@
     "id": "ai-policy-gradient",
     "term": "Policy gradient",
     "meaningZh": "策略梯度",
-    "definitionEn": "A family of methods that estimate derivatives of expected return with respect to parameters of the action-selection policy.",
-    "exampleEn": "The policy gradient increases probability for an action when its estimated contribution to future return is positive.",
+    "definitionEn": "The gradient of a policy’s expected-return objective with respect to its parameters, or a family of methods that estimate and use that gradient.",
+    "exampleEn": "A sampled action with positive estimated advantage contributes a term in the direction of the gradient of that action’s log probability.",
     "domain": "ai",
     "topicIds": [
       "k-2783d506c67f"
@@ -14339,8 +14339,8 @@
     "id": "ai-proximal-policy-optimization",
     "term": "Proximal policy optimization",
     "meaningZh": "近端策略优化",
-    "definitionEn": "A policy-gradient algorithm family using a surrogate objective, commonly clipping probability ratios to limit large policy changes.",
-    "exampleEn": "PPO clips an action probability ratio outside a chosen interval in the surrogate objective.",
+    "definitionEn": "A family of policy-gradient methods that constrain or discourage large changes between policy updates using a surrogate objective.",
+    "exampleEn": "PPO-Clip uses the smaller of the original probability-ratio term and its clipped-ratio counterpart after each is multiplied by the advantage. This does not force all ratios to stay inside the clipping interval.",
     "domain": "ai",
     "topicIds": [
       "k-2783d506c67f"

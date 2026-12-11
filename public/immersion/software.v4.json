@@ -520,7 +520,7 @@
     "id": "sw-alternative-text",
     "term": "Alternative text",
     "meaningZh": "替代文本",
-    "definitionEn": "A text equivalent conveyed when non-text content cannot be seen or loaded.",
+    "definitionEn": "Text that conveys the purpose or relevant information of non-text content in its context. For purely decorative images, an empty alternative can tell assistive technology to skip them.",
     "exampleEn": "The chart's alternative text names its main trend, while a nearby table provides the exact values.",
     "domain": "software",
     "topicIds": [
@@ -644,7 +644,7 @@
   {
     "id": "sw-selector-specificity",
     "term": "Selector specificity",
-    "meaningZh": "选择器优先权",
+    "meaningZh": "选择器特异性",
     "definitionEn": "A comparison of selector components used to choose among competing declarations after higher-priority cascade criteria are equal.",
     "exampleEn": "An ID selector outranks a class selector when origin, importance, and layer are the same.",
     "domain": "software",
@@ -673,7 +673,7 @@
     "term": "CSS cascade",
     "meaningZh": "CSS 层叠机制",
     "definitionEn": "The ordering process that selects a winning declaration for an element property when several declarations apply.",
-    "exampleEn": "A later rule wins the color conflict when both rules share the same cascade layer and specificity.",
+    "exampleEn": "A later declaration wins a color conflict if origin, importance, layer, specificity, and scoping proximity all tie.",
     "domain": "software",
     "topicIds": [
       "k-8987d639b8e8"
@@ -723,7 +723,7 @@
     "term": "Cascade layer",
     "meaningZh": "层叠层",
     "definitionEn": "A named or anonymous group that contributes an ordering level for declarations from the same cascade origin.",
-    "exampleEn": "Component styles in the later layer can override an earlier reset without increasing selector specificity.",
+    "exampleEn": "For normal declarations in the same origin, a later component layer can override an earlier reset layer without increasing selector specificity. Important declarations reverse the layer order.",
     "domain": "software",
     "topicIds": [
       "k-8987d639b8e8"
@@ -931,7 +931,7 @@
     "term": "Grid gap",
     "meaningZh": "网格间距",
     "definitionEn": "The spacing inserted between neighboring tracks in a grid layout.",
-    "exampleEn": "A grid gap of 1 rem separates report cards without adding padding to the outer edge.",
+    "exampleEn": "A gap of 1 rem separates adjacent tracks. Any spacing at the outer edge comes from other layout properties.",
     "domain": "software",
     "topicIds": [
       "k-8987d639b8e8",
@@ -1408,8 +1408,8 @@
   {
     "id": "sw-promise-settlement",
     "term": "Promise settlement",
-    "meaningZh": "承诺敲定",
-    "definitionEn": "The transition of a promise from pending to fulfillment or rejection.",
+    "meaningZh": "期约敲定（兑现或拒绝）",
+    "definitionEn": "The transition of a Promise from pending to fulfilled or rejected. Resolving with another pending Promise can leave the original Promise pending until it settles.",
     "exampleEn": "When the network raises an error, the promise settles in the rejected state.",
     "domain": "software",
     "topicIds": [
@@ -1611,8 +1611,8 @@
     "id": "sw-event-target",
     "term": "Event target",
     "meaningZh": "事件目标",
-    "definitionEn": "An object that can receive dispatched events, or the exposed target associated with a dispatched event.",
-    "exampleEn": "During a click on a list item, the event target identifies the element that originated the click.",
+    "definitionEn": "An EventTarget is an object on which events can be dispatched and listeners registered. Event.target exposes the dispatch target as seen by the listener, which may be retargeted across a shadow boundary.",
+    "exampleEn": "For a click on an ordinary list item, an ancestor listener can inspect Event.target to identify the clicked element. A click crossing a shadow boundary can expose the host instead.",
     "domain": "software",
     "topicIds": [
       "k-abe0240d52bc"
@@ -1999,7 +1999,7 @@
     "term": "Request abort",
     "meaningZh": "请求中止",
     "definitionEn": "Cancellation of a request through a signal that is observed by the Fetch API.",
-    "exampleEn": "When the user changes search terms, the application aborts the old request to avoid a stale update.",
+    "exampleEn": "When the user changes search terms, the app aborts the older fetch to stop unnecessary client work. An abort cannot undo processing that already occurred on the server.",
     "domain": "software",
     "topicIds": [
       "k-864fb031e973"
@@ -2103,7 +2103,7 @@
     "id": "sw-url-fragment",
     "term": "URL fragment",
     "meaningZh": "URL 片段标识符",
-    "definitionEn": "The component after a number sign that the client interprets as a secondary reference to a resource or a position within it.",
+    "definitionEn": "A URL component introduced by a hash character that identifies a secondary resource or state according to the retrieved representation or client. It is not sent as part of the HTTP request target.",
     "exampleEn": "The URL fragment #examples scrolls the course page to the Examples heading.",
     "domain": "software",
     "topicIds": [
@@ -2411,7 +2411,7 @@
     "id": "sw-json-number",
     "term": "JSON number",
     "meaningZh": "JSON 数字",
-    "definitionEn": "A JSON lexical value with a signed decimal syntax and optional fractional or exponent part, excluding Infinity and NaN.",
+    "definitionEn": "A JSON numeric literal has an optional leading minus, a decimal integer part without redundant leading zeros, and optional fractional and exponent parts. A plus sign is permitted only in the exponent. Infinity and NaN are excluded.",
     "exampleEn": "The API transmits 2.5e3 as a JSON number, which the client reads as 2500.",
     "domain": "software",
     "topicIds": [
@@ -2993,7 +2993,7 @@
     "id": "sw-git-cherry-pick",
     "term": "Git cherry-pick",
     "meaningZh": "Git 拣选提交",
-    "definitionEn": "Application of the changes introduced by selected commits to the current history.",
+    "definitionEn": "A Git operation that reapplies the changes introduced by selected commits to the current history, normally recording new commits.",
     "exampleEn": "The release branch cherry-picks the correction for date parsing without taking the unrelated redesign.",
     "domain": "software",
     "topicIds": [
@@ -4619,8 +4619,8 @@
   {
     "id": "sw-react-effect",
     "term": "React Effect",
-    "meaningZh": "React 副作用钩子",
-    "definitionEn": "A mechanism for synchronizing a rendered component with a system outside React after a commit.",
+    "meaningZh": "React 副作用",
+    "definitionEn": "An Effect is synchronization work declared by a component for an external system. React runs it after a client commit as needed. The useEffect Hook declares that work and can supply cleanup.",
     "exampleEn": "An Effect subscribes to connectivity changes and removes its listener during cleanup.",
     "domain": "software",
     "topicIds": [
@@ -4983,7 +4983,7 @@
     "id": "sw-representational-state-transfer",
     "term": "Representational State Transfer",
     "meaningZh": "表述性状态转移",
-    "definitionEn": "An architectural style for distributed hypermedia systems based on constraints including client-server separation, stateless communication, cacheability, and a uniform interface.",
+    "definitionEn": "An architectural style for distributed hypermedia systems with client-server separation, stateless communication, cacheability, a uniform interface, and layering. Code-on-demand is optional.",
     "exampleEn": "A REST-oriented catalogue API provides links to related resources in the returned representations.",
     "domain": "software",
     "topicIds": [
@@ -7358,7 +7358,7 @@
     "id": "sw-response-freshness",
     "term": "Response freshness",
     "meaningZh": "HTTP 响应新鲜度",
-    "definitionEn": "Whether the calculated age of a cached response is within its allowed freshness lifetime.",
+    "definitionEn": "Whether a cached response has a calculated current age strictly less than its freshness lifetime.",
     "exampleEn": "An image served with a one-hour freshness lifetime remains fresh after 15 minutes.",
     "domain": "software",
     "topicIds": [
@@ -7384,7 +7384,7 @@
     "term": "Cache revalidation",
     "meaningZh": "缓存再验证",
     "definitionEn": "Use of a conditional HTTP request to check whether a stored response can be reused.",
-    "exampleEn": "The client sends an entity tag and receives 304 when the representation has not changed.",
+    "exampleEn": "A client sends If-None-Match with its stored entity tag. A 304 response indicates the validator matches and the stored response can be updated for reuse.",
     "domain": "software",
     "topicIds": [
       "k-7093cab1b741"
@@ -7434,7 +7434,7 @@
     "id": "sw-vary-header",
     "term": "Vary",
     "meaningZh": "HTTP 缓存变体标头",
-    "definitionEn": "An HTTP response field that identifies request fields influencing representation selection and thereby affecting cache reuse.",
+    "definitionEn": "An HTTP response field listing request fields that influenced representation selection. A stored response with Vary is matched using those fields. A wildcard prevents a cache match.",
     "exampleEn": "Vary: Accept-Encoding prevents reuse of a compressed variant for a client that cannot accept it.",
     "domain": "software",
     "topicIds": [
@@ -7460,8 +7460,8 @@
     "id": "sw-entity-tag",
     "term": "Entity tag",
     "meaningZh": "实体标签",
-    "definitionEn": "An opaque validator associated with a selected HTTP representation.",
-    "exampleEn": "The report's ETag changes when the rendered report changes, allowing conditional retrieval.",
+    "definitionEn": "An opaque validator for a selected HTTP representation. A strong tag identifies representation data precisely for strong comparison, while a weak tag can mark semantically equivalent representations.",
+    "exampleEn": "The report service changes its strong ETag when the representation data changes, letting clients make conditional requests.",
     "domain": "software",
     "topicIds": [
       "k-7093cab1b741"
@@ -8085,7 +8085,7 @@
     "id": "sw-change-failure-rate",
     "term": "Change failure rate",
     "meaningZh": "变更失败率",
-    "definitionEn": "The fraction of deployments or changes in scope that cause a failure requiring remedial action.",
+    "definitionEn": "The fraction of in-scope deployments that degrade service and require remediation, such as a rollback or hotfix.",
     "exampleEn": "Two of 40 production deployments lead to rollbacks or urgent repairs, giving a five-percent rate for the month.",
     "domain": "software",
     "topicIds": [
@@ -8923,7 +8923,7 @@
     "term": "Metric histogram",
     "meaningZh": "指标直方图",
     "definitionEn": "A metric instrument that records observations for aggregate distributions such as request durations.",
-    "exampleEn": "The histogram records each response duration so the monitoring backend can estimate p95.",
+    "exampleEn": "The service records response durations in a histogram, and the monitoring backend estimates p95 from the aggregated bucket counts.",
     "domain": "software",
     "topicIds": [
       "k-7a48d168eef2",
@@ -9417,7 +9417,7 @@
     "id": "sw-sunset-header",
     "term": "Sunset header",
     "meaningZh": "服务停用时间标头",
-    "definitionEn": "An HTTP response field indicating when the responding resource is expected to become unresponsive.",
+    "definitionEn": "An advisory HTTP response field giving the date and time at which a resource is expected to become unresponsive. It is not a guarantee of when availability will change.",
     "exampleEn": "A retiring client endpoint supplies its planned sunset date so consumers can schedule migration.",
     "domain": "software",
     "topicIds": [

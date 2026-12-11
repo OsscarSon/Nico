@@ -152,7 +152,7 @@
     "term": "Write-ahead logging",
     "meaningZh": "预写日志",
     "definitionEn": "A recovery rule that makes the relevant log durable before a modified data page may become durable.",
-    "exampleEn": "Write-ahead logging allows the system to reconstruct after an interruption.",
+    "exampleEn": "After a crash, the database can replay durable log records to restore changes whose modified pages had not yet reached disk.",
     "domain": "data-science",
     "topicIds": [
       "k-c2bc39bddbca"
@@ -175,7 +175,7 @@
     "id": "foreign-key",
     "term": "Foreign key",
     "domain": "data-science",
-    "definitionEn": "One or more columns whose non-null referencing values must match values in a referenced unique key, subject to the database's null-matching rule.",
+    "definitionEn": "A constraint requiring referencing column values to match a row in a referenced key when the foreign key's null-matching rule requires a match. In PostgreSQL, default MATCH SIMPLE exempts a referencing row if any foreign-key column is null.",
     "meaningZh": "外键",
     "aliases": [],
     "exampleEn": "A non-null order.customer_id can be required to refer to an existing customer.",
@@ -1870,7 +1870,7 @@
     "id": "ds-absolute-reference",
     "term": "Absolute cell reference",
     "meaningZh": "绝对单元格引用",
-    "definitionEn": "A cell reference whose fixed row or column does not change in the corresponding direction when a formula is copied.",
+    "definitionEn": "A spreadsheet cell reference with both a fixed column and a fixed row, so copying the formula leaves the referenced address unchanged.",
     "exampleEn": "Multiplying each row by $B$2 keeps the same exchange-rate reference when the formula is copied down.",
     "domain": "data-science",
     "topicIds": [
@@ -2457,7 +2457,7 @@
     "term": "Notebook cell output",
     "meaningZh": "笔记本单元格输出",
     "definitionEn": "A result associated with an executed notebook cell, such as text, an error trace, a table, or a chart.",
-    "exampleEn": "The execution count showed that the saved output was produced before the code was edited.",
+    "exampleEn": "A notebook may retain the result of an earlier run after the cell's code is edited. Rerun the cell to update its output.",
     "domain": "data-science",
     "topicIds": [
       "k-79a4f4b726f9"
@@ -4214,7 +4214,7 @@
     "term": "LIMIT clause",
     "meaningZh": "LIMIT 行数限制子句",
     "definitionEn": "A dialect feature that caps how many rows a query returns.",
-    "exampleEn": "ORDER BY rainfall DESC, station_id LIMIT 10 produced a deterministic top ten with the stated tie-breaker.",
+    "exampleEn": "ORDER BY rainfall DESC, reading_id LIMIT 10 returned a deterministic top ten because reading_id is unique.",
     "domain": "data-science",
     "topicIds": [
       "k-12638c92d181"
@@ -4375,7 +4375,7 @@
     "term": "Sort tie-breaker",
     "meaningZh": "排序并列决胜键",
     "definitionEn": "An extra sort key used to distinguish rows that have equal values on earlier keys.",
-    "exampleEn": "A station ID tie-breaker fixed the order of records that shared a timestamp.",
+    "exampleEn": "Adding the unique reading_id as the final sort key fixes the relative order of records that share a timestamp.",
     "domain": "data-science",
     "topicIds": [
       "k-12638c92d181"
@@ -4539,7 +4539,7 @@
     "id": "ds-scalar-subquery",
     "term": "Scalar subquery",
     "meaningZh": "标量子查询",
-    "definitionEn": "A nested SELECT used where one scalar value is expected, subject to the database's handling of empty or multirow results.",
+    "definitionEn": "A subquery used as a scalar expression. It must return one column and evaluates to NULL if it returns no rows. PostgreSQL rejects multiple result rows, while SQLite uses the first result row.",
     "exampleEn": "The scalar subquery SELECT AVG(ozone) supplied a single comparison threshold for the outer filter.",
     "domain": "data-science",
     "topicIds": [
@@ -5014,7 +5014,7 @@
     "term": "ON clause",
     "meaningZh": "ON 连接条件子句",
     "definitionEn": "The part of a join specifying its matching condition before missing sides of an outer join are filled.",
-    "exampleEn": "Filtering successful payments in ON left failed orders in the left join as unmatched rows.",
+    "exampleEn": "Putting the success condition in the ON clause kept orders without any successful payment in the left join, with null payment fields.",
     "domain": "data-science",
     "topicIds": [
       "k-11a0fefaed56"
@@ -5342,7 +5342,7 @@
     "term": "ROW_NUMBER()",
     "meaningZh": "ROW_NUMBER 行序号函数",
     "definitionEn": "A window function assigning consecutive integers beginning at one in each partition in the window's row order.",
-    "exampleEn": "ROW_NUMBER assigned different positions to tied readings, so the query added a stable station ID tie-breaker.",
+    "exampleEn": "ROW_NUMBER assigned distinct positions to tied readings. Adding the unique reading ID to the window's ORDER BY made the numbering reproducible.",
     "domain": "data-science",
     "topicIds": [
       "k-2ba5eb019fed"
@@ -5416,8 +5416,8 @@
     "id": "ds-lag-function",
     "term": "LAG()",
     "meaningZh": "LAG 前行取值函数",
-    "definitionEn": "A window function obtaining an expression value from an earlier row of the partition at a specified row offset.",
-    "exampleEn": "LAG(temperature) retrieved the previous available observation in date order, which may be more than one day earlier.",
+    "definitionEn": "A window function that reads an expression from an earlier row of the current partition at a specified row offset. In PostgreSQL it counts rows with null values and returns the specified default when the offset runs outside the partition.",
+    "exampleEn": "LAG(temperature) reads the previous row in the window ordering. It can return NULL when that row's temperature is missing.",
     "domain": "data-science",
     "topicIds": [
       "k-2ba5eb019fed"
@@ -5797,7 +5797,7 @@
     "id": "ds-check-constraint",
     "term": "CHECK constraint",
     "meaningZh": "CHECK 检查约束",
-    "definitionEn": "A table constraint rejecting rows whose specified expression evaluates to false, subject to SQL null rules.",
+    "definitionEn": "A constraint that rejects a row when its Boolean condition is FALSE. A condition evaluating to UNKNOWN because of NULL passes the check.",
     "exampleEn": "CHECK (humidity >= 0) rejected negatives, with a separate NOT NULL constraint required to disallow absent values.",
     "domain": "data-science",
     "topicIds": [
@@ -6323,7 +6323,7 @@
     "term": "Determinant (database normalization)",
     "domain": "data-science",
     "definitionEn": "The attribute or set of attributes on the left-hand side of a functional dependency.",
-    "meaningZh": "决定因素",
+    "meaningZh": "函数依赖的决定项",
     "aliases": [],
     "exampleEn": "In the dependency from postal code to a delivery zone, postal code is the determinant.",
     "relatedSenseIds": [],
@@ -6480,12 +6480,12 @@
     "id": "ds-lossless-join-decomposition",
     "term": "Lossless join decomposition",
     "domain": "data-science",
-    "definitionEn": "A decomposition whose component relations join back to the original valid relation without adding spurious tuples.",
+    "definitionEn": "A decomposition for which joining the component projections reconstructs each legal instance of the original relation without adding extra tuples.",
     "meaningZh": "无损连接分解",
     "aliases": [
       "lossless decomposition"
     ],
-    "exampleEn": "After splitting employees from departments, joining on department ID reproduces the original rows.",
+    "exampleEn": "If department ID determines its address, projecting employee assignments and department addresses separately and rejoining on department ID reconstructs the original rows.",
     "relatedSenseIds": [],
     "topicIds": [
       "k-d104ac197bce"
@@ -6812,7 +6812,7 @@
     "id": "ds-rename-relational-algebra",
     "term": "Rename (relational algebra)",
     "domain": "data-science",
-    "definitionEn": "A relational operator that changes the name of a relation or its attributes while preserving its tuples.",
+    "definitionEn": "A relational operator that changes the name of a relation or of its attributes while preserving all data values.",
     "meaningZh": "重命名运算",
     "aliases": [],
     "exampleEn": "Rename gives the two copies of Employee distinct names before a self join.",
@@ -7282,7 +7282,7 @@
     "id": "ds-query-plan",
     "term": "Query plan",
     "domain": "data-science",
-    "definitionEn": "A tree of operations selected by the database to execute a query.",
+    "definitionEn": "An execution strategy describing the physical operations and their dependencies for evaluating a database query. It is commonly displayed as a tree of scans, joins, sorts, and other operations.",
     "meaningZh": "查询计划",
     "aliases": [
       "execution plan"
@@ -7554,7 +7554,7 @@
     "definitionEn": "A join that advances over sorted inputs to find rows with matching keys.",
     "meaningZh": "归并连接",
     "aliases": [],
-    "exampleEn": "The engine uses the ordered customer ID indexes to feed a merge join.",
+    "exampleEn": "The engine feeds a merge join with orders sorted by customer_id and customers sorted by id.",
     "relatedSenseIds": [],
     "topicIds": [
       "k-91ae424f4bed"
@@ -7838,7 +7838,7 @@
     "id": "ds-nonrepeatable-read",
     "term": "Nonrepeatable read",
     "domain": "data-science",
-    "definitionEn": "A phenomenon in which rereading a previously read row returns changed data after another transaction commits.",
+    "definitionEn": "An isolation anomaly in which a transaction rereads a particular row and sees different contents, or no row after a deletion, because another transaction changed the row and committed.",
     "meaningZh": "不可重复读",
     "aliases": [],
     "exampleEn": "Reading the same account balance twice can return two values under statement-level snapshots.",
@@ -7992,7 +7992,7 @@
     "id": "ds-transaction-snapshot",
     "term": "Transaction snapshot",
     "domain": "data-science",
-    "definitionEn": "Visibility information that determines which committed data versions a statement or transaction can read.",
+    "definitionEn": "Visibility information used to decide which versions produced by other transactions a statement or transaction may read. A database can also allow the transaction to see its own changes before commit.",
     "meaningZh": "事务快照",
     "aliases": [],
     "exampleEn": "A report still sees the original balance because the update committed after its snapshot.",
@@ -8058,7 +8058,7 @@
     "id": "ds-row-level-lock",
     "term": "Row-level lock",
     "domain": "data-science",
-    "definitionEn": "An exclusion mechanism that coordinates concurrent operations on specific rows independently of other rows.",
+    "definitionEn": "A lock on a specific database row that coordinates concurrent access to that row. Its lock mode determines which other row locks or operations can proceed.",
     "meaningZh": "行级锁",
     "aliases": [
       "row lock"
@@ -8217,7 +8217,7 @@
     "definitionEn": "The operation that makes buffered write-ahead log data durable on storage before a dependent durability guarantee is made.",
     "meaningZh": "预写日志刷盘",
     "aliases": [],
-    "exampleEn": "The commit waits until its log record has been flushed.",
+    "exampleEn": "With PostgreSQL's synchronous_commit enabled and no synchronous standby, a commit waits for the local WAL flush before reporting success.",
     "relatedSenseIds": [],
     "topicIds": [
       "k-c2bc39bddbca"
@@ -8884,7 +8884,7 @@
     "definitionEn": "Changing a standby replica to take the primary role and accept new writes.",
     "meaningZh": "副本提升",
     "aliases": [],
-    "exampleEn": "After verifying the old primary is unavailable, the team promotes the up-to-date standby.",
+    "exampleEn": "Before promoting the standby, the team prevents the old primary from accepting writes and checks whether the standby has replayed the required log position.",
     "relatedSenseIds": [],
     "topicIds": [
       "k-5388bf78bcab"
@@ -9323,7 +9323,7 @@
     "id": "ds-periodic-snapshot-fact-table",
     "term": "Periodic snapshot fact table",
     "domain": "data-science",
-    "definitionEn": "A fact table with rows representing the state of an entity at regularly scheduled intervals.",
+    "definitionEn": "A fact table whose grain is a recurring reporting period, such as a day or month. A row can record state at the end of the period or summarize activity during it.",
     "meaningZh": "周期快照事实表",
     "aliases": [],
     "exampleEn": "A nightly snapshot records each warehouse's closing inventory.",
@@ -9700,7 +9700,7 @@
     "id": "ds-parquet-row-group",
     "term": "Parquet row group",
     "domain": "data-science",
-    "definitionEn": "A horizontal partition of rows in a Parquet file containing one column chunk per column.",
+    "definitionEn": "A horizontal set of rows in a Parquet file containing one column chunk per physical leaf column in the schema.",
     "meaningZh": "Parquet 行组",
     "aliases": [],
     "exampleEn": "A scan uses row-group metadata to skip a range of records that cannot match the date filter.",
@@ -9788,10 +9788,10 @@
     "id": "ds-dictionary-encoding-parquet",
     "term": "Dictionary encoding (Parquet)",
     "domain": "data-science",
-    "definitionEn": "A representation that stores repeated values in a dictionary and encodes observations using dictionary indexes.",
+    "definitionEn": "An encoding in which a Parquet column chunk stores distinct encoded values in a dictionary page and dictionary-encoded data pages store value indexes. A writer may fall back to plain encoding for later data pages.",
     "meaningZh": "Parquet 字典编码",
     "aliases": [],
-    "exampleEn": "The region column stores the literal value West once in its dictionary and refers to it by index.",
+    "exampleEn": "Within a column chunk, dictionary-encoded pages refer to the region value West by its dictionary index.",
     "relatedSenseIds": [],
     "topicIds": [
       "k-829a09533faf"
@@ -10453,10 +10453,10 @@
     "id": "ds-combiner-mapreduce",
     "term": "Combiner (MapReduce)",
     "domain": "data-science",
-    "definitionEn": "An optional local aggregation step on mapper output that can reduce what must be transferred to reducers.",
+    "definitionEn": "An optional local aggregation of map output that can reduce the data sent to reducers. The framework can apply it zero or more times, so it must preserve the final result regardless of invocation.",
     "meaningZh": "MapReduce 局部合并器",
     "aliases": [],
-    "exampleEn": "The combiner adds counts on each mapper before the total count is computed.",
+    "exampleEn": "For product counts, the combiner sums counts for each local key. The reducer can sum the resulting partial counts and any uncombined counts together.",
     "relatedSenseIds": [],
     "topicIds": [
       "k-dbbb8b7125eb"
@@ -10673,8 +10673,8 @@
     "id": "ds-kafka-log-compaction",
     "term": "Kafka log compaction",
     "domain": "data-science",
-    "definitionEn": "A retention mode that eventually removes superseded records while retaining the latest state for each key, subject to deletion marker policies.",
-    "meaningZh": "Kafka 日志压缩",
+    "definitionEn": "A Kafka retention policy that can discard superseded records while keeping the newest record by log offset for each key in a partition, subject to tombstone expiry and any configured delete policy.",
+    "meaningZh": "Kafka 日志压实（压缩合并）",
     "aliases": [],
     "exampleEn": "Log compaction retains a customer's latest preference for consumers rebuilding current state.",
     "relatedSenseIds": [],
@@ -10790,7 +10790,7 @@
     "definitionEn": "An event group whose boundaries follow activity separated by a configured inactivity gap.",
     "meaningZh": "会话窗口",
     "aliases": [],
-    "exampleEn": "Readings from the same device remain in one session until there is a gap beyond the threshold.",
+    "exampleEn": "With a ten-minute inactivity gap, two readings from the same device five minutes apart can share a session, while a later reading twenty minutes after the second starts a new one.",
     "relatedSenseIds": [],
     "topicIds": [
       "k-3224259a7c23"
@@ -10853,7 +10853,7 @@
     "id": "ds-airflow-dag",
     "term": "Airflow DAG",
     "domain": "data-science",
-    "definitionEn": "An Airflow workflow that defines scheduled tasks and their acyclic dependency relationships.",
+    "definitionEn": "An Airflow workflow that defines tasks and their acyclic dependencies and may specify an automatic schedule.",
     "meaningZh": "Airflow 有向无环工作流",
     "aliases": [],
     "exampleEn": "The report DAG loads source records before the aggregation task runs.",
@@ -10875,7 +10875,7 @@
     "id": "ds-airflow-task-instance",
     "term": "Airflow task instance",
     "domain": "data-science",
-    "definitionEn": "One execution of an Airflow task associated with a particular DAG run, including its state and retry history.",
+    "definitionEn": "The occurrence of a task within a particular Airflow DAG run, including its map index when mapped. Its state can span multiple attempts if the task retries.",
     "meaningZh": "Airflow 任务实例",
     "aliases": [],
     "exampleEn": "Yesterday's validation task instance failed and entered its retry state.",

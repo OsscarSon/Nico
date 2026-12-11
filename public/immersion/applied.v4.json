@@ -8131,7 +8131,7 @@
     "id": "applied-solver-event-function",
     "term": "ODE event function",
     "domain": "applied",
-    "definitionEn": "A scalar expression whose zero crossing identifies an event of interest during ODE integration.",
+    "definitionEn": "A scalar function of time and the ODE state whose zero marks an event of interest. A solver that detects events by sign changes between steps can miss roots without a detected sign change.",
     "meaningZh": "常微分方程事件函数",
     "aliases": [],
     "exampleEn": "The flight simulation stops at the first downward zero crossing of its height event function.",
@@ -8156,7 +8156,7 @@
     "definitionEn": "The difference introduced by replacing a continuous problem with a discrete approximation before accounting for floating-point effects.",
     "meaningZh": "离散化误差",
     "aliases": [],
-    "exampleEn": "Coarsening the simulated orbit's time grid increases the discretization error in its closest-approach time.",
+    "exampleEn": "The orbit solver compares the closest-approach times at three time resolutions and uses a well-resolved reference result to estimate discretization error.",
     "relatedSenseIds": [],
     "topicIds": [
       "k-70f3a00d9538"
@@ -8355,7 +8355,7 @@
     "id": "applied-geodetic-datum",
     "term": "Geodetic datum",
     "domain": "applied",
-    "definitionEn": "A reference defining how positions are related to a model of the Earth, including an Earth reference frame or origin and orientation.",
+    "definitionEn": "A geodetic reference that relates a coordinate system to the Earth. A classical datum may be described using an ellipsoid and its reference origin and orientation. Coordinates in a dynamic frame also require a coordinate epoch.",
     "meaningZh": "大地基准",
     "aliases": [],
     "exampleEn": "Two data layers with similar coordinate values can still misalign when they use different datums.",
@@ -8451,7 +8451,7 @@
     "id": "applied-geojson",
     "term": "GeoJSON",
     "domain": "applied",
-    "definitionEn": "A JSON-based exchange format for geographic geometries, features, and feature collections using specified coordinate conventions.",
+    "definitionEn": "An RFC 7946 JSON exchange format for geographic geometries, features, and feature collections. Positions start with longitude and latitude in decimal degrees. An optional third coordinate is height in meters relative to the WGS 84 ellipsoid.",
     "meaningZh": "地理 JSON 格式",
     "aliases": [],
     "exampleEn": "The uploaded GeoJSON stores a marker position in longitude-then-latitude order.",
@@ -8497,7 +8497,7 @@
     "id": "applied-log-return",
     "term": "Log return",
     "domain": "applied",
-    "definitionEn": "The natural logarithm of the gross return factor, additive across successive periods for a consistently valued position.",
+    "definitionEn": "The natural logarithm of a positive gross return factor. For successive periods with a consistent valuation convention, write the compounded gross factor as a product, so the log returns add.",
     "meaningZh": "对数收益率",
     "aliases": [
       "logarithmic return"

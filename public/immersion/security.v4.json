@@ -528,7 +528,7 @@
     "domain": "security",
     "partOfSpeech": "noun phrase",
     "definitionEn": "Stored data derived from a password that a system uses to check a presented password without keeping the original plaintext.",
-    "meaningZh": "密码验证器",
+    "meaningZh": "密码验证值",
     "aliases": [
       "password verification value"
     ],
@@ -610,7 +610,7 @@
     "term": "Password reset",
     "domain": "security",
     "partOfSpeech": "noun phrase",
-    "definitionEn": "Issuing a new password through recovery when normal authentication with the former password is unavailable or unsafe.",
+    "definitionEn": "Replacing an account password through an authorized recovery process when signing in with the former password is unavailable or unsafe.",
     "meaningZh": "密码重置",
     "aliases": [],
     "exampleEn": "After account recovery, the old password is invalidated before the user chooses a replacement.",
@@ -905,7 +905,7 @@
     "term": "Authenticator assurance level",
     "domain": "security",
     "partOfSpeech": "noun phrase",
-    "definitionEn": "A NIST category defining the strength of an authentication process and its protections through the authenticator lifecycle.",
+    "definitionEn": "A NIST category for confidence in the authentication process, with requirements for authenticators and their verification.",
     "meaningZh": "认证器保障级别",
     "aliases": [
       "authentication assurance level"
@@ -1936,7 +1936,7 @@
     "domain": "security",
     "partOfSpeech": "noun",
     "definitionEn": "Acknowledging the creator and any other credit details required by the source or its license.",
-    "meaningZh": "署名归属",
+    "meaningZh": "署名与来源标注",
     "aliases": [
       "credit"
     ],
@@ -2050,7 +2050,7 @@
     "term": "NoDerivatives condition",
     "domain": "security",
     "partOfSpeech": "noun phrase",
-    "definitionEn": "A Creative Commons condition that allows sharing the original work under stated conditions but withholds permission to distribute adaptations.",
+    "definitionEn": "A Creative Commons condition permitting sharing under the license while withholding permission to share adapted material. Version 4.0 distinguishes making an adaptation from sharing it.",
     "meaningZh": "禁止分发演绎作品条件",
     "aliases": [
       "no-derivatives condition"
@@ -2134,7 +2134,7 @@
     "domain": "security",
     "partOfSpeech": "noun",
     "definitionEn": "A licensing approach that uses copyright permissions to require certain redistributions or modifications to retain specified freedoms.",
-    "meaningZh": "著佐权",
+    "meaningZh": "著佐权（再分发时保留授权自由）",
     "aliases": [],
     "exampleEn": "The maintainer checks which license obligations apply before distributing a modified GPL component.",
     "relatedSenseIds": [
@@ -2766,7 +2766,7 @@
     "domain": "security",
     "partOfSpeech": "noun phrase",
     "definitionEn": "A mismatch between the people or conditions represented in data and those the model is expected to serve.",
-    "meaningZh": "代表性偏差",
+    "meaningZh": "代表性偏倚",
     "aliases": [],
     "exampleEn": "The vision benchmark underrepresents images from low-light settings that the product commonly encounters.",
     "relatedSenseIds": [
@@ -2794,7 +2794,7 @@
     "definitionEn": "A systematic measurement error that differs among the groups being compared and can distort their observed differences.",
     "meaningZh": "差异性测量偏差",
     "aliases": [],
-    "exampleEn": "The team recognizes that number of recorded visits measures access to care as well as health needs.",
+    "exampleEn": "If clinic visits are used to measure illness severity, people with identical illness severity can generate different recorded counts when access to care differs across groups.",
     "relatedSenseIds": [
       "sec-ml-bias"
     ],
@@ -2977,7 +2977,7 @@
     "term": "Plaintext",
     "domain": "security",
     "partOfSpeech": "noun",
-    "definitionEn": "Data in the form that is supplied to encryption or recovered after successful decryption.",
+    "definitionEn": "Unencrypted data supplied to encryption or recovered by successful decryption. The data can be arbitrary bytes.",
     "meaningZh": "明文",
     "aliases": [],
     "exampleEn": "The protected report is handled as plaintext only within the intended processing environment.",
@@ -3527,7 +3527,7 @@
     "term": "Message digest",
     "domain": "security",
     "partOfSpeech": "noun phrase",
-    "definitionEn": "The fixed-length output of a hash function for a particular input.",
+    "definitionEn": "The output of a cryptographic hash function for a particular input, with length fixed by the selected function or output setting.",
     "meaningZh": "消息摘要",
     "aliases": [
       "hash digest"
@@ -4347,7 +4347,7 @@
     "term": "HMAC-based Extract-and-Expand Key Derivation Function",
     "domain": "security",
     "partOfSpeech": "noun phrase",
-    "definitionEn": "A key derivation function that first extracts a pseudorandom key from input material and then expands it for intended contexts.",
+    "definitionEn": "An HMAC-based construction that extracts a pseudorandom key from input keying material and expands that key to the required output length. Context supplied to expansion can separate uses.",
     "meaningZh": "基于 HMAC 的提取-扩展密钥派生函数",
     "aliases": [],
     "exampleEn": "The protocol uses HKDF with different context labels to derive keys for two communication directions.",
@@ -4430,7 +4430,7 @@
     "definitionEn": "A key generated for a limited operation or session rather than retained as a long-term identity secret.",
     "meaningZh": "临时密钥",
     "aliases": [],
-    "exampleEn": "The handshake destroys the ephemeral secret after deriving traffic keys.",
+    "exampleEn": "A handshake implementation erases its ephemeral private key once it no longer needs that key to derive shared secrets.",
     "relatedSenseIds": [
       "sec-key-derivation"
     ],
@@ -4909,8 +4909,8 @@
     "term": "Reference monitor",
     "domain": "security",
     "partOfSpeech": "noun phrase",
-    "definitionEn": "An abstract trusted mechanism that mediates access requests to protected objects according to a security policy.",
-    "meaningZh": "引用监控器",
+    "definitionEn": "An abstract mechanism that mediates every access to protected objects under a security policy. Its implementation must resist tampering and permit sufficient verification.",
+    "meaningZh": "访问监控器（引用监控器）",
     "aliases": [],
     "exampleEn": "The system analysis asks whether every protected file operation passes through a reference monitor.",
     "relatedSenseIds": [
@@ -5524,7 +5524,7 @@
     "definitionEn": "A circumstance, actor or capability that could initiate a threat event affecting a system or its assets.",
     "meaningZh": "威胁来源",
     "aliases": [],
-    "exampleEn": "An unexpected service outage is considered alongside human threat sources in the availability assessment.",
+    "exampleEn": "The availability assessment treats flooding, operator error and power failure as possible sources of service-disruption events.",
     "relatedSenseIds": [
       "threat-model"
     ],
@@ -7189,7 +7189,7 @@
     "term": "Pseudonymization",
     "domain": "security",
     "partOfSpeech": "noun",
-    "definitionEn": "Processing personal data so that a record cannot be attributed to a person without separately kept additional information.",
+    "definitionEn": "Processing personal data so it cannot be attributed to a specific person without additional information that is held separately under safeguards. The data continues to be personal data where GDPR applies.",
     "meaningZh": "假名化",
     "aliases": [
       "pseudonymisation"
@@ -7245,7 +7245,7 @@
     "term": "Right to data portability",
     "domain": "security",
     "partOfSpeech": "noun phrase",
-    "definitionEn": "A qualified right under specific privacy law to receive certain provided personal data in a structured readable format and transmit it to another controller.",
+    "definitionEn": "A qualified right under applicable privacy law to receive eligible personal data in a structured, commonly used, machine-readable format and transmit it to another controller.",
     "meaningZh": "数据可携权",
     "aliases": [],
     "exampleEn": "The privacy team determines which records fall within the statutory portability scope.",
@@ -7864,7 +7864,7 @@
     "term": "Zero-knowledge proof",
     "domain": "security",
     "partOfSpeech": "noun phrase",
-    "definitionEn": "A proof system in which the verifier learns the validity of a statement without learning extra information beyond what follows from that validity, under the stated model.",
+    "definitionEn": "A proof system in which the verifier's view can be simulated from the public statement without the prover's private witness, under the stated adversary and simulation model.",
     "meaningZh": "零知识证明",
     "aliases": [
       "zero-knowledge protocol"
@@ -7979,7 +7979,7 @@
     "aliases": [
       "contribution limit"
     ],
-    "exampleEn": "The method limits the number of observations counted per learner before estimating the privacy loss.",
+    "exampleEn": "The analysis caps the number of observations per learner before calculating a query sensitivity bound used to calibrate the chosen mechanism.",
     "relatedSenseIds": [
       "differential-privacy",
       "privacy-budget"
@@ -8430,7 +8430,7 @@
     "domain": "security",
     "partOfSpeech": "noun phrase",
     "definitionEn": "A participant becoming unavailable before contributing or completing an expected federated protocol step.",
-    "meaningZh": "联邦客户端退出",
+    "meaningZh": "联邦训练客户端掉线或退出",
     "aliases": [],
     "exampleEn": "The deployment tests whether scheduled rounds can finish when some mobile devices disconnect.",
     "relatedSenseIds": [
@@ -8589,7 +8589,7 @@
     "term": "Robust accuracy",
     "domain": "security",
     "partOfSpeech": "noun phrase",
-    "definitionEn": "The share of evaluation inputs classified correctly under a stated set of allowed perturbations or the evaluation procedure used to assess that guarantee.",
+    "definitionEn": "The fraction of evaluation examples classified correctly for every perturbation allowed by the stated threat model. A test procedure may estimate this quantity, and a certificate can establish a lower bound under stated assumptions.",
     "meaningZh": "鲁棒准确率",
     "aliases": [],
     "exampleEn": "The report specifies its threat model before interpreting the model's robust accuracy.",
@@ -8699,9 +8699,9 @@
     "domain": "security",
     "partOfSpeech": "noun phrase",
     "definitionEn": "A fairness criterion requiring equal decision behavior across groups conditional on the observed outcome, commonly matching true positive and false positive rates.",
-    "meaningZh": "均等化赔率",
+    "meaningZh": "均等化赔率（真阳性率与假阳性率均等）",
     "aliases": [],
-    "exampleEn": "The evaluator checks both error rates separately before claiming equalized odds.",
+    "exampleEn": "The evaluator checks whether the true-positive rates match across groups and whether the false-positive rates also match across groups.",
     "relatedSenseIds": [
       "sec-ml-bias"
     ],
@@ -8752,7 +8752,7 @@
     "term": "Calibration across groups",
     "domain": "security",
     "partOfSpeech": "noun phrase",
-    "definitionEn": "A property requiring comparable agreement between predicted scores and observed outcome probabilities within each indicated group.",
+    "definitionEn": "A property requiring that, within each group, the observed positive rate conditional on a predicted probability matches that probability. In finite data it is commonly assessed using suitably populated score ranges.",
     "meaningZh": "群组校准",
     "aliases": [
       "within-group calibration"
@@ -8783,7 +8783,7 @@
     "definitionEn": "A situation in which distinct fairness criteria or performance objectives cannot all be optimized together under the observed population and modeling conditions.",
     "meaningZh": "公平性准则权衡",
     "aliases": [],
-    "exampleEn": "The report explains why matching eligibility error rates can change overall approval-rate parity.",
+    "exampleEn": "When base rates differ, groups with common true-positive and false-positive rates can still have different overall approval rates.",
     "relatedSenseIds": [
       "sec-ml-bias"
     ],
@@ -9899,7 +9899,7 @@
     "domain": "security",
     "partOfSpeech": "noun phrase",
     "definitionEn": "A security breach leading to accidental or unlawful destruction, loss, alteration, disclosure of or access to personal data under applicable law.",
-    "meaningZh": "个人数据泄露事件",
+    "meaningZh": "个人数据安全事件（泄露、丢失或遭篡改等）",
     "aliases": [],
     "exampleEn": "The team records the facts and assesses legal notice obligations after a confirmed exposure.",
     "relatedSenseIds": [

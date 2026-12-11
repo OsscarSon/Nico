@@ -85,6 +85,7 @@ async function saveProject(page) {
   const output = readFileSync(await (await pending).path(), "utf8");
   assert.match(output, /Analysis and limitations/);
   await page.getByText("Verifiable project evidence submitted", { exact: true }).waitFor();
+  return output;
 }
 
 try {
@@ -226,6 +227,7 @@ try {
     await page.getByLabel(/Custom prediction input/).fill("5,1.7");
     await button(page, "Train and predict").click();
     await headings(page, "Validation metrics").waitFor();
+    await page.getByText("Uses the full-batch cross-entropy gradient with an L2 penalty.", { exact: true }).waitFor();
     await page.getByText(/Prediction for custom input/).waitFor();
     await button(page, "Train comparison model").click();
     await headings(page, "CART decision tree · Same validation set").waitFor();
@@ -340,7 +342,7 @@ try {
   await headings(page, "Validation metrics").waitFor();
   await button(page, "Evaluate document assistant").click();
   await headings(page, "Fixed test cases passed 4/4").waitFor();
-  await saveProject(page);
+  assert.match(await saveProject(page), /Uses the full-batch cross-entropy gradient with an L2 penalty/);
   await route(page, "/projects/intermediate-ai");
   await button(page, "Train and predict").click();
   await headings(page, "Validation metrics").waitFor();
@@ -353,6 +355,7 @@ try {
   await route(page, "/lab/ml?experiment=kmeans");
   await button(page, "Train and predict").click();
   await page.getByRole("img", { name: "Clusters and noise" }).waitFor();
+  await page.getByText(/Lloyd's algorithm keeps the old center/).waitFor();
   await fit(page);
   await route(page, "/lab/ml?experiment=linear");
   await button(page, "Train and predict").click();
