@@ -96,7 +96,7 @@ await soon("C05 打开，标题正确", async () => legacySmokeContains(page, aw
 for (let i = 0; i < 4 && (await next().count()); i++) await next().click(); // 钩子 + 3 段讲解
 await soon("到了自由检查互动，标“规则检查”而不是“模拟”", async () => (await body()).includes("规则检查") && !(await body()).includes("模拟"));
 await page.locator("#pc-text").fill("你是一位老师。请解释 DNS，不超过 100 字。");
-await soon("自由模式实时显示六项", async () => (await body()).includes("3 / 6 项"));
+await soon("自由模式实时显示六项", async () => (await body()).includes("3 / 6 elements"));
 await next().click();
 
 await soon("挑战：显示场景和必须写到的项", async () => {

@@ -56,6 +56,7 @@ check("首页主视觉图片加载成功", await imagesOk());
 // Latest main moved route cards from Home to Paths; preserve the original art/count assertions there.
 await page.goto(`${BASE}/#/paths?view=legacy`);
 check("基础阶段有 A–F 六条路线", (await page.locator(".academy-track").count()) === 6);
+await imagesOk();
 check("A–E 仍使用五张原版插画", await page.locator(".academy-track img.track-emblem").evaluateAll(images => {
   const originals = ["track-a-network.png", "track-b-code.png", "track-c-ai.png", "track-d-games.png", "track-e-google.png"];
   return originals.every(name => images.some(i => new URL(i.src).pathname.endsWith(`/art/${name}`) && i.complete && i.naturalWidth > 0));
