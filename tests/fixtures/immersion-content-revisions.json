@@ -16,5 +16,9 @@
   "src/sims/ReassemblyLab.tsx": "e43a30ed5a04817d85fd046f34c3c652c027d44784c98803589123bfd53449ab",
   "src/sims/SubnetSim.tsx": "2fadd4ba5ef9e7f6dfddc28cf1098bcc625b73d3c912172c7349f310c6aae749",
   "src/sims/TcpLab.tsx": "6571dfa6c9cc088074addf665e859615b282eb42d2d8500a55a576478cb5389d",
-  "src/features/path/PathMap.tsx": "b1e0bf5279928b474411aaa3cadb9717c8a8a466dec06f12ebfc5391e69e9b25"
+  "src/features/path/PathMap.tsx": "b1e0bf5279928b474411aaa3cadb9717c8a8a466dec06f12ebfc5391e69e9b25",
+  "src/sims/HttpLab.tsx": "35fb64035d6bbb5d09c7addd591a0fdd7095eb0122429e529407b8456dcebb52",
+  "src/sims/JourneyLab.tsx": "b0df5c10bed474646f2cc4c52bdca60cf1bd9544092a11b089042e08de550e3d",
+  "src/sims/UdpLab.tsx": "c410f9aead7fe21d825b495486f79db3551ae28efe9425a969e40bd3f0b7f659",
+  "src/sims/WebLabControls.tsx": "1b62fadbf8343346632ba50c728dca5aa64b0080692275d4c332bca4b7645635"
 }
