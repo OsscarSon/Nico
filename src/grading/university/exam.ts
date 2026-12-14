@@ -298,6 +298,146 @@ export const universityExams: MockExam[] = [
       },
     ],
   },
+  {
+    id: "exam-y2-applied",
+    title: "综合实务模拟考 · Excel、SQL、动态规划与工程部署",
+    english: "Practical Data, Excel, Algorithms & Software Engineering Exam",
+    durationMinutes: 20,
+    description:
+      "10 timed closed-book questions across TOOL 101, DS 101, CS 201, SE 201, TOOL 102, and TOOL 103.",
+    questions: [
+      {
+        id: "eya-filter-and",
+        courseId: "tool101",
+        chapterId: "tool101-ch2",
+        prompt: "Inside Excel's `=FILTER(A2:C50, ...)`, how do you combine two criteria with logical AND?",
+        options: [
+          { id: "a", label: "`AND(cond1, cond2)`" },
+          { id: "b", label: "`(cond1)*(cond2)`" },
+          { id: "c", label: "`(cond1)+(cond2)`" },
+        ],
+        answer: "b",
+        explanation: "Multiplying boolean arrays produces `1` only where both conditions hold per row, whereas `AND()` collapses the range into one scalar.",
+      },
+      {
+        id: "eya-spill",
+        courseId: "tool101",
+        chapterId: "tool101-ch2",
+        prompt: "What causes `#SPILL!` when entering `=UNIQUE(A2:A30)` in Excel?",
+        options: [
+          { id: "a", label: "Non-empty cells block the output range where the dynamic array wants to expand" },
+          { id: "b", label: "The column contains text strings" },
+          { id: "c", label: "Missing `FALSE` 4th argument" },
+        ],
+        answer: "a",
+        explanation: "Dynamic arrays need unobstructed blank cells below/right of the formula cell.",
+      },
+      {
+        id: "eya-window",
+        courseId: "ds101",
+        chapterId: "ds101-ch1",
+        prompt: "Which SQL construct computes a running sum per customer while keeping every individual order row?",
+        options: [
+          { id: "a", label: "GROUP BY customer" },
+          { id: "b", label: "SUM(amount) OVER (PARTITION BY customer ORDER BY order_id)" },
+          { id: "c", label: "HAVING SUM(amount) > 0" },
+        ],
+        answer: "b",
+        explanation: "Window functions (`OVER (...)`) compute partitioned aggregates without collapsing rows.",
+      },
+      {
+        id: "eya-mnar",
+        courseId: "ds101",
+        chapterId: "ds101-ch1",
+        prompt: "When high-income respondents intentionally skip the income question on a survey, the missingness is:",
+        options: [
+          { id: "a", label: "MCAR" },
+          { id: "b", label: "MNAR (Missing Not At Random)" },
+          { id: "c", label: "Join Fan-Out" },
+        ],
+        answer: "b",
+        explanation: "Missingness depends directly on the unobserved value itself, so naive mean imputation biases estimates.",
+      },
+      {
+        id: "eya-knap-loop",
+        courseId: "cs201",
+        chapterId: "cs201-ch2",
+        prompt: "In 1D 0/1 Knapsack (`dp[c] = max(dp[c], dp[c - w] + v)`), why must capacity `c` iterate backward from `cap` down to `w`?",
+        options: [
+          { id: "a", label: "To ensure each item is used at most once instead of multiple times per round" },
+          { id: "b", label: "To allow negative item weights" },
+          { id: "c", label: "To sort weights ascending" },
+        ],
+        answer: "a",
+        explanation: "Forward iteration reads already-updated values from the same round, turning 0/1 into unbounded knapsack.",
+      },
+      {
+        id: "eya-dijkstra-neg",
+        courseId: "cs201",
+        chapterId: "cs201-ch2",
+        prompt: "Why can Dijkstra's algorithm return wrong distances when a graph has negative edge weights?",
+        options: [
+          { id: "a", label: "A later detour through a negative edge can shorten a node already finalized as popped minimum" },
+          { id: "b", label: "Min-heaps cannot store negative numbers" },
+          { id: "c", label: "BFS handles negative weights instead" },
+        ],
+        answer: "a",
+        explanation: "Dijkstra's greedy invariant assumes path lengths never shrink after popping the minimum frontier node.",
+      },
+      {
+        id: "eya-docker-layer",
+        courseId: "se201",
+        chapterId: "se201-ch2",
+        prompt: "Why should a `Dockerfile` run `COPY requirements.txt .` and `pip install` BEFORE `COPY src/ ./src/`?",
+        options: [
+          { id: "a", label: "So editing application code in `src/` reuses the cached dependency install layer" },
+          { id: "b", label: "Docker fails if source files appear first" },
+          { id: "c", label: "It skips unit tests in CI" },
+        ],
+        answer: "a",
+        explanation: "Layer cache invalidation cascades from the earliest modified instruction downward.",
+      },
+      {
+        id: "eya-api-422",
+        courseId: "se201",
+        chapterId: "se201-ch2",
+        prompt: "What HTTP status should a model inference endpoint return when caller JSON passes `NaN` or negative age?",
+        options: [
+          { id: "a", label: "200 OK with risk = 0" },
+          { id: "b", label: "422 Unprocessable Entity with a clean validation message" },
+          { id: "c", label: "500 Internal Server Error dumping `.env`" },
+        ],
+        answer: "b",
+        explanation: "Fail fast on bad caller payloads with 4xx validation errors without leaking internals.",
+      },
+      {
+        id: "eya-float-cmp",
+        courseId: "tool102",
+        chapterId: "tool102-ch1",
+        prompt: "In IEEE-754 floating-point arithmetic, why is `abs(a - b) < 1e-9` safer than `a == b`?",
+        options: [
+          { id: "a", label: "Decimals like `0.1` cannot be represented finitely in binary, leaving tiny rounding differences" },
+          { id: "b", label: "`==` only compares integers in Python" },
+          { id: "c", label: "Log-Sum-Exp doubles rounding errors" },
+        ],
+        answer: "a",
+        explanation: "Binary floating point approximates base-10 decimals like `0.1 + 0.2`.",
+      },
+      {
+        id: "eya-simpson",
+        courseId: "tool103",
+        chapterId: "tool103-ch1",
+        prompt: "When pooled data favors Treatment A, yet Treatment B beats Treatment A in every severity subgroup, this reversal is called:",
+        options: [
+          { id: "a", label: "Master Theorem" },
+          { id: "b", label: "Simpson's Paradox (caused by confounding subgroup sizes)" },
+          { id: "c", label: "He Initialization" },
+        ],
+        answer: "b",
+        explanation: "Confounding treatment assignment by severity flips the unstratified pooled rate.",
+      },
+    ],
+  },
 ];
 
 export type ExamCourseBreakdown = {
@@ -366,4 +506,15 @@ export function gradeMockExam(
     byCourse,
     missed,
   };
+}
+
+/**
+ * 计算当前日期距离目标大学入学日期（YYYY-MM-DD）的剩余整周数；空或无效格式返回 null。
+ */
+export function weeksUntilDate(targetIsoDate: string, nowMs: number): number | null {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(targetIsoDate)) return null;
+  const parsed = Date.parse(`${targetIsoDate}T00:00:00Z`);
+  if (!Number.isFinite(parsed)) return null;
+  const diffDays = Math.ceil((parsed - nowMs) / 86_400_000);
+  return Math.max(0, Math.ceil(diffDays / 7));
 }

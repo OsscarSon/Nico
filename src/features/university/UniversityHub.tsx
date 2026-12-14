@@ -12,7 +12,7 @@ import {
   universityProjects,
 } from "../../content/university";
 import { scoreDiagnostic } from "../../grading/university/diagnostic";
-import { gradeMockExam, universityExams, type ExamResult, type MockExam } from "../../grading/university/exam";
+import { gradeMockExam, universityExams, weeksUntilDate, type ExamResult, type MockExam } from "../../grading/university/exam";
 import { dueReviewCards, summarizeChapterProgress } from "../../grading/university/review";
 import {
   exportUniversityJson,
@@ -20,10 +20,12 @@ import {
   recordExamAttempt,
   recordReviewGrade,
   saveDiagnosticResult,
+  setTargetStartDate,
   toggleProjectDeliverable,
   useUniversityProgress,
 } from "../../progress/university";
 import { RichText } from "../academy2/teaching/math";
+import "../academy2/teaching/teaching.css";
 import "./university.css";
 
 type Tab = "courses" | "roadmap" | "diagnostic" | "textbook" | "exam" | "review" | "portfolio";
@@ -31,8 +33,8 @@ const tabs: { id: Tab; label: string }[] = [
   { id: "courses", label: "Core Courses (12+3)" },
   { id: "roadmap", label: "52-Week UEC Plan" },
   { id: "diagnostic", label: "Readiness Check" },
-  { id: "textbook", label: "Deep Chapters (18)" },
-  { id: "exam", label: "Mock Exams (2)" },
+  { id: "textbook", label: "Deep Chapters (24)" },
+  { id: "exam", label: "Mock Exams (3)" },
   { id: "review", label: "SRS Review" },
   { id: "portfolio", label: "Portfolio (5)" },
 ];
@@ -215,7 +217,7 @@ export default function UniversityHub() {
                   <p className="uni-meta">{course.summary}</p>
                   <small>
                     {course.chapterIds.length > 0
-                      ? `${course.chapterIds.length} deep chapter + ${course.linkedLessons.length} interactive labs`
+                      ? `${course.chapterIds.length} deep ${course.chapterIds.length === 1 ? "chapter" : "chapters"}${course.linkedLessons.length ? ` + ${course.linkedLessons.length} interactive labs` : ""}`
                       : `${course.linkedCourses.length} linked courses · ${course.weeklyHours}`}
                   </small>
                 </Link>
@@ -232,6 +234,29 @@ export default function UniversityHub() {
               <h2>52-Week UEC-to-University Study Plan</h2>
               <p>Designed around a 1-year timeline while protecting your UEC (统考) exam preparation.</p>
             </div>
+          </div>
+          <div className="uni-summary-strip" style={{ marginBottom: "14px" }}>
+            <label style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "10px", minHeight: "44px" }}>
+              <span>Target university entry date (optional):</span>
+              <input
+                type="date"
+                value={data.targetStartDate ?? ""}
+                onChange={(e) => setTargetStartDate(e.target.value)}
+                style={{ minHeight: "44px", padding: "6px 10px" }}
+              />
+            </label>
+            {(() => {
+              const weeks = weeksUntilDate(data.targetStartDate ?? "", now);
+              if (weeks === null) {
+                return <span className="uni-meta">Set your planned intake date to see remaining weeks.</span>;
+              }
+              const recQ = weeks > 39 ? "Quarter 1 (Light Bridge)" : weeks > 26 ? "Quarter 2 (UEC Exam Mode)" : weeks > 12 ? "Quarter 3 (Post-UEC Core Sprint)" : "Quarter 4 (Pre-Uni Launch)";
+              return (
+                <span>
+                  <strong>{weeks} weeks</strong> remaining · Recommended phase: <strong>{recQ}</strong>
+                </span>
+              );
+            })()}
           </div>
           <div className="uni-grid-2">
             {uecRoadmap.map((q) => (
@@ -347,7 +372,7 @@ export default function UniversityHub() {
         <section className="a2-panel">
           <div className="a2-section-heading">
             <div>
-              <h2>18 Deep University Textbook Chapters</h2>
+              <h2>24 Deep University Textbook Chapters</h2>
               <p>Full-sentence derivations, worked examples, runnable Python verification, and Pyodide-graded exercises across all 15 courses. All chapters are labeled Draft until real learner trials are recorded.</p>
             </div>
           </div>

@@ -70,6 +70,10 @@
   /* 行内公式不加滚动容器，避免文字中间出现滚动条。KaTeX 会在运算符处自动换行。 */
   display: inline;
 }
+.teaching-math-inline .katex {
+  white-space: normal;
+  max-inline-size: 100%;
+}
 .teaching-math-scroll {
   overflow-x: auto;
   overflow-y: hidden;
@@ -102,6 +106,11 @@
   max-inline-size: 100%;
   block-size: auto;
   margin-inline: auto;
+}
+.teaching-code,
+.teaching-python {
+  min-inline-size: 0;
+  max-inline-size: 100%;
 }
 .teaching-table,
 .teaching-code pre,

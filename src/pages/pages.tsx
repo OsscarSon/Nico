@@ -38,7 +38,7 @@ export function HomePage() {
         <div className="hero-artwork" aria-hidden="true" style={{ backgroundImage: `url(${artUrl("home-hero-left-final.png")})` }} />
         <div className="hero-copy"><span className="academy-eyebrow">UNIVERSITY DS &amp; AI PREP · UEC → YEAR 1–2</span>
           <h1>Build your Data Science &amp; AI foundation</h1>
-          <p>12 university core courses, Excel analytics, 18 deep textbook chapters with runnable Python, timed mock exams, and a 52-week UEC-friendly study plan.</p>
+          <p>12 university core courses, Excel analytics, 24 deep textbook chapters with runnable Python, 3 timed mock exams, and a 52-week UEC-friendly study plan.</p>
           <div className="a2-hero-actions"><button className="btn" onClick={() => navigate("/university")}>Open DS &amp; AI Track</button><Link to="/university?tab=diagnostic" className="a2-hero-secondary">Take Readiness Check</Link></div>
         </div>
         <figure className="home-preview">
@@ -86,7 +86,7 @@ export function HomePage() {
       </section>
 
       </div>
-      <div className="a2-home-summary"><strong>12</strong> core courses <i /> <strong>3</strong> practical tracks <i /> <strong>18</strong> deep chapters <Link to="/courses">Browse all courses</Link></div>
+      <div className="a2-home-summary"><strong>12</strong> core courses <i /> <strong>3</strong> practical tracks <i /> <strong>24</strong> deep chapters <Link to="/courses">Browse all courses</Link></div>
       <AcademyDashboard />
     </div>
   );

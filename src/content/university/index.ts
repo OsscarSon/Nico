@@ -6,6 +6,7 @@ import { uecRoadmap, universityCourses } from "./catalog";
 import { foundationChapters } from "./chapters/foundations";
 import { coreCompletionChapters } from "./chapters/coreCompletion";
 import { advancedAIChapters } from "./chapters/advancedAI";
+import { depthExpansionChapters } from "./chapters/depthExpansion";
 import { practicalAndEngineeringChapters } from "./chapters/practicalAndEngineering";
 import { statisticsAndMLChapters } from "./chapters/statisticsAndML";
 import { universityProjects } from "./projects";
@@ -24,6 +25,7 @@ export const universityChapters: UniversityChapter[] = [
   ...statisticsAndMLChapters,
   ...practicalAndEngineeringChapters,
   ...advancedAIChapters,
+  ...depthExpansionChapters,
 ];
 
 export { diagnosticQuestions, uecRoadmap, universityCourses, universityProjects };

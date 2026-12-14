@@ -19,7 +19,7 @@ import {
   recordReviewAttempt,
   summarizeChapterProgress,
 } from "../src/grading/university/review";
-import { gradeMockExam, universityExams } from "../src/grading/university/exam";
+import { gradeMockExam, universityExams, weeksUntilDate } from "../src/grading/university/exam";
 import { universityProgressSchema } from "../src/progress/university";
 
 describe("University DS & AI Track content & schema", () => {
@@ -28,7 +28,7 @@ describe("University DS & AI Track content & schema", () => {
     expect(universityCourses.filter((c) => c.tier === "core")).toHaveLength(12);
     expect(universityCourses.filter((c) => c.tier === "practical")).toHaveLength(3);
     expect(universityCourses).toHaveLength(15);
-    expect(universityChapters).toHaveLength(18);
+    expect(universityChapters).toHaveLength(24);
     expect(universityProjects).toHaveLength(5);
     expect(uecRoadmap).toHaveLength(4);
     for (const c of universityCourses) {
@@ -155,7 +155,7 @@ describe("UEC-to-University diagnostic & SRS review pure grading", () => {
 
 describe("University timed mock exams & v1 backup compatibility", () => {
   it("links every mock exam question to a real course and chapter and grades honestly", () => {
-    expect(universityExams).toHaveLength(2);
+    expect(universityExams).toHaveLength(3);
     for (const exam of universityExams) {
       expect(exam.questions).toHaveLength(10);
       for (const q of exam.questions) {
@@ -189,7 +189,7 @@ describe("University timed mock exams & v1 backup compatibility", () => {
     expect(perfect.missed).toHaveLength(0);
   });
 
-  it("parses legacy v1 university progress records without examHistory", () => {
+  it("parses legacy v1 university progress records without examHistory or targetStartDate", () => {
     const legacy = {
       version: 1,
       chapterAttempts: {},
@@ -200,5 +200,13 @@ describe("University timed mock exams & v1 backup compatibility", () => {
     };
     const parsed = universityProgressSchema.safeParse(legacy);
     expect(parsed.success).toBe(true);
+  });
+
+  it("computes remaining weeks until optional intake date honestly", () => {
+    const base = Date.parse("2026-12-15T00:00:00Z");
+    expect(weeksUntilDate("", base)).toBeNull();
+    expect(weeksUntilDate("invalid", base)).toBeNull();
+    expect(weeksUntilDate("2026-12-01", base)).toBe(0);
+    expect(weeksUntilDate("2026-12-29", base)).toBe(2);
   });
 });

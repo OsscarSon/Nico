@@ -54,6 +54,7 @@ export const universityProgressSchema = z.object({
   projectChecks: z.record(safeKey, z.array(safeKey)),
   readingMode: z.enum(["bilingual", "english", "chinese"]),
   examHistory: z.array(examAttemptSchema).optional(),
+  targetStartDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
 });
 
 export type UniversityProgress = z.infer<typeof universityProgressSchema>;
@@ -205,6 +206,20 @@ export function toggleProjectDeliverable(
 
 export function setUniversityReadingMode(readingMode: UniversityReadingMode): void {
   updateUniversityProgress((old) => ({ ...old, readingMode }));
+}
+
+export function setTargetStartDate(date: string): void {
+  const trimmed = date.trim();
+  if (!trimmed) {
+    updateUniversityProgress((old) => {
+      const rest = { ...old };
+      delete rest.targetStartDate;
+      return rest;
+    });
+    return;
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return;
+  updateUniversityProgress((old) => ({ ...old, targetStartDate: trimmed }));
 }
 
 export function recordReviewGrade(

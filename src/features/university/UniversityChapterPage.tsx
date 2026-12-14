@@ -13,6 +13,7 @@ import {
 import { QuestionCard } from "../academy2/teaching/QuestionBank";
 import { BlockList } from "../academy2/teaching/TeachingBlocks";
 import { RichText } from "../academy2/teaching/math";
+import "../academy2/teaching/teaching.css";
 import "./university.css";
 
 const modes: { id: UniversityReadingMode; label: string }[] = [

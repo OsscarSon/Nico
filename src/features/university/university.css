@@ -1,8 +1,13 @@
 .uni-page {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: clamp(18px, 2.2vw, 28px);
   min-width: 0;
   padding-bottom: 32px;
+}
+.uni-page > *,
+.uni-guide > * {
+  min-width: 0;
 }
 
 .uni-tabs {
@@ -183,7 +188,14 @@ a.uni-card:hover {
   border-radius: var(--a2-r);
   padding: clamp(16px, 2.2vw, 24px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 12px;
+}
+
+.uni-guide .p3-table-scroll {
+  overflow-x: auto;
+  max-inline-size: 100%;
 }
 
 .uni-terms {
@@ -233,6 +245,8 @@ a.uni-card:hover {
   border-radius: var(--a2-r);
   padding: clamp(16px, 2.2vw, 24px);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 12px;
 }
 
