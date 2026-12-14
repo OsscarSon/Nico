@@ -8,7 +8,7 @@
 .final-hero::before, .final-continue::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .final-hero::before { background: linear-gradient(90deg, #101e36f5 0%, #101e36df 29%, #101e36a0 48%, #101e3600 72%); }
 .hero-copy, .final-hero .home-preview { width: 54%; min-width: 0; }
-.final-hero .academy-eyebrow { display: block; color: #b6d0ff; font-size: 0.8125rem; letter-spacing: .07em; }
+.final-hero .academy-eyebrow { display: block; color: #b6d0ff; font-size: .625rem; letter-spacing: .07em; }
 .final-hero h1 { color: #f4f7ff; font-size: clamp(1.65rem, 2.2vw, 2.125rem); line-height: 1.5; margin: 16px 0; }
 .final-hero p { color: #d5e1f3; font-size: .875rem; line-height: 1.85; margin-bottom: 24px; }
 .home-grid .final-continue { padding: 28px; padding-bottom: 122px; align-content: center; gap: 16px; }
@@ -22,8 +22,8 @@
 .final-hero .home-preview { margin: 0; display: grid; justify-items: start; gap: 10px; }
 .final-hero .home-preview img { display: block; justify-self: start; width: 100%; max-width: 260px; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 8px; }
 .home-preview figcaption .eyebrow { color: #b6d0ff; }
-.final-hero .home-preview figcaption p { margin: 0; color: #d5e1f3; font-size: 0.8125rem; line-height: 1.8; }
-.settings-license { margin: 20px 0 0; color: var(--muted); font-size: 0.8125rem; }
+.final-hero .home-preview figcaption p { margin: 0; color: #d5e1f3; font-size: .75rem; line-height: 1.8; }
+.settings-license { margin: 20px 0 0; color: var(--muted); font-size: .75rem; }
 .profile-clear { border-top: 1px solid var(--grid); padding-top: 16px; display: grid; gap: 12px; }
 @media (min-width: 1200px) { .sidenav .nico-logo { width: 48px; height: 48px; } }
 @media (min-width: 900px) and (max-width: 1199px) {

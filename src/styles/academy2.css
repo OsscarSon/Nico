@@ -251,3 +251,30 @@
 .p1-task { line-height: 1.75; padding-left: 1.4rem; }
 .p1-next { justify-self: start; }
 @media (max-width: 630px) { .p1-teaching { grid-template-columns: minmax(0,1fr); } }
+
+/* Readability minimum font-size overrides (kept outside hash-pinned p2.css and p2-final.css) */
+.eyebrow,
+.academy-course .course-title small,
+.route-code,
+.route-title small,
+.route-pills .pill,
+.identity-caption,
+.recent-lessons small,
+.final-hero .academy-eyebrow,
+.final-hero .home-preview figcaption p,
+.settings-license {
+  font-size: 0.8125rem;
+}
+@media (min-width: 1280px) {
+  .lesson-wrap .steps,
+  .lesson-wrap .steps li {
+    font-size: 0.8125rem;
+  }
+}
+@media (max-width: 540px) {
+  .identity-caption,
+  .identity-card .stat span,
+  .badge .pill {
+    font-size: 0.8125rem;
+  }
+}
