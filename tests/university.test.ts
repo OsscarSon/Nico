@@ -19,6 +19,8 @@ import {
   recordReviewAttempt,
   summarizeChapterProgress,
 } from "../src/grading/university/review";
+import { gradeMockExam, universityExams } from "../src/grading/university/exam";
+import { universityProgressSchema } from "../src/progress/university";
 
 describe("University DS & AI Track content & schema", () => {
   it("passes full Zod validation and cross-reference checks with zero errors", () => {
@@ -26,9 +28,12 @@ describe("University DS & AI Track content & schema", () => {
     expect(universityCourses.filter((c) => c.tier === "core")).toHaveLength(12);
     expect(universityCourses.filter((c) => c.tier === "practical")).toHaveLength(3);
     expect(universityCourses).toHaveLength(15);
-    expect(universityChapters).toHaveLength(11);
+    expect(universityChapters).toHaveLength(18);
     expect(universityProjects).toHaveLength(5);
     expect(uecRoadmap).toHaveLength(4);
+    for (const c of universityCourses) {
+      expect(c.chapterIds.length, `${c.id} missing deep chapter`).toBeGreaterThanOrEqual(1);
+    }
   });
 
   it("keeps every new chapter marked strictly as draft and links valid Nico resources", () => {
@@ -145,5 +150,55 @@ describe("UEC-to-University diagnostic & SRS review pure grading", () => {
       total: 2,
       status: "complete",
     });
+  });
+});
+
+describe("University timed mock exams & v1 backup compatibility", () => {
+  it("links every mock exam question to a real course and chapter and grades honestly", () => {
+    expect(universityExams).toHaveLength(2);
+    for (const exam of universityExams) {
+      expect(exam.questions).toHaveLength(10);
+      for (const q of exam.questions) {
+        expect(getUniversityCourse(q.courseId), q.courseId).toBeDefined();
+        if (q.chapterId) expect(getUniversityChapter(q.chapterId), q.chapterId).toBeDefined();
+      }
+    }
+
+    const y1 = universityExams[0]!;
+    const empty = gradeMockExam(y1, {}, 30);
+    expect(empty.correct).toBe(0);
+    expect(empty.unanswered).toBe(10);
+    expect(empty.scorePercent).toBe(0);
+    expect(empty.missed).toHaveLength(10);
+
+    const halfAnswers: Record<string, string> = {};
+    y1.questions.slice(0, 5).forEach((q) => {
+      halfAnswers[q.id] = q.answer;
+    });
+    const half = gradeMockExam(y1, halfAnswers, 120);
+    expect(half.correct).toBe(5);
+    expect(half.unanswered).toBe(5);
+    expect(half.scorePercent).toBe(50);
+    expect(half.missed).toHaveLength(5);
+    expect(half.byCourse.reduce((s, row) => s + row.total, 0)).toBe(10);
+
+    const allRight = Object.fromEntries(y1.questions.map((q) => [q.id, q.answer]));
+    const perfect = gradeMockExam(y1, allRight, 400);
+    expect(perfect.correct).toBe(10);
+    expect(perfect.scorePercent).toBe(100);
+    expect(perfect.missed).toHaveLength(0);
+  });
+
+  it("parses legacy v1 university progress records without examHistory", () => {
+    const legacy = {
+      version: 1,
+      chapterAttempts: {},
+      reviewCards: {},
+      diagnostic: null,
+      projectChecks: {},
+      readingMode: "bilingual",
+    };
+    const parsed = universityProgressSchema.safeParse(legacy);
+    expect(parsed.success).toBe(true);
   });
 });

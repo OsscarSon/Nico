@@ -30,6 +30,17 @@ const reviewCardSchema = z.object({
   lastCorrect: z.boolean(),
 });
 
+const examAttemptSchema = z.object({
+  examId: safeKey,
+  completedAt: z.number().int().nonnegative(),
+  correct: z.number().int().nonnegative(),
+  total: z.number().int().positive(),
+  elapsedSec: z.number().int().nonnegative(),
+  answers: z.record(safeKey, z.string().max(50)),
+});
+
+export type UniversityExamAttempt = z.infer<typeof examAttemptSchema>;
+
 export const universityProgressSchema = z.object({
   version: z.literal(1),
   chapterAttempts: z.record(safeKey, z.record(safeKey, attemptSchema)),
@@ -42,6 +53,7 @@ export const universityProgressSchema = z.object({
     .nullable(),
   projectChecks: z.record(safeKey, z.array(safeKey)),
   readingMode: z.enum(["bilingual", "english", "chinese"]),
+  examHistory: z.array(examAttemptSchema).optional(),
 });
 
 export type UniversityProgress = z.infer<typeof universityProgressSchema>;
@@ -221,4 +233,61 @@ export function recordReviewGrade(
       },
     };
   });
+}
+
+export function recordExamAttempt(
+  attempt: UniversityExamAttempt,
+  missedItems: { chapterId: string; questionId: string; prompt: string }[],
+  now = Date.now(),
+): void {
+  updateUniversityProgress((old) => {
+    const nextCards = { ...old.reviewCards };
+    for (const item of missedItems) {
+      const cardKey = `${item.chapterId}:${item.questionId}`;
+      nextCards[cardKey] = recordReviewAttempt(
+        nextCards[cardKey],
+        {
+          key: cardKey,
+          chapterId: item.chapterId,
+          questionId: item.questionId,
+          prompt: item.prompt.slice(0, 500),
+        },
+        false,
+        now,
+      );
+    }
+    return {
+      ...old,
+      reviewCards: nextCards,
+      examHistory: [...(old.examHistory ?? []), attempt],
+    };
+  });
+}
+
+export function exportUniversityJson(): string {
+  const current = (cached ??= load()).data;
+  return JSON.stringify(current, null, 2);
+}
+
+export function importUniversityJson(
+  raw: string,
+): { ok: true; message: string } | { ok: false; message: string } {
+  try {
+    const parsed = universityProgressSchema.safeParse(JSON.parse(raw));
+    if (!parsed.success) {
+      return {
+        ok: false,
+        message: "Invalid University backup format. Your existing records are intact.",
+      };
+    }
+    const ok = updateUniversityProgress(() => parsed.data);
+    return ok
+      ? { ok: true, message: "University DS & AI backup imported successfully." }
+      : { ok: false, message: "Could not persist imported backup to localStorage." };
+  } catch {
+    return {
+      ok: false,
+      message: "Backup file is not valid JSON. Your existing records are intact.",
+    };
+  }
 }

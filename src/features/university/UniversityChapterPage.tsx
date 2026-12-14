@@ -12,6 +12,7 @@ import {
 } from "../../progress/university";
 import { QuestionCard } from "../academy2/teaching/QuestionBank";
 import { BlockList } from "../academy2/teaching/TeachingBlocks";
+import { RichText } from "../academy2/teaching/math";
 import "./university.css";
 
 const modes: { id: UniversityReadingMode; label: string }[] = [
@@ -117,11 +118,11 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
       {(readingMode === "bilingual" || readingMode === "chinese") && (
         <section className="uni-guide" lang="zh-Hans" aria-label="中文学习导读">
           <h2>中文学习导读（先抓直觉与核心词，再读英文讲义）</h2>
-          <p>{chapter.chineseGuide.why}</p>
+          <p><RichText text={chapter.chineseGuide.why} /></p>
           <h3>核心要点</h3>
           <ul>
             {chapter.chineseGuide.keyTakeaways.map((point) => (
-              <li key={point}>{point}</li>
+              <li key={point}><RichText text={point} /></li>
             ))}
           </ul>
           <h3>中英核心术语对照</h3>

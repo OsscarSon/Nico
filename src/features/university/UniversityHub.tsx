@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { Link, usePath } from "../../app/router";
 import { PageHeading } from "../academy2/Curriculum";
 import {
@@ -12,8 +12,12 @@ import {
   universityProjects,
 } from "../../content/university";
 import { scoreDiagnostic } from "../../grading/university/diagnostic";
+import { gradeMockExam, universityExams, type ExamResult, type MockExam } from "../../grading/university/exam";
 import { dueReviewCards, summarizeChapterProgress } from "../../grading/university/review";
 import {
+  exportUniversityJson,
+  importUniversityJson,
+  recordExamAttempt,
   recordReviewGrade,
   saveDiagnosticResult,
   toggleProjectDeliverable,
@@ -22,12 +26,13 @@ import {
 import { RichText } from "../academy2/teaching/math";
 import "./university.css";
 
-type Tab = "courses" | "roadmap" | "diagnostic" | "textbook" | "review" | "portfolio";
+type Tab = "courses" | "roadmap" | "diagnostic" | "textbook" | "exam" | "review" | "portfolio";
 const tabs: { id: Tab; label: string }[] = [
   { id: "courses", label: "Core Courses (12+3)" },
   { id: "roadmap", label: "52-Week UEC Plan" },
   { id: "diagnostic", label: "Readiness Check" },
-  { id: "textbook", label: "Deep Chapters (11)" },
+  { id: "textbook", label: "Deep Chapters (18)" },
+  { id: "exam", label: "Mock Exams (2)" },
   { id: "review", label: "SRS Review" },
   { id: "portfolio", label: "Portfolio (5)" },
 ];
@@ -42,12 +47,47 @@ export default function UniversityHub() {
     () => data.diagnostic?.answers ?? {},
   );
   const [diagSavedMsg, setDiagSavedMsg] = useState("");
+  const [backupMsg, setBackupMsg] = useState("");
+  const backupInputRef = useRef<HTMLInputElement>(null);
   const [now, setNow] = useState(() => Date.now());
 
   const coreCourses = universityCourses.filter((c) => c.tier === "core");
   const practicalCourses = universityCourses.filter((c) => c.tier === "practical");
   const dueCards = dueReviewCards(data.reviewCards, now);
   const totalCards = Object.keys(data.reviewCards).length;
+
+  const completedChapters = universityChapters.filter(
+    (ch) => summarizeChapterProgress(data.chapterAttempts[ch.id], ch.questions.length).status === "complete",
+  ).length;
+  const totalExercises = universityChapters.reduce((sum, ch) => sum + ch.questions.length, 0);
+  const passedExercises = universityChapters.reduce(
+    (sum, ch) => sum + summarizeChapterProgress(data.chapterAttempts[ch.id], ch.questions.length).passed,
+    0,
+  );
+  const examCount = data.examHistory?.length ?? 0;
+
+  function onExportBackup() {
+    const blob = new Blob([exportUniversityJson()], { type: "application/json" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `nico-university-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    setBackupMsg("University backup exported.");
+  }
+
+  async function onImportBackup(e: ChangeEvent<HTMLInputElement>) {
+    const file = e.target.files?.[0];
+    e.target.value = "";
+    if (!file) return;
+    if (file.size > 2_000_000) {
+      setBackupMsg("Backup file exceeds 2 MB limit.");
+      return;
+    }
+    const res = importUniversityJson(await file.text());
+    setBackupMsg(res.message);
+  }
 
   const diagReport = data.diagnostic ? scoreDiagnostic(data.diagnostic.answers) : null;
 
@@ -65,6 +105,36 @@ export default function UniversityHub() {
         intro="Focused preparation for an English-taught Data Science & AI degree: 12 university core courses, 3 practical skill tracks (including Excel & Spreadsheet Analytics), full-depth textbook chapters, and 5 GitHub portfolio builds."
       />
       {warning && <p role="status">{warning}</p>}
+
+      <section className="uni-summary-strip" aria-label="University progress summary and backup">
+        <div className="uni-summary-stats">
+          <span>Deep chapters: <strong>{completedChapters}/{universityChapters.length}</strong></span>
+          <span>Exercises passed: <strong>{passedExercises}/{totalExercises}</strong></span>
+          <span>Exams taken: <strong>{examCount}</strong></span>
+          <span>SRS due: <strong>{dueCards.length}</strong></span>
+        </div>
+        <div className="row">
+          <button type="button" className="btn secondary" onClick={onExportBackup}>
+            Export DS&amp;AI Backup
+          </button>
+          <button
+            type="button"
+            className="btn ghost"
+            onClick={() => backupInputRef.current?.click()}
+          >
+            Import Backup
+          </button>
+          <input
+            ref={backupInputRef}
+            type="file"
+            accept="application/json,.json"
+            hidden
+            onChange={onImportBackup}
+            aria-label="Import University DS and AI JSON backup"
+          />
+        </div>
+        {backupMsg && <p role="status" style={{ flexBasis: "100%", margin: 0 }}>{backupMsg}</p>}
+      </section>
 
       <nav className="uni-tabs" aria-label="University track sections">
         {tabs.map((tab) => (
@@ -277,8 +347,8 @@ export default function UniversityHub() {
         <section className="a2-panel">
           <div className="a2-section-heading">
             <div>
-              <h2>11 Deep University Textbook Chapters</h2>
-              <p>Full-sentence derivations, worked examples, runnable Python verification, and Pyodide-graded exercises. All chapters are labeled Draft until real learner trials are recorded.</p>
+              <h2>18 Deep University Textbook Chapters</h2>
+              <p>Full-sentence derivations, worked examples, runnable Python verification, and Pyodide-graded exercises across all 15 courses. All chapters are labeled Draft until real learner trials are recorded.</p>
             </div>
           </div>
           <div className="uni-grid-2">
@@ -310,6 +380,13 @@ export default function UniversityHub() {
             })}
           </div>
         </section>
+      )}
+
+      {activeTab === "exam" && (
+        <MockExamPanel
+          history={data.examHistory ?? []}
+          onRecorded={(ts) => setNow(ts)}
+        />
       )}
 
       {activeTab === "review" && (
@@ -431,5 +508,203 @@ export default function UniversityHub() {
         </section>
       )}
     </div>
+  );
+}
+
+function MockExamPanel({
+  history,
+  onRecorded,
+}: {
+  history: { examId: string; completedAt: number; correct: number; total: number; elapsedSec: number }[];
+  onRecorded: (ts: number) => void;
+}) {
+  const [selectedExam, setSelectedExam] = useState<MockExam>(universityExams[0]!);
+  const [running, setRunning] = useState(false);
+  const [secondsLeft, setSecondsLeft] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, string>>({});
+  const [result, setResult] = useState<ExamResult | null>(null);
+
+  const totalDurationSec = selectedExam.durationMinutes * 60;
+
+  useEffect(() => {
+    if (!running || result) return;
+    const id = window.setInterval(() => {
+      setSecondsLeft((prev) => (prev <= 1 ? 0 : prev - 1));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [running, result]);
+
+  function startExam(exam: MockExam) {
+    setSelectedExam(exam);
+    setAnswers({});
+    setResult(null);
+    setSecondsLeft(exam.durationMinutes * 60);
+    setRunning(true);
+  }
+
+  function submitExam(e?: FormEvent) {
+    e?.preventDefault();
+    const elapsedSec = Math.max(1, totalDurationSec - secondsLeft);
+    const graded = gradeMockExam(selectedExam, answers, elapsedSec);
+    setResult(graded);
+    setRunning(false);
+
+    const ts = Date.now();
+    recordExamAttempt(
+      {
+        examId: selectedExam.id,
+        completedAt: ts,
+        correct: graded.correct,
+        total: graded.total,
+        elapsedSec: graded.elapsedSec,
+        answers,
+      },
+      graded.missed.map((q) => ({
+        chapterId: q.chapterId ?? q.courseId,
+        questionId: q.id,
+        prompt: q.prompt,
+      })),
+      ts,
+    );
+    onRecorded(ts);
+  }
+
+  const mm = String(Math.floor(secondsLeft / 60)).padStart(2, "0");
+  const ss = String(secondsLeft % 60).padStart(2, "0");
+
+  return (
+    <section className="a2-panel">
+      <div className="a2-section-heading">
+        <div>
+          <h2>University Timed Mock Exams</h2>
+          <p>Closed-book practice without hints. Missed questions are automatically added to your SRS Review queue.</p>
+        </div>
+      </div>
+
+      {!running && (
+        <div className="uni-grid-2">
+          {universityExams.map((exam) => {
+            const past = history.filter((h) => h.examId === exam.id);
+            const latest = past.at(-1);
+            return (
+              <article key={exam.id} className="uni-card">
+                <div className="uni-card-top">
+                  <span className="uni-code">{exam.durationMinutes} MIN · {exam.questions.length} Qs</span>
+                  <span className="uni-badge core">TIMED EXAM</span>
+                </div>
+                <h3>{exam.english}</h3>
+                <small>{exam.title}</small>
+                <p className="uni-meta">{exam.description}</p>
+                {latest && (
+                  <small>
+                    Latest real score: <strong>{latest.correct}/{latest.total}</strong> ({Math.round((latest.correct / latest.total) * 100)}%) · Attempts: {past.length}
+                  </small>
+                )}
+                <div className="row">
+                  <button type="button" className="btn" onClick={() => startExam(exam)}>
+                    {latest ? "Retake Timed Exam" : "Start Timed Exam"}
+                  </button>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      )}
+
+      {running && !result && (
+        <form onSubmit={submitExam} style={{ marginTop: "16px" }}>
+          <div className="uni-exam-bar">
+            <div>
+              <strong>{selectedExam.english}</strong>
+              <div className="uni-meta">Closed-book mode · Hints hidden</div>
+            </div>
+            <div className="uni-exam-timer" aria-live="polite">
+              {secondsLeft === 0 ? "00:00 (Time up — submit now)" : `${mm}:${ss}`}
+            </div>
+          </div>
+
+          {selectedExam.questions.map((q, idx) => (
+            <div key={q.id} className="uni-diag-q">
+              <fieldset>
+                <legend>
+                  {idx + 1}. <RichText text={q.prompt} />
+                </legend>
+                {q.options.map((opt) => (
+                  <label key={opt.id} className="teaching-option">
+                    <input
+                      type="radio"
+                      name={q.id}
+                      value={opt.id}
+                      checked={(answers[q.id] ?? "") === opt.id}
+                      onChange={() =>
+                        setAnswers((prev) => ({ ...prev, [q.id]: opt.id }))
+                      }
+                    />
+                    <span>{opt.label}</span>
+                  </label>
+                ))}
+              </fieldset>
+            </div>
+          ))}
+
+          <div className="row" style={{ marginTop: "18px" }}>
+            <button type="submit" className="btn">
+              Submit &amp; Grade Exam
+            </button>
+            <button
+              type="button"
+              className="btn ghost"
+              onClick={() => setRunning(false)}
+            >
+              Cancel Exam
+            </button>
+          </div>
+        </form>
+      )}
+
+      {result && (
+        <div className="a2-panel" style={{ marginTop: "18px" }}>
+          <h3>
+            Score: {result.correct}/{result.total} ({result.scorePercent}%) · Time: {Math.floor(result.elapsedSec / 60)}m {result.elapsedSec % 60}s
+          </h3>
+          <p className="uni-meta">
+            {result.unanswered > 0 && `${result.unanswered} unanswered question(s) counted as incorrect. `}
+            {result.missed.length > 0
+              ? `${result.missed.length} missed question(s) scheduled into your SRS Review queue.`
+              : "Zero missed questions on this sitting!"}
+          </p>
+          <h4>Breakdown by Course</h4>
+          <ul className="uni-pillar-list">
+            {result.byCourse.map((row) => {
+              const c = getUniversityCourse(row.courseId);
+              return (
+                <li key={row.courseId}>
+                  <div className="uni-card-top">
+                    <Link to={`/university/course/${row.courseId}`}>
+                      {c ? `${c.code} · ${c.english}` : row.courseId}
+                    </Link>
+                    <span className={`uni-badge ${row.correct === row.total ? "practical" : "bridge"}`}>
+                      {row.correct}/{row.total}
+                    </span>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {result.missed.length > 0 && (
+            <>
+              <h4 style={{ marginTop: "14px" }}>Review Missed Explanations</h4>
+              <ul>
+                {result.missed.map((q) => (
+                  <li key={q.id}>
+                    <strong><RichText text={q.prompt} /></strong> — <RichText text={q.explanation} />
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+        </div>
+      )}
+    </section>
   );
 }

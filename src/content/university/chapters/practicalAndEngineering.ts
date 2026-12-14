@@ -164,7 +164,7 @@ print("Wrong avg of rates:", round(wrong_avg, 4), "vs True Pivot rate:", round(t
           { id: "r3", label: "=$A2*B$1" },
         ],
         answer: "r1",
-        explanation: "$A locks column A while row 2 shifts +3 to 5; B$1 locks row 1 while column B shifts +2 to D.",
+        explanation: "`$A` locks column A while row 2 shifts +3 to 5; `B$1` locks row 1 while column B shifts +2 to D.",
         hint: "Check which letters/numbers have a $ sign in front of them.",
       },
       {

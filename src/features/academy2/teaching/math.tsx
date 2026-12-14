@@ -45,27 +45,37 @@ export function MathText({ latex, display = false }: MathProps) {
 }
 
 export function RichText({ text }: { text: string }) {
-  // Each inline expression is explicitly delimited. Currency and prose stay literal.
-  const tokens = text.split(/(?<!\\)\$([^$\r\n]+?)(?<!\\)\$/g);
+  // Preserve `code` spans before splitting $...$ math so Excel refs like `=$A2*B$1` never render as KaTeX.
+  const segments = text.split(/(`[^`\r\n]+?`)/g);
   return (
     <>
-      {tokens.map((token, index) =>
-        index % 2 ? (
-          <MathText key={index} latex={token} />
-        ) : (
-          <Fragment key={index}>
-            {parseInlineFormatting(token.replace(/\\\$/g, "$")).map((seg, sIdx) =>
-              seg.kind === "bold" ? (
-                <strong key={sIdx}>{seg.value}</strong>
-              ) : seg.kind === "code" ? (
-                <code key={sIdx} className="inline-code">{seg.value}</code>
+      {segments.map((segment, segIdx) => {
+        if (segment.startsWith("`") && segment.endsWith("`") && segment.length > 2) {
+          return <code key={segIdx} className="inline-code">{segment.slice(1, -1)}</code>;
+        }
+        const tokens = segment.split(/(?<!\\)\$([^$\r\n]+?)(?<!\\)\$/g);
+        return (
+          <Fragment key={segIdx}>
+            {tokens.map((token, index) =>
+              index % 2 ? (
+                <MathText key={index} latex={token} />
               ) : (
-                <Fragment key={sIdx}>{seg.value}</Fragment>
+                <Fragment key={index}>
+                  {parseInlineFormatting(token.replace(/\\\$/g, "$")).map((seg, sIdx) =>
+                    seg.kind === "bold" ? (
+                      <strong key={sIdx}>{seg.value}</strong>
+                    ) : seg.kind === "code" ? (
+                      <code key={sIdx} className="inline-code">{seg.value}</code>
+                    ) : (
+                      <Fragment key={sIdx}>{seg.value}</Fragment>
+                    ),
+                  )}
+                </Fragment>
               ),
             )}
           </Fragment>
-        ),
-      )}
+        );
+      })}
     </>
   );
 }

@@ -4,6 +4,8 @@ import { laboratories } from "../academy2/resources";
 import { diagnosticQuestions } from "../../grading/university/diagnostic";
 import { uecRoadmap, universityCourses } from "./catalog";
 import { foundationChapters } from "./chapters/foundations";
+import { coreCompletionChapters } from "./chapters/coreCompletion";
+import { advancedAIChapters } from "./chapters/advancedAI";
 import { practicalAndEngineeringChapters } from "./chapters/practicalAndEngineering";
 import { statisticsAndMLChapters } from "./chapters/statisticsAndML";
 import { universityProjects } from "./projects";
@@ -18,8 +20,10 @@ import {
 
 export const universityChapters: UniversityChapter[] = [
   ...foundationChapters,
+  ...coreCompletionChapters,
   ...statisticsAndMLChapters,
   ...practicalAndEngineeringChapters,
+  ...advancedAIChapters,
 ];
 
 export { diagnosticQuestions, uecRoadmap, universityCourses, universityProjects };

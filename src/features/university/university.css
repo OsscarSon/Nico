@@ -236,6 +236,45 @@ a.uni-card:hover {
   gap: 12px;
 }
 
+.uni-summary-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--a2-surface);
+  border: 1px solid var(--a2-edge);
+  border-radius: var(--a2-r);
+}
+
+.uni-summary-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  font-size: 0.9375rem;
+}
+
+.uni-exam-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--a2-inset);
+  border: 1px solid var(--trace);
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+
+.uni-exam-timer {
+  font-family: var(--font-mono);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  color: var(--trace);
+}
+
 @media (max-width: 960px) {
   .uni-grid-3 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
