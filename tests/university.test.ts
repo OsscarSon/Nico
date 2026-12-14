@@ -1,0 +1,149 @@
+import { describe, expect, it } from "vitest";
+import { matchRoute } from "../src/app/router";
+import { getLesson } from "../src/content";
+import { getAcademyCourse } from "../src/content/academy2/model";
+import { laboratories } from "../src/content/academy2/resources";
+import {
+  diagnosticQuestions,
+  getUniversityChapter,
+  getUniversityCourse,
+  uecRoadmap,
+  universityChapters,
+  universityCourses,
+  universityProjects,
+  validateUniversityContent,
+} from "../src/content/university";
+import { scoreDiagnostic } from "../src/grading/university/diagnostic";
+import {
+  dueReviewCards,
+  recordReviewAttempt,
+  summarizeChapterProgress,
+} from "../src/grading/university/review";
+
+describe("University DS & AI Track content & schema", () => {
+  it("passes full Zod validation and cross-reference checks with zero errors", () => {
+    expect(validateUniversityContent()).toEqual([]);
+    expect(universityCourses.filter((c) => c.tier === "core")).toHaveLength(12);
+    expect(universityCourses.filter((c) => c.tier === "practical")).toHaveLength(3);
+    expect(universityCourses).toHaveLength(15);
+    expect(universityChapters).toHaveLength(11);
+    expect(universityProjects).toHaveLength(5);
+    expect(uecRoadmap).toHaveLength(4);
+  });
+
+  it("keeps every new chapter marked strictly as draft and links valid Nico resources", () => {
+    const labIds = new Set<string>(laboratories.map((l) => l.id));
+    for (const ch of universityChapters) {
+      expect(ch.qualityState).toBe("draft");
+      expect(ch.blocks.length).toBeGreaterThanOrEqual(4);
+      expect(ch.questions.length).toBeGreaterThanOrEqual(4);
+    }
+    for (const course of universityCourses) {
+      for (const cid of course.linkedCourses) expect(getAcademyCourse(cid), cid).toBeDefined();
+      for (const lid of course.linkedLessons) expect(getLesson(lid), lid).toBeDefined();
+      for (const lab of course.linkedLabs) expect(labIds.has(lab), lab).toBe(true);
+    }
+    expect(getUniversityCourse("tool101")?.linkedLessons).toContain("e01-formula-basics");
+    expect(getUniversityChapter("stat202-ch1")?.courseId).toBe("stat202");
+  });
+
+  it("parses university routes cleanly", () => {
+    expect(matchRoute("/university")).toEqual({ name: "university" });
+    expect(matchRoute("/university/course/stat202")).toEqual({
+      name: "university-course",
+      courseId: "stat202",
+    });
+    expect(matchRoute("/university/chapter/stat202-ch1")).toEqual({
+      name: "university-chapter",
+      chapterId: "stat202-ch1",
+    });
+    expect(matchRoute("/university/other/x")).toEqual({ name: "notfound" });
+  });
+});
+
+describe("UEC-to-University diagnostic & SRS review pure grading", () => {
+  it("scores diagnostic honestly across empty, partial, and perfect submissions", () => {
+    const empty = scoreDiagnostic({});
+    expect(empty.answeredCount).toBe(0);
+    expect(empty.correctCount).toBe(0);
+    expect(empty.pillars.every((p) => p.tier === "bridge")).toBe(true);
+
+    const perfectAnswers = Object.fromEntries(
+      diagnosticQuestions.map((q) => [q.id, q.answer]),
+    );
+    const perfect = scoreDiagnostic(perfectAnswers);
+    expect(perfect.answeredCount).toBe(10);
+    expect(perfect.correctCount).toBe(10);
+    expect(perfect.pillars.every((p) => p.tier === "accelerate")).toBe(true);
+
+    const mathOnly: Record<string, string> = {};
+    for (const q of diagnosticQuestions) {
+      mathOnly[q.id] = q.pillar === "math" ? q.answer : "wrong";
+    }
+    const mixed = scoreDiagnostic(mathOnly);
+    expect(mixed.correctCount).toBe(2);
+    expect(mixed.recommendedOrder.at(-1)).toBe("math103");
+    expect(mixed.recommendedOrder[0]).toBe("stat101");
+  });
+
+  it("schedules SRS intervals, resets on wrong answers, and filters due cards", () => {
+    const t0 = 1_700_000_000_000;
+    const meta = {
+      key: "stat202-ch1:s202-vif-calc",
+      chapterId: "stat202-ch1",
+      questionId: "s202-vif-calc",
+      prompt: "Compute VIF",
+    };
+
+    const c1 = recordReviewAttempt(undefined, meta, true, t0);
+    expect(c1.intervalDays).toBe(1);
+    expect(c1.reps).toBe(1);
+
+    const c2 = recordReviewAttempt(c1, meta, true, t0 + 86_400_000);
+    expect(c2.intervalDays).toBe(3);
+    expect(c2.reps).toBe(2);
+
+    const c3 = recordReviewAttempt(c2, meta, false, t0 + 4 * 86_400_000);
+    expect(c3.intervalDays).toBe(1);
+    expect(c3.reps).toBe(0);
+    expect(c3.lapses).toBe(1);
+    expect(c3.lastCorrect).toBe(false);
+
+    expect(dueReviewCards({ [meta.key]: c3 }, t0 + 4 * 86_400_000)).toHaveLength(0);
+    expect(dueReviewCards({ [meta.key]: c3 }, c3.dueAt)).toHaveLength(1);
+  });
+
+  it("summarizes chapter completion strictly from actual attempts", () => {
+    expect(summarizeChapterProgress(undefined, 4)).toEqual({
+      attempted: 0,
+      passed: 0,
+      total: 4,
+      status: "new",
+    });
+    expect(
+      summarizeChapterProgress(
+        { q1: { attempts: 1, correct: true }, q2: { attempts: 2, correct: false } },
+        4,
+      ),
+    ).toEqual({
+      attempted: 2,
+      passed: 1,
+      total: 4,
+      status: "learning",
+    });
+    expect(
+      summarizeChapterProgress(
+        {
+          q1: { attempts: 1, correct: true },
+          q2: { attempts: 1, correct: true },
+        },
+        2,
+      ),
+    ).toEqual({
+      attempted: 2,
+      passed: 2,
+      total: 2,
+      status: "complete",
+    });
+  });
+});

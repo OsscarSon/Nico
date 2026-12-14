@@ -1,4 +1,5 @@
 import { Fragment, useEffect, useState, type ComponentType } from "react";
+import { parseInlineFormatting, splitDisplayFormula } from "./formulaLayout";
 
 export type MathProps = { latex: string; display?: boolean };
 let renderer: ComponentType<MathProps> | undefined;
@@ -24,10 +25,10 @@ export function MathText({ latex, display = false }: MathProps) {
       active = false;
     };
   }, [Render]);
-  const formula = Render ? (
-    <Render latex={latex} display={display} />
+  const render = (source: string, key?: number) => Render ? (
+    <Render key={key} latex={source} display={display} />
   ) : (
-    <code className="teaching-math-text">{latex}</code>
+    <code key={key} className="teaching-math-text">{source}</code>
   );
   return display ? (
     <div
@@ -36,10 +37,10 @@ export function MathText({ latex, display = false }: MathProps) {
       role="region"
       aria-label="数学公式，可横向滚动"
     >
-      {formula}
+      {splitDisplayFormula(latex).map((part, index) => render(part, index))}
     </div>
   ) : (
-    <span className="teaching-math-inline" data-immersion-formula={latex}>{formula}</span>
+    <span className="teaching-math-inline" data-immersion-formula={latex}>{render(latex)}</span>
   );
 }
 
@@ -52,7 +53,17 @@ export function RichText({ text }: { text: string }) {
         index % 2 ? (
           <MathText key={index} latex={token} />
         ) : (
-          <Fragment key={index}>{token.replace(/\\\$/g, "$")}</Fragment>
+          <Fragment key={index}>
+            {parseInlineFormatting(token.replace(/\\\$/g, "$")).map((seg, sIdx) =>
+              seg.kind === "bold" ? (
+                <strong key={sIdx}>{seg.value}</strong>
+              ) : seg.kind === "code" ? (
+                <code key={sIdx} className="inline-code">{seg.value}</code>
+              ) : (
+                <Fragment key={sIdx}>{seg.value}</Fragment>
+              ),
+            )}
+          </Fragment>
         ),
       )}
     </>

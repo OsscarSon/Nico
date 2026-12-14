@@ -18,7 +18,7 @@
   border: 1px solid var(--ink);
   background: #89a9ffbd;
   color: #101727;
-  font-size: .8rem;
+  font-size: 0.8125rem;
 }
 .game-bench-plot .first-plot-item {
   background: #ffc153bd;

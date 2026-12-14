@@ -1,0 +1,435 @@
+import { useState, type FormEvent } from "react";
+import { Link, usePath } from "../../app/router";
+import { PageHeading } from "../academy2/Curriculum";
+import {
+  chaptersForCourse,
+  diagnosticQuestions,
+  getUniversityChapter,
+  getUniversityCourse,
+  uecRoadmap,
+  universityChapters,
+  universityCourses,
+  universityProjects,
+} from "../../content/university";
+import { scoreDiagnostic } from "../../grading/university/diagnostic";
+import { dueReviewCards, summarizeChapterProgress } from "../../grading/university/review";
+import {
+  recordReviewGrade,
+  saveDiagnosticResult,
+  toggleProjectDeliverable,
+  useUniversityProgress,
+} from "../../progress/university";
+import { RichText } from "../academy2/teaching/math";
+import "./university.css";
+
+type Tab = "courses" | "roadmap" | "diagnostic" | "textbook" | "review" | "portfolio";
+const tabs: { id: Tab; label: string }[] = [
+  { id: "courses", label: "Core Courses (12+3)" },
+  { id: "roadmap", label: "52-Week UEC Plan" },
+  { id: "diagnostic", label: "Readiness Check" },
+  { id: "textbook", label: "Deep Chapters (11)" },
+  { id: "review", label: "SRS Review" },
+  { id: "portfolio", label: "Portfolio (5)" },
+];
+
+export default function UniversityHub() {
+  const path = usePath();
+  const rawTab = new URLSearchParams(path.split("?")[1]).get("tab");
+  const activeTab: Tab = tabs.some((t) => t.id === rawTab) ? (rawTab as Tab) : "courses";
+
+  const { data, warning } = useUniversityProgress();
+  const [diagDraft, setDiagDraft] = useState<Record<string, string>>(
+    () => data.diagnostic?.answers ?? {},
+  );
+  const [diagSavedMsg, setDiagSavedMsg] = useState("");
+  const [now, setNow] = useState(() => Date.now());
+
+  const coreCourses = universityCourses.filter((c) => c.tier === "core");
+  const practicalCourses = universityCourses.filter((c) => c.tier === "practical");
+  const dueCards = dueReviewCards(data.reviewCards, now);
+  const totalCards = Object.keys(data.reviewCards).length;
+
+  const diagReport = data.diagnostic ? scoreDiagnostic(data.diagnostic.answers) : null;
+
+  function onSubmitDiagnostic(e: FormEvent) {
+    e.preventDefault();
+    saveDiagnosticResult(diagDraft, Date.now());
+    setDiagSavedMsg("Diagnostic saved locally. Recommended starting courses updated below.");
+  }
+
+  return (
+    <div className="a2-page uni-page" lang="en">
+      <PageHeading
+        title="University DS & AI Prep"
+        english="UEC → DATA SCIENCE & AI"
+        intro="Focused preparation for an English-taught Data Science & AI degree: 12 university core courses, 3 practical skill tracks (including Excel & Spreadsheet Analytics), full-depth textbook chapters, and 5 GitHub portfolio builds."
+      />
+      {warning && <p role="status">{warning}</p>}
+
+      <nav className="uni-tabs" aria-label="University track sections">
+        {tabs.map((tab) => (
+          <Link
+            key={tab.id}
+            to={tab.id === "courses" ? "/university" : `/university?tab=${tab.id}`}
+            aria-current={activeTab === tab.id ? "page" : undefined}
+          >
+            {tab.label}
+            {tab.id === "review" && dueCards.length > 0 ? ` (${dueCards.length})` : ""}
+          </Link>
+        ))}
+      </nav>
+
+      {activeTab === "courses" && (
+        <>
+          <section className="a2-panel">
+            <div className="a2-section-heading">
+              <div>
+                <h2>Tier 1 · 12 University DS &amp; AI Core Courses</h2>
+                <p>Aligned to Year 1–2 undergraduate syllabi (Calculus, Linear Algebra, Discrete Math, Probability, Inference, Regression, Python, DSA, SQL, ML, Deep Learning, Software Engineering).</p>
+              </div>
+              <span className="uni-badge core">CORE TRACK</span>
+            </div>
+            <div className="uni-grid-3">
+              {coreCourses.map((course) => {
+                const chs = chaptersForCourse(course.id);
+                const passedCh = chs.filter(
+                  (ch) =>
+                    summarizeChapterProgress(data.chapterAttempts[ch.id], ch.questions.length)
+                      .status === "complete",
+                ).length;
+                return (
+                  <Link
+                    key={course.id}
+                    to={`/university/course/${course.id}`}
+                    className="uni-card"
+                  >
+                    <div className="uni-card-top">
+                      <span className="uni-code">{course.code}</span>
+                      <span className="uni-badge core">Q{course.quarter}</span>
+                    </div>
+                    <h3>{course.english}</h3>
+                    <small>{course.title}</small>
+                    <p className="uni-meta">{course.summary}</p>
+                    <small>
+                      {chs.length > 0
+                        ? `${passedCh}/${chs.length} deep chapters passed · ${course.weeklyHours}`
+                        : `Bridge links (${course.linkedCourses.length}) · ${course.weeklyHours}`}
+                    </small>
+                  </Link>
+                );
+              })}
+            </div>
+          </section>
+
+          <section className="a2-panel">
+            <div className="a2-section-heading">
+              <div>
+                <h2>Tier 2 · 3 High-Value Practical Tracks (incl. Excel)</h2>
+                <p>Daily productivity, spreadsheet analytics, Linux/CLI, and English academic writing skills used across every university semester and internship.</p>
+              </div>
+              <span className="uni-badge practical">PRACTICAL</span>
+            </div>
+            <div className="uni-grid-3">
+              {practicalCourses.map((course) => (
+                <Link
+                  key={course.id}
+                  to={`/university/course/${course.id}`}
+                  className="uni-card"
+                >
+                  <div className="uni-card-top">
+                    <span className="uni-code">{course.code}</span>
+                    <span className="uni-badge practical">Q{course.quarter}</span>
+                  </div>
+                  <h3>{course.english}</h3>
+                  <small>{course.title}</small>
+                  <p className="uni-meta">{course.summary}</p>
+                  <small>
+                    {course.chapterIds.length > 0
+                      ? `${course.chapterIds.length} deep chapter + ${course.linkedLessons.length} interactive labs`
+                      : `${course.linkedCourses.length} linked courses · ${course.weeklyHours}`}
+                  </small>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </>
+      )}
+
+      {activeTab === "roadmap" && (
+        <section className="a2-panel">
+          <div className="a2-section-heading">
+            <div>
+              <h2>52-Week UEC-to-University Study Plan</h2>
+              <p>Designed around a 1-year timeline while protecting your UEC (统考) exam preparation.</p>
+            </div>
+          </div>
+          <div className="uni-grid-2">
+            {uecRoadmap.map((q) => (
+              <article key={q.quarter} className="uni-card">
+                <div className="uni-card-top">
+                  <span className="uni-code">{q.weeks}</span>
+                  <span className="uni-badge core">{q.weeklyBudget}</span>
+                </div>
+                <h3>{q.english}</h3>
+                <small>{q.label}</small>
+                <p>{q.uecAlignment}</p>
+                <div className="a2-quick-links">
+                  {q.courseIds.map((cid) => {
+                    const c = getUniversityCourse(cid);
+                    return (
+                      <Link key={cid} to={`/university/course/${cid}`}>
+                        {c ? c.code : cid}
+                      </Link>
+                    );
+                  })}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {activeTab === "diagnostic" && (
+        <section className="a2-panel">
+          <div className="a2-section-heading">
+            <div>
+              <h2>UEC → University Readiness Diagnostic (10 Questions)</h2>
+              <p>Find your honest starting point across Calculus/Linear Algebra, Probability/Stats, Python, Data/Excel, and Algorithms.</p>
+            </div>
+          </div>
+          <form onSubmit={onSubmitDiagnostic}>
+            {diagnosticQuestions.map((q, idx) => (
+              <div key={q.id} className="uni-diag-q">
+                <fieldset>
+                  <legend>
+                    {idx + 1}. {q.prompt}
+                  </legend>
+                  <small className="uni-meta">{q.promptZh}</small>
+                  {q.options.map((opt) => (
+                    <label key={opt.id} className="teaching-option">
+                      <input
+                        type="radio"
+                        name={q.id}
+                        value={opt.id}
+                        checked={(diagDraft[q.id] ?? "") === opt.id}
+                        onChange={() =>
+                          setDiagDraft((prev) => ({ ...prev, [q.id]: opt.id }))
+                        }
+                      />
+                      <span>{opt.label}</span>
+                    </label>
+                  ))}
+                </fieldset>
+              </div>
+            ))}
+            <div className="row" style={{ marginTop: "16px" }}>
+              <button type="submit" className="btn">
+                Score &amp; Save Placement
+              </button>
+            </div>
+            {diagSavedMsg && <p role="status">{diagSavedMsg}</p>}
+          </form>
+
+          {diagReport && (
+            <div className="a2-panel" style={{ marginTop: "18px" }}>
+              <h3>
+                Your Diagnostic Summary: {diagReport.correctCount}/{diagReport.totalQuestions} correct
+              </h3>
+              <ul className="uni-pillar-list">
+                {diagReport.pillars.map((p) => (
+                  <li key={p.pillar}>
+                    <div className="uni-card-top">
+                      <strong>
+                        {p.title} ({p.chinese})
+                      </strong>
+                      <span
+                        className={`uni-badge ${
+                          p.tier === "accelerate"
+                            ? "practical"
+                            : p.tier === "ready"
+                              ? "core"
+                              : "bridge"
+                        }`}
+                      >
+                        {p.correct}/{p.total} · {p.tier}
+                      </span>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+              <h4 style={{ marginTop: "14px" }}>Recommended Starting Sequence (Weakest Pillars First)</h4>
+              <div className="a2-quick-links">
+                {diagReport.recommendedOrder.slice(0, 6).map((cid) => {
+                  const c = getUniversityCourse(cid);
+                  return (
+                    <Link key={cid} to={`/university/course/${cid}`}>
+                      {c ? `${c.code} · ${c.english}` : cid}
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </section>
+      )}
+
+      {activeTab === "textbook" && (
+        <section className="a2-panel">
+          <div className="a2-section-heading">
+            <div>
+              <h2>11 Deep University Textbook Chapters</h2>
+              <p>Full-sentence derivations, worked examples, runnable Python verification, and Pyodide-graded exercises. All chapters are labeled Draft until real learner trials are recorded.</p>
+            </div>
+          </div>
+          <div className="uni-grid-2">
+            {universityChapters.map((ch) => {
+              const parent = getUniversityCourse(ch.courseId);
+              const prog = summarizeChapterProgress(
+                data.chapterAttempts[ch.id],
+                ch.questions.length,
+              );
+              return (
+                <Link
+                  key={ch.id}
+                  to={`/university/chapter/${ch.id}`}
+                  className="uni-card"
+                >
+                  <div className="uni-card-top">
+                    <span className="uni-code">
+                      {parent?.code} · Ch {ch.number}
+                    </span>
+                    <span className="pill draft">Draft · 草稿</span>
+                  </div>
+                  <h3>{ch.english}</h3>
+                  <small>{ch.title}</small>
+                  <small>
+                    ~{ch.estimatedMinutes} min · {prog.passed}/{prog.total} exercises passed
+                  </small>
+                </Link>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {activeTab === "review" && (
+        <section className="a2-panel">
+          <div className="a2-section-heading">
+            <div>
+              <h2>Spaced Repetition &amp; Mistake Queue</h2>
+              <p>Every exercise you attempt in Deep Chapters enters your local SRS schedule. Wrong answers are scheduled for review in 1 day; mastered items expand to 3+ days.</p>
+            </div>
+          </div>
+          <p className="uni-meta">
+            Recorded review cards: <strong>{totalCards}</strong> · Due now: <strong>{dueCards.length}</strong>
+          </p>
+          {dueCards.length === 0 ? (
+            <div className="uni-bridge">
+              <p>
+                No review cards are currently due. Attempt exercises inside any{" "}
+                <Link to="/university?tab=textbook">Deep Textbook Chapter</Link> to build your real review queue.
+              </p>
+            </div>
+          ) : (
+            <div className="uni-grid-2">
+              {dueCards.map((card) => {
+                const ch = getUniversityChapter(card.chapterId);
+                return (
+                  <article key={card.key} className="uni-card">
+                    <div className="uni-card-top">
+                      <span className="uni-code">{ch?.english ?? card.chapterId}</span>
+                      <span className="uni-badge bridge">
+                        Lapses: {card.lapses} · Reps: {card.reps}
+                      </span>
+                    </div>
+                    <p>
+                      <RichText text={card.prompt} />
+                    </p>
+                    <div className="row">
+                      <button
+                        type="button"
+                        className="btn secondary"
+                        onClick={() => {
+                          const ts = Date.now();
+                          recordReviewGrade(card.key, false, ts);
+                          setNow(ts);
+                        }}
+                      >
+                        Forgot · Review in 1d
+                      </button>
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={() => {
+                          const ts = Date.now();
+                          recordReviewGrade(card.key, true, ts);
+                          setNow(ts);
+                        }}
+                      >
+                        Recalled · Advance
+                      </button>
+                      <Link to={`/university/chapter/${card.chapterId}`}>
+                        Open chapter
+                      </Link>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          )}
+        </section>
+      )}
+
+      {activeTab === "portfolio" && (
+        <section className="a2-panel">
+          <div className="a2-section-heading">
+            <div>
+              <h2>5 GitHub Portfolio Capstone Projects</h2>
+              <p>Concrete projects you can show in university applications, scholarship interviews, and Year 1–2 internships.</p>
+            </div>
+          </div>
+          <div className="uni-grid-2">
+            {universityProjects.map((proj) => {
+              const checked = data.projectChecks[proj.id] ?? [];
+              return (
+                <article key={proj.id} className="uni-card">
+                  <div className="uni-card-top">
+                    <span className="uni-code">{proj.code}</span>
+                    <span className="uni-badge practical">
+                      Q{proj.quarter} · {checked.length}/{proj.deliverables.length} done
+                    </span>
+                  </div>
+                  <h3>{proj.english}</h3>
+                  <small>{proj.title}</small>
+                  <p>{proj.summary}</p>
+                  <ul className="uni-checklist">
+                    {proj.deliverables.map((d) => (
+                      <li key={d.id}>
+                        <label>
+                          <input
+                            type="checkbox"
+                            checked={checked.includes(d.id)}
+                            onChange={() => toggleProjectDeliverable(proj.id, d.id)}
+                          />
+                          <span>{d.label}</span>
+                        </label>
+                      </li>
+                    ))}
+                  </ul>
+                  <div className="a2-quick-links">
+                    <Link to={`/lab/${proj.labId}`}>Open {proj.labId} lab</Link>
+                    {proj.courseIds.map((cid) => (
+                      <Link key={cid} to={`/university/course/${cid}`}>
+                        {getUniversityCourse(cid)?.code ?? cid}
+                      </Link>
+                    ))}
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+    </div>
+  );
+}

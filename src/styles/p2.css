@@ -7,7 +7,7 @@ body { overflow-wrap: break-word; }
 .page-head { margin-bottom: 24px; }
 .page-head h1 { font-size: clamp(1.75rem, 2.4vw, 2.25rem); }
 .page-head p { margin-bottom: 0; }
-.eyebrow { display: block; font-size: .75rem; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
+.eyebrow { display: block; font-size: 0.8125rem; letter-spacing: .06em; color: var(--muted); margin-bottom: 8px; }
 button, input, select, textarea { font: inherit; }
 button, summary, input:not([type="checkbox"]):not([type="radio"]), select { min-height: 44px; }
 button { touch-action: manipulation; }
@@ -28,7 +28,7 @@ select, input:not([type="checkbox"]):not([type="radio"]), textarea { max-width: 
 .home-grid .academy-hero { padding: 28px; }
 .academy-hero img { object-fit: contain; }
 .academy-course .course-title strong { font-size: .9375rem; }
-.academy-course .course-title small { font-size: .75rem; }
+.academy-course .course-title small { font-size: 0.8125rem; }
 .academy-course a, .academy-course summary { padding: 16px 0; }
 html[data-density="compact"] .academy-course a, html[data-density="compact"] .academy-course summary { padding-block: 10px; }
 .planned-preview { display: block; width: min(100%, 400px); aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--grid); border-radius: 8px; margin: 12px 0; }
@@ -78,12 +78,12 @@ html[data-density="compact"] .academy-course a, html[data-density="compact"] .ac
 .pm-lesson[data-state="current"] .route-pad { background: var(--signal); border-color: var(--signal); box-shadow: 0 0 0 4px var(--signal-soft); }
 .route-unit .pm-card { min-height: 112px; height: 100%; padding: 14px 16px; display: flex; align-content: center; gap: 8px 12px; border-radius: 10px; }
 .route-unit .pm-card.current { border: 1px solid var(--trace); box-shadow: inset 3px 0 var(--signal); background: var(--trace-soft); }
-.route-code { color: var(--trace); font-size: .75rem; }
+.route-code { color: var(--trace); font-size: 0.8125rem; }
 .route-title { flex: 1 1 200px; min-width: 0; }
 .route-title strong { font-weight: 600; font-size: .9375rem; }
-.route-title small { display: block; font-size: .75rem; color: var(--muted); margin-top: 4px; }
+.route-title small { display: block; font-size: 0.8125rem; color: var(--muted); margin-top: 4px; }
 .route-pills { display: flex; gap: 6px; flex-wrap: wrap; }
-.route-pills .pill { font-size: .6875rem; }
+.route-pills .pill { font-size: 0.8125rem; }
 .pm-card.planned > small { flex-basis: 100%; }
 .planned-thumbnail { display: block; width: 96px; height: 54px; object-fit: contain; background: #f2f4f7; border-radius: 6px; }
 .route-hidden-note { color: var(--muted); margin: 12px 20px 20px; }
@@ -93,7 +93,7 @@ html[data-density="compact"] .academy-course a, html[data-density="compact"] .ac
 .identity-person { display: flex; align-items: center; gap: 20px; }
 .identity-avatar { object-fit: contain; background: #f2f4f7; border: 3px solid #a7c0ff; border-radius: 20px; flex: 0 0 88px; }
 .identity-card h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 4px 0; overflow-wrap: anywhere; }
-.identity-caption { font-size: .6875rem; letter-spacing: .12em; color: #c4d2e9; }
+.identity-caption { font-size: 0.8125rem; letter-spacing: .12em; color: #c4d2e9; }
 .identity-card p { margin: 0; }
 .identity-card .stat span { color: #d0ddf1; }
 .identity-card .stats { margin-top: 28px; gap: 20px 40px; }
@@ -104,7 +104,7 @@ html[data-density="compact"] .academy-course a, html[data-density="compact"] .ac
 .dashboard-grid h2 { font-size: 1.25rem; }
 .recent-lessons { padding: 0; margin: 0; list-style: none; }
 .recent-lessons li { display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 14px 0; border-top: 1px solid var(--grid); }
-.recent-lessons small { display: block; font-size: .75rem; color: var(--muted); }
+.recent-lessons small { display: block; font-size: 0.8125rem; color: var(--muted); }
 .profile-empty { display: flex; align-items: center; gap: 16px; color: var(--muted); }
 .profile-empty img { width: 100px; height: 75px; object-fit: contain; border-radius: 8px; }
 .profile-routes > div + div { margin-top: 18px; }
@@ -148,7 +148,7 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
   .route-unit > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1180px) { .settings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-@media (min-width: 1280px) { .lesson-wrap { grid-template-columns: minmax(0, 1fr) 184px; } .lesson-wrap .steps { display: block; font-size: .75rem; } .lesson-wrap .steps li { font-size: .75rem; padding-block: 8px; } }
+@media (min-width: 1280px) { .lesson-wrap { grid-template-columns: minmax(0, 1fr) 184px; } .lesson-wrap .steps { display: block; font-size: 0.8125rem; } .lesson-wrap .steps li { font-size: 0.8125rem; padding-block: 8px; } }
 @media (min-width: 900px) and (max-width: 1199px) { .app { grid-template-columns: 88px minmax(0, 1fr); } .sidenav { padding-inline: 12px; } .sidenav .brand span, .sidenav .navlink span, .sidenav .nav-caption, .sidenav .nav-footer { display: none; } .sidenav .brand, .sidenav .navlink { justify-content: center; padding-inline: 8px; } }
 @media (max-width: 899px) { .main { padding-inline: 16px; } .academy-search-input { flex-basis: 100%; } .academy-search select { flex: 1; } .route-overview img { width: 100px; } }
 @media (min-width: 700px) and (max-width: 899px) { .dashboard-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } .route-unit > ol { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -158,10 +158,10 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
   .identity-card { padding: 24px 20px; }
   .identity-person { gap: 14px; }
   .identity-avatar { flex-basis: 64px; width: 64px; height: 64px; border-radius: 14px; }
-  .identity-caption { font-size: .625rem; }
+  .identity-caption { font-size: 0.8125rem; }
   .identity-card .stats { gap: 20px; }
   .identity-card .stat strong { font-size: 1.5rem; }
-  .identity-card .stat span { font-size: .75rem; }
+  .identity-card .stat span { font-size: 0.8125rem; }
   .route-overview { padding: 14px; gap: 10px; }
   .route-overview img { display: none; }
   .route-unit .pm-unit { padding: 16px 12px; gap: 12px; }
@@ -178,5 +178,5 @@ html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-mo
   .profile-empty { flex-direction: column; text-align: center; }
   .settings-grid { --card-pad: 18px; }
   html[data-density="compact"] .settings-grid { --card-pad: 12px; }
-  .badge .pill { font-size: .6875rem; }
+  .badge .pill { font-size: 0.8125rem; }
 }

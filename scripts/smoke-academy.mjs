@@ -112,7 +112,7 @@ try {
     if (width < 900) {
       const bottom = page.getByRole("navigation", { name: "Mobile navigation" });
       check(`${width}: 手机底栏有五个可见入口`, await bottom.locator("a:visible").count() === 5);
-      for (const [label, hash] of [["Home", "#/"], ["Paths", "#/paths"], ["Courses", "#/courses"], ["Settings", "#/settings"], ["Profile", "#/me"]]) {
+      for (const [label, hash] of [["Home", "#/"], ["DS & AI", "#/university"], ["Courses", "#/courses"], ["Labs", "#/lab"], ["Profile", "#/me"]]) {
         await bottom.getByRole("link", { name: label, exact: true }).click();
         await page.waitForURL(url => url.hash === hash);
         check(`${width}: 底栏 ${label} 可用`, new URL(page.url()).hash === hash);

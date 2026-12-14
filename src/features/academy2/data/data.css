@@ -37,7 +37,7 @@
 .p3-feature-list {
   display: flex;
   flex-wrap: wrap;
-  align-items: end;
+  align-items: stretch;
   gap: 0.6rem;
 }
 .p3-lab :is(label, fieldset, .p3-fields, figure, details),
@@ -51,6 +51,8 @@
 }
 .p3-fields label:not(.p3-check) {
   flex: 1 1 7.8rem;
+  grid-template-rows: 1fr auto;
+  align-items: end;
 }
 .p3-lab :is(input:not([type="checkbox"]), select, textarea),
 .p3-project textarea {
@@ -91,17 +93,18 @@
 .p3-confusion {
   border-collapse: collapse;
   width: 100%;
+  font-size: 0.875rem;
   font-variant-numeric: tabular-nums;
   text-align: left;
 }
 .p3-table-scroll :is(th, td),
 .p3-confusion :is(th, td) {
   border-bottom: 1px solid var(--a2-edge);
-  padding: 0.35rem 0.6rem;
+  padding: 0.35rem 0.4rem;
   max-width: 16rem;
 }
 .p3-table-scroll th {
-  min-width: 5.5rem;
+  min-width: 0;
   overflow-wrap: break-word;
 }
 .p3-table-scroll caption,

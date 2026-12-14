@@ -167,14 +167,16 @@ function Block({ item, widgets, level, sectionClass, topic, anchor, english }: B
       );
     case "table":
       return (
-        <div
-          className="teaching-table"
-          role="region"
-          aria-label={item.title}
-          tabIndex={0}
-        >
-          <table>
-            <caption>{item.title}</caption>
+        <section>
+          <Heading>{item.title}</Heading>
+          <div
+            className="teaching-table"
+            role="region"
+            aria-label={item.title}
+            tabIndex={0}
+          >
+            <table>
+              <caption className="sr-only">{item.title}</caption>
             <thead>
               <tr>
                 {item.columns.map((column, i) => (
@@ -194,7 +196,8 @@ function Block({ item, widgets, level, sectionClass, topic, anchor, english }: B
               ))}
             </tbody>
           </table>
-        </div>
+          </div>
+        </section>
       );
     case "image":
       return (

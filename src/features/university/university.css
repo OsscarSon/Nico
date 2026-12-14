@@ -1,0 +1,258 @@
+.uni-page {
+  display: grid;
+  gap: clamp(18px, 2.2vw, 28px);
+  min-width: 0;
+  padding-bottom: 32px;
+}
+
+.uni-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 10px;
+  background: var(--a2-surface);
+  border: 1px solid var(--a2-edge);
+  border-radius: var(--a2-r);
+}
+
+.uni-tabs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  border-radius: 9px;
+  color: var(--muted);
+  text-decoration: none;
+  font-weight: 650;
+  font-size: 0.9375rem;
+}
+
+.uni-tabs a[aria-current="page"] {
+  background: var(--trace-soft);
+  color: var(--trace);
+}
+
+.uni-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.uni-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.uni-card {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  background: var(--a2-surface);
+  border: 1px solid var(--a2-edge);
+  border-radius: var(--a2-r);
+  padding: clamp(14px, 2vw, 22px);
+  min-width: 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.uni-card:hover {
+  border-color: var(--trace);
+}
+
+.uni-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+
+.uni-code {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--trace);
+  letter-spacing: 0.06em;
+}
+
+.uni-badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  border: 1px solid var(--a2-edge);
+}
+
+.uni-badge.core {
+  background: var(--trace-soft);
+  color: var(--trace);
+  border-color: transparent;
+}
+
+.uni-badge.practical {
+  background: var(--pass-soft);
+  color: var(--pass);
+  border-color: transparent;
+}
+
+.uni-badge.bridge {
+  background: var(--a2-inset);
+  color: var(--muted);
+}
+
+.uni-card h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  line-height: 1.4;
+}
+
+.uni-card small,
+.uni-meta {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.uni-bridge {
+  border-inline-start: 3px solid var(--trace);
+  background: var(--a2-inset);
+  padding: 0.85rem 1rem;
+  border-radius: 0 10px 10px 0;
+}
+
+.uni-diag-q {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--a2-edge);
+  padding-top: 14px;
+}
+
+.uni-diag-q fieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.uni-diag-q legend {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.uni-pillar-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.uni-pillar-list li {
+  display: grid;
+  gap: 6px;
+  padding: 12px;
+  border: 1px solid var(--a2-edge);
+  border-radius: 10px;
+  background: var(--a2-inset);
+}
+
+.uni-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-block: 10px;
+  border-block: 1px solid var(--grid);
+}
+
+.uni-controls .segmented button {
+  min-height: 44px;
+  padding-inline: 12px;
+  font-size: 0.875rem;
+}
+
+.uni-guide {
+  background: var(--a2-surface);
+  border: 1px solid var(--a2-edge);
+  border-left: 4px solid var(--pass);
+  border-radius: var(--a2-r);
+  padding: clamp(16px, 2.2vw, 24px);
+  display: grid;
+  gap: 12px;
+}
+
+.uni-terms {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.uni-terms th,
+.uni-terms td {
+  border: 1px solid var(--a2-edge);
+  padding: 0.5rem 0.65rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.uni-terms th {
+  background: var(--a2-inset);
+}
+
+.uni-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.uni-checklist label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.uni-checklist input {
+  inline-size: 20px;
+  block-size: 20px;
+  flex: none;
+  accent-color: var(--action);
+}
+
+.uni-home-banner {
+  border: 1px solid var(--trace);
+  background: linear-gradient(135deg, var(--trace-soft), var(--a2-surface));
+  border-radius: var(--a2-r);
+  padding: clamp(16px, 2.2vw, 24px);
+  display: grid;
+  gap: 12px;
+}
+
+@media (max-width: 960px) {
+  .uni-grid-3 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .uni-grid-3,
+  .uni-grid-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .uni-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .uni-tabs a {
+    justify-content: center;
+    text-align: center;
+  }
+}

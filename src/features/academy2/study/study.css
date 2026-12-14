@@ -64,8 +64,48 @@
   display: block;
   width: 100%;
 }
+/* 课时工具栏：一条细工具条，不打断正文阅读。 */
+.study-toolbar.a2-panel {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.35rem 0;
+  background: transparent;
+  border: 0;
+  border-block: 1px solid var(--grid);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: 0.9375rem;
+}
+.study-toolbar > .row {
+  display: contents;
+}
 .study-toolbar .btn {
-  margin-block: 0.15rem;
+  margin-block: 0;
+  min-height: 44px;
+  padding-inline: 0.6rem;
+  font-size: inherit;
+}
+.study-toolbar > a,
+.study-toolbar > .row > a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.study-toolbar > details,
+.study-toolbar > .study-note {
+  margin: 0;
+}
+.study-toolbar > details > summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding-inline: 0.4rem;
+}
+.study-toolbar > details[open] {
+  flex-basis: 100%;
+  padding-bottom: 0.5rem;
 }
 .study-toolbar summary,
 .study-library summary {

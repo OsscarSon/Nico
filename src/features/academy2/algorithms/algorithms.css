@@ -103,7 +103,7 @@
 .p2-network text {
   fill: currentColor;
   text-anchor: middle;
-  font-size: 12px;
+  font-size: 13px;
   paint-order: stroke fill;
   stroke: #1a2b42;
   stroke-width: 2px;

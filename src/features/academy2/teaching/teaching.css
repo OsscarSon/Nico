@@ -67,21 +67,19 @@
   max-inline-size: 100%;
 }
 .teaching-math-inline > span {
-  display: inline-block;
-  vertical-align: middle;
-  max-inline-size: 100%;
-  overflow-x: auto;
-  overflow-y: hidden;
+  /* 行内公式不加滚动容器，避免文字中间出现滚动条。KaTeX 会在运算符处自动换行。 */
+  display: inline;
 }
 .teaching-math-scroll {
   overflow-x: auto;
   overflow-y: hidden;
   max-inline-size: 100%;
   padding: 0.15rem 0.25rem;
+  scrollbar-width: thin;
 }
 .teaching-math-scroll .katex-display {
   min-width: max-content;
-  margin: 0.65em 0;
+  margin: 0.4em 0;
   padding-inline: 0.15em;
 }
 .teaching-math-text {

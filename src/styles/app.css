@@ -14,7 +14,7 @@
 }
 .navlink {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
-  min-height: 56px; min-width: 44px; padding: var(--s2) 0; font-size: 0.75rem;
+  min-height: 56px; min-width: 44px; padding: var(--s2) 0; font-size: 0.8125rem;
   color: var(--muted); text-decoration: none; position: relative;
 }
 .navlink svg { width: 22px; height: 22px; }
@@ -229,13 +229,13 @@ a.pm-card:hover { border-color: var(--trace); }
 .cpu-reg { display: flex; flex-direction: column; align-items: center; padding: var(--s2); border: 2px solid var(--ink); border-radius: var(--r-panel); background: var(--paper); text-align: center; min-width: 0; }
 .cpu-reg-name { font-family: var(--font-display); font-weight: 700; color: var(--trace); }
 .cpu-reg-val { font-size: 1.125rem; font-weight: 700; word-break: keep-all; }
-.cpu-reg-hint { font-size: 0.6875rem; color: var(--muted); line-height: 1.3; }
+.cpu-reg-hint { font-size: 0.8125rem; color: var(--muted); line-height: 1.3; }
 .cpu-mem { list-style: none; margin: 0 0 var(--s3); padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 .cpu-cell { display: flex; flex-direction: column; align-items: center; padding: 4px 2px; border: 1px solid var(--grid); border-radius: 6px; background: var(--panel); min-width: 0; }
 .cpu-cell.instr { background: var(--trace-soft); }
-.cpu-cell .cpu-addr { font-size: 0.6875rem; color: var(--muted); }
+.cpu-cell .cpu-addr { font-size: 0.8125rem; color: var(--muted); }
 .cpu-cell .cpu-content { font-size: 0.8125rem; font-weight: 700; white-space: nowrap; }
-.cpu-cell .cpu-tag { font-size: 0.625rem; min-height: 1em; color: var(--ink); font-weight: 700; }
+.cpu-cell .cpu-tag { font-size: 0.8125rem; min-height: 1em; color: var(--ink); font-weight: 700; }
 .cpu-cell.hot { border: 2px solid var(--ink); background: var(--signal-soft); }
 .cpu-cell.wrote { background: var(--pass-soft); }
 .cpu-note { min-height: 3.2em; margin: 0 0 var(--s3); padding: var(--s2) var(--s3); background: var(--paper); border-left: 4px solid var(--signal); border-radius: 0 6px 6px 0; font-size: 0.9375rem; }
@@ -258,7 +258,7 @@ a.pm-card:hover { border-color: var(--trace); }
 .field input[type="range"] { width: 100%; min-height: 44px; }
 .ip-binary { margin: var(--s2) 0; overflow-x: auto; }
 .ipbits { font-size: min(0.875rem, 3.5vw); white-space: nowrap; }
-.ip-table th small { display: block; font-weight: 400; font-size: 0.75rem; color: var(--muted); }
+.ip-table th small { display: block; font-weight: 400; font-size: 0.8125rem; color: var(--muted); }
 .bit-net { color: var(--trace); font-weight: 700; }
 .bit-host { color: var(--muted); }
 .ipdot { color: var(--muted); padding: 0 1px; }
@@ -274,7 +274,7 @@ a.pm-card:hover { border-color: var(--trace); }
 .dns-step.cache { border-left-color: var(--signal); }
 .dns-step.missing { border-left-color: var(--fault); }
 .dns-route { font-weight: 700; }
-.dns-n { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 0.75rem; }
+.dns-n { display: inline-grid; place-items: center; width: 22px; height: 22px; margin-right: 6px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 0.8125rem; }
 .dns-q, .dns-a { font-size: 0.9375rem; }
 .dns-cache { margin: var(--s3) 0; padding: var(--s2) var(--s3); border: 1px dashed var(--ink); border-radius: var(--r-panel); font-size: 0.875rem; }
 .dns-cache ul { margin: 4px 0 0; padding-left: var(--s4); }

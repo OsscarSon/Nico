@@ -18,33 +18,27 @@ import { findKnowledge, knowledgeRegistry } from "../../content/academy2/knowled
 import { useProgress } from "../../progress/useProgress";
 import { LearningStatus,PageHeading, Prerequisites } from "./Curriculum";
 import { setAcademyPath, useAcademyPath } from "./learningPreference";
-import { pathIntroductions, pathTopicNames, phaseIntroductions } from "../../content/immersion/catalogue";
+import { pathIntroductions, pathTopicNames } from "../../content/immersion/catalogue";
 
 export function AcademyDashboard() {
   const spotlight = [
-    ["mathematics", "Mathematics", "Understand functions, vectors, and proofs", "lime"],
-    ["statistics", "Statistics", "Describe data and reason about uncertainty", "mint"],
-    ["algorithms", "Algorithms", "Start with search and sorting, then design algorithms", "violet"],
-    ["data-science", "Data Science", "Draw reliable conclusions from raw data", "sky"],
+    ["math101", "mathematics", "MATH 101 · Calculus", "Bridge UEC math to gradients & optimization", "lime"],
+    ["stat202", "statistics", "STAT 202 · Regression", "OLS diagnostics, VIF, Ridge/Lasso & power", "mint"],
+    ["ml201", "ai", "ML 201 · Machine Learning", "Derive & code models from scratch in NumPy", "violet"],
+    ["tool101", "data-science", "TOOL 101 · Excel Analytics", "XLOOKUP, Pivot grain & interactive formula labs", "sky"],
   ] as const;
   return <>
     <section className="a2-dashboard-section a2-foundations">
-      <div className="a2-section-heading"><div><h2>Start with the foundations</h2><p>Explore core ideas in mathematics, statistics, algorithms, and data.</p></div><Link to="/courses?phase=all">All 30 courses ↗</Link></div>
-      <div className="a2-spotlights">{spotlight.map(([id, title, desc, tone]) =>
-        <Link to={courseLink("foundation-" + id)} className={tone} key={id}>
-          <span className="a2-spot-art"><img src={artUrl(getDomain(id).art)} alt="" width={140} height={100} /></span>
-          <span className="a2-spot-copy"><strong>{title}</strong><small>{desc}</small></span><span aria-hidden="true">↗</span>
+      <div className="a2-section-heading"><div><h2>Start with the core pillars</h2><p>Jump straight into the four highest-impact subjects for university Data Science &amp; AI.</p></div><Link to="/university">All 15 courses</Link></div>
+      <div className="a2-spotlights">{spotlight.map(([courseId, domainId, title, desc, tone]) =>
+        <Link to={`/university/course/${courseId}`} className={tone} key={courseId}>
+          <span className="a2-spot-art"><img src={artUrl(getDomain(domainId).art)} alt="" width={140} height={100} /></span>
+          <span className="a2-spot-copy"><strong>{title}</strong><small>{desc}</small></span><span aria-hidden="true">→</span>
         </Link>
       )}</div>
     </section>
-    <section className="a2-dashboard-section">
-      <div className="a2-section-heading"><div><h2>Choose a stage</h2><p>Start at your current level and revisit topics from any stage.</p></div></div>
-      <div className="a2-stage-grid">{phases.map(phase => <Link key={phase.id} to={"/courses?phase=" + phase.id} className="a2-panel">
-        <h3>{phase.english} <span aria-hidden="true">↗</span></h3><p>{phaseIntroductions[phase.id]}</p>
-      </Link>)}</div>
-    </section>
     <div className="a2-quick-links">
-      <Link to="/graph">Knowledge graph ↗</Link><Link to="/paths">Learning paths ↗</Link><Link to="/lab">7 laboratories ↗</Link><Link to="/resources">Open textbooks and roadmap ↗</Link><Link to="/study">Search lessons and study materials ↗</Link>
+      <Link to="/graph">Knowledge graph</Link><Link to="/resources">Open textbooks</Link><Link to="/study">Study library</Link><Link to="/vocabulary">Technical vocabulary</Link>
     </div>
   </>;
 }

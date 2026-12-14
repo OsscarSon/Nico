@@ -35,14 +35,16 @@ const AcademyLabPage = lazy(() => import("../features/academy2/Labs").then(modul
 const CourseAssist=lazy(()=>import("../features/immersion/CourseAssist"));
 const VocabularyPage=lazy(()=>import("../features/immersion/VocabularyPage"));
 const StudyPage=lazy(()=>import("../features/academy2/study/StudyPage"));
+const UniversityHub = lazy(() => import("../features/university/UniversityHub"));
+const UniversityCoursePage = lazy(() => import("../features/university/UniversityCoursePage"));
+const UniversityChapterPage = lazy(() => import("../features/university/UniversityChapterPage"));
 
 const nav = [
   { to: "/", label: "Home", icon: "home", match: (p: string) => p === "/" },
-  { to: "/paths", label: "Paths", icon: "paths", match: (p: string) => p.startsWith("/paths") || p === "/graph" },
-  { to: "/courses", label: "Courses", icon: "courses", match: (p: string) => p.startsWith("/courses") || p.startsWith("/lesson") || p.startsWith("/topics") },
+  { to: "/university", label: "DS & AI", icon: "ai", match: (p: string) => p.startsWith("/university") },
+  { to: "/courses", label: "Courses", icon: "courses", match: (p: string) => p.startsWith("/courses") || p.startsWith("/lesson") || p.startsWith("/topics") || p.startsWith("/paths") || p === "/graph" },
   { to: "/lab", label: "Labs", icon: "lab", match: (p: string) => p.startsWith("/lab") },
-  { to: "/projects", label: "Projects", icon: "projects", match: (p: string) => p.startsWith("/projects") },
-  { to: "/me", label: "Profile", icon: "me", match: (p: string) => p.startsWith("/me") },
+  { to: "/me", label: "Profile", icon: "me", match: (p: string) => p.startsWith("/me") || p.startsWith("/projects") },
   { to: "/settings", label: "Settings", icon: "settings", match: (p: string) => p.startsWith("/settings") },
 ] as const;
 
@@ -50,7 +52,7 @@ function NavLinks({ path }: { path: string }) {
   return (
     <>
       {nav.map((n) => (
-        <Link key={n.to} to={n.to} aria-label={n.label} className={`navlink${["/lab", "/projects"].includes(n.to) ? " desktop-extra" : ""}`} aria-current={n.match(path) ? "page" : undefined}>
+        <Link key={n.to} to={n.to} aria-label={n.label} className={`navlink${n.to === "/settings" ? " desktop-extra" : ""}`} aria-current={n.match(path) ? "page" : undefined}>
           <NavIcon name={n.icon} />
           <span>{n.label}</span>
         </Link>
@@ -111,6 +113,9 @@ export function App() {
         : isDataCourse(route.id)
         ? <Suspense fallback={<p role="status">Loading the data and AI project…</p>}><DataProject key={route.id} courseId={route.id}/></Suspense>
         : projectLabs[route.id] ? <Suspense fallback={<p role="status">Loading the project…</p>}><P4Project key={route.id} courseId={route.id}/></Suspense> : <Suspense fallback={<p role="status">Loading the project…</p>}><AcademyProjectPage key={route.id} courseId={route.id} /></Suspense>;
+      case "university": return <Suspense fallback={<p role="status">Loading University DS &amp; AI track…</p>}><UniversityHub /></Suspense>;
+      case "university-course": return <Suspense fallback={<p role="status">Loading university course…</p>}><UniversityCoursePage key={route.courseId} courseId={route.courseId} /></Suspense>;
+      case "university-chapter": return <Suspense fallback={<p role="status">Loading deep chapter…</p>}><UniversityChapterPage key={route.chapterId} chapterId={route.chapterId} /></Suspense>;
       case "me": return <MePage />;
       case "settings": return <><SettingsPage/><section className="panel settings-list" aria-label="Complete learning backup">
         <h2>Move your learning data between devices</h2><Link to="/study?view=backup" className="btn secondary">Open full backup ↗</Link>

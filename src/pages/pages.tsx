@@ -12,7 +12,7 @@ import { useProgress } from "../progress/useProgress";
 import { streak } from "../progress/store";
 import { AcademyDashboard } from "../features/academy2/Guides";
 import { useAcademyPath } from "../features/academy2/learningPreference";
-import { recommendedLesson, uniqueLiveCount } from "../content/academy2/model";
+import { recommendedLesson } from "../content/academy2/model";
 import { getPersonalPath } from "../content/academy2/paths";
 import { ContinueTopic } from "../features/academy2/study/reading";
 import { projectsP1 } from "../content/academy2/p1/projects";
@@ -36,10 +36,10 @@ export function HomePage() {
     <div className="a2-page a2-home">
       <div className="home-grid"><section className="academy-hero final-hero">
         <div className="hero-artwork" aria-hidden="true" style={{ backgroundImage: `url(${artUrl("home-hero-left-final.png")})` }} />
-        <div className="hero-copy"><span className="academy-eyebrow">NICO ACADEMY 2.1</span>
-          <h1>Build your computing skills</h1>
-          <p>Start with functions and your first lines of code. Build up to data, algorithms, and artificial intelligence.</p>
-          <div className="a2-hero-actions"><button className="btn" onClick={() => navigate("/paths")}>Explore learning paths ↗</button><Link to="/courses" className="a2-hero-secondary">Browse courses</Link></div>
+        <div className="hero-copy"><span className="academy-eyebrow">UNIVERSITY DS &amp; AI PREP · UEC → YEAR 1–2</span>
+          <h1>Build your Data Science &amp; AI foundation</h1>
+          <p>12 university core courses, Excel analytics, 11 deep textbook chapters with runnable Python, and a 52-week UEC-friendly study plan.</p>
+          <div className="a2-hero-actions"><button className="btn" onClick={() => navigate("/university")}>Open DS &amp; AI Track</button><Link to="/university?tab=diagnostic" className="a2-hero-secondary">Take Readiness Check</Link></div>
         </div>
         <figure className="home-preview">
           <img src={artUrl("hero-home-1600x900.png")} alt="Nico’s Byte beside a circuit-board learning path" width={1600} height={900} />
@@ -58,7 +58,7 @@ export function HomePage() {
             <p className="muted" style={{ margin: 0 }}>
               About {targetLesson.estimatedMinutes} minutes · Interactive practice, a quiz, and a transfer question
             </p>
-            <div>
+            <div className="row">
               <Link to={`/lesson/${targetLesson.id}`} className="btn">
                 {resume ? "Continue this lesson" : "Start this lesson"}
               </Link>
@@ -86,7 +86,7 @@ export function HomePage() {
       </section>
 
       </div>
-      <div className="a2-home-summary"><strong>10</strong> subject areas <i /> <strong>30</strong> courses <i /> <strong>{uniqueLiveCount}</strong> original interactive lessons <Link to="/lab">Open the labs ↗</Link></div>
+      <div className="a2-home-summary"><strong>12</strong> core courses <i /> <strong>3</strong> practical tracks <i /> <strong>11</strong> deep chapters <Link to="/courses">Browse all courses</Link></div>
       <AcademyDashboard />
     </div>
   );

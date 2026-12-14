@@ -40,6 +40,9 @@ export type Match =
   | { name: "tutor"; lessonId?: string }
   | { name: "projects" }
   | { name: "academy-project"; id: string }
+  | { name: "university" }
+  | { name: "university-course"; courseId: string }
+  | { name: "university-chapter"; chapterId: string }
   | { name: "me" }
   | { name: "settings" }
   | { name: "notfound" };
@@ -50,6 +53,9 @@ export function matchRoute(path: string): Match {
   if (more.length) return { name: "notfound" };
   if (a === "lab" && b === "prompt" && !c) return { name: "prompt-lab" };
   if (a === "lab" && b === "tutor") return c ? { name: "tutor", lessonId: c } : { name: "tutor" };
+  if (a === "university" && !b && !c) return { name: "university" };
+  if (a === "university" && b === "course" && c) return { name: "university-course", courseId: c };
+  if (a === "university" && b === "chapter" && c) return { name: "university-chapter", chapterId: c };
   if (c) return { name: "notfound" };
   if (!a) return { name: "home" };
   if (a === "courses" && !b) return { name: "courses" };

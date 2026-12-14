@@ -64,6 +64,7 @@ export function CurriculumPage() {
   const needle = query.trim().toLocaleLowerCase();
   const precise = needle ? primaryLocation(needle.toUpperCase()) ?? primaryLocation(needle) : undefined;
   const visible = academyCourses.filter(course => {
+    if (!domainId && !needle && course.domain === "applied") return false;
     if ((selected !== "all" && course.stage !== selected) || (domainId && course.domain !== domainId)) return false;
     if (!preferences.showPlanned && !hasKnowledgeLessons(course.id) && liveLessons(course).length === 0) return false;
     const domain = getDomain(course.domain);
@@ -78,6 +79,10 @@ export function CurriculumPage() {
   });
   return <div className="a2-page">
     <PageHeading title="Course catalogue" english="CURRICULUM" intro="Explore ten subject areas by stage. Open a course to see its modules, chapters, labs, and projects." />
+    <section className="a2-panel" lang="en">
+      <strong>Preparing for a University Data Science &amp; AI degree?</strong>{" "}
+      <Link to="/university">Open the focused 12-course University Track + Excel Analytics</Link>
+    </section>
     <div className="a2-bar">
       <div className="a2-tabs" aria-label="Course stages">
         <Link to="/courses?phase=all" aria-current={selected === "all" ? "page" : undefined}>All stages</Link>
@@ -180,7 +185,7 @@ function ModuleOutline({ course, module, index, targetModule, targetTopic }: { c
   }, [selected, targetTopic]);
 
   return <details ref={detailRef} className="a2-module" data-module={module.id} open={index === 0 || selected}>
-    <summary><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{englishModuleTitle(course.id, module)}</h3><small>{module.chapters.length} chapters · {summary.total ? summary.finished + "/" + summary.total + " topics completed" : legacyIds.length ? legacyDone+"/"+legacyIds.length+" lessons completed" : "Lessons planned"}</small>{summary.total>0 ? <LearningStatus status={summary.status} /> : legacyIds.length>0&&<LearningStatus status={legacyStatus} />}</div><span aria-hidden="true" className="a2-plus">＋</span></summary>
+    <summary><span>{String(index + 1).padStart(2, "0")}</span><div><h3>{englishModuleTitle(course.id, module)}</h3><small>{module.chapters.length} {module.chapters.length === 1 ? "chapter" : "chapters"} · {summary.total ? summary.finished + "/" + summary.total + " topics completed" : legacyIds.length ? legacyDone+"/"+legacyIds.length+" lessons completed" : "Lessons planned"}</small>{summary.total>0 ? <LearningStatus status={summary.status} /> : legacyIds.length>0&&<LearningStatus status={legacyStatus} />}</div><span aria-hidden="true" className="a2-plus">＋</span></summary>
     <div className="a2-module-body">
       {shown.length > 0 && <div><h4>Original lessons</h4><EntryList items={shown} /></div>}
       {(preferences.showPlanned||summary.total>0||module.chapters.flat().some(title=>p4LegacyLesson(knowledgeAt(course.id,module.id,title)?.id??""))) && <div><h4>Chapters and topics</h4>
