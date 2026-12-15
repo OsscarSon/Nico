@@ -40,7 +40,7 @@ function Example({
   const stats = example.kind === "statistics";
   const caption = (en: string, zh: string) => english ? en : zh;
   const solution = (
-    <div data-immersion-exclude>
+    <div data-immersion-exclude={english ? undefined : ""}>
       <StepList steps={example.steps} />
       <p>
         <strong>{stats ? caption("Interpretation", "结果解释") : caption("Answer", "最终答案")} </strong>

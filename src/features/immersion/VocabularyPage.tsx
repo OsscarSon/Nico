@@ -17,9 +17,12 @@ import {
   type VocabularyDomain,
   type VocabularySense,
 } from "../../content/immersion/vocabulary";
+import { universityCourses } from "../../content/university";
 import {
+  buildUniversityChapterLinks,
   buildUniversityGlossaryEntries,
   mergeVocabularyEntries,
+  type UniversityChapterRef,
 } from "../../content/university/academicGlossary";
 import { useUniversityProgress } from "../../progress/university";
 import { speakEnglish } from "../university/speech";
@@ -30,11 +33,13 @@ import { keepVocabularyPageOffline } from "./offline";
 function SenseDetails({
   sense,
   related,
+  universityLinks,
   onSense,
   speechRate,
 }: {
   sense: VocabularySense;
   related: VocabularySense[];
+  universityLinks: UniversityChapterRef[];
   onSense: (id: string) => void;
   speechRate: number;
 }) {
@@ -96,6 +101,25 @@ function SenseDetails({
           </ul>
         </>
       )}
+      {universityLinks.length > 0 && (
+        <>
+          <h3>University DS &amp; AI chapters</h3>
+          <ul className="a2-link-list">
+            {universityLinks.map((ref) => (
+              <li key={ref.chapterId}>
+                <Link to={`/university/chapter/${ref.chapterId}`}>
+                  <span>
+                    {ref.courseCode} · Ch {ref.number} — {ref.english}
+                  </span>
+                  <small className="immersion-course-name" lang="zh-Hans">
+                    {ref.title}
+                  </small>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
       {sense.topicIds.length > 0 && (
         <>
           <h3>Related lessons</h3>
@@ -140,6 +164,8 @@ export default function VocabularyPage() {
   const [attempt, setAttempt] = useState(0);
   const [query, setQuery] = useState(params.get("q")?.slice(0, 160) ?? "");
   const [domain, setDomain] = useState<VocabularyDomain | "">("");
+  const [courseFilter, setCourseFilter] = useState("");
+  const [showApplied, setShowApplied] = useState(false);
   const [selected, setSelected] = useState(params.get("sense") ?? "");
   const [mobileDetail, setMobileDetail] = useState(Boolean(params.get("sense")));
   const [limit, setLimit] = useState(24);
@@ -166,12 +192,34 @@ export default function VocabularyPage() {
     };
   }, [attempt]);
 
-  const index = useMemo(() => indexVocabulary(entries), [entries]);
+  const chapterLinks = useMemo(() => buildUniversityChapterLinks(entries), [entries]);
+  const appliedCount = useMemo(
+    () => entries.filter((s) => s.domain === "applied").length,
+    [entries],
+  );
+  const visibleEntries = useMemo(
+    () =>
+      entries.filter((s) => {
+        if (!showApplied && domain !== "applied" && s.domain === "applied") {
+          return false;
+        }
+        if (courseFilter) {
+          const links = chapterLinks.get(s.id);
+          if (!links?.some((r) => r.courseId === courseFilter)) return false;
+        }
+        return true;
+      }),
+    [entries, showApplied, domain, courseFilter, chapterLinks],
+  );
+  const index = useMemo(() => indexVocabulary(visibleEntries), [visibleEntries]);
+  const fullIndex = useMemo(() => indexVocabulary(entries), [entries]);
   const results = useMemo(
     () => searchVocabulary(index, query, { domain: domain || undefined }),
     [index, query, domain],
   );
-  const active = index.byId.get(selected) ?? results[0]?.sense;
+  const active =
+    (selected ? index.byId.get(selected) ?? fullIndex.byId.get(selected) : undefined) ??
+    results[0]?.sense;
   const suggestions = useMemo(() => {
     if (!query || results.some((hit) => hit.score > 66)) return [];
     return [
@@ -216,9 +264,9 @@ export default function VocabularyPage() {
     <article className="a2-page immersion-vocabulary" lang="en">
       <header className="page-head immersion-page-head">
         <h1>DS &amp; AI Bilingual Dictionary</h1>
-        {entries.length > 0 && (
+        {visibleEntries.length > 0 && (
           <p className="muted">
-            {entries.length.toLocaleString("en")} technical, academic English &amp; 45-chapter terms across {Object.keys(vocabularyDomains).length} domains — select any English phrase inside chapters for instant offline lookup &amp; pronunciation.
+            {visibleEntries.length.toLocaleString("en")} DS &amp; AI, academic English &amp; 45-chapter terms across {Object.keys(vocabularyDomains).length - (showApplied ? 0 : 1)} core domains — select any English phrase in chapters for instant lookup &amp; pronunciation.
           </p>
         )}
       </header>
@@ -247,27 +295,62 @@ export default function VocabularyPage() {
               clearSelection();
             }}
           >
-            <option value="">All domains</option>
-            {Object.entries(vocabularyDomains).map(([id, title]) => (
-              <option key={id} value={id}>
-                {title}
+            <option value="">All core domains</option>
+            {Object.entries(vocabularyDomains)
+              .filter(([id]) => showApplied || domain === "applied" || id !== "applied")
+              .map(([id, title]) => (
+                <option key={id} value={id}>
+                  {title}
+                </option>
+              ))}
+          </select>
+        </label>
+        <label>
+          University course
+          <select
+            value={courseFilter}
+            onChange={(event) => {
+              setCourseFilter(event.target.value);
+              clearSelection();
+            }}
+          >
+            <option value="">All university courses</option>
+            {universityCourses.map((c) => (
+              <option key={c.id} value={c.id}>
+                {c.code} · {c.english}
               </option>
             ))}
           </select>
         </label>
-        {(query || domain) && (
+        {(query || domain || courseFilter) && (
           <button
             className="btn ghost"
             type="button"
             onClick={() => {
               setQuery("");
               setDomain("");
+              setCourseFilter("");
               clearSelection();
             }}
           >
             Clear filters
           </button>
         )}
+        <label className="immersion-filter-toggle">
+          <input
+            type="checkbox"
+            checked={showApplied}
+            onChange={(event) => {
+              const checked = event.target.checked;
+              setShowApplied(checked);
+              if (!checked && domain === "applied") setDomain("");
+              clearSelection();
+            }}
+          />
+          <span>
+            Include legacy Games &amp; Robotics ({appliedCount || 375})
+          </span>
+        </label>
       </div>
       <p className="uni-meta" style={{ marginTop: "8px" }}>
         Tip: For general everyday English words outside CS/Math/Stats, pair this with a lightweight selection-only browser dictionary (like Saladict, keeping full-page translation OFF so you keep building English fluency).
@@ -355,8 +438,9 @@ export default function VocabularyPage() {
                 <SenseDetails
                   sense={active}
                   speechRate={speechRate}
+                  universityLinks={chapterLinks.get(active.id) ?? []}
                   related={active.relatedSenseIds
-                    .flatMap((id) => index.byId.get(id) ?? [])
+                    .flatMap((id) => fullIndex.byId.get(id) ?? [])
                     .filter((item, idx, all) => item.id !== active.id && all.indexOf(item) === idx)}
                   onSense={select}
                 />

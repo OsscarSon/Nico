@@ -137,7 +137,31 @@ export function App() {
                 }
               : undefined;
           })()
-        : undefined;
+        : route.name === "university-course"
+          ? {
+              "data-immersion-reading": "university-en1",
+              "data-immersion-topic": route.courseId,
+              "data-immersion-domain": universityCourseDomain(route.courseId),
+            }
+          : route.name === "university"
+            ? {
+                "data-immersion-reading": "university-en1",
+                "data-immersion-topic": "university-hub",
+                "data-immersion-domain": "data-science" as const,
+              }
+            : route.name === "vocabulary"
+              ? {
+                  "data-immersion-reading": "university-en1",
+                  "data-immersion-topic": "dictionary",
+                  "data-immersion-domain": "academic" as const,
+                }
+              : route.name === "home"
+                ? {
+                    "data-immersion-reading": "university-en1",
+                    "data-immersion-topic": "home",
+                    "data-immersion-domain": "data-science" as const,
+                  }
+                : undefined;
   const legacyScope = mappedLegacy ? readingScope("legacy", mappedLegacy) : undefined;
   const activeReadingScope = immersion ?? universityScope;
   const editorialScope = route.name === "knowledge-lesson" || route.name === "lesson" ? legacyScope ?? immersion : undefined;

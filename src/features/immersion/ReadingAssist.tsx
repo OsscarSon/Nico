@@ -209,12 +209,13 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
 
   if (!selection) return null;
   const { rect } = selection;
+  const visibleActions = showAiLinks && aiEnabled() ? actions : (["Translate", "Explain"] as const);
   return <div ref={wrapper} lang="en">
     {!action ? <div className="immersion-selection-tools" role="group" aria-label="Reading assistance"
       style={{ left: Math.min(Math.max(16, window.innerWidth - 460), Math.max(16, rect.left)), top: rect.top >= 65 ? rect.top - 58 : rect.bottom + 8 }}
       onMouseDown={event => event.preventDefault()}>
       <button type="button" className="btn secondary" aria-label="Pronounce selection" onClick={() => speakEnglish(selection.text, speechRate)}>🔊 Listen</button>
-      {actions.map(mode => <button key={mode} type="button" className="btn secondary" onClick={() => void run(mode)}>{mode}</button>)}
+      {visibleActions.map(mode => <button key={mode} type="button" className="btn secondary" onClick={() => void run(mode)}>{mode}</button>)}
     </div> : <section className="immersion-reading-result" ref={panel} tabIndex={-1} aria-label={action + " reading result"}>
       <header className="row">
         <h2>{action}</h2>
@@ -247,7 +248,7 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
         {!busy && <button type="button" className="btn ghost" onClick={() => setMessage(clearReadingCache() ? "Temporary reading cache cleared." : "The cache could not be cleared.")}>Clear reading cache</button>}
       </div>
       {!busy && <footer className="row immersion-assist-actions">
-        {actions.map(mode => <button key={mode} type="button" className="btn secondary" onClick={() => void run(mode)}>{action === mode ? "Retry " + mode.toLowerCase() : mode}</button>)}
+        {visibleActions.map(mode => <button key={mode} type="button" className="btn secondary" onClick={() => void run(mode)}>{action === mode ? "Retry " + mode.toLowerCase() : mode}</button>)}
       </footer>}
     </section>}
   </div>;

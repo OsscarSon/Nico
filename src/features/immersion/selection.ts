@@ -14,6 +14,7 @@ export type ReadingSelection = {
 };
 
 const readingBlock = "[data-immersion-block]";
+const universityBlock = "[data-immersion-block], p, li, dd, dt, td, th, blockquote, figcaption, h1, h2, h3, h4, summary";
 const excluded = "input, textarea, select, button, a, pre, code, [role='textbox'], [contenteditable], [hidden], [inert], [aria-hidden=true], .cm-editor, .teaching-math-scroll, .teaching-math-inline, [data-immersion-exclude]";
 
 function textElement(node: Node) {
@@ -25,18 +26,25 @@ export function captureSelection(selection: Selection | null): ReadingSelection 
   const range = selection.getRangeAt(0);
   const first = textElement(range.startContainer), last = textElement(range.endContainer);
   if (!first || !last || first.closest(excluded) || last.closest(excluded)) return null;
-  const from = first.closest<HTMLElement>(readingBlock), to = last.closest<HTMLElement>(readingBlock);
-  const root = from?.closest<HTMLElement>("[data-immersion-reading]");
-  if (!from || !to || !root || to.closest("[data-immersion-reading]") !== root || !root.dataset.immersionTopic || !root.dataset.immersionDomain) return null;
+  const root = first.closest<HTMLElement>("[data-immersion-reading]");
+  const rootTo = last.closest<HTMLElement>("[data-immersion-reading]");
+  if (!root || root !== rootTo || !root.dataset.immersionTopic || !root.dataset.immersionDomain) return null;
+  const isUniversity = root.dataset.immersionReading === "university-en1";
+  const blockSelector = isUniversity ? universityBlock : readingBlock;
+  const from = first.closest<HTMLElement>(blockSelector), to = last.closest<HTMLElement>(blockSelector);
+  if (!from || !to || from.closest("[data-immersion-reading]") !== root || to.closest("[data-immersion-reading]") !== root) return null;
 
-  const candidates = [...root.querySelectorAll<HTMLElement>(readingBlock)].filter(block => (
+  const candidates = [...root.querySelectorAll<HTMLElement>(blockSelector)].filter(block => (
     block.closest("[data-immersion-reading]") === root
     && !block.closest(excluded + ", details:not([open])")
     && block.getClientRects().length > 0
     && getComputedStyle(block).visibility === "visible"
   ));
   if (!candidates.includes(from) || !candidates.includes(to)) return null;
-  const blocks = candidates.slice(candidates.indexOf(from), candidates.indexOf(to) + 1);
+  const rawBlocks = candidates.slice(candidates.indexOf(from), candidates.indexOf(to) + 1);
+  const blocks = isUniversity && rawBlocks.length > 1
+    ? rawBlocks.filter(block => !rawBlocks.some(other => other !== block && block.contains(other)))
+    : rawBlocks;
   if (!blocks.length || blocks.length > 20) return null;
   const formulas: string[] = [];
   const text = blocks.map(block => {

@@ -4,7 +4,7 @@ import {
   normalizeVocabulary,
 } from "../immersion/search";
 import type { VocabularyDomain, VocabularySense } from "../immersion/vocabulary";
-import { universityChapters } from "./index";
+import { universityChapters, universityCourses } from "./index";
 
 type GlossarySeed = {
   slug: string;
@@ -248,4 +248,73 @@ export function lookupOfflineTerm(
     if (hits.length > 0) return hits;
   }
   return [];
+}
+
+export type UniversityChapterRef = {
+  chapterId: string;
+  courseId: string;
+  courseCode: string;
+  number: number;
+  english: string;
+  title: string;
+};
+
+export function buildUniversityChapterLinks(
+  entries: readonly VocabularySense[],
+): Map<string, UniversityChapterRef[]> {
+  const courseCodeById = new Map(universityCourses.map((c) => [c.id, c.code]));
+  const termToRefs = new Map<string, UniversityChapterRef[]>();
+
+  const addRef = (rawKey: string, ref: UniversityChapterRef) => {
+    const norm = normalizeVocabulary(rawKey);
+    if (!norm) return;
+    const list = termToRefs.get(norm) ?? [];
+    if (!list.some((item) => item.chapterId === ref.chapterId)) {
+      list.push(ref);
+      termToRefs.set(norm, list);
+    }
+  };
+
+  for (const ch of universityChapters) {
+    const ref: UniversityChapterRef = {
+      chapterId: ch.id,
+      courseId: ch.courseId,
+      courseCode: courseCodeById.get(ch.courseId) ?? ch.courseId.toUpperCase(),
+      number: ch.number,
+      english: ch.english,
+      title: ch.title,
+    };
+    for (const [rawTerm] of ch.chineseGuide.terms) {
+      const noTick = rawTerm.replace(/`/g, "").trim();
+      const clean = noTick.replace(/\([^)]*\)/g, "").trim();
+      addRef(noTick, ref);
+      addRef(clean, ref);
+      for (const match of noTick.matchAll(/\(([^)]+)\)/g)) {
+        const inner = match[1]?.trim() ?? "";
+        if (inner && inner.length <= 40) addRef(inner, ref);
+      }
+    }
+  }
+
+  const out = new Map<string, UniversityChapterRef[]>();
+  for (const sense of entries) {
+    const keys = [
+      sense.term,
+      ...sense.aliases,
+      ...(sense.abbreviation ? [sense.abbreviation] : []),
+    ];
+    const refs: UniversityChapterRef[] = [];
+    const seenChapter = new Set<string>();
+    for (const key of keys) {
+      const hits = termToRefs.get(normalizeVocabulary(key));
+      if (!hits) continue;
+      for (const hit of hits) {
+        if (seenChapter.has(hit.chapterId)) continue;
+        seenChapter.add(hit.chapterId);
+        refs.push(hit);
+      }
+    }
+    if (refs.length > 0) out.set(sense.id, refs);
+  }
+  return out;
 }

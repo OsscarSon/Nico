@@ -44,6 +44,7 @@ import { universityProgressSchema } from "../src/progress/university";
 import { indexVocabulary } from "../src/content/immersion/search";
 import {
   academicEnglishGlossary,
+  buildUniversityChapterLinks,
   buildUniversityGlossaryEntries,
   lookupOfflineTerm,
   mergeVocabularyEntries,
@@ -328,6 +329,12 @@ describe("University timed mock exams & v1 backup compatibility", () => {
 
     const gradientMatches = lookupOfflineTerm(index, "gradients");
     expect(gradientMatches.length).toBeGreaterThan(0);
+
+    const chapterLinks = buildUniversityChapterLinks(merged);
+    const covEntry = merged.find((e) => e.term === "Change of Variables");
+    expect(covEntry).toBeDefined();
+    expect((chapterLinks.get(covEntry!.id) ?? []).length).toBeGreaterThan(0);
+    expect((chapterLinks.get(gradientMatches[0]!.id) ?? []).length).toBeGreaterThan(0);
 
     const sampleText = "Convex functions mitigate overfitting.";
     const segments = splitHighlightedTerms(sampleText, [
