@@ -15,7 +15,7 @@ import { usePreferences } from "../../preferences/store";
 import { useUniversityProgress } from "../../progress/university";
 import { MathText } from "../academy2/teaching/math";
 import { speakEnglish } from "../university/speech";
-import { cacheReading, cachedReading, clearReadingCache, readingKey } from "./cache";
+import { cacheReading, cachedReading, readingKey } from "./cache";
 import {
   formatGeneralWordHit,
   loadGeneralDict,
@@ -280,7 +280,6 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
   const isShortTerm = trimmed.length <= 35 && wordCount <= 3;
   const aiReady = showAiLinks && aiEnabled();
   const toolbarActions = !isShortTerm && aiReady ? actions : (["Translate", "Explain"] as const);
-  const footerActions = aiReady ? actions : (["Translate", "Explain"] as const);
   const placeAbove = rect.top >= 72;
   const left = Math.min(Math.max(12, window.innerWidth - 280), Math.max(12, rect.left));
   return <div ref={wrapper} lang="en">
@@ -318,15 +317,13 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
           </li>)}</ul>}
         </div>}
         {message && <p role="status">{message}</p>}
-        <details open={selection.text.length <= 160}>
-          <summary>Selected text</summary>
-          <blockquote><ProtectedText text={selection.text} selection={selection} /></blockquote>
-        </details>
-        {!busy && <button type="button" className="btn ghost" onClick={() => setMessage(clearReadingCache() ? "Temporary reading cache cleared." : "The cache could not be cleared.")}>Clear reading cache</button>}
+        {selection.text.length > 48 && (
+          <details>
+            <summary>Selected text</summary>
+            <blockquote><ProtectedText text={selection.text} selection={selection} /></blockquote>
+          </details>
+        )}
       </div>
-      {!busy && <footer className="row immersion-assist-actions">
-        {footerActions.map(mode => <button key={mode} type="button" className="btn secondary" onClick={() => void run(mode)}>{action === mode ? "Retry " + mode.toLowerCase() : mode}</button>)}
-      </footer>}
     </section>}
   </div>;
 }
