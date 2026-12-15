@@ -66,10 +66,16 @@
 .immersion-filter { border-top: 2px solid var(--trace); }
 .immersion-filter .btn, .immersion-sense-actions .btn { gap: .45rem; }
 .immersion-results-count { margin-block: 1rem .55rem; font-size: .9rem; color: var(--muted); }
-.immersion-senses button { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: .25rem .55rem; }
-.immersion-senses button > span { color: var(--ink); text-align: end; }
-.immersion-senses button small { grid-column: 1 / -1; }
+.immersion-senses button { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: .22rem; }
+.immersion-senses button > strong { line-height: 1.3; overflow-wrap: break-word; }
+.immersion-senses button > span { color: var(--muted); text-align: start; font-size: .88rem; line-height: 1.4; }
+.immersion-senses button small { grid-column: 1 / -1; font-size: .78rem; margin-top: .1rem; }
 .immersion-senses button[aria-current] { border-inline-start-width: 3px; }
+.immersion-sense .a2-link-list { display: grid; gap: .35rem; }
+.immersion-sense .a2-link-list a { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .12rem; padding-block: .35rem; }
+.immersion-sense .a2-link-list a:has(.immersion-course-name) { text-decoration: none; }
+.immersion-sense .a2-link-list a:has(.immersion-course-name) > span:first-child { text-decoration: underline; text-underline-offset: 2px; }
+.immersion-sense .a2-link-list a .immersion-course-name { text-decoration: none; color: var(--muted); }
 .immersion-sense { scroll-margin-top: 1rem; }
 .immersion-sense-head { border-bottom: 1px solid var(--grid); padding-bottom: 1rem; }
 .immersion-sense-head h2 { font-size: clamp(1.5rem, 3.2vw, 2.35rem); overflow-wrap: anywhere; margin-block: .35rem; line-height: 1.12; }
