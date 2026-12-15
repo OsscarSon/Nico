@@ -5,6 +5,7 @@ import { diagnosticQuestions } from "../../grading/university/diagnostic";
 import { uecRoadmap, universityCourses } from "./catalog";
 import { foundationChapters } from "./chapters/foundations";
 import { coreCompletionChapters } from "./chapters/coreCompletion";
+import { coreCompletionPart2Chapters } from "./chapters/coreCompletionPart2";
 import { advancedAIChapters } from "./chapters/advancedAI";
 import { depthExpansionChapters } from "./chapters/depthExpansion";
 import { practicalAndEngineeringChapters } from "./chapters/practicalAndEngineering";
@@ -22,6 +23,7 @@ import {
 export const universityChapters: UniversityChapter[] = [
   ...foundationChapters,
   ...coreCompletionChapters,
+  ...coreCompletionPart2Chapters,
   ...statisticsAndMLChapters,
   ...practicalAndEngineeringChapters,
   ...advancedAIChapters,
@@ -43,6 +45,36 @@ export const chaptersForCourse = (courseId: string): UniversityChapter[] =>
 
 export const getUniversityProject = (id: string): PortfolioProject | undefined =>
   universityProjects.find((project) => project.id === id);
+
+/**
+ * 按课程 ID 与中英文关键字筛选大学深度章节（纯函数）。
+ */
+export function filterUniversityChapters(
+  chapters: readonly UniversityChapter[],
+  filter: { courseId?: string; query?: string },
+): UniversityChapter[] {
+  const courseId = filter.courseId?.trim();
+  const q = filter.query?.trim().toLowerCase() ?? "";
+  return chapters.filter((ch) => {
+    if (courseId && courseId !== "all" && ch.courseId !== courseId) {
+      return false;
+    }
+    if (!q) return true;
+    const parent = getUniversityCourse(ch.courseId);
+    const haystack = [
+      ch.english,
+      ch.title,
+      ch.courseId,
+      parent?.code ?? "",
+      parent?.english ?? "",
+      ...ch.learningObjectives,
+      ...ch.chineseGuide.terms.flat(),
+    ]
+      .join(" ")
+      .toLowerCase();
+    return haystack.includes(q);
+  });
+}
 
 /**
  * 校验大学专修课程、章节、项目结构与所有既有 ID 交叉引用。

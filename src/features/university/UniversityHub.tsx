@@ -4,6 +4,7 @@ import { PageHeading } from "../academy2/Curriculum";
 import {
   chaptersForCourse,
   diagnosticQuestions,
+  filterUniversityChapters,
   getUniversityChapter,
   getUniversityCourse,
   uecRoadmap,
@@ -33,8 +34,8 @@ const tabs: { id: Tab; label: string }[] = [
   { id: "courses", label: "Core Courses (12+3)" },
   { id: "roadmap", label: "52-Week UEC Plan" },
   { id: "diagnostic", label: "Readiness Check" },
-  { id: "textbook", label: "Deep Chapters (24)" },
-  { id: "exam", label: "Mock Exams (3)" },
+  { id: "textbook", label: "Deep Chapters (30)" },
+  { id: "exam", label: "Mock Exams (4)" },
   { id: "review", label: "SRS Review" },
   { id: "portfolio", label: "Portfolio (5)" },
 ];
@@ -52,6 +53,8 @@ export default function UniversityHub() {
   const [backupMsg, setBackupMsg] = useState("");
   const backupInputRef = useRef<HTMLInputElement>(null);
   const [now, setNow] = useState(() => Date.now());
+  const [courseFilter, setCourseFilter] = useState("all");
+  const [chapterQuery, setChapterQuery] = useState("");
 
   const coreCourses = universityCourses.filter((c) => c.tier === "core");
   const practicalCourses = universityCourses.filter((c) => c.tier === "practical");
@@ -224,6 +227,22 @@ export default function UniversityHub() {
               ))}
             </div>
           </section>
+
+          <section className="a2-panel" aria-label="Supplementary interactive practice catalog">
+            <div className="a2-section-heading">
+              <div>
+                <h2>Supplementary Interactive Practice Catalog</h2>
+                <p>Original Nico foundation lessons (Excel E-route, Python B-route, Systems &amp; Network A-route) and Academy2 topic labs are consolidated here for quick drill access.</p>
+              </div>
+              <span className="uni-badge bridge">LEGACY &amp; DRILLS</span>
+            </div>
+            <div className="a2-quick-links">
+              <Link to="/courses">Browse Academy2 Subject Catalog</Link>
+              <Link to="/paths">Interactive Track Maps</Link>
+              <Link to="/study">Study Library &amp; Flashcards</Link>
+              <Link to="/vocabulary">Technical English Vocabulary</Link>
+            </div>
+          </section>
         </>
       )}
 
@@ -372,38 +391,88 @@ export default function UniversityHub() {
         <section className="a2-panel">
           <div className="a2-section-heading">
             <div>
-              <h2>24 Deep University Textbook Chapters</h2>
-              <p>Full-sentence derivations, worked examples, runnable Python verification, and Pyodide-graded exercises across all 15 courses. All chapters are labeled Draft until real learner trials are recorded.</p>
+              <h2>{universityChapters.length} Deep University Textbook Chapters</h2>
+              <p>2 full chapters across every single one of the 15 courses with derivations, worked examples, runnable Python, and graded exercises. All chapters remain labeled Draft until real learner trials are recorded.</p>
             </div>
           </div>
-          <div className="uni-grid-2">
-            {universityChapters.map((ch) => {
-              const parent = getUniversityCourse(ch.courseId);
-              const prog = summarizeChapterProgress(
-                data.chapterAttempts[ch.id],
-                ch.questions.length,
-              );
-              return (
-                <Link
-                  key={ch.id}
-                  to={`/university/chapter/${ch.id}`}
-                  className="uni-card"
-                >
-                  <div className="uni-card-top">
-                    <span className="uni-code">
-                      {parent?.code} · Ch {ch.number}
-                    </span>
-                    <span className="pill draft">Draft · 草稿</span>
+          {(() => {
+            const filtered = filterUniversityChapters(universityChapters, {
+              courseId: courseFilter,
+              query: chapterQuery,
+            });
+            return (
+              <>
+                <div className="uni-filter-bar" role="search" aria-label="Filter deep university chapters">
+                  <select
+                    aria-label="Filter by course"
+                    value={courseFilter}
+                    onChange={(e) => setCourseFilter(e.target.value)}
+                  >
+                    <option value="all">All 15 courses ({universityChapters.length})</option>
+                    {universityCourses.map((c) => (
+                      <option key={c.id} value={c.id}>
+                        {c.code} · {c.english}
+                      </option>
+                    ))}
+                  </select>
+                  <input
+                    type="search"
+                    aria-label="Search chapters by English or Chinese keyword"
+                    placeholder="Search title, term, SQL, Excel, Bayes..."
+                    value={chapterQuery}
+                    onChange={(e) => setChapterQuery(e.target.value)}
+                  />
+                  <span className="uni-badge core">
+                    Showing {filtered.length}/{universityChapters.length}
+                  </span>
+                </div>
+                {filtered.length === 0 ? (
+                  <div className="uni-bridge">
+                    <p>No chapters matched "{chapterQuery}".</p>
+                    <button
+                      type="button"
+                      className="btn secondary"
+                      onClick={() => {
+                        setCourseFilter("all");
+                        setChapterQuery("");
+                      }}
+                    >
+                      Reset chapter filters
+                    </button>
                   </div>
-                  <h3>{ch.english}</h3>
-                  <small>{ch.title}</small>
-                  <small>
-                    ~{ch.estimatedMinutes} min · {prog.passed}/{prog.total} exercises passed
-                  </small>
-                </Link>
-              );
-            })}
-          </div>
+                ) : (
+                  <div className="uni-grid-2">
+                    {filtered.map((ch) => {
+                      const parent = getUniversityCourse(ch.courseId);
+                      const prog = summarizeChapterProgress(
+                        data.chapterAttempts[ch.id],
+                        ch.questions.length,
+                      );
+                      return (
+                        <Link
+                          key={ch.id}
+                          to={`/university/chapter/${ch.id}`}
+                          className="uni-card"
+                        >
+                          <div className="uni-card-top">
+                            <span className="uni-code">
+                              {parent?.code} · Ch {ch.number}
+                            </span>
+                            <span className="pill draft">Draft · 草稿</span>
+                          </div>
+                          <h3>{ch.english}</h3>
+                          <small>{ch.title}</small>
+                          <small>
+                            ~{ch.estimatedMinutes} min · {prog.passed}/{prog.total} exercises passed
+                          </small>
+                        </Link>
+                      );
+                    })}
+                  </div>
+                )}
+              </>
+            );
+          })()}
         </section>
       )}
 

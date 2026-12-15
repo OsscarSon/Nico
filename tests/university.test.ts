@@ -5,6 +5,7 @@ import { getAcademyCourse } from "../src/content/academy2/model";
 import { laboratories } from "../src/content/academy2/resources";
 import {
   diagnosticQuestions,
+  filterUniversityChapters,
   getUniversityChapter,
   getUniversityCourse,
   uecRoadmap,
@@ -28,12 +29,19 @@ describe("University DS & AI Track content & schema", () => {
     expect(universityCourses.filter((c) => c.tier === "core")).toHaveLength(12);
     expect(universityCourses.filter((c) => c.tier === "practical")).toHaveLength(3);
     expect(universityCourses).toHaveLength(15);
-    expect(universityChapters).toHaveLength(24);
+    expect(universityChapters).toHaveLength(30);
     expect(universityProjects).toHaveLength(5);
     expect(uecRoadmap).toHaveLength(4);
     for (const c of universityCourses) {
-      expect(c.chapterIds.length, `${c.id} missing deep chapter`).toBeGreaterThanOrEqual(1);
+      expect(c.chapterIds.length, `${c.id} missing 2 deep chapters`).toBeGreaterThanOrEqual(2);
     }
+  });
+
+  it("filters deep chapters cleanly by course ID and bilingual query", () => {
+    expect(filterUniversityChapters(universityChapters, { courseId: "all", query: "" })).toHaveLength(30);
+    expect(filterUniversityChapters(universityChapters, { courseId: "ds101", query: "" })).toHaveLength(2);
+    expect(filterUniversityChapters(universityChapters, { courseId: "all", query: "窗口函数" }).map((c) => c.id)).toContain("ds101-ch2");
+    expect(filterUniversityChapters(universityChapters, { courseId: "all", query: "xlookup" }).length).toBeGreaterThanOrEqual(1);
   });
 
   it("keeps every new chapter marked strictly as draft and links valid Nico resources", () => {
@@ -155,7 +163,7 @@ describe("UEC-to-University diagnostic & SRS review pure grading", () => {
 
 describe("University timed mock exams & v1 backup compatibility", () => {
   it("links every mock exam question to a real course and chapter and grades honestly", () => {
-    expect(universityExams).toHaveLength(3);
+    expect(universityExams).toHaveLength(4);
     for (const exam of universityExams) {
       expect(exam.questions).toHaveLength(10);
       for (const q of exam.questions) {

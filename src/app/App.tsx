@@ -41,8 +41,18 @@ const UniversityChapterPage = lazy(() => import("../features/university/Universi
 
 const nav = [
   { to: "/", label: "Home", icon: "home", match: (p: string) => p === "/" },
-  { to: "/university", label: "DS & AI", icon: "ai", match: (p: string) => p.startsWith("/university") },
-  { to: "/courses", label: "Courses", icon: "courses", match: (p: string) => p.startsWith("/courses") || p.startsWith("/lesson") || p.startsWith("/topics") || p.startsWith("/paths") || p === "/graph" },
+  {
+    to: "/university",
+    label: "Courses",
+    icon: "courses",
+    match: (p: string) =>
+      p.startsWith("/university") ||
+      p.startsWith("/courses") ||
+      p.startsWith("/lesson") ||
+      p.startsWith("/topics") ||
+      p.startsWith("/paths") ||
+      p === "/graph",
+  },
   { to: "/lab", label: "Labs", icon: "lab", match: (p: string) => p.startsWith("/lab") },
   { to: "/me", label: "Profile", icon: "me", match: (p: string) => p.startsWith("/me") || p.startsWith("/projects") },
   { to: "/settings", label: "Settings", icon: "settings", match: (p: string) => p.startsWith("/settings") },

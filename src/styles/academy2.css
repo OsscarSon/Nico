@@ -278,3 +278,59 @@
     font-size: 0.8125rem;
   }
 }
+
+/* Lesson page layout & right-hand outline proportions (kept outside hash-pinned p2.css) */
+.lesson-wrap {
+  max-width: 1120px;
+  margin-inline: auto;
+}
+.lesson-wrap > div,
+.lesson-wrap .steps {
+  min-width: 0;
+}
+.lesson-head,
+.lesson-body,
+.stepnav {
+  max-width: 780px;
+  width: 100%;
+  margin-inline: auto;
+}
+.lesson-body .hook,
+.lesson-body .explain,
+.lesson-body .quiz,
+.lesson-body .transfer,
+.lesson-body .points,
+.foundation-sources {
+  max-width: 100%;
+  margin-inline: 0;
+}
+.lesson-body .lesson-art {
+  width: 100%;
+  max-width: 780px;
+  max-height: clamp(220px, 40vh, 380px);
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  object-position: center;
+  margin: 0 auto var(--s4);
+}
+@media (min-width: 1200px) {
+  .lesson-wrap {
+    grid-template-columns: minmax(0, 780px) minmax(200px, 240px);
+    justify-content: center;
+    gap: 32px;
+  }
+  .lesson-wrap .steps {
+    display: block;
+    padding-left: 16px;
+    border-left: 1px solid var(--grid);
+  }
+  .lesson-wrap .steps li {
+    align-items: flex-start;
+    line-height: 1.45;
+    overflow-wrap: break-word;
+    word-break: break-word;
+  }
+  .lesson-wrap .steps .dot {
+    margin-top: 5px;
+  }
+}
