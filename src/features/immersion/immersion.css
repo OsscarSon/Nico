@@ -49,8 +49,25 @@
   border-radius: .7rem;
   box-shadow: 0 8px 30px rgb(0 0 0 / 25%);
 }
-.immersion-selection-tools { display: flex; flex-wrap: wrap; gap: .35rem; padding: .4rem; max-width: calc(100vw - 2rem); }
-.immersion-selection-tools .btn, .immersion-reading-result .btn { min-height: 44px; }
+.immersion-selection-tools {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: .25rem;
+  padding: .22rem .28rem;
+  width: max-content;
+  max-width: calc(100vw - 1.5rem);
+  border-radius: .55rem;
+}
+.immersion-selection-tools .btn {
+  min-height: 30px;
+  padding: .2rem .55rem;
+  font-size: .8rem;
+  line-height: 1.2;
+  border-radius: .4rem;
+  white-space: nowrap;
+}
+.immersion-reading-result .btn { min-height: 44px; }
 .immersion-reading-result {
   inset: auto 1.25rem 1rem auto;
   width: min(36rem, calc(100vw - 2.5rem));
@@ -73,8 +90,22 @@
 .immersion-edition textarea { width: 100%; min-height: 6rem; }
 .immersion-edition details { margin-block: .75rem; }
 .immersion-edition .teaching-math-inline { max-width: 100%; vertical-align: baseline; }
-@media (max-width: 760px), (pointer: coarse) {
-  .immersion-selection-tools, .immersion-reading-result { inset: auto .5rem max(5.5rem, env(safe-area-inset-bottom)) .5rem; width: auto; }
+@media (max-width: 760px) {
+  .immersion-selection-tools, .immersion-reading-result {
+    top: auto !important;
+    right: .5rem;
+    bottom: max(5.25rem, env(safe-area-inset-bottom));
+    left: .5rem;
+    width: auto;
+    transform: none !important;
+  }
+  .immersion-selection-tools {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .immersion-selection-tools .btn {
+    min-height: 36px;
+  }
   .immersion-reading-result { max-height: 64dvh; padding: .75rem; }
   .immersion-assist-actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .immersion-assist-actions .btn { white-space: normal; padding-inline: .4rem; }
