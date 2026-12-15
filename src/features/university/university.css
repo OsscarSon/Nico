@@ -109,6 +109,55 @@ a.uni-card:hover {
   color: var(--muted);
 }
 
+.uni-draft-note {
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.uni-step-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: var(--trace-soft);
+  color: var(--trace);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.uni-practice-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.uni-practice-item {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+  min-width: 0;
+  min-height: 44px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--a2-edge);
+  background: var(--a2-inset);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.uni-practice-item:hover {
+  border-color: var(--trace);
+}
+
+.uni-practice-item strong {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
 .uni-card h3 {
   margin: 0;
   font-size: 1.0625rem;
@@ -311,7 +360,8 @@ a.uni-card:hover {
 
 @media (max-width: 640px) {
   .uni-grid-3,
-  .uni-grid-2 {
+  .uni-grid-2,
+  .uni-practice-list {
     grid-template-columns: minmax(0, 1fr);
   }
   .uni-tabs {

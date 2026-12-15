@@ -392,7 +392,7 @@ export default function UniversityHub() {
           <div className="a2-section-heading">
             <div>
               <h2>{universityChapters.length} Deep University Textbook Chapters</h2>
-              <p>2 full chapters across every single one of the 15 courses with derivations, worked examples, runnable Python, and graded exercises. All chapters remain labeled Draft until real learner trials are recorded.</p>
+              <p>2 full chapters across every single one of the 15 courses with derivations, worked examples, runnable Python, and graded exercises.</p>
             </div>
           </div>
           {(() => {
@@ -458,7 +458,7 @@ export default function UniversityHub() {
                             <span className="uni-code">
                               {parent?.code} · Ch {ch.number}
                             </span>
-                            <span className="pill draft">Draft · 草稿</span>
+                            <span className="uni-draft-note">草稿</span>
                           </div>
                           <h3>{ch.english}</h3>
                           <small>{ch.title}</small>

@@ -72,7 +72,7 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
       </header>
 
       <div className="row">
-        <span className="pill draft">Draft · 草稿 · 尚未经真实试学</span>
+        <span className="uni-draft-note">草稿</span>
         <span className="uni-badge core">
           Exercises: {progress.passed}/{progress.total} passed ({progress.status})
         </span>

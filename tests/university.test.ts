@@ -6,6 +6,7 @@ import { laboratories } from "../src/content/academy2/resources";
 import {
   diagnosticQuestions,
   filterUniversityChapters,
+  formatPracticeLessonCode,
   getUniversityChapter,
   getUniversityCourse,
   uecRoadmap,
@@ -42,6 +43,12 @@ describe("University DS & AI Track content & schema", () => {
     expect(filterUniversityChapters(universityChapters, { courseId: "ds101", query: "" })).toHaveLength(2);
     expect(filterUniversityChapters(universityChapters, { courseId: "all", query: "窗口函数" }).map((c) => c.id)).toContain("ds101-ch2");
     expect(filterUniversityChapters(universityChapters, { courseId: "all", query: "xlookup" }).length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("formats interactive practice lesson IDs into clean badges", () => {
+    expect(formatPracticeLessonCode("e01-formula-basics")).toBe("E01");
+    expect(formatPracticeLessonCode("b-i06")).toBe("B-I06");
+    expect(formatPracticeLessonCode("c18-assistant-project")).toBe("C18");
   });
 
   it("keeps every new chapter marked strictly as draft and links valid Nico resources", () => {

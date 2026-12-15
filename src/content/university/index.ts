@@ -77,6 +77,14 @@ export function filterUniversityChapters(
 }
 
 /**
+ * 将旧版交互课 ID（如 `e01-formula-basics`、`b-i06`）格式化为简洁编号（如 `E01`、`B-I06`）。
+ */
+export function formatPracticeLessonCode(lessonId: string): string {
+  const match = lessonId.match(/^([a-z]+-(?:i\d+)|[a-z]+\d+)/i);
+  return (match ? match[1]! : lessonId).toUpperCase();
+}
+
+/**
  * 校验大学专修课程、章节、项目结构与所有既有 ID 交叉引用。
  */
 export function validateUniversityContent(): string[] {

@@ -3,14 +3,16 @@ import { EmptyState } from "../../components/ui";
 import { getLesson } from "../../content";
 import { getAcademyCourse } from "../../content/academy2/model";
 import { laboratories } from "../../content/academy2/resources";
-import { chaptersForCourse, getUniversityCourse } from "../../content/university";
+import { chaptersForCourse, formatPracticeLessonCode, getUniversityCourse } from "../../content/university";
 import { summarizeChapterProgress } from "../../grading/university/review";
+import { useProgress } from "../../progress/useProgress";
 import { useUniversityProgress } from "../../progress/university";
 import "./university.css";
 
 export default function UniversityCoursePage({ courseId }: { courseId: string }) {
   const course = getUniversityCourse(courseId);
   const { data } = useUniversityProgress();
+  const legacyProgress = useProgress();
 
   if (!course) {
     return (
@@ -38,10 +40,15 @@ export default function UniversityCoursePage({ courseId }: { courseId: string })
     .map((id) => laboratories.find((l) => l.id === id))
     .filter((l) => l !== undefined);
 
+  const totalChapterQuestions = chapters.reduce(
+    (sum, ch) => sum + ch.questions.length,
+    0,
+  );
+
   return (
     <div className="a2-page uni-page" lang="en">
       <div className="a2-crumbs">
-        <Link to="/university">University DS &amp; AI</Link>
+        <Link to="/university">Courses</Link>
         <span>/</span>
         <span>{course.code}</span>
       </div>
@@ -66,8 +73,11 @@ export default function UniversityCoursePage({ courseId }: { courseId: string })
       <section className="a2-panel">
         <div className="a2-section-heading">
           <div>
+            <span className="uni-step-badge">STEP 1 · CORE TEXTBOOK</span>
             <h2>Deep Textbook Chapters ({chapters.length})</h2>
-            <p>Full-sentence derivations, bilingual guide, Python verification, and graded exercises.</p>
+            <p>
+              Primary study sequence: bilingual intuition guide, full derivations, runnable Python verification, and {totalChapterQuestions} built-in graded exercises.
+            </p>
           </div>
         </div>
         {chapters.length > 0 ? (
@@ -85,7 +95,7 @@ export default function UniversityCoursePage({ courseId }: { courseId: string })
                 >
                   <div className="uni-card-top">
                     <span className="uni-code">Chapter {ch.number}</span>
-                    <span className="pill draft">Draft · 草稿</span>
+                    <span className="uni-draft-note">草稿</span>
                   </div>
                   <h3>{ch.english}</h3>
                   <small>{ch.title}</small>
@@ -98,48 +108,103 @@ export default function UniversityCoursePage({ courseId }: { courseId: string })
           </div>
         ) : (
           <p className="uni-meta">
-            Dedicated deep textbook chapters for this course are scheduled in the next content batch. Use the linked Nico courses, interactive labs, and university companions below right now.
+            Chapters for this course are scheduled in the next update.
           </p>
         )}
       </section>
 
-      {linkedLessons.length > 0 && (
-        <section className="a2-panel">
-          <h2>Interactive Practice Lessons ({linkedLessons.length})</h2>
-          <p className="uni-meta">Hands-on simulators and step-by-step interactive labs inside Nico:</p>
-          <ul className="a2-link-list">
-            {linkedLessons.map((lesson) => (
-              <li key={lesson.id}>
-                <Link to={`/lesson/${lesson.id}`}>
-                  {lesson.id.toUpperCase()} · {lesson.title}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {(linkedLegacyCourses.length > 0 || linkedLabs.length > 0) && (
-        <section className="a2-panel">
-          <h2>Connected Nico Courses &amp; Labs</h2>
-          <div className="a2-quick-links">
-            {linkedLegacyCourses.map((c) => (
-              <Link key={c.id} to={`/courses/${c.id}`}>
-                {c.english} ({c.title})
-              </Link>
-            ))}
-            {linkedLabs.map((lab) => (
-              <Link key={lab.id} to={`/lab/${lab.id}`}>
-                Lab: {lab.english}
-              </Link>
-            ))}
+      <section className="a2-panel" aria-label="Hands-on practice, labs and drills">
+        <div className="a2-section-heading">
+          <div>
+            <span className="uni-step-badge">STEP 2 · HANDS-ON PRACTICE &amp; LABS</span>
+            <h2>Simulators, Workbenches &amp; Extra Drills</h2>
+            <p>
+              Supplementary hands-on practice to pair with the textbook above ({totalChapterQuestions} interactive problems live inside Step 1 chapters
+              {linkedLessons.length > 0 ? `, plus ${linkedLessons.length} step-by-step simulators` : ""}, {linkedLabs.length} workbench{linkedLabs.length === 1 ? "" : "es"}, and {linkedLegacyCourses.length} topic drill sets).
+            </p>
           </div>
-        </section>
-      )}
+        </div>
+
+        {linkedLessons.length > 0 && (
+          <div style={{ marginBottom: "18px" }}>
+            <h3 style={{ marginBottom: "10px", fontSize: "1rem" }}>
+              Step-by-Step Simulators ({linkedLessons.length})
+            </h3>
+            <div className="uni-practice-list">
+              {linkedLessons.map((lesson) => {
+                const isDone = Boolean(legacyProgress.lessons[lesson.id]);
+                const cleanTitle = lesson.title.includes("·")
+                  ? lesson.title.split("·").slice(1).join("·").trim()
+                  : lesson.title;
+                return (
+                  <Link
+                    key={lesson.id}
+                    to={`/lesson/${lesson.id}`}
+                    className="uni-practice-item"
+                  >
+                    <div className="uni-card-top">
+                      <span className="uni-code">
+                        {formatPracticeLessonCode(lesson.id)}
+                      </span>
+                      <span className={`uni-badge ${isDone ? "practical" : "bridge"}`}>
+                        {isDone ? "Done" : `~${lesson.estimatedMinutes} min`}
+                      </span>
+                    </div>
+                    <strong>{cleanTitle}</strong>
+                  </Link>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {(linkedLabs.length > 0 || linkedLegacyCourses.length > 0) && (
+          <div>
+            <h3 style={{ marginBottom: "10px", fontSize: "1rem" }}>
+              Interactive Workbenches &amp; Extra Topic Drills ({linkedLabs.length + linkedLegacyCourses.length})
+            </h3>
+            <div className="uni-practice-list">
+              {linkedLabs.map((lab) => (
+                <Link
+                  key={lab.id}
+                  to={`/lab/${lab.id}`}
+                  className="uni-practice-item"
+                >
+                  <div className="uni-card-top">
+                    <span className="uni-code">WORKBENCH</span>
+                    <span className="uni-badge core">Interactive Lab</span>
+                  </div>
+                  <strong>{lab.english}</strong>
+                </Link>
+              ))}
+              {linkedLegacyCourses.map((c) => (
+                <Link
+                  key={c.id}
+                  to={`/courses/${c.id}`}
+                  className="uni-practice-item"
+                >
+                  <div className="uni-card-top">
+                    <span className="uni-code">DRILLS</span>
+                    <span className="uni-badge bridge">Topic Modules</span>
+                  </div>
+                  <strong>
+                    {c.english} ({c.title})
+                  </strong>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </section>
 
       {course.companions.length > 0 && (
         <section className="a2-panel">
-          <h2>Recommended University Companion Textbooks &amp; Lectures</h2>
+          <div className="a2-section-heading">
+            <div>
+              <span className="uni-step-badge">STEP 3 · UNIVERSITY REFERENCES</span>
+              <h2>Recommended Companion Textbooks &amp; Lectures ({course.companions.length})</h2>
+            </div>
+          </div>
           <ul className="a2-link-list">
             {course.companions.map((comp) => (
               <li key={comp.url}>
