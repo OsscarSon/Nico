@@ -5,6 +5,7 @@ import { getAcademyCourse } from "../../content/academy2/model";
 import { laboratories } from "../../content/academy2/resources";
 import { chaptersForCourse, formatPracticeLessonCode, getUniversityCourse } from "../../content/university";
 import { summarizeChapterProgress } from "../../grading/university/review";
+import { simulatorsForCourse } from "../../grading/university/simulators";
 import { useProgress } from "../../progress/useProgress";
 import { useUniversityProgress } from "../../progress/university";
 import "./university.css";
@@ -44,6 +45,8 @@ export default function UniversityCoursePage({ courseId }: { courseId: string })
     (sum, ch) => sum + ch.questions.length,
     0,
   );
+  const courseSims = simulatorsForCourse(course.id);
+  const totalSimulators = linkedLessons.length + courseSims.length;
 
   return (
     <div className="a2-page uni-page" lang="en">
@@ -120,17 +123,36 @@ export default function UniversityCoursePage({ courseId }: { courseId: string })
             <h2>Simulators, Workbenches &amp; Extra Drills</h2>
             <p>
               Supplementary hands-on practice to pair with the textbook above ({totalChapterQuestions} interactive problems live inside Step 1 chapters
-              {linkedLessons.length > 0 ? `, plus ${linkedLessons.length} step-by-step simulators` : ""}, {linkedLabs.length} workbench{linkedLabs.length === 1 ? "" : "es"}, and {linkedLegacyCourses.length} topic drill sets).
+              {totalSimulators > 0 ? `, plus ${totalSimulators} step-by-step simulators` : ""}, {linkedLabs.length} workbench{linkedLabs.length === 1 ? "" : "es"}, and {linkedLegacyCourses.length} topic drill sets).
             </p>
           </div>
         </div>
 
-        {linkedLessons.length > 0 && (
+        {totalSimulators > 0 && (
           <div style={{ marginBottom: "18px" }}>
             <h3 style={{ marginBottom: "10px", fontSize: "1rem" }}>
-              Step-by-Step Simulators ({linkedLessons.length})
+              Step-by-Step Simulators ({totalSimulators})
             </h3>
             <div className="uni-practice-list">
+              {courseSims.map((sim) => {
+                const simDone = Boolean(data.completedSims?.[sim.id]);
+                return (
+                  <Link
+                    key={sim.id}
+                    to={`/university/sim/${sim.id}`}
+                    className="uni-practice-item"
+                  >
+                    <div className="uni-card-top">
+                      <span className="uni-code">{sim.code} · 模拟</span>
+                      <span className={`uni-badge ${simDone ? "practical" : "core"}`}>
+                        {simDone ? "Done" : `~${sim.estimatedMinutes} min`}
+                      </span>
+                    </div>
+                    <strong>{sim.english}</strong>
+                    <small>{sim.title}</small>
+                  </Link>
+                );
+              })}
               {linkedLessons.map((lesson) => {
                 const isDone = Boolean(legacyProgress.lessons[lesson.id]);
                 const cleanTitle = lesson.title.includes("·")

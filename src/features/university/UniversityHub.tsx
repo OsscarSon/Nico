@@ -15,6 +15,8 @@ import {
 import { scoreDiagnostic } from "../../grading/university/diagnostic";
 import { gradeMockExam, universityExams, weeksUntilDate, type ExamResult, type MockExam } from "../../grading/university/exam";
 import { dueReviewCards, summarizeChapterProgress } from "../../grading/university/review";
+import { buildZipArchive, zipFilenameForProject } from "../../grading/university/starterPack";
+import { getPortfolioStarterKit } from "../../content/university/starterTemplates";
 import {
   exportUniversityJson,
   importUniversityJson,
@@ -587,7 +589,7 @@ export default function UniversityHub() {
                       </li>
                     ))}
                   </ul>
-                  <div className="a2-quick-links">
+                    <div className="a2-quick-links">
                     <Link to={`/lab/${proj.labId}`}>Open {proj.labId} lab</Link>
                     {proj.courseIds.map((cid) => (
                       <Link key={cid} to={`/university/course/${cid}`}>
@@ -595,12 +597,70 @@ export default function UniversityHub() {
                       </Link>
                     ))}
                   </div>
+                  <PortfolioKitControls projectId={proj.id} />
                 </article>
               );
             })}
           </div>
         </section>
       )}
+    </div>
+  );
+}
+
+function PortfolioKitControls({ projectId }: { projectId: string }) {
+  const kit = getPortfolioStarterKit(projectId);
+  const [selectedIdx, setSelectedIdx] = useState(0);
+  if (!kit || kit.files.length === 0) return null;
+
+  const activeFile = kit.files[selectedIdx] ?? kit.files[0]!;
+
+  function onDownloadZip() {
+    if (!kit) return;
+    const bytes = buildZipArchive(kit.files);
+    const buffer = bytes.buffer.slice(
+      bytes.byteOffset,
+      bytes.byteOffset + bytes.byteLength,
+    ) as ArrayBuffer;
+    const blob = new Blob([buffer], { type: "application/zip" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = zipFilenameForProject(kit.projectId);
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  return (
+    <div className="uni-kit-box">
+      <div className="row" style={{ alignItems: "center", justifyContent: "space-between", gap: "10px" }}>
+        <button type="button" className="btn secondary" onClick={onDownloadZip}>
+          Download Starter Kit (.zip)
+        </button>
+        <small className="uni-meta">
+          {kit.files.length} files · <code>{kit.quickstart}</code>
+        </small>
+      </div>
+      <details className="uni-kit-preview">
+        <summary>Preview Starter Files ({kit.files.length})</summary>
+        <div className="uni-kit-files" role="tablist" aria-label="Starter kit files">
+          {kit.files.map((file, idx) => (
+            <button
+              key={file.path}
+              type="button"
+              role="tab"
+              aria-selected={idx === selectedIdx}
+              className={`uni-kit-tab ${idx === selectedIdx ? "active" : ""}`}
+              onClick={() => setSelectedIdx(idx)}
+            >
+              {file.path.replace(`${kit.folderName}/`, "")}
+            </button>
+          ))}
+        </div>
+        <pre tabIndex={0}>
+          <code>{activeFile.content}</code>
+        </pre>
+      </details>
     </div>
   );
 }

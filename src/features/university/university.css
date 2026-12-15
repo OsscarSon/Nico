@@ -373,3 +373,134 @@ a.uni-card:hover {
     text-align: center;
   }
 }
+
+.uni-sim-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.uni-sim-controls {
+  display: grid;
+  gap: 12px;
+}
+
+.uni-sim-controls label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.9375rem;
+}
+
+.uni-sim-controls input[type="range"] {
+  min-height: 44px;
+  width: 100%;
+  accent-color: var(--trace);
+}
+
+.uni-sim-svg {
+  border: 1px solid var(--a2-edge);
+  border-radius: 10px;
+  background: var(--paper);
+  padding: 10px;
+  min-width: 0;
+}
+
+.uni-sim-svg svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.uni-sim-readouts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+
+.uni-sim-stat {
+  border: 1px solid var(--a2-edge);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--a2-inset);
+}
+
+.uni-sim-stat small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.8125rem;
+}
+
+.uni-sim-stat strong {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+}
+
+.uni-kit-box {
+  display: grid;
+  gap: 10px;
+  border-top: 1px solid var(--a2-edge);
+  padding-top: 12px;
+  min-width: 0;
+}
+
+.uni-kit-preview {
+  border: 1px solid var(--a2-edge);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--a2-inset);
+  min-width: 0;
+}
+
+.uni-kit-preview summary {
+  cursor: pointer;
+  font-weight: 650;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+
+.uni-kit-files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-block: 8px;
+}
+
+.uni-kit-tab {
+  min-height: 44px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--a2-edge);
+  background: var(--a2-surface);
+  color: var(--muted);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  cursor: pointer;
+}
+
+.uni-kit-tab.active {
+  border-color: var(--trace);
+  color: var(--trace);
+  background: var(--trace-soft);
+  font-weight: 700;
+}
+
+.uni-kit-preview pre {
+  margin: 0;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid var(--a2-edge);
+  background: var(--paper);
+  overflow-x: auto;
+  max-height: 280px;
+  max-inline-size: 100%;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 820px) {
+  .uni-sim-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

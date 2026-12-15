@@ -55,6 +55,7 @@ export const universityProgressSchema = z.object({
   readingMode: z.enum(["bilingual", "english", "chinese"]),
   examHistory: z.array(examAttemptSchema).optional(),
   targetStartDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
+  completedSims: z.record(safeKey, z.number().int().nonnegative()).optional(),
 });
 
 export type UniversityProgress = z.infer<typeof universityProgressSchema>;
@@ -277,6 +278,16 @@ export function recordExamAttempt(
       examHistory: [...(old.examHistory ?? []), attempt],
     };
   });
+}
+
+export function markUniversitySimComplete(simId: string, now = Date.now()): void {
+  updateUniversityProgress((old) => ({
+    ...old,
+    completedSims: {
+      ...(old.completedSims ?? {}),
+      [simId]: now,
+    },
+  }));
 }
 
 export function exportUniversityJson(): string {

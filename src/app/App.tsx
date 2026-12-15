@@ -38,6 +38,7 @@ const StudyPage=lazy(()=>import("../features/academy2/study/StudyPage"));
 const UniversityHub = lazy(() => import("../features/university/UniversityHub"));
 const UniversityCoursePage = lazy(() => import("../features/university/UniversityCoursePage"));
 const UniversityChapterPage = lazy(() => import("../features/university/UniversityChapterPage"));
+const UniversitySimPage = lazy(() => import("../features/university/UniversitySimPage"));
 
 const nav = [
   { to: "/", label: "Home", icon: "home", match: (p: string) => p === "/" },
@@ -126,6 +127,7 @@ export function App() {
       case "university": return <Suspense fallback={<p role="status">Loading University DS &amp; AI track…</p>}><UniversityHub /></Suspense>;
       case "university-course": return <Suspense fallback={<p role="status">Loading university course…</p>}><UniversityCoursePage key={route.courseId} courseId={route.courseId} /></Suspense>;
       case "university-chapter": return <Suspense fallback={<p role="status">Loading deep chapter…</p>}><UniversityChapterPage key={route.chapterId} chapterId={route.chapterId} /></Suspense>;
+      case "university-sim": return <Suspense fallback={<p role="status">Loading interactive simulator…</p>}><UniversitySimPage key={route.simId} simId={route.simId} /></Suspense>;
       case "me": return <MePage />;
       case "settings": return <><SettingsPage/><section className="panel settings-list" aria-label="Complete learning backup">
         <h2>Move your learning data between devices</h2><Link to="/study?view=backup" className="btn secondary">Open full backup ↗</Link>

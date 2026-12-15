@@ -22,6 +22,24 @@ import {
   summarizeChapterProgress,
 } from "../src/grading/university/review";
 import { gradeMockExam, universityExams, weeksUntilDate } from "../src/grading/university/exam";
+import {
+  analyzeMatrix2x2,
+  evaluateAttentionMatrix,
+  evaluateBetaAndPower,
+  evaluateGraphCut,
+  evaluateSimpsonAndSeeds,
+  fitOlsAndRidge,
+  simulateCltHistogram,
+  simulateGradientDescent,
+  simulatorsForCourse,
+  universitySimulators,
+} from "../src/grading/university/simulators";
+import {
+  buildZipArchive,
+  crc32,
+  zipFilenameForProject,
+} from "../src/grading/university/starterPack";
+import { getPortfolioStarterKit } from "../src/content/university/starterTemplates";
 import { universityProgressSchema } from "../src/progress/university";
 
 describe("University DS & AI Track content & schema", () => {
@@ -225,5 +243,65 @@ describe("University timed mock exams & v1 backup compatibility", () => {
     expect(weeksUntilDate("invalid", base)).toBeNull();
     expect(weeksUntilDate("2026-12-01", base)).toBe(0);
     expect(weeksUntilDate("2026-12-29", base)).toBe(2);
+  });
+
+  it("covers all 15 courses with simulators and grades the 8 interactive simulators", () => {
+    expect(universitySimulators).toHaveLength(8);
+    expect(matchRoute("/university/sim/sim-math101")).toEqual({
+      name: "university-sim",
+      simId: "sim-math101",
+    });
+
+    for (const c of universityCourses) {
+      const totalSims = c.linkedLessons.length + simulatorsForCourse(c.id).length;
+      expect(totalSims, `${c.id} has no step-by-step simulator`).toBeGreaterThanOrEqual(1);
+    }
+
+    expect(simulateGradientDescent(0.5, 2, 10).diverged).toBe(true);
+    expect(simulateGradientDescent(0.15, 2, 10).passesChallenge).toBe(true);
+
+    expect(analyzeMatrix2x2(2, 0, 0, 2).passesChallenge).toBe(true);
+    expect(analyzeMatrix2x2(1, 0, 0, 1).passesChallenge).toBe(false);
+
+    expect(evaluateGraphCut([0, 1, 1, 1, 0, 0]).cutEdges).toBe(9);
+    expect(evaluateGraphCut([0, 1, 1, 1, 0, 0]).passesChallenge).toBe(true);
+    expect(evaluateGraphCut([0, 0, 0, 0, 0, 0]).passesChallenge).toBe(false);
+
+    expect(simulateCltHistogram("uniform", 20).passesChallenge).toBe(true);
+    expect(simulateCltHistogram("exponential", 4).passesChallenge).toBe(false);
+
+    expect(evaluateBetaAndPower(1, 1, 12, 20, 0.05, 3200).passesChallenge).toBe(true);
+    expect(evaluateBetaAndPower(1, 1, 12, 20, 0.05, 200).passesChallenge).toBe(false);
+
+    expect(fitOlsAndRidge(true, 25).passesChallenge).toBe(true);
+    expect(fitOlsAndRidge(true, 0).passesChallenge).toBe(false);
+
+    expect(evaluateAttentionMatrix(64, true, true).passesChallenge).toBe(true);
+    expect(evaluateAttentionMatrix(64, false, true).passesChallenge).toBe(false);
+
+    expect(evaluateSimpsonAndSeeds(0.85, true).passesChallenge).toBe(true);
+    expect(evaluateSimpsonAndSeeds(0.2, true).paradoxActive).toBe(false);
+  });
+
+  it("builds valid zero-dependency ZIP starter kits for all 5 portfolio projects", () => {
+    for (const proj of universityProjects) {
+      const kit = getPortfolioStarterKit(proj.id);
+      expect(kit, proj.id).toBeDefined();
+      expect(kit!.files.length).toBeGreaterThanOrEqual(6);
+      const paths = kit!.files.map((f) => f.path);
+      expect(paths.some((p) => p.endsWith("/README.md"))).toBe(true);
+      expect(paths.some((p) => p.endsWith("/requirements.txt"))).toBe(true);
+      expect(paths.some((p) => p.includes("/src/"))).toBe(true);
+      expect(paths.some((p) => p.includes("/tests/"))).toBe(true);
+
+      const zip = buildZipArchive(kit!.files);
+      expect(zip.slice(0, 4)).toEqual(new Uint8Array([0x50, 0x4b, 0x03, 0x04]));
+      const view = new DataView(zip.buffer, zip.byteOffset, zip.byteLength);
+      const eocdSig = view.getUint32(zip.length - 22, true);
+      expect(eocdSig).toBe(0x06054b50);
+      expect(view.getUint16(zip.length - 12, true)).toBe(kit!.files.length);
+      expect(zipFilenameForProject(proj.id)).toBe(`nico-starter-${proj.id}.zip`);
+    }
+    expect(crc32(new TextEncoder().encode("123456789"))).toBe(0xcbf43926);
   });
 });
