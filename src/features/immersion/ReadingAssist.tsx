@@ -16,6 +16,13 @@ import { useUniversityProgress } from "../../progress/university";
 import { MathText } from "../academy2/teaching/math";
 import { speakEnglish } from "../university/speech";
 import { cacheReading, cachedReading, clearReadingCache, readingKey } from "./cache";
+import {
+  formatGeneralWordHit,
+  loadGeneralDict,
+  lookupGeneralPhraseWords,
+  lookupGeneralWord,
+  translateOnlineFree,
+} from "./generalDict";
 import { captureSelection, type ReadingSelection } from "./selection";
 import "./immersion.css";
 
@@ -172,29 +179,88 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
         setResult(senseResult(mode, entry, senses));
         return;
       }
+
+      const trimmedText = selected.text.trim();
+      const singleWord = !/\s/.test(trimmedText) && !selected.formulas.length && trimmedText.length <= 48;
+      const generalDict = await loadGeneralDict();
+      if (controller.signal.aborted) return;
+
+      if (singleWord && generalDict && (mode === "Translate" || mode === "Explain")) {
+        const hit = lookupGeneralWord(generalDict, trimmedText);
+        if (hit) {
+          setResult({
+            output: { mode, text: formatGeneralWordHit(hit, mode) },
+            source: "General English Dictionary · ECDICT (MIT · Offline)",
+          });
+          return;
+        }
+      }
+
       const key = await readingKey(mode, selected);
       if (controller.signal.aborted) return;
       const cached = cachedReading(key, mode, selected.text);
-      if (cached) { setResult({ output: cached, source: "AI-assisted · cached result" }); return; }
-      if (!showAiLinks || !aiEnabled()) {
-        setMessage(
-          `No offline dictionary match for "${selected.text.slice(0, 60)}". Try selecting 1–3 words for Technical & Academic English lookup, or check the Dictionary tab.`,
-        );
+      if (cached) {
+        setResult({ output: cached, source: "Cached translation" });
         return;
       }
-      const output = await askAi({
-        kind: "reading", mode, selected: selected.text, topic: selected.topic,
-        domain: selected.domain, blocks: selected.blocks,
-        glossary: glossaryInContext(index, selected.text, {
-          topic: selected.topic, contextDomain: selected.domain, context: selected.context,
-        }).map(sense => sense.term + " (" + vocabularyDomains[sense.domain] + "): " + sense.meaningZh).join("\n").slice(0, 600),
-      }, { signal: controller.signal });
-      if (controller.signal.aborted) return;
-      if (!output.ok) { setMessage(errors[output.code] ?? "The configured AI service could not provide this result."); return; }
-      const verified = output.kind === "reading" && parseReadingOutput(parseJsonLoose(output.text), mode, selected.text);
-      if (!verified) { setMessage(errors.bad_output ?? "Invalid reading result."); return; }
-      cacheReading(key, verified);
-      setResult({ output: verified, source: "AI-assisted" });
+
+      if ((mode === "Translate" || mode === "Explain") && !selected.formulas.length) {
+        const online = await translateOnlineFree(selected.text, controller.signal);
+        if (controller.signal.aborted) return;
+        if (online) {
+          const phraseHits = generalDict ? lookupGeneralPhraseWords(generalDict, selected.text, 8) : [];
+          const glossLines =
+            mode === "Explain" && phraseHits.length > 0
+              ? "\n\nKey words:\n" + phraseHits.map(h => `• ${h.word}${h.phonetic ? ` /${h.phonetic}/` : ""}: ${h.zh}`).join("\n")
+              : "";
+          cacheReading(key, { mode, text: online });
+          setResult({
+            output: { mode, text: online + glossLines },
+            source:
+              mode === "Explain" && phraseHits.length > 0
+                ? "Online Translation (MyMemory · Free) + Offline Glossary"
+                : "Online Translation (MyMemory · Free)",
+          });
+          return;
+        }
+      }
+
+      if (showAiLinks && aiEnabled()) {
+        const output = await askAi({
+          kind: "reading", mode, selected: selected.text, topic: selected.topic,
+          domain: selected.domain, blocks: selected.blocks,
+          glossary: glossaryInContext(index, selected.text, {
+            topic: selected.topic, contextDomain: selected.domain, context: selected.context,
+          }).map(sense => sense.term + " (" + vocabularyDomains[sense.domain] + "): " + sense.meaningZh).join("\n").slice(0, 600),
+        }, { signal: controller.signal });
+        if (controller.signal.aborted) return;
+        if (output.ok) {
+          const verified = output.kind === "reading" && parseReadingOutput(parseJsonLoose(output.text), mode, selected.text);
+          if (verified) {
+            cacheReading(key, verified);
+            setResult({ output: verified, source: "AI-assisted" });
+            return;
+          }
+        }
+      }
+
+      const phraseHits = generalDict ? lookupGeneralPhraseWords(generalDict, selected.text, 10) : [];
+      if (phraseHits.length > 0) {
+        setResult({
+          output: {
+            mode: mode === "Translate" || mode === "Explain" ? mode : "Explain",
+            text: phraseHits.map(h => `• ${h.word}${h.phonetic ? ` /${h.phonetic}/` : ""}: ${h.zh}`).join("\n"),
+          },
+          source: "Offline Word-by-Word Glossary · ECDICT (MIT)",
+        });
+        return;
+      }
+
+      setMessage(
+        !showAiLinks || !aiEnabled()
+          ? `No offline match for "${selected.text.slice(0, 60)}". Check internet for sentence translation or consult the Dictionary tab.`
+          : errors.upstream_error ?? "Could not translate this selection right now. Try selecting a single English word.",
+      );
     } catch (error) {
       if (!controller.signal.aborted) setMessage(error instanceof Error && error.message === "Personal vocabulary is full"
         ? "This device has reached the personal vocabulary limit."

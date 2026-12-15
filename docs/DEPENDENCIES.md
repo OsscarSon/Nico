@@ -64,3 +64,8 @@ Vitest（MIT，仅开发）从 3.2.7 升到 4.1.12，使新版 mocker 修复公�
 ## Academy 2.1 · Technical Vocabulary
 
 MiniSearch 7.2.0（MIT）用于浏览器离线词典的倒排索引。按需加载，沿用精确词头与缩写映射，使用自定义中英文分词和专业语境排序。选择单一索引库替代原扫描方案，避免叠加 Fuse.js 或引入服务器搜索。 [MiniSearch 源码与许可](https://github.com/lucaong/minisearch/tree/v7.2.0)
+
+## 大学 DS&AI · 通用英汉离线划词与在线句子翻译（无 npm 依赖）
+
+- **ECDICT（MIT，静态离线数据资产 `public/immersion/general-en-zh.v1.json`）**：基于开源 [skywind3000/ECDICT](https://github.com/skywind3000/ECDICT) 构建的常用及全站覆盖英汉词典（含音标、中文释义、简明英文定义与词形变化表），按需懒加载于客户端，无需后端与 API Key；许可副本见 [ECDICT-MIT.txt](../public/third-party/ECDICT-MIT.txt)。替代：浏览器翻译插件（需用户自行安装）或超大 Wasm/LLM 模型。
+- **MyMemory Translation API（免费免 Key 在线兜底）**：当用户划选多词短语或完整英文句子且浏览器在线时，调用支持 CORS 的 `https://api.mymemory.translated.net/get` 提供整句中译（限额以内免费），离线或超时时自动优雅降级为本地 ECDICT 逐词解释。

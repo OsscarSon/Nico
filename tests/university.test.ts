@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { matchRoute } from "../src/app/router";
 import { getLesson } from "../src/content";
@@ -50,6 +51,13 @@ import {
   mergeVocabularyEntries,
 } from "../src/content/university/academicGlossary";
 import { splitHighlightedTerms } from "../src/features/academy2/teaching/termHighlight";
+import {
+  formatGeneralWordHit,
+  lookupGeneralPhraseWords,
+  lookupGeneralWord,
+  parseMyMemoryResponse,
+  type GeneralDictData,
+} from "../src/features/immersion/generalDict";
 
 describe("University DS & AI Track content & schema", () => {
   it("passes full Zod validation and cross-reference checks with zero errors", () => {
@@ -361,5 +369,50 @@ describe("University timed mock exams & v1 backup compatibility", () => {
         speechRate: 0.9,
       }).success,
     ).toBe(true);
+  });
+
+  it("loads offline MIT ECDICT general dictionary, stems inflections, and validates MyMemory responses", () => {
+    const raw = readFileSync("public/immersion/general-en-zh.v1.json", "utf8");
+    const dict = JSON.parse(raw) as GeneralDictData;
+    expect(dict.version).toBe(1);
+    expect(Object.keys(dict.words).length).toBeGreaterThanOrEqual(20000);
+
+    const capacity = lookupGeneralWord(dict, "capacity");
+    expect(capacity).not.toBeNull();
+    expect(capacity!.zh.length).toBeGreaterThan(0);
+    expect(formatGeneralWordHit(capacity!, "Translate")).toContain("capacity");
+
+    const choosing = lookupGeneralWord(dict, "choosing");
+    expect(choosing).not.toBeNull();
+    expect(choosing!.lemma).toBe("choose");
+
+    expect(lookupGeneralWord(dict, "beat")?.zh.length).toBeGreaterThan(0);
+    expect(lookupGeneralWord(dict, "weight")?.zh.length).toBeGreaterThan(0);
+    expect(lookupGeneralWord(dict, "capacities")?.lemma).toBe("capacity");
+
+    const phraseHits = lookupGeneralPhraseWords(
+      dict,
+      "For a capacity of 4, choosing one item of weight 4 can beat choosing an item of weight 3.",
+    );
+    expect(phraseHits.some((h) => h.word === "capacity")).toBe(true);
+    expect(phraseHits.some((h) => (h.lemma ?? h.word) === "choose")).toBe(true);
+    expect(phraseHits.some((h) => h.word === "weight")).toBe(true);
+
+    expect(
+      parseMyMemoryResponse(
+        { responseStatus: 200, quotaFinished: false, responseData: { translatedText: "容量" } },
+        "capacity",
+      ),
+    ).toBe("容量");
+    expect(
+      parseMyMemoryResponse(
+        {
+          responseStatus: 200,
+          quotaFinished: true,
+          responseData: { translatedText: "MYMEMORY WARNING: YOU USED ALL AVAILABLE FREE TRANSLATIONS" },
+        },
+        "capacity",
+      ),
+    ).toBeNull();
   });
 });
