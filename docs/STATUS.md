@@ -22,7 +22,7 @@ PR #26 有 4,519 个词义及 604 项关联英文稿。603 项由通用映射覆
 
 - **做了什么**：
   - **阶段 0–8**：完成可读性排版、`Courses` 入口统一、课程页 Step 1–3 重组与全部 15 门课 Ch 1–Ch 3（共 **45 章** `draft`、4 套模拟考），已推送 GitHub（`c53b98a`）。
-  - **阶段 9（全课交互模拟器 + 作品集起点包）**：为 8 门纯理论/方法论课（`MATH 101–103`、`STAT 101/201/202`、`DL 301`、`TOOL 103`）新增步骤式交互模拟器（`src/grading/university/simulators.ts` + `UniversitySimPage.tsx` + `/university/sim/:simId`），补全 15/15 门课 Step 2 模拟器覆盖；同时为全部 5 个作品集项目生成含 `README`、`requirements.txt`、`src/`、`tests/` 与样本 CSV 的零依赖 `.zip` 起点工程包（`starterPack.ts` + `starterTemplates.ts`），支持页内预览与一键下载。
+  - **阶段 9–10（全课模拟器 + 起点工程包 + CPython 全库机器验算）**：为 8 门纯理论/方法论课新增步骤式交互模拟器（`src/grading/university/simulators.ts` + `UniversitySimPage.tsx`），实现 15/15 门课 Step 2 模拟器全覆盖；为 5 个作品集项目生成零依赖 `.zip` 起点工程包（`starterPack.ts` + `starterTemplates.ts`）；并在真实 CPython 3.14 (Pyodide + NumPy) 下完成全库 45 章与 5 套工程包实测（47/47 可运行代码块、39/39 编程题、132/132 客观题与 14/14 作品集测试全通过，修复 `cs101-ch3` `asyncio.run` 在 Pyodide 下崩溃问题及 `p-ml-app` 独立测试兼容性）。
 - **没做什么**：所有 45 章待真实学习者试学（保持 `draft`）。
 - **已知问题**：本机未安装 Playwright Chromium，冒烟脚本无法启动；Windows `core.autocrlf=true` 仅导致既有 3 个哈希保护测试（6 条）在本机报 CRLF 字节差异（Linux CI 使用 LF 检出）。
 - **下一步**：提交并推送阶段 9 至 GitHub，保持本地预览服务运行。

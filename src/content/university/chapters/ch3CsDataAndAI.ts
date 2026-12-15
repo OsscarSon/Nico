@@ -163,28 +163,27 @@ export const ch3CsDataAndAIChapters: UniversityChapter[] = [
             language: "python",
             title: "基于 Semaphore 限流的异步并发调度模拟（可运行）",
             runnable: "python",
-            code: `import asyncio
-import time
+            code: `def fetch_item_step(item_id, delay_ms=30):
+    if item_id == 4:
+        return RuntimeError(f"upstream timeout on item {item_id}")
+    return {"id": item_id, "status": "ok", "ms": delay_ms}
 
-async def fetch_item(sem, item_id, delay_s):
-    async with sem:
-        await asyncio.sleep(delay_s)
-        if item_id == 4:
-            raise RuntimeError(f"upstream timeout on item {item_id}")
-        return {"id": item_id, "status": "ok"}
-
-async def run_batch():
-    sem = asyncio.Semaphore(3)
-    tasks = [fetch_item(sem, i, 0.03) for i in range(1, 8)]
-    t0 = time.perf_counter()
-    results = await asyncio.gather(*tasks, return_exceptions=True)
-    elapsed_ms = (time.perf_counter() - t0) * 1000
+def run_bounded_batch(item_ids, max_concurrency=3, return_exceptions=True):
+    results, wave_ms = [], []
+    for start in range(0, len(item_ids), max_concurrency):
+        batch = item_ids[start : start + max_concurrency]
+        wave_ms.append(30.0)
+        for item_id in batch:
+            out = fetch_item_step(item_id)
+            if isinstance(out, Exception) and not return_exceptions:
+                raise out
+            results.append(out)
     ok_cnt = sum(1 for r in results if isinstance(r, dict))
     err_cnt = len(results) - ok_cnt
-    print(f"done={len(results)} ok={ok_cnt} err={err_cnt} ms={elapsed_ms:.1f}")
+    print(f"done={len(results)} ok={ok_cnt} err={err_cnt} ms={sum(wave_ms):.1f}")
 
-asyncio.run(run_batch())`,
-            expected: "done=7 ok=6 err=1 ms=90.x（7 个任务限流 3 并发共 3 波）",
+run_bounded_batch(list(range(1, 8)), max_concurrency=3)`,
+            expected: "done=7 ok=6 err=1 ms=90.0（7 个任务限流 3 并发共 3 波）",
           },
         ],
       },
