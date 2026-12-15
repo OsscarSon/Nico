@@ -18,11 +18,11 @@ Nico Academy 2.0 延续 PR #21 的 10 个领域、30 个入口和 120 个模块�
 
 PR #26 有 4,519 个词义及 604 项关联英文稿。603 项由通用映射覆盖，A01 独立版 43 项逐条对照。Final QA 已为 604 项记录中英文核心或关联段落对照，词典已复核 4,515 个有效义项。全字段学术审核和剩余运行时文案仍待完成。[Final QA](academy-2-1/FINAL_QA.md) · [E0–E4 验收与开发断点](academy-2-1/CONTINUATION.md) · [604 项台账](academy-2-1/TOPIC_COVERAGE.csv) · [A01 逐字段对照](academy-2-1/A01_FIELD_PARITY.csv)
 
-## 大学 DS&AI 转型 · 阶段 0–7（统一入口、30 章完整教材与排版收官）
+## 大学 DS&AI 转型 · 阶段 0–8（15 门课 45 章全完备、4 套模拟考与统一入口）
 
 - **做了什么**：
-  - **阶段 0–6**：完成字号/行宽/公式/390px 触控与溢出修复；按 12 核心 + 3 实用课程重组与清理冻结分支；已推送 GitHub（`ee4c956`、`c516b28`、`e09410e`）。
-  - **阶段 7（比例与入口统一 + 30 章完备）**：修复课时播放器 `.lesson-art` 与右侧 `.steps` 大纲比例及裁切（置于 `academy2.css` 以保护基线哈希）；合并导航栏冗余 `DS & AI`/`Courses` 为统一 `Courses` 入口，并在下方附带基础交互模块入口；补齐最后 6 门课第 2 章使 **15 门课全部达到 2 章（共 30 章 `draft`）**，新增第 4 套高阶模拟考与章节筛选器；随后将课程详情页重组为清晰的 `Step 1 核心教材 / Step 2 练习与实验台 / Step 3 大学参考`，并将刺眼的 `Draft` 胶囊收敛为轻量“草稿”标注（保留 `AGENTS.md` 第 4 条要求）。
-- **没做什么**：所有 30 章仍待真实学习者试学与记录（保持 `draft`）。
-- **已知问题**：本机未安装 Playwright Chromium，冒烟脚本无法启动；Windows `core.autocrlf=true` 仍导致既有 3 个哈希保护测试（6 条）仅在本机报 CRLF 字节差异（Linux CI 使用 LF 检出）。
-- **下一步**：提交并推送阶段 7 至 GitHub，并保持本地预览服务运行。
+  - **阶段 0–7**：完成字号/行宽/公式/390px 触控修复、基线 CSS 保护与统一 `Courses` 入口、课时页与课程页 Step 1–3 结构优化；已推送 GitHub（`ee4c956`、`c516b28`、`e09410e`、`6fd6b0d`、`7104fa4`）。
+  - **阶段 8（15 门课 Ch 3 全线补齐至 45 章）**：补齐全部 15 门课的高阶第 3 章（`ch3MathAndStats.ts`、`ch3CsDataAndAI.ts`、`ch3SeAndTools.ts`，总计 **45 章** `draft`，每门课均达 3 章），涵盖 Jacobian 变元替换/KL 散度、QR/Cholesky/Eckart-Young、P vs NP/最大流最小割、条件 MVN/MCMC、GLM/Bootstrap、DiD 因果推断/ARIMA、`asyncio`/CLI、DSU/Kahn/Trie/位掩码 DP、`EXPLAIN`/Parquet、SVM/SHAP、CNN/ResNet/LoRA、DVC/模型漂移 PSI、Excel Power Query/敏感度表、Linux 性能排查/GPU 显存估算与技术答辩 README。
+- **没做什么**：所有 45 章待真实学习者试学（保持 `draft`）；8 门纯理论课暂无独立手写步骤式小模拟器，5 个作品集项目未内置打包起始模板仓库。
+- **已知问题**：本机未安装 Playwright Chromium，冒烟脚本无法启动；Windows `core.autocrlf=true` 仅导致既有 3 个哈希保护测试（6 条）在本机报 CRLF 字节差异（Linux CI 使用 LF 检出）。
+- **下一步**：提交并推送阶段 8 至 GitHub，保持本地预览服务运行。

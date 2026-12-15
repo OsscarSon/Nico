@@ -34,7 +34,7 @@ const tabs: { id: Tab; label: string }[] = [
   { id: "courses", label: "Core Courses (12+3)" },
   { id: "roadmap", label: "52-Week UEC Plan" },
   { id: "diagnostic", label: "Readiness Check" },
-  { id: "textbook", label: "Deep Chapters (30)" },
+  { id: "textbook", label: "Deep Chapters (45)" },
   { id: "exam", label: "Mock Exams (4)" },
   { id: "review", label: "SRS Review" },
   { id: "portfolio", label: "Portfolio (5)" },
@@ -392,7 +392,7 @@ export default function UniversityHub() {
           <div className="a2-section-heading">
             <div>
               <h2>{universityChapters.length} Deep University Textbook Chapters</h2>
-              <p>2 full chapters across every single one of the 15 courses with derivations, worked examples, runnable Python, and graded exercises.</p>
+              <p>3 full chapters across every single one of the 15 courses with derivations, worked examples, runnable Python, and graded exercises.</p>
             </div>
           </div>
           {(() => {

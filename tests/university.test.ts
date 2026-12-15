@@ -30,19 +30,21 @@ describe("University DS & AI Track content & schema", () => {
     expect(universityCourses.filter((c) => c.tier === "core")).toHaveLength(12);
     expect(universityCourses.filter((c) => c.tier === "practical")).toHaveLength(3);
     expect(universityCourses).toHaveLength(15);
-    expect(universityChapters).toHaveLength(30);
+    expect(universityChapters).toHaveLength(45);
     expect(universityProjects).toHaveLength(5);
     expect(uecRoadmap).toHaveLength(4);
     for (const c of universityCourses) {
-      expect(c.chapterIds.length, `${c.id} missing 2 deep chapters`).toBeGreaterThanOrEqual(2);
+      expect(c.chapterIds.length, `${c.id} missing 3 deep chapters`).toBeGreaterThanOrEqual(3);
     }
   });
 
   it("filters deep chapters cleanly by course ID and bilingual query", () => {
-    expect(filterUniversityChapters(universityChapters, { courseId: "all", query: "" })).toHaveLength(30);
-    expect(filterUniversityChapters(universityChapters, { courseId: "ds101", query: "" })).toHaveLength(2);
+    expect(filterUniversityChapters(universityChapters, { courseId: "all", query: "" })).toHaveLength(45);
+    expect(filterUniversityChapters(universityChapters, { courseId: "ds101", query: "" })).toHaveLength(3);
     expect(filterUniversityChapters(universityChapters, { courseId: "all", query: "窗口函数" }).map((c) => c.id)).toContain("ds101-ch2");
     expect(filterUniversityChapters(universityChapters, { courseId: "all", query: "xlookup" }).length).toBeGreaterThanOrEqual(1);
+    expect(filterUniversityChapters(universityChapters, { courseId: "all", query: "lora" }).map((c) => c.id)).toContain("dl301-ch3");
+    expect(filterUniversityChapters(universityChapters, { courseId: "all", query: "power query" }).map((c) => c.id)).toContain("tool101-ch3");
   });
 
   it("formats interactive practice lesson IDs into clean badges", () => {

@@ -8,6 +8,9 @@ import { coreCompletionChapters } from "./chapters/coreCompletion";
 import { coreCompletionPart2Chapters } from "./chapters/coreCompletionPart2";
 import { advancedAIChapters } from "./chapters/advancedAI";
 import { depthExpansionChapters } from "./chapters/depthExpansion";
+import { ch3MathAndStatsChapters } from "./chapters/ch3MathAndStats";
+import { ch3CsDataAndAIChapters } from "./chapters/ch3CsDataAndAI";
+import { ch3SeAndToolsChapters } from "./chapters/ch3SeAndTools";
 import { practicalAndEngineeringChapters } from "./chapters/practicalAndEngineering";
 import { statisticsAndMLChapters } from "./chapters/statisticsAndML";
 import { universityProjects } from "./projects";
@@ -28,6 +31,9 @@ export const universityChapters: UniversityChapter[] = [
   ...practicalAndEngineeringChapters,
   ...advancedAIChapters,
   ...depthExpansionChapters,
+  ...ch3MathAndStatsChapters,
+  ...ch3CsDataAndAIChapters,
+  ...ch3SeAndToolsChapters,
 ];
 
 export { diagnosticQuestions, uecRoadmap, universityCourses, universityProjects };
