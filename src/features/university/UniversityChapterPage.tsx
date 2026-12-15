@@ -1,11 +1,14 @@
+import { useMemo, useState } from "react";
 import { Link } from "../../app/router";
 import { EmptyState } from "../../components/ui";
+import { academicEnglishGlossary } from "../../content/university/academicGlossary";
 import { getUniversityChapter, getUniversityCourse } from "../../content/university";
 import { evaluate, type Response } from "../../grading/academy2/teaching/questions";
 import { summarizeChapterProgress } from "../../grading/university/review";
 import { setPreferences, usePreferences } from "../../preferences/store";
 import {
   recordUniversityAttempt,
+  setUniversityHighlightTerms,
   setUniversityReadingMode,
   useUniversityProgress,
   type UniversityReadingMode,
@@ -13,6 +16,8 @@ import {
 import { QuestionCard } from "../academy2/teaching/QuestionBank";
 import { BlockList } from "../academy2/teaching/TeachingBlocks";
 import { RichText } from "../academy2/teaching/math";
+import { TermHighlightContext, type TermHighlightItem } from "../academy2/teaching/termHighlight";
+import { speakEnglish } from "./speech";
 import "../academy2/teaching/teaching.css";
 import "./university.css";
 
@@ -26,6 +31,20 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
   const chapter = getUniversityChapter(chapterId);
   const { data, warning } = useUniversityProgress();
   const prefs = usePreferences();
+  const [selectedTerm, setSelectedTerm] = useState<TermHighlightItem | null>(null);
+
+  const highlightTerms = useMemo<TermHighlightItem[]>(() => {
+    const base: TermHighlightItem[] = (chapter?.chineseGuide.terms ?? []).map(
+      ([term, zh, desc]) => ({ term, zh, desc }),
+    );
+    const seen = new Set(base.map((t) => t.term.toLowerCase()));
+    for (const acad of academicEnglishGlossary) {
+      if (!seen.has(acad.term.toLowerCase())) {
+        base.push({ term: acad.term, zh: acad.meaningZh, desc: acad.definitionEn });
+      }
+    }
+    return base;
+  }, [chapter]);
 
   if (!chapter) {
     return (
@@ -46,6 +65,8 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
   const attempts = data.chapterAttempts[chapter.id] ?? {};
   const progress = summarizeChapterProgress(attempts, chapter.questions.length);
   const readingMode = data.readingMode;
+  const highlightsEnabled = data.highlightTerms ?? true;
+  const speechRate = data.speechRate ?? 1;
 
   const isLight = prefs.theme === "light";
 
@@ -93,14 +114,60 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
             </button>
           ))}
         </div>
-        <button
-          type="button"
-          className="btn secondary"
-          onClick={() => setPreferences({ theme: isLight ? "dark" : "light" })}
-        >
-          {isLight ? "Switch to Dark mode" : "Switch to Light reading paper"}
-        </button>
+        <div className="row" style={{ flexWrap: "wrap", gap: "8px" }}>
+          <button
+            type="button"
+            className={`btn ${highlightsEnabled ? "" : "secondary"}`}
+            aria-pressed={highlightsEnabled}
+            onClick={() => {
+              setUniversityHighlightTerms(!highlightsEnabled);
+              if (highlightsEnabled) setSelectedTerm(null);
+            }}
+          >
+            Highlight Terms: {highlightsEnabled ? "ON" : "OFF"}
+          </button>
+          <button
+            type="button"
+            className="btn secondary"
+            onClick={() => setPreferences({ theme: isLight ? "dark" : "light" })}
+          >
+            {isLight ? "Switch to Dark mode" : "Switch to Light reading paper"}
+          </button>
+        </div>
       </div>
+      <p className="uni-meta" style={{ margin: 0 }}>
+        Reading tip: Select any English word in a paragraph for offline lookup + 🔊 pronunciation, or click any dotted-underlined term directly.
+      </p>
+
+      {selectedTerm && (
+        <aside className="uni-term-popover" role="region" aria-label="Selected term explanation">
+          <div className="row" style={{ alignItems: "center", justifyContent: "space-between", gap: "8px" }}>
+            <div>
+              <strong>{selectedTerm.term}</strong>{" "}
+              <span lang="zh-Hans" style={{ color: "var(--trace)", fontWeight: 650 }}>
+                {selectedTerm.zh}
+              </span>
+            </div>
+            <div className="row" style={{ gap: "6px" }}>
+              <button
+                type="button"
+                className="btn secondary"
+                onClick={() => speakEnglish(selectedTerm.term, speechRate)}
+              >
+                🔊 Listen
+              </button>
+              <button
+                type="button"
+                className="btn ghost"
+                onClick={() => setSelectedTerm(null)}
+              >
+                Close
+              </button>
+            </div>
+          </div>
+          <p style={{ margin: "6px 0 0" }}>{selectedTerm.desc}</p>
+        </aside>
+      )}
 
       <section className="a2-panel">
         <h2>Learning Objectives &amp; Prerequisites</h2>
@@ -139,7 +206,19 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
               <tbody>
                 {chapter.chineseGuide.terms.map(([en, zh, desc]) => (
                   <tr key={en}>
-                    <td><strong>{en}</strong></td>
+                    <td>
+                      <div className="row" style={{ alignItems: "center", justifyContent: "space-between", gap: "6px", flexWrap: "nowrap" }}>
+                        <strong>{en}</strong>
+                        <button
+                          type="button"
+                          className="uni-speak-btn"
+                          aria-label={`Pronounce ${en}`}
+                          onClick={() => speakEnglish(en, speechRate)}
+                        >
+                          🔊
+                        </button>
+                      </div>
+                    </td>
                     <td>{zh}</td>
                     <td>{desc}</td>
                   </tr>
@@ -150,12 +229,30 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
         </section>
       )}
 
-      {readingMode === "chinese" ? (
-        <details className="a2-panel">
-          <summary style={{ cursor: "pointer", fontWeight: 700, minHeight: "44px" }}>
-            展开完整英文教材正文与可运行 Python 代码（{chapter.blocks.length} 节）
-          </summary>
-          <div className="teaching-engine">
+      <TermHighlightContext.Provider
+        value={{
+          enabled: highlightsEnabled,
+          terms: highlightTerms,
+          onSelect: (item) => setSelectedTerm(item),
+        }}
+      >
+        {readingMode === "chinese" ? (
+          <details className="a2-panel">
+            <summary style={{ cursor: "pointer", fontWeight: 700, minHeight: "44px" }}>
+              展开完整英文教材正文与可运行 Python 代码（{chapter.blocks.length} 节）
+            </summary>
+            <div className="teaching-engine">
+              <BlockList
+                blocks={chapter.blocks}
+                level={2}
+                sectionClass="a2-panel"
+                prefix={chapter.id}
+                english={true}
+              />
+            </div>
+          </details>
+        ) : (
+          <div className="teaching-engine" id="uni-textbook-body">
             <BlockList
               blocks={chapter.blocks}
               level={2}
@@ -164,18 +261,8 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
               english={true}
             />
           </div>
-        </details>
-      ) : (
-        <div className="teaching-engine" id="uni-textbook-body">
-          <BlockList
-            blocks={chapter.blocks}
-            level={2}
-            sectionClass="a2-panel"
-            prefix={chapter.id}
-            english={true}
-          />
-        </div>
-      )}
+        )}
+      </TermHighlightContext.Provider>
 
       <section className="a2-panel p1-exercises" id="uni-exercises">
         <h2>Graded University Exercises &amp; Coding Checks</h2>

@@ -218,8 +218,8 @@ export default function UniversitySimPage({ simId }: { simId: string }) {
         <h2 id="sim-card-intuition" style={{ margin: 0, fontSize: "1.125rem" }}>
           Why This Mechanism Matters
         </h2>
-        <p style={{ margin: 0 }}>{sim.intuition}</p>
-        <p className="uni-meta" style={{ margin: 0 }}>
+        <p data-immersion-block="sim-intuition" tabIndex={-1} style={{ margin: 0 }}>{sim.intuition}</p>
+        <p data-immersion-block="sim-summary" tabIndex={-1} className="uni-meta" style={{ margin: 0 }}>
           {sim.summary}
         </p>
       </section>
@@ -857,7 +857,7 @@ export default function UniversitySimPage({ simId }: { simId: string }) {
         <h2 id="sim-card-challenge" style={{ margin: 0, fontSize: "1.125rem" }}>
           Target Verification
         </h2>
-        <p style={{ margin: 0 }}>{sim.challengePrompt}</p>
+        <p data-immersion-block="sim-challenge" tabIndex={-1} style={{ margin: 0 }}>{sim.challengePrompt}</p>
         <div
           className="uni-summary-strip"
           role="status"
@@ -893,8 +893,8 @@ export default function UniversitySimPage({ simId }: { simId: string }) {
           Core Principles to Remember
         </h2>
         <ul style={{ margin: 0, paddingInlineStart: "1.25rem", display: "grid", gap: "8px" }}>
-          {sim.takeaways.map((item) => (
-            <li key={item}>{item}</li>
+          {sim.takeaways.map((item, idx) => (
+            <li key={item} data-immersion-block={`sim-takeaway-${idx + 1}`} tabIndex={-1}>{item}</li>
           ))}
         </ul>
         <div className="row" style={{ flexWrap: "wrap", gap: "8px", marginTop: "6px" }}>

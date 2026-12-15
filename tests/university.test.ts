@@ -41,6 +41,14 @@ import {
 } from "../src/grading/university/starterPack";
 import { getPortfolioStarterKit } from "../src/content/university/starterTemplates";
 import { universityProgressSchema } from "../src/progress/university";
+import { indexVocabulary } from "../src/content/immersion/search";
+import {
+  academicEnglishGlossary,
+  buildUniversityGlossaryEntries,
+  lookupOfflineTerm,
+  mergeVocabularyEntries,
+} from "../src/content/university/academicGlossary";
+import { splitHighlightedTerms } from "../src/features/academy2/teaching/termHighlight";
 
 describe("University DS & AI Track content & schema", () => {
   it("passes full Zod validation and cross-reference checks with zero errors", () => {
@@ -303,5 +311,48 @@ describe("University timed mock exams & v1 backup compatibility", () => {
       expect(zipFilenameForProject(proj.id)).toBe(`nico-starter-${proj.id}.zip`);
     }
     expect(crc32(new TextEncoder().encode("123456789"))).toBe(0xcbf43926);
+  });
+
+  it("merges academic + 45-chapter glossary cleanly, stems inflections, highlights terms, and keeps v1 progress compatible", () => {
+    expect(academicEnglishGlossary.length).toBeGreaterThanOrEqual(80);
+    const extras = buildUniversityGlossaryEntries();
+    expect(extras.length).toBeGreaterThanOrEqual(academicEnglishGlossary.length);
+    const ids = new Set(extras.map((e) => e.id));
+    expect(ids.size).toBe(extras.length);
+
+    const merged = mergeVocabularyEntries([], extras);
+    const index = indexVocabulary(merged);
+
+    const monotonicMatches = lookupOfflineTerm(index, "monotonic");
+    expect(monotonicMatches.length).toBeGreaterThan(0);
+
+    const gradientMatches = lookupOfflineTerm(index, "gradients");
+    expect(gradientMatches.length).toBeGreaterThan(0);
+
+    const sampleText = "Convex functions mitigate overfitting.";
+    const segments = splitHighlightedTerms(sampleText, [
+      { term: "convex", zh: "凸的", desc: "任意两点连线位于图像上方。" },
+      { term: "overfitting", zh: "过拟合", desc: "模型记住训练噪声导致泛化下降。" },
+    ]);
+    expect(segments.some((s) => s.kind === "term" && s.value.toLowerCase() === "convex")).toBe(true);
+    expect(segments.some((s) => s.kind === "term" && s.value.toLowerCase() === "overfitting")).toBe(true);
+    expect(segments.map((s) => s.value).join("")).toBe(sampleText);
+
+    const legacyV1 = {
+      version: 1,
+      chapterAttempts: {},
+      reviewCards: {},
+      diagnostic: null,
+      projectChecks: {},
+      readingMode: "bilingual",
+    };
+    expect(universityProgressSchema.safeParse(legacyV1).success).toBe(true);
+    expect(
+      universityProgressSchema.safeParse({
+        ...legacyV1,
+        highlightTerms: false,
+        speechRate: 0.9,
+      }).success,
+    ).toBe(true);
   });
 });

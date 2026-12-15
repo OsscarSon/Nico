@@ -56,6 +56,8 @@ export const universityProgressSchema = z.object({
   examHistory: z.array(examAttemptSchema).optional(),
   targetStartDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional(),
   completedSims: z.record(safeKey, z.number().int().nonnegative()).optional(),
+  highlightTerms: z.boolean().optional(),
+  speechRate: z.number().min(0.6).max(1.3).optional(),
 });
 
 export type UniversityProgress = z.infer<typeof universityProgressSchema>;
@@ -288,6 +290,15 @@ export function markUniversitySimComplete(simId: string, now = Date.now()): void
       [simId]: now,
     },
   }));
+}
+
+export function setUniversityHighlightTerms(enabled: boolean): void {
+  updateUniversityProgress((old) => ({ ...old, highlightTerms: enabled }));
+}
+
+export function setUniversitySpeechRate(rate: number): void {
+  const clamped = Math.min(1.3, Math.max(0.6, rate));
+  updateUniversityProgress((old) => ({ ...old, speechRate: clamped }));
 }
 
 export function exportUniversityJson(): string {

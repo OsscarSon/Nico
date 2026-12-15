@@ -334,3 +334,79 @@
     margin-top: 5px;
   }
 }
+
+/* Home Cover Hero & Continue Card Layout Refinement (outside hash-pinned p2-final.css) */
+.home-grid {
+  align-items: stretch;
+}
+.home-grid .final-hero {
+  display: flex;
+  align-items: center;
+  min-height: 360px;
+  padding: clamp(24px, 3vw, 40px);
+}
+.home-grid .final-hero::before {
+  background: linear-gradient(
+    90deg,
+    #0d182d 0%,
+    rgba(13, 24, 45, 0.92) 48%,
+    rgba(13, 24, 45, 0.45) 75%,
+    rgba(13, 24, 45, 0.08) 100%
+  );
+}
+.home-grid .final-hero .hero-copy {
+  width: min(100%, 520px);
+  display: grid;
+  gap: 12px;
+  align-content: center;
+}
+.home-grid .final-hero h1 {
+  font-size: clamp(1.75rem, 2.5vw, 2.35rem);
+  line-height: 1.22;
+  margin: 4px 0 0;
+}
+.home-grid .final-hero p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.home-grid .final-hero .a2-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 6px;
+}
+.home-grid .final-hero .a2-hero-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--r-button);
+  border: 1px solid rgba(182, 208, 255, 0.4);
+  background: rgba(16, 30, 54, 0.6);
+  color: #e6f0ff;
+  text-decoration: none;
+  font-weight: 600;
+}
+.home-grid .final-hero .a2-hero-secondary:hover {
+  border-color: #b6d0ff;
+  background: rgba(25, 45, 80, 0.8);
+}
+.home-grid .final-continue {
+  padding: clamp(24px, 2.8vw, 34px);
+  align-content: center;
+  gap: 14px;
+}
+@media (max-width: 720px) {
+  .home-grid .final-hero {
+    min-height: 0;
+  }
+  .home-grid .final-hero::before {
+    background: linear-gradient(
+      180deg,
+      rgba(13, 24, 45, 0.94) 0%,
+      rgba(13, 24, 45, 0.82) 100%
+    );
+  }
+}

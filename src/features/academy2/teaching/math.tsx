@@ -1,5 +1,6 @@
-import { Fragment, useEffect, useState, type ComponentType } from "react";
+import { Fragment, useContext, useEffect, useState, type ComponentType } from "react";
 import { parseInlineFormatting, splitDisplayFormula } from "./formulaLayout";
+import { splitHighlightedTerms, TermHighlightContext } from "./termHighlight";
 
 export type MathProps = { latex: string; display?: boolean };
 let renderer: ComponentType<MathProps> | undefined;
@@ -45,6 +46,7 @@ export function MathText({ latex, display = false }: MathProps) {
 }
 
 export function RichText({ text }: { text: string }) {
+  const highlight = useContext(TermHighlightContext);
   // Preserve `code` spans before splitting $...$ math so Excel refs like `=$A2*B$1` never render as KaTeX.
   const segments = text.split(/(`[^`\r\n]+?`)/g);
   return (
@@ -66,6 +68,31 @@ export function RichText({ text }: { text: string }) {
                       <strong key={sIdx}>{seg.value}</strong>
                     ) : seg.kind === "code" ? (
                       <code key={sIdx} className="inline-code">{seg.value}</code>
+                    ) : highlight.enabled && highlight.terms.length > 0 ? (
+                      <Fragment key={sIdx}>
+                        {splitHighlightedTerms(seg.value, highlight.terms).map((part, hIdx) =>
+                          part.kind === "term" ? (
+                            <span
+                              key={hIdx}
+                              role="button"
+                              tabIndex={0}
+                              className="uni-term-hint"
+                              title={`${part.item.zh} · Click for explanation`}
+                              onClick={() => highlight.onSelect(part.item)}
+                              onKeyDown={(e) => {
+                                if (e.key === "Enter" || e.key === " ") {
+                                  e.preventDefault();
+                                  highlight.onSelect(part.item);
+                                }
+                              }}
+                            >
+                              {part.value}
+                            </span>
+                          ) : (
+                            <Fragment key={hIdx}>{part.value}</Fragment>
+                          ),
+                        )}
+                      </Fragment>
                     ) : (
                       <Fragment key={sIdx}>{seg.value}</Fragment>
                     ),

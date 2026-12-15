@@ -4,17 +4,23 @@ import { askAi } from "../../ai/client";
 import { aiEnabled } from "../../ai/config";
 import { parseJsonLoose } from "../../ai/guard";
 import { parseReadingOutput, readingModes, type ReadingMode, type ReadingOutput } from "../../ai/immersionProtocol";
-import { exactVocabulary, glossaryInContext, indexVocabulary, normalizeVocabulary } from "../../content/immersion/search";
+import { glossaryInContext, indexVocabulary } from "../../content/immersion/search";
 import { loadVocabulary, vocabularyDomains, type VocabularySense } from "../../content/immersion/vocabulary";
+import {
+  buildUniversityGlossaryEntries,
+  lookupOfflineTerm,
+  mergeVocabularyEntries,
+} from "../../content/university/academicGlossary";
 import { usePreferences } from "../../preferences/store";
+import { useUniversityProgress } from "../../progress/university";
 import { MathText } from "../academy2/teaching/math";
-import { cacheReading, cachedReading, clearReadingCache, digest, readingKey } from "./cache";
-import { saveSense } from "./saved";
+import { speakEnglish } from "../university/speech";
+import { cacheReading, cachedReading, clearReadingCache, readingKey } from "./cache";
 import { captureSelection, type ReadingSelection } from "./selection";
 import "./immersion.css";
 
 type Result = { output: ReadingOutput; source: string; senses?: VocabularySense[] };
-const actions = [...readingModes, "Save"] as const;
+const actions = readingModes;
 const errors: Partial<Record<string, string>> = {
   timeout: "The request timed out. Try again.",
   rate_limited: "The AI service is busy. Try again shortly.",
@@ -41,10 +47,11 @@ function senseResult(mode: "Translate" | "Explain", sense: VocabularySense, sens
 
 export default function ReadingAssist({ localReading }: { localReading: (selection: ReadingSelection, mode: ReadingMode) => ReadingOutput | undefined | Promise<ReadingOutput | undefined> }) {
   const { showAiLinks } = usePreferences();
+  const { data: uniProgress } = useUniversityProgress();
+  const speechRate = uniProgress.speechRate ?? 1;
   const [selection, setSelection] = useState<ReadingSelection | null>(null);
   const [action, setAction] = useState<(typeof actions)[number] | null>(null);
   const [result, setResult] = useState<Result | null>(null);
-  const [senseChoices, setSenseChoices] = useState<VocabularySense[]>([]);
   const [message, setMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const wrapper = useRef<HTMLDivElement>(null);
@@ -74,7 +81,6 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
       setAction(null);
       setBusy(false);
       setResult(null);
-      setSenseChoices([]);
       setMessage("");
       const source = snapshot.current?.source;
       if (restore) dismissed.current = snapshot.current;
@@ -127,7 +133,6 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
     setAction(null);
     setBusy(false);
     setResult(null);
-    setSenseChoices([]);
     setMessage("");
     const source = snapshot.current?.source;
     dismissed.current = snapshot.current;
@@ -146,41 +151,22 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
     drawerOpen.current = true;
     setAction(mode);
     setResult(null);
-    setSenseChoices([]);
     setMessage("");
     setBusy(true);
     requestAnimationFrame(() => { if (!controller.signal.aborted) panel.current?.focus({ preventScroll: true }); });
     try {
-      if (mode !== "Save") {
-        const aligned = await localReading(selected, mode);
-        if (controller.signal.aborted) return;
-        if (aligned) {
-          setResult({ output: aligned, source: "Reviewed lesson edition" });
-          return;
-        }
-      }
-      const entries = await loadVocabulary().catch(() => []);
+      const aligned = await localReading(selected, mode);
       if (controller.signal.aborted) return;
-      const index = indexVocabulary(entries);
-      const senses = selected.text.length <= 160 && !selected.formulas.length
-        ? exactVocabulary(index, selected.text, selected.domain, selected.topic, selected.context) : [];
-      if (mode === "Save") {
-        if (selected.text.length > 120 || selected.formulas.length || selected.blocks.length > 1) {
-          setMessage("Select a term or a short phrase to save it.");
-          return;
-        }
-        if (senses.length > 1) {
-          setSenseChoices(senses);
-          setMessage("Choose which meaning to save.");
-          return;
-        }
-        const entry = senses[0];
-        const id = entry?.id ?? "personal-" + await digest(normalizeVocabulary(selected.text));
-        if (controller.signal.aborted) return;
-        const saved = saveSense(id, true, entry ? undefined : { term: selected.text, topic: selected.topic });
-        setMessage(saved ? entry ? "Saved " + entry.term + " · " + vocabularyDomains[entry.domain] + "." : "Saved as a personal term awaiting review." : "Your browser could not save this term.");
+      if (aligned) {
+        setResult({ output: aligned, source: "Reviewed lesson edition" });
         return;
       }
+      const baseEntries = await loadVocabulary().catch(() => []);
+      if (controller.signal.aborted) return;
+      const entries = mergeVocabularyEntries(baseEntries, buildUniversityGlossaryEntries());
+      const index = indexVocabulary(entries);
+      const senses = selected.text.length <= 160 && !selected.formulas.length
+        ? lookupOfflineTerm(index, selected.text, selected.domain, selected.topic, selected.context) : [];
       if (senses.length && (mode === "Translate" || mode === "Explain")) {
         const entry = senses[0]!;
         setResult(senseResult(mode, entry, senses));
@@ -191,7 +177,9 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
       const cached = cachedReading(key, mode, selected.text);
       if (cached) { setResult({ output: cached, source: "AI-assisted · cached result" }); return; }
       if (!showAiLinks || !aiEnabled()) {
-        setMessage("There is no reviewed offline result for this selection. Live reading help is unavailable while AI is off.");
+        setMessage(
+          `No offline dictionary match for "${selected.text.slice(0, 60)}". Try selecting 1–3 words for Technical & Academic English lookup, or check the Dictionary tab.`,
+        );
         return;
       }
       const output = await askAi({
@@ -223,11 +211,18 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
   const { rect } = selection;
   return <div ref={wrapper} lang="en">
     {!action ? <div className="immersion-selection-tools" role="group" aria-label="Reading assistance"
-      style={{ left: Math.min(Math.max(16, window.innerWidth - 428), Math.max(16, rect.left)), top: rect.top >= 65 ? rect.top - 58 : rect.bottom + 8 }}
+      style={{ left: Math.min(Math.max(16, window.innerWidth - 460), Math.max(16, rect.left)), top: rect.top >= 65 ? rect.top - 58 : rect.bottom + 8 }}
       onMouseDown={event => event.preventDefault()}>
+      <button type="button" className="btn secondary" aria-label="Pronounce selection" onClick={() => speakEnglish(selection.text, speechRate)}>🔊 Listen</button>
       {actions.map(mode => <button key={mode} type="button" className="btn secondary" onClick={() => void run(mode)}>{mode}</button>)}
     </div> : <section className="immersion-reading-result" ref={panel} tabIndex={-1} aria-label={action + " reading result"}>
-      <header className="row"><h2>{action}</h2><button type="button" className="btn secondary" onClick={close}>Close</button></header>
+      <header className="row">
+        <h2>{action}</h2>
+        <div className="row" style={{ gap: "6px" }}>
+          <button type="button" className="btn secondary" aria-label="Pronounce selection" onClick={() => speakEnglish(selection.text, speechRate)}>🔊 Listen</button>
+          <button type="button" className="btn secondary" onClick={close}>Close</button>
+        </div>
+      </header>
 
       <div className="immersion-reading-body" tabIndex={0} role="group" aria-label="Reading result content">
         {busy && <p role="status">Looking up this selection…</p>}
@@ -245,13 +240,6 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
           </li>)}</ul>}
         </div>}
         {message && <p role="status">{message}</p>}
-        {senseChoices.length > 0 && <ul className="immersion-related">
-          {senseChoices.map(sense => <li key={sense.id}><button type="button" className="btn secondary" onClick={() => {
-            const saved = saveSense(sense.id, true);
-            setSenseChoices([]);
-            setMessage(saved ? `Saved ${sense.term} · ${sense.meaningZh}.` : "Your browser could not save this term.");
-          }}>{vocabularyDomains[sense.domain]} <span lang="zh-Hans">{sense.meaningZh}</span></button></li>)}
-        </ul>}
         <details open={selection.text.length <= 160}>
           <summary>Selected text</summary>
           <blockquote><ProtectedText text={selection.text} selection={selection} /></blockquote>
@@ -259,7 +247,7 @@ export default function ReadingAssist({ localReading }: { localReading: (selecti
         {!busy && <button type="button" className="btn ghost" onClick={() => setMessage(clearReadingCache() ? "Temporary reading cache cleared." : "The cache could not be cleared.")}>Clear reading cache</button>}
       </div>
       {!busy && <footer className="row immersion-assist-actions">
-        {actions.map(mode => <button key={mode} type="button" className="btn secondary" onClick={() => void run(mode)}>{action === mode ? (mode === "Save" ? "Save again" : "Retry " + mode.toLowerCase()) : mode}</button>)}
+        {actions.map(mode => <button key={mode} type="button" className="btn secondary" onClick={() => void run(mode)}>{action === mode ? "Retry " + mode.toLowerCase() : mode}</button>)}
       </footer>}
     </section>}
   </div>;

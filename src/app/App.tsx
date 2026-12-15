@@ -7,7 +7,6 @@ import { TutorPage } from "../features/prompt-lab/TutorPage";
 import {
   CoursesPage, HomePage, MePage, NotFoundPage, PathsPage, ProjectsPage, TrackPage,
 } from "../pages/pages";
-import { SettingsPage } from "../features/settings/SettingsPage";
 import { CurriculumPage, CoursePage } from "../features/academy2/Curriculum";
 import { KnowledgeGraphPage, LabsHomePage, LearningPathsPage, ResourcesPage } from "../features/academy2/Guides";
 
@@ -21,7 +20,9 @@ import { hasLegacyEdition } from "../content/immersion/legacyEdition";
 import { readingScope } from "../content/immersion/readingScope";
 import { useTopicEdition } from "../features/immersion/useTopicEdition";
 import { hasEnglishEdition } from "../content/immersion/coverage";
-import { projectLabs } from "../content/academy2/advanced/projects";
+import { getUniversityChapter } from "../content/university";
+import { getUniversitySimulator } from "../grading/university/simulators";
+import type { VocabularyDomain } from "../content/immersion/vocabulary";
 
 const P4Lesson=lazy(()=>import("../features/academy2/advanced/Topic"));
 const P4Project=lazy(()=>import("../features/academy2/advanced/Project"));
@@ -38,9 +39,27 @@ const StudyPage=lazy(()=>import("../features/academy2/study/StudyPage"));
 const UniversityHub = lazy(() => import("../features/university/UniversityHub"));
 const UniversityCoursePage = lazy(() => import("../features/university/UniversityCoursePage"));
 const UniversityChapterPage = lazy(() => import("../features/university/UniversityChapterPage"));
+import { projectLabs } from "../content/academy2/advanced/projects";
+
+const SettingsPageCompat = lazy(() => import("../features/university/UniversitySettingsPage"));
+
 const UniversitySimPage = lazy(() => import("../features/university/UniversitySimPage"));
 
-const nav = [
+type AppNavIcon = "home" | "courses" | "dictionary" | "lab" | "me" | "settings";
+
+function universityCourseDomain(courseId: string): VocabularyDomain {
+  if (courseId.startsWith("math")) return "mathematics";
+  if (courseId.startsWith("stat")) return "statistics";
+  if (courseId.startsWith("ml") || courseId.startsWith("dl")) return "ai";
+  if (courseId === "cs201") return "algorithms";
+  if (courseId === "cs101") return "programming";
+  if (courseId === "se201") return "software";
+  if (courseId === "tool102") return "systems";
+  if (courseId === "tool103") return "academic";
+  return "data-science";
+}
+
+const nav: readonly { to: string; label: string; icon: AppNavIcon; match: (p: string) => boolean }[] = [
   { to: "/", label: "Home", icon: "home", match: (p: string) => p === "/" },
   {
     to: "/university",
@@ -54,17 +73,26 @@ const nav = [
       p.startsWith("/paths") ||
       p === "/graph",
   },
+  { to: "/vocabulary", label: "Dictionary", icon: "dictionary", match: (p: string) => p.startsWith("/vocabulary") },
   { to: "/lab", label: "Labs", icon: "lab", match: (p: string) => p.startsWith("/lab") },
   { to: "/me", label: "Profile", icon: "me", match: (p: string) => p.startsWith("/me") || p.startsWith("/projects") },
   { to: "/settings", label: "Settings", icon: "settings", match: (p: string) => p.startsWith("/settings") },
-] as const;
+];
 
 function NavLinks({ path }: { path: string }) {
   return (
     <>
       {nav.map((n) => (
         <Link key={n.to} to={n.to} aria-label={n.label} className={`navlink${n.to === "/settings" ? " desktop-extra" : ""}`} aria-current={n.match(path) ? "page" : undefined}>
-          <NavIcon name={n.icon} />
+          {n.icon === "dictionary" ? (
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+              <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+              <path d="M9 7h7M9 11h5" />
+            </svg>
+          ) : (
+            <NavIcon name={n.icon} />
+          )}
           <span>{n.label}</span>
         </Link>
       ))}
@@ -86,7 +114,32 @@ export function App() {
     : route.name === "academy-lab" && params.get("bench")?.startsWith("foundation-mathematics/")
       ? readingScope("course", "foundation-mathematics") : undefined;
 
+  const universityScope =
+    route.name === "university-chapter"
+      ? (() => {
+          const ch = getUniversityChapter(route.chapterId);
+          return ch
+            ? {
+                "data-immersion-reading": "university-en1",
+                "data-immersion-topic": ch.id,
+                "data-immersion-domain": universityCourseDomain(ch.courseId),
+              }
+            : undefined;
+        })()
+      : route.name === "university-sim"
+        ? (() => {
+            const sim = getUniversitySimulator(route.simId);
+            return sim
+              ? {
+                  "data-immersion-reading": "university-en1",
+                  "data-immersion-topic": sim.id,
+                  "data-immersion-domain": universityCourseDomain(sim.courseId),
+                }
+              : undefined;
+          })()
+        : undefined;
   const legacyScope = mappedLegacy ? readingScope("legacy", mappedLegacy) : undefined;
+  const activeReadingScope = immersion ?? universityScope;
   const editorialScope = route.name === "knowledge-lesson" || route.name === "lesson" ? legacyScope ?? immersion : undefined;
   const edition = useTopicEdition(editorialScope?.["data-immersion-topic"] ?? "", editorialScope?.["data-immersion-domain"]);
 
@@ -129,9 +182,7 @@ export function App() {
       case "university-chapter": return <Suspense fallback={<p role="status">Loading deep chapter…</p>}><UniversityChapterPage key={route.chapterId} chapterId={route.chapterId} /></Suspense>;
       case "university-sim": return <Suspense fallback={<p role="status">Loading interactive simulator…</p>}><UniversitySimPage key={route.simId} simId={route.simId} /></Suspense>;
       case "me": return <MePage />;
-      case "settings": return <><SettingsPage/><section className="panel settings-list" aria-label="Complete learning backup">
-        <h2>Move your learning data between devices</h2><Link to="/study?view=backup" className="btn secondary">Open full backup ↗</Link>
-      </section></>;
+      case "settings": return <Suspense fallback={<p role="status">Loading settings…</p>}><SettingsPageCompat /></Suspense>;
       default: return <NotFoundPage />;
     }
   })();
@@ -145,13 +196,13 @@ export function App() {
         <NavLinks path={path} />
         <p className="nav-footer">Learn by doing.<br />Build on what you know.</p>
       </nav>
-      <main id="main" className="main" {...immersion} data-immersion-reading={edition.revision ?? immersion?.["data-immersion-reading"]} tabIndex={-1} ref={mainRef}>
-        <header className="academy-topbar" lang="en"><Link to="/" className="brand mobile-brand"><Logo /><span>Nico<small>ACADEMY</small></span></Link><span className="academy-breadcrumb">Nico Academy / Learning space</span><div className="topbar-actions"><Link to="/settings" className="topbar-settings">Appearance</Link><Link to="/me" className="topbar-profile" aria-label="Open your learning profile"><NavIcon name="me" /></Link></div></header>
+      <main id="main" className="main" {...activeReadingScope} data-immersion-reading={edition.revision ?? activeReadingScope?.["data-immersion-reading"]} tabIndex={-1} ref={mainRef}>
+        <header className="academy-topbar" lang="en"><Link to="/" className="brand mobile-brand"><Logo /><span>Nico<small>ACADEMY</small></span></Link><span className="academy-breadcrumb">Nico Academy / Learning space</span><div className="topbar-actions"><Link to="/settings" className="topbar-settings">Settings</Link><Link to="/me" className="topbar-profile" aria-label="Open your learning profile"><NavIcon name="me" /></Link></div></header>
         {(route.name === "knowledge-lesson" && !edition.pending && !hasEnglishEdition(route.id) && !hasLegacyEdition(p4LegacyLesson(route.id) ?? "")) &&
           <p className="a2-panel" lang="en">{edition.copy ? "English edition in progress. The English sections and original material are available here." : "English edition pending. This lesson is available in its original language."}</p>}
         {edition.unavailable && <p role="status" lang="en">The English edition could not load. You can continue with the original lesson.</p>}
         {edition.pending ? <p role="status" lang="en">Loading the English edition…</p> : page}
-        {immersion && <Suspense fallback={null}><CourseAssist key={routePath} /></Suspense>}
+        {activeReadingScope && <Suspense fallback={null}><CourseAssist key={routePath} /></Suspense>}
         {route.name === "lesson" && !edition.pending && !hasLegacyEdition(route.lessonId) &&
           <p className="a2-panel" lang="en">{edition.copy ? "English edition in progress. The English sections and original material are available here." : "English edition pending. This lesson is available in its original language."}</p>}
       </main>
