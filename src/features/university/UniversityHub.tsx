@@ -32,6 +32,59 @@ import "../academy2/teaching/teaching.css";
 import "./university.css";
 
 type Tab = "courses" | "roadmap" | "diagnostic" | "textbook" | "exam" | "review" | "portfolio";
+type Pillar = "math" | "stat" | "cs" | "ai" | "tool";
+
+function coursePillar(courseId: string): Pillar {
+  if (courseId.startsWith("math")) return "math";
+  if (courseId.startsWith("stat")) return "stat";
+  if (courseId.startsWith("ml") || courseId.startsWith("dl")) return "ai";
+  if (courseId.startsWith("tool")) return "tool";
+  return "cs";
+}
+
+function PillarIcon({ pillar }: { pillar: Pillar }) {
+  switch (pillar) {
+    case "math":
+      return (
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M15 4H6l5 6-5 6h9" />
+        </svg>
+      );
+    case "stat":
+      return (
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M2.5 15.5c2.2 0 3.2-1.8 4.4-6.2C7.8 6 8.8 4.5 10 4.5s2.2 1.5 3.1 4.8c1.2 4.4 2.2 6.2 4.4 6.2" />
+          <line x1="2.5" y1="16.5" x2="17.5" y2="16.5" />
+        </svg>
+      );
+    case "ai":
+      return (
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <circle cx="4.5" cy="6" r="1.8" />
+          <circle cx="4.5" cy="14" r="1.8" />
+          <circle cx="15.5" cy="10" r="2" />
+          <path d="M6.2 6.7L13.5 9.4M6.2 13.3L13.5 10.6" />
+          <circle cx="10" cy="4.5" r="1.4" />
+          <path d="M11.1 5.4L14.1 8.4" />
+        </svg>
+      );
+    case "tool":
+      return (
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="3.5" width="14" height="13" rx="2" />
+          <line x1="3" y1="8" x2="17" y2="8" />
+          <line x1="8.5" y1="8" x2="8.5" y2="16.5" />
+        </svg>
+      );
+    default:
+      return (
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M7.5 6L3.5 10l4 4M12.5 6l4 4-4 4" />
+        </svg>
+      );
+  }
+}
+
 const tabs: { id: Tab; label: string }[] = [
   { id: "courses", label: "Core Courses (12+3)" },
   { id: "roadmap", label: "52-Week UEC Plan" },
@@ -106,11 +159,21 @@ export default function UniversityHub() {
 
   return (
     <div className="a2-page uni-page" lang="en">
-      <PageHeading
-        title="University DS & AI Prep"
-        english="UEC → DATA SCIENCE & AI"
-        intro="Focused preparation for an English-taught Data Science & AI degree: 12 university core courses, 3 practical skill tracks (including Excel & Spreadsheet Analytics), full-depth textbook chapters, and 5 GitHub portfolio builds."
-      />
+      <div className="uni-hub-banner">
+        <PageHeading
+          title="University DS & AI Prep"
+          english="UEC → DATA SCIENCE & AI"
+          intro="Focused preparation for an English-taught Data Science & AI degree: 12 university core courses, 3 practical skill tracks (including Excel & Spreadsheet Analytics), full-depth textbook chapters, and 5 GitHub portfolio builds."
+        />
+        <svg className="uni-hub-motif" viewBox="0 0 360 120" fill="none" aria-hidden="true">
+          <path d="M12 96C62 94 78 24 128 24s66 70 116 70 68-44 104-50" stroke="currentColor" strokeWidth="1.5" opacity="0.45" />
+          <path d="M12 104C68 82 108 42 178 46s106 38 170 8" stroke="currentColor" strokeWidth="1" strokeDasharray="4 4" opacity="0.3" />
+          <circle cx="128" cy="24" r="4" fill="currentColor" opacity="0.6" />
+          <circle cx="244" cy="94" r="3.5" fill="currentColor" opacity="0.5" />
+          <circle cx="178" cy="46" r="3" fill="currentColor" opacity="0.45" />
+          <circle cx="312" cy="54" r="3.5" fill="currentColor" opacity="0.55" />
+        </svg>
+      </div>
       {warning && <p role="status">{warning}</p>}
 
       <section className="uni-summary-strip" aria-label="University progress summary and backup">
@@ -174,14 +237,19 @@ export default function UniversityHub() {
                     summarizeChapterProgress(data.chapterAttempts[ch.id], ch.questions.length)
                       .status === "complete",
                 ).length;
+                const pillar = coursePillar(course.id);
                 return (
                   <Link
                     key={course.id}
                     to={`/university/course/${course.id}`}
                     className="uni-card"
+                    data-pillar={pillar}
                   >
                     <div className="uni-card-top">
-                      <span className="uni-code">{course.code}</span>
+                      <span className="uni-code-wrap">
+                        <span className="uni-pillar-icon"><PillarIcon pillar={pillar} /></span>
+                        <span className="uni-code">{course.code}</span>
+                      </span>
                       <span className="uni-badge core">Q{course.quarter}</span>
                     </div>
                     <h3>{course.english}</h3>
@@ -207,26 +275,33 @@ export default function UniversityHub() {
               <span className="uni-badge practical">PRACTICAL</span>
             </div>
             <div className="uni-grid-3">
-              {practicalCourses.map((course) => (
-                <Link
-                  key={course.id}
-                  to={`/university/course/${course.id}`}
-                  className="uni-card"
-                >
-                  <div className="uni-card-top">
-                    <span className="uni-code">{course.code}</span>
-                    <span className="uni-badge practical">Q{course.quarter}</span>
-                  </div>
-                  <h3>{course.english}</h3>
-                  <small>{course.title}</small>
-                  <p className="uni-meta">{course.summary}</p>
-                  <small>
-                    {course.chapterIds.length > 0
-                      ? `${course.chapterIds.length} deep ${course.chapterIds.length === 1 ? "chapter" : "chapters"}${course.linkedLessons.length ? ` + ${course.linkedLessons.length} interactive labs` : ""}`
-                      : `${course.linkedCourses.length} linked courses · ${course.weeklyHours}`}
-                  </small>
-                </Link>
-              ))}
+              {practicalCourses.map((course) => {
+                const pillar = coursePillar(course.id);
+                return (
+                  <Link
+                    key={course.id}
+                    to={`/university/course/${course.id}`}
+                    className="uni-card"
+                    data-pillar={pillar}
+                  >
+                    <div className="uni-card-top">
+                      <span className="uni-code-wrap">
+                        <span className="uni-pillar-icon"><PillarIcon pillar={pillar} /></span>
+                        <span className="uni-code">{course.code}</span>
+                      </span>
+                      <span className="uni-badge practical">Q{course.quarter}</span>
+                    </div>
+                    <h3>{course.english}</h3>
+                    <small>{course.title}</small>
+                    <p className="uni-meta">{course.summary}</p>
+                    <small>
+                      {course.chapterIds.length > 0
+                        ? `${course.chapterIds.length} deep ${course.chapterIds.length === 1 ? "chapter" : "chapters"}${course.linkedLessons.length ? ` + ${course.linkedLessons.length} interactive labs` : ""}`
+                        : `${course.linkedCourses.length} linked courses · ${course.weeklyHours}`}
+                    </small>
+                  </Link>
+                );
+              })}
             </div>
           </section>
 

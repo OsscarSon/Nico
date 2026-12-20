@@ -34,7 +34,7 @@
 可以做的：在文档里**链接**它，作为想进一步折腾的学习者的外部工具（独立部署、不修改，就不牵涉 Nico 的许可证）；或者只借鉴它的思路，**不复制它的代码和提示词模板**（模板文字同样受版权保护）。
 
 ## 字体
-`index.html` 从 Google Fonts 加载 Noto Sans SC、Bricolage Grotesque、JetBrains Mono（均为 OFL 开源字体）。离线或加载失败时退回系统字体。
+`index.html` 从 Google Fonts 加载 Plus Jakarta Sans、Noto Sans SC、Bricolage Grotesque、JetBrains Mono（均为 OFL 开源字体）。离线或加载失败时退回系统字体。
 
 ## 将来可能引入（Phase 3 起，引入前先复核许可证）
 Pyodide、CodeMirror、HyperFormula（GPLv3 / 商业双许可，公开发布前必须复核）、Phaser。

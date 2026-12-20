@@ -139,12 +139,24 @@ export const academicEnglishGlossary: VocabularySense[] = SEEDS.map((s) => ({
   revision: 1,
 }));
 
+export function canonicalGlossaryKey(text: string): string {
+  return normalizeVocabulary(text.replace(/[/\-–—]+/g, " "))
+    .replace(/\s+problem$/, "")
+    .trim();
+}
+
+const HEADWORD_RENAMES: Readonly<Record<string, string>> = {
+  "1 / √d_k Scaling": "Scaled Dot-Product Attention",
+};
+
 export function buildUniversityGlossaryEntries(): VocabularySense[] {
   const seen = new Set<string>();
+  const seenCanon = new Set<string>();
   const out: VocabularySense[] = [];
 
   for (const sense of academicEnglishGlossary) {
     seen.add(`${normalizeVocabulary(sense.term)}|${sense.domain}`);
+    seenCanon.add(canonicalGlossaryKey(sense.term));
     out.push(sense);
   }
 
@@ -152,23 +164,31 @@ export function buildUniversityGlossaryEntries(): VocabularySense[] {
   for (const ch of universityChapters) {
     const domain = domainFromCourseId(ch.courseId);
     for (const [rawTerm, zh, desc] of ch.chineseGuide.terms) {
-      const cleanTerm = rawTerm.replace(/`/g, "").replace(/\([^)]*\)/g, "").trim();
+      const stripped = rawTerm.replace(/`/g, "").replace(/\([^)]*\)/g, "").trim();
+      const renamed = HEADWORD_RENAMES[stripped];
+      const cleanTerm = renamed ?? stripped;
+      if (!cleanTerm || cleanTerm.length > 120) continue;
+      if (!renamed && (/[√_^=\\$<>]/.test(cleanTerm) || /^\d+$/.test(cleanTerm))) continue;
       const key = `${normalizeVocabulary(cleanTerm)}|${domain}`;
-      if (!cleanTerm || cleanTerm.length > 120 || seen.has(key)) continue;
+      const canon = canonicalGlossaryKey(cleanTerm);
+      if (seen.has(key) || (canon && seenCanon.has(canon))) continue;
       seen.add(key);
+      if (canon) seenCanon.add(canon);
       idx += 1;
       const slug = cleanTerm
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-")
         .replace(/^-|-$/g, "")
         .slice(0, 60);
+      const rawNoTick = rawTerm.replace(/`/g, "").trim();
+      const aliases = rawNoTick !== cleanTerm ? [rawNoTick] : [];
       out.push({
         id: `uni-term-${idx}-${slug || "item"}`,
         term: cleanTerm,
         domain,
         definitionEn: `${rawTerm} — Key concept from ${ch.english} (${ch.title}). 中文说明：${desc}`,
         meaningZh: zh.slice(0, 155),
-        aliases: rawTerm !== cleanTerm ? [rawTerm.replace(/`/g, "").trim()] : [],
+        aliases,
         exampleEn: `Covered in ${ch.courseId.toUpperCase()} Chapter ${ch.number}: ${ch.english}.`,
         relatedSenseIds: [],
         topicIds: [],
@@ -189,12 +209,31 @@ export function mergeVocabularyEntries(
   const seenKey = new Set(
     base.map((s) => `${normalizeVocabulary(s.term)}|${s.domain}`),
   );
+  const seenCanon = new Set<string>();
+  for (const s of base) {
+    const c = canonicalGlossaryKey(s.term);
+    if (c) seenCanon.add(c);
+    for (const a of s.aliases) {
+      const ca = canonicalGlossaryKey(a);
+      if (ca) seenCanon.add(ca);
+    }
+  }
   const seenId = new Set(base.map((s) => s.id));
   const merged = [...base];
   for (const item of extras) {
     const key = `${normalizeVocabulary(item.term)}|${item.domain}`;
-    if (seenKey.has(key) || seenId.has(item.id)) continue;
+    const canon = canonicalGlossaryKey(item.term);
+    const aliasCanons = item.aliases.map(canonicalGlossaryKey).filter(Boolean);
+    if (
+      seenKey.has(key) ||
+      seenId.has(item.id) ||
+      (canon && seenCanon.has(canon)) ||
+      aliasCanons.some((ac) => seenCanon.has(ac))
+    ) {
+      continue;
+    }
     seenKey.add(key);
+    if (canon) seenCanon.add(canon);
     seenId.add(item.id);
     merged.push(item);
   }
@@ -264,15 +303,20 @@ export function buildUniversityChapterLinks(
 ): Map<string, UniversityChapterRef[]> {
   const courseCodeById = new Map(universityCourses.map((c) => [c.id, c.code]));
   const termToRefs = new Map<string, UniversityChapterRef[]>();
+  const canonToRefs = new Map<string, UniversityChapterRef[]>();
 
-  const addRef = (rawKey: string, ref: UniversityChapterRef) => {
-    const norm = normalizeVocabulary(rawKey);
-    if (!norm) return;
-    const list = termToRefs.get(norm) ?? [];
+  const pushRef = (map: Map<string, UniversityChapterRef[]>, key: string, ref: UniversityChapterRef) => {
+    if (!key) return;
+    const list = map.get(key) ?? [];
     if (!list.some((item) => item.chapterId === ref.chapterId)) {
       list.push(ref);
-      termToRefs.set(norm, list);
+      map.set(key, list);
     }
+  };
+
+  const addRef = (rawKey: string, ref: UniversityChapterRef) => {
+    pushRef(termToRefs, normalizeVocabulary(rawKey), ref);
+    pushRef(canonToRefs, canonicalGlossaryKey(rawKey), ref);
   };
 
   for (const ch of universityChapters) {
@@ -287,8 +331,10 @@ export function buildUniversityChapterLinks(
     for (const [rawTerm] of ch.chineseGuide.terms) {
       const noTick = rawTerm.replace(/`/g, "").trim();
       const clean = noTick.replace(/\([^)]*\)/g, "").trim();
+      const renamed = HEADWORD_RENAMES[clean];
       addRef(noTick, ref);
       addRef(clean, ref);
+      if (renamed) addRef(renamed, ref);
       for (const match of noTick.matchAll(/\(([^)]+)\)/g)) {
         const inner = match[1]?.trim() ?? "";
         if (inner && inner.length <= 40) addRef(inner, ref);
@@ -306,8 +352,10 @@ export function buildUniversityChapterLinks(
     const refs: UniversityChapterRef[] = [];
     const seenChapter = new Set<string>();
     for (const key of keys) {
-      const hits = termToRefs.get(normalizeVocabulary(key));
-      if (!hits) continue;
+      const hits = [
+        ...(termToRefs.get(normalizeVocabulary(key)) ?? []),
+        ...(canonToRefs.get(canonicalGlossaryKey(key)) ?? []),
+      ];
       for (const hit of hits) {
         if (seenChapter.has(hit.chapterId)) continue;
         seenChapter.add(hit.chapterId);

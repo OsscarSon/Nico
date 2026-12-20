@@ -344,6 +344,29 @@ describe("University timed mock exams & v1 backup compatibility", () => {
     expect((chapterLinks.get(covEntry!.id) ?? []).length).toBeGreaterThan(0);
     expect((chapterLinks.get(gradientMatches[0]!.id) ?? []).length).toBeGreaterThan(0);
 
+    // No raw formula symbols inside generated glossary headwords
+    expect(extras.some((e) => /[√_^=\\$<>]/.test(e.term))).toBe(false);
+
+    // Deduplicates "0/1 Knapsack" against base "0–1 knapsack problem" while preserving chapter link
+    const fakeBaseKnapsack = {
+      id: "alg-01-knapsack",
+      term: "0–1 knapsack problem",
+      domain: "algorithms" as const,
+      definitionEn: "Choose items without splitting to maximize value under capacity.",
+      meaningZh: "0-1 背包问题",
+      aliases: ["Binary knapsack"],
+      exampleEn: "DP table over capacity.",
+      relatedSenseIds: [],
+      topicIds: [],
+      sources: [{ title: "Test", url: "https://example.com" }],
+      reviewStatus: "editorial-reviewed" as const,
+      revision: 1 as const,
+    };
+    const deduped = mergeVocabularyEntries([fakeBaseKnapsack], extras);
+    expect(deduped.some((e) => e.term === "0/1 Knapsack")).toBe(false);
+    const dedupLinks = buildUniversityChapterLinks(deduped);
+    expect((dedupLinks.get("alg-01-knapsack") ?? []).some((r) => r.chapterId === "cs201-ch2")).toBe(true);
+
     const sampleText = "Convex functions mitigate overfitting.";
     const segments = splitHighlightedTerms(sampleText, [
       { term: "convex", zh: "凸的", desc: "任意两点连线位于图像上方。" },
