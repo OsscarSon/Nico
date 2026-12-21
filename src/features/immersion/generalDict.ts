@@ -238,3 +238,118 @@ export async function translateOnlineFree(
     signal?.removeEventListener("abort", onAbort);
   }
 }
+
+export function protectInlineMath(text: string): { masked: string; tokens: string[] } {
+  const tokens: string[] = [];
+  const masked = text.replace(/\$\$[\s\S]*?\$\$|\$[^$\n]+?\$|`[^`\n]+?`/g, (match) => {
+    const id = tokens.length;
+    tokens.push(match);
+    return `[[M${id}]]`;
+  });
+  return { masked, tokens };
+}
+
+export function restoreInlineMath(translated: string, tokens: readonly string[]): string {
+  return translated.replace(/\[\[\s*M\s*(\d+)\s*\]\]/gi, (raw, idxStr: string) => {
+    const idx = Number(idxStr);
+    return idx >= 0 && idx < tokens.length ? tokens[idx]! : raw;
+  });
+}
+
+const PARA_CACHE_KEY = "nico-para-zh-v1";
+const PARA_CACHE_MAX = 300;
+
+function readParaCache(): Record<string, string> {
+  try {
+    const raw = localStorage.getItem(PARA_CACHE_KEY);
+    if (!raw) return {};
+    const parsed: unknown = JSON.parse(raw);
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+      ? (parsed as Record<string, string>)
+      : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeParaCache(key: string, value: string): void {
+  try {
+    const cache = readParaCache();
+    delete cache[key];
+    cache[key] = value;
+    const keys = Object.keys(cache);
+    while (keys.length > PARA_CACHE_MAX) {
+      const oldest = keys.shift();
+      if (oldest) delete cache[oldest];
+    }
+    localStorage.setItem(PARA_CACHE_KEY, JSON.stringify(cache));
+  } catch {
+    /* Storage optional */
+  }
+}
+
+function chunkMaskedText(masked: string, maxLen = 400): string[] {
+  const trimmed = masked.replace(/\s+/g, " ").trim();
+  if (trimmed.length <= maxLen) return trimmed ? [trimmed] : [];
+  const sentences = trimmed.split(/(?<=[.!?])\s+/);
+  const chunks: string[] = [];
+  let current = "";
+  for (const s of sentences) {
+    if (!current) {
+      current = s;
+    } else if (current.length + 1 + s.length <= maxLen) {
+      current += " " + s;
+    } else {
+      chunks.push(current);
+      current = s;
+    }
+  }
+  if (current) chunks.push(current);
+  return chunks;
+}
+
+export async function translateParagraphToZh(
+  text: string,
+  signal?: AbortSignal,
+): Promise<{ text: string; source: "cached" | "online" | "offline-glossary" } | null> {
+  const cleanKey = text.replace(/\s+/g, " ").trim();
+  if (!cleanKey) return null;
+
+  const cached = readParaCache()[cleanKey];
+  if (cached) return { text: cached, source: "cached" };
+
+  const { masked, tokens } = protectInlineMath(cleanKey);
+  const chunks = chunkMaskedText(masked, 400);
+  if (chunks.length > 0) {
+    const parts: string[] = [];
+    let ok = true;
+    for (const chunk of chunks) {
+      const zh = await translateOnlineFree(chunk, signal);
+      if (signal?.aborted) return null;
+      if (!zh) {
+        ok = false;
+        break;
+      }
+      parts.push(zh);
+    }
+    if (ok && parts.length > 0) {
+      const restored = restoreInlineMath(parts.join(""), tokens);
+      writeParaCache(cleanKey, restored);
+      return { text: restored, source: "online" };
+    }
+  }
+
+  const dict = await loadGeneralDict();
+  if (signal?.aborted) return null;
+  if (dict) {
+    const plain = masked.replace(/\[\[M\d+\]\]/g, " ");
+    const hits = lookupGeneralPhraseWords(dict, plain, 8);
+    if (hits.length > 0) {
+      const lines = hits
+        .map((h) => `• ${h.word}${h.phonetic ? ` /${h.phonetic}/` : ""}：${h.zh}`)
+        .join("\n");
+      return { text: lines, source: "offline-glossary" };
+    }
+  }
+  return null;
+}

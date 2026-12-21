@@ -5,10 +5,8 @@ import { academicEnglishGlossary } from "../../content/university/academicGlossa
 import { getUniversityChapter, getUniversityCourse } from "../../content/university";
 import { evaluate, type Response } from "../../grading/academy2/teaching/questions";
 import { summarizeChapterProgress } from "../../grading/university/review";
-import { setPreferences, usePreferences } from "../../preferences/store";
 import {
   recordUniversityAttempt,
-  setUniversityHighlightTerms,
   setUniversityReadingMode,
   useUniversityProgress,
   type UniversityReadingMode,
@@ -16,6 +14,7 @@ import {
 import { QuestionCard } from "../academy2/teaching/QuestionBank";
 import { BlockList } from "../academy2/teaching/TeachingBlocks";
 import { RichText } from "../academy2/teaching/math";
+import { ParagraphTranslateContext } from "../academy2/teaching/paragraphTranslate";
 import { TermHighlightContext, type TermHighlightItem } from "../academy2/teaching/termHighlight";
 import { speakEnglish } from "./speech";
 import "../academy2/teaching/teaching.css";
@@ -24,13 +23,11 @@ import "./university.css";
 const modes: { id: UniversityReadingMode; label: string }[] = [
   { id: "bilingual", label: "Bilingual (EN + 中文)" },
   { id: "english", label: "English Only" },
-  { id: "chinese", label: "中文导读" },
 ];
 
 export default function UniversityChapterPage({ chapterId }: { chapterId: string }) {
   const chapter = getUniversityChapter(chapterId);
   const { data, warning } = useUniversityProgress();
-  const prefs = usePreferences();
   const [selectedTerm, setSelectedTerm] = useState<TermHighlightItem | null>(null);
 
   const highlightTerms = useMemo<TermHighlightItem[]>(() => {
@@ -64,11 +61,9 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
   const course = getUniversityCourse(chapter.courseId);
   const attempts = data.chapterAttempts[chapter.id] ?? {};
   const progress = summarizeChapterProgress(attempts, chapter.questions.length);
-  const readingMode = data.readingMode;
-  const highlightsEnabled = data.highlightTerms ?? true;
+  const readingMode: UniversityReadingMode =
+    data.readingMode === "english" ? "english" : "bilingual";
   const speechRate = data.speechRate ?? 1;
-
-  const isLight = prefs.theme === "light";
 
   return (
     <div className="a2-page uni-page" lang="en">
@@ -114,29 +109,9 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
             </button>
           ))}
         </div>
-        <div className="row" style={{ flexWrap: "wrap", gap: "8px" }}>
-          <button
-            type="button"
-            className={`btn ${highlightsEnabled ? "" : "secondary"}`}
-            aria-pressed={highlightsEnabled}
-            onClick={() => {
-              setUniversityHighlightTerms(!highlightsEnabled);
-              if (highlightsEnabled) setSelectedTerm(null);
-            }}
-          >
-            Highlight Terms: {highlightsEnabled ? "ON" : "OFF"}
-          </button>
-          <button
-            type="button"
-            className="btn secondary"
-            onClick={() => setPreferences({ theme: isLight ? "dark" : "light" })}
-          >
-            {isLight ? "Switch to Dark mode" : "Switch to Light reading paper"}
-          </button>
-        </div>
       </div>
       <p className="uni-meta" style={{ margin: 0 }}>
-        Reading tip: Select any English word in a paragraph for offline lookup + 🔊 pronunciation, or click any dotted-underlined term directly.
+        Reading tip: Select any English word for offline lookup + 🔊 pronunciation, click any dotted-underlined term, or tap <strong>译</strong> beside a paragraph to reveal its Chinese translation in the margin.
       </p>
 
       {selectedTerm && (
@@ -183,7 +158,7 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
         )}
       </section>
 
-      {(readingMode === "bilingual" || readingMode === "chinese") && (
+      {readingMode === "bilingual" && (
         <section className="uni-guide" lang="zh-Hans" aria-label="中文学习导读">
           <h2>中文学习导读（先抓直觉与核心词，再读英文讲义）</h2>
           <p><RichText text={chapter.chineseGuide.why} /></p>
@@ -231,27 +206,12 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
 
       <TermHighlightContext.Provider
         value={{
-          enabled: highlightsEnabled,
+          enabled: true,
           terms: highlightTerms,
           onSelect: (item) => setSelectedTerm(item),
         }}
       >
-        {readingMode === "chinese" ? (
-          <details className="a2-panel">
-            <summary style={{ cursor: "pointer", fontWeight: 700, minHeight: "44px" }}>
-              展开完整英文教材正文与可运行 Python 代码（{chapter.blocks.length} 节）
-            </summary>
-            <div className="teaching-engine">
-              <BlockList
-                blocks={chapter.blocks}
-                level={2}
-                sectionClass="a2-panel"
-                prefix={chapter.id}
-                english={true}
-              />
-            </div>
-          </details>
-        ) : (
+        <ParagraphTranslateContext.Provider value={true}>
           <div className="teaching-engine" id="uni-textbook-body">
             <BlockList
               blocks={chapter.blocks}
@@ -261,7 +221,7 @@ export default function UniversityChapterPage({ chapterId }: { chapterId: string
               english={true}
             />
           </div>
-        )}
+        </ParagraphTranslateContext.Provider>
       </TermHighlightContext.Provider>
 
       <section className="a2-panel p1-exercises" id="uni-exercises">

@@ -7,7 +7,6 @@ import { clearProgress, getProgress, importProgress, useProgress } from "../../p
 import {
   exportUniversityJson,
   importUniversityJson,
-  setUniversityHighlightTerms,
   setUniversityReadingMode,
   setUniversitySpeechRate,
   useUniversityProgress,
@@ -78,7 +77,6 @@ export default function UniversitySettingsPage() {
   const [uniMsg, setUniMsg] = useState<{ kind: "ok" | "error"; text: string } | null>(null);
 
   const speechRate = uniData.speechRate ?? 1;
-  const highlightTerms = uniData.highlightTerms ?? true;
 
   const completedChapters = universityChapters.filter(
     (ch) =>
@@ -271,31 +269,17 @@ export default function UniversitySettingsPage() {
           <div className="uni-settings-stack">
             <SettingRow
               title="Default chapter reading mode"
-              description="Bilingual adds a Chinese intuition guide above English lessons; English Only hides Chinese guides."
+              description="Bilingual shows the Chinese intuition guide above English lessons; English Only hides it. Key term highlights are always active and every paragraph offers an on-demand 译 button."
             >
               <Segmented<UniversityReadingMode>
                 label="Default reading mode"
-                value={uniData.readingMode}
+                value={uniData.readingMode === "english" ? "english" : "bilingual"}
                 onChange={(mode) => setUniversityReadingMode(mode)}
                 options={[
                   { value: "bilingual", text: "Bilingual" },
                   { value: "english", text: "English Only" },
-                  { value: "chinese", text: "中文导读" },
                 ]}
               />
-            </SettingRow>
-            <SettingRow
-              title="Highlight key English terms in prose"
-              description="Adds a subtle dotted underline to academic & DS terms inside chapters so one click shows Chinese + audio."
-            >
-              <label className="setting-check">
-                <input
-                  type="checkbox"
-                  checked={highlightTerms}
-                  onChange={(e) => setUniversityHighlightTerms(e.target.checked)}
-                />
-                Enable subtle term highlights
-              </label>
             </SettingRow>
             <SettingRow
               title="Pronunciation speed (🔊)"

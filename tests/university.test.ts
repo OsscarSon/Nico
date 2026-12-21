@@ -56,6 +56,8 @@ import {
   lookupGeneralPhraseWords,
   lookupGeneralWord,
   parseMyMemoryResponse,
+  protectInlineMath,
+  restoreInlineMath,
   type GeneralDictData,
 } from "../src/features/immersion/generalDict";
 
@@ -437,5 +439,14 @@ describe("University timed mock exams & v1 backup compatibility", () => {
         "capacity",
       ),
     ).toBeNull();
+
+    const mathSample = "A model depends on $w \\in \\mathbb{R}^p$ to reduce $L(w)$ using `NumPy`.";
+    const { masked, tokens } = protectInlineMath(mathSample);
+    expect(masked).toContain("[[M0]]");
+    expect(masked).toContain("[[M1]]");
+    expect(masked).toContain("[[M2]]");
+    expect(restoreInlineMath("模型依赖 [[M0]]，并用 [[ M2 ]] 最小化 [[M1]]。", tokens)).toBe(
+      "模型依赖 $w \\in \\mathbb{R}^p$，并用 `NumPy` 最小化 $L(w)$。",
+    );
   });
 });

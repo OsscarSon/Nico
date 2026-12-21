@@ -761,3 +761,125 @@ a.uni-card[data-pillar]:hover {
 :root[data-motion="reduce"] a.uni-card[data-pillar]:hover {
   transform: none;
 }
+
+/* On-demand per-paragraph Chinese margin translation */
+.uni-para-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 20px;
+  align-items: start;
+  margin-block: 0.75rem;
+}
+
+.uni-para-en {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  min-width: 0;
+}
+
+.uni-para-en > p {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+}
+
+.uni-para-btn {
+  flex: none;
+  margin-top: 2px;
+  min-width: 30px;
+  min-height: 28px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--a2-edge);
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  cursor: pointer;
+  opacity: 0.58;
+  transition: opacity 0.15s ease, border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.uni-para-row:hover .uni-para-btn,
+.uni-para-btn:focus-visible,
+.uni-para-btn[aria-expanded="true"] {
+  opacity: 1;
+  border-color: var(--trace);
+  color: var(--trace);
+  background: var(--trace-soft);
+}
+
+.uni-para-zh {
+  min-width: 0;
+  padding: 10px 14px;
+  border-left: 3px solid var(--trace);
+  border-radius: 0 10px 10px 0;
+  background: color-mix(in srgb, var(--trace) 7%, var(--a2-inset));
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.72;
+}
+
+.uni-para-zh-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.uni-para-zh-tag {
+  font-size: 0.75rem;
+  font-weight: 650;
+  color: var(--trace);
+}
+
+.uni-para-zh-close {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.uni-para-zh-close:hover {
+  color: var(--ink);
+  background: var(--a2-edge);
+}
+
+.uni-para-zh-body p {
+  margin: 0;
+}
+
+.uni-para-zh-body p + p {
+  margin-top: 4px;
+}
+
+.uni-para-zh-loading,
+.uni-para-zh-error {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@media (min-width: 1080px) {
+  .teaching-section .uni-para-row {
+    grid-template-columns: minmax(0, 65ch) minmax(240px, 1fr);
+  }
+
+  .teaching-note .uni-para-row {
+    grid-template-columns: minmax(0, 60ch) minmax(220px, 1fr);
+  }
+
+  .uni-para-en {
+    grid-column: 1;
+  }
+
+  .uni-para-zh {
+    grid-column: 2;
+  }
+}

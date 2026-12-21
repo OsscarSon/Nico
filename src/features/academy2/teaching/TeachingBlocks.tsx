@@ -12,6 +12,7 @@ import { Markdown } from "../../../ai/markdown";
 import { knowledgeLink } from "../../../content/academy2/knowledgeRegistry";
 import type { TeachingBlock } from "../../../content/academy2/teaching/schema";
 import { MathText, RichText } from "./math";
+import { TranslatableParagraph } from "./paragraphTranslate";
 
 const PythonExample = lazy(() => import("./TeachingPython"));
 type Interactives = Readonly<Record<string, () => ReactNode>>;
@@ -128,7 +129,11 @@ function Block({ item, widgets, level, sectionClass, topic, anchor, english }: B
         </details>
       );
     case "paragraph":
-      return <p data-immersion-block={anchor} tabIndex={-1}>{rich(item.body)}</p>;
+      return english ? (
+        <TranslatableParagraph text={item.body} anchor={anchor} />
+      ) : (
+        <p data-immersion-block={anchor} tabIndex={-1}>{rich(item.body)}</p>
+      );
     case "math":
       return (
         <figure className="teaching-formula" id={topic?anchor:undefined}>
@@ -143,7 +148,11 @@ function Block({ item, widgets, level, sectionClass, topic, anchor, english }: B
           <Heading>
             {tones[item.tone]} · {item.title}
           </Heading>
-          <p data-immersion-block={anchor} tabIndex={-1}>{rich(item.body)}</p>
+          {english ? (
+            <TranslatableParagraph text={item.body} anchor={anchor} />
+          ) : (
+            <p data-immersion-block={anchor} tabIndex={-1}>{rich(item.body)}</p>
+          )}
         </aside>
       );
     case "sequence":
